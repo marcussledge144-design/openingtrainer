@@ -38,8 +38,9 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 .opt .pv{font-size:28px;line-height:1.1;letter-spacing:2px}
 .gear{margin-left:8px;background:transparent;border:1px solid var(--line);border-radius:99px;color:var(--mute);font-size:14px;padding:2px 9px;cursor:pointer}
 </style>
-<header class="top"><button class="homebtn" id="homeBtn" hidden>← Home</button><div class="logo" id="logo">Opening<span>Trainer</span></div><button class="pill" id="planPill" hidden>Free plan</button><button class="gear" id="gearBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+<header class="top"><button class="homebtn" id="homeBtn" hidden>← Home</button><div class="logo" id="logo">Opening<span>Trainer</span></div><button class="pill" id="planPill" hidden>Free plan</button><button class="gear acct" id="acctBtn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button><button class="gear" id="gearBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 <div class="setup" id="setup" hidden></div>
+<div class="setup" id="acct" hidden></div>
 <div class="setup promo" id="promo" hidden></div>
 
 <main>
@@ -416,6 +417,8 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1) brightness(
 .homebtn{min-height:36px;white-space:nowrap}
 .gear{min-width:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .gear svg{width:18px;height:18px}
+.gear.acct{margin-left:auto}.gear.acct+.gear{margin-left:8px}.gear.acct.signed{color:var(--accent);border-color:var(--accent)}
+#acct label{display:block;font-size:14px;color:var(--mute);margin-top:12px}#acct .in{width:100%;margin-top:4px}#acct .amsg{min-height:20px;font-size:14px;color:var(--mute);margin:8px 0 0}#acct .amsg.err{color:var(--accent2)}#acct #acCode{font-size:24px;letter-spacing:.3em;text-align:center;font-family:var(--mono,monospace)}
 /* touch devices get full 44px targets */
 @media (pointer:coarse){
   .btn,.seg button,.lvtabs button,.homebtn,.gear,.in,select.in,.filters input,.filters select{min-height:44px}
@@ -2750,6 +2753,11 @@ var STRIPE={
 var CREATOR_CODES={"CHESS10":{text:"14-day free trial + 20% off your first payment",pack:"classics",by:"Demo creator"}}; // each code is also a Stripe promotion code
 function codeOK(){return !!(state.code&&CREATOR_CODES[state.code])}
 function trialDays(){return codeOK()?14:7}
+// Stripe checkout needs an account, so the payment is tied to it. Returns true if it took over.
+function goCheckout(plan,retry){var link=payLink(plan);if(!link)return false;
+  if(!signedIn()){acctOpen("Create your free account first",retry,"Pro is tied to your account, so it works on every device and you can manage it anytime.");return true}
+  var qs=[],ss=sess();if(state.code)qs.push("prefilled_promo_code="+encodeURIComponent(state.code));qs.push("client_reference_id="+encodeURIComponent(ss.uid));if(ss.email)qs.push("prefilled_email="+encodeURIComponent(ss.email));
+  location.href=link+(link.indexOf("?")<0?"?":"&")+qs.join("&");return true}
 function payLink(plan){return codeOK()?(plan==="year"?STRIPE.creatorYearly:STRIPE.creatorMonthly):(plan==="year"?STRIPE.yearly:STRIPE.monthly)}
 var $=function(s,r){return (r||document).querySelector(s)};
 /* icons: one stroke set */
@@ -3586,8 +3594,7 @@ function previewGoal(){ // locked preview: sample numbers seeded from the player
   $("#goalOut").innerHTML='<div class="panel"><h2>Your training plan</h2><div class="verdict">Realistic: about 17 rating points per month needed.</div><table><tr><th>Week</th><th>Target</th><th>Focus</th></tr><tr><td>1–4</td><td>'+(r+70)+'</td><td>Tactics + 2 openings</td></tr><tr><td>5–8</td><td>'+(r+140)+'</td><td>Endgames + review</td></tr></table></div>';
 }
 $("#startTrial").addEventListener("click",function(){
-  var link=payLink(PLAN);
-  if(link){var u=link+(link.indexOf("?")<0?"?":"&")+(state.code?"prefilled_promo_code="+encodeURIComponent(state.code):"");window.location.href=u;return}
+  if(goCheckout(PLAN,function(){$("#startTrial").click()}))return;
   state.pro=true;store.set("ot_pro",true);var d=new Date();store.set("ot_sub",{plan:PLAN,start:d.toISOString(),renew:true,cancelled:false,trial:trialDays()});$("#goalOut").innerHTML="";renderGoalGate()});
 $("#codeOpen").addEventListener("click",function(){$("#codeBox").hidden=false;$("#codeOpen").hidden=true;$("#creatorCode").focus()});
 $("#creatorCode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("#applyCode").click()}});
@@ -3645,11 +3652,12 @@ drawPlan();
 
 /* ---------- plan management (demo: stored on this device; real version runs on Stripe) ---------- */
 function fmtD(d){return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}
-function subInfo(){var s=store.get("ot_sub",null);if(!s)return null;var st=new Date(s.start),trialEnd=new Date(st.getTime()+(s.trial||7)*864e5),next=new Date(trialEnd);
+function subInfo(){var s=store.get("ot_sub",null);if(!s)return null;if(s.server)return {s:s,server:true};var st=new Date(s.start),trialEnd=new Date(st.getTime()+(s.trial||7)*864e5),next=new Date(trialEnd);
   if(s.plan==="year"){var now=new Date();while(next<now)next.setFullYear(next.getFullYear()+1)}else{var now2=new Date();while(next<now2)next.setMonth(next.getMonth()+1)}
   var remind=new Date(next.getTime()-7*864e5);return {s:s,trialEnd:trialEnd,next:next,remind:remind}}
 function drawMyPlan(){
   var el=$("#myPlan"),I=state.pro?subInfo():null;if(!I){el.hidden=true;return}
+  if(I.server){var sv=I.s;el.hidden=false;el.innerHTML='<b>Your subscription: Pro · '+(sv.plan==="year"?"$35/year":"$4/month")+'</b><div style="color:var(--mute);margin-top:4px">'+(sv.until?'Paid through <b>'+fmtD(new Date(sv.until))+'</b>. ':'')+'Signed in as '+esc((sess()||{}).email||"")+'.</div><div class="row"><span style="color:var(--mute);font-size:12px">Cancel, turn off renewal, change card or get receipts in the secure Stripe portal.</span><a class="btn primary" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a></div>';return}
   var s=I.s,yr=s.plan==="year",price=yr?"$35/year":"$4/month";el.hidden=false;
   var status;
   if(s.cancelled)status=(new Date()<I.trialEnd?'Cancelled during your free trial. You will not be charged. Pro ends on <b>'+fmtD(I.trialEnd)+'</b>.':'Cancelled. You keep Pro until <b>'+fmtD(I.next)+'</b> and will not be charged again.');
@@ -4082,6 +4090,7 @@ function modalClose(box){box.hidden=true;if(!document.querySelector(".setup:not(
   if(MODAL_PREV&&document.body.contains(MODAL_PREV))try{MODAL_PREV.focus({preventScroll:true})}catch(e){}MODAL_PREV=null}}
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
   var pr=$("#promo");if(pr&&!pr.hidden){var x=pr.querySelector("[data-pp=x]");if(x)x.click();return}
+  var ac=$("#acct");if(ac&&!ac.hidden){modalClose(ac);return}
   var s=$("#setup");if(s&&!s.hidden){var k=s.querySelector("#tiSkip,#setupX");if(k)k.click()}});
 function firstPay(plan){var full=plan==="year"?35:4;return codeOK()?full*0.8:full}
 function money(n){return "$"+(n%1?n.toFixed(2):n)}
@@ -4148,7 +4157,7 @@ function openTrialIntro(){
     if(p){plan=p.dataset.tp;draw();var f=box.querySelector('[data-tp="'+plan+'"]');if(f)f.focus();return}
     if(e.target.id==="tiCodeOpen"){codeOpen=true;draw();var i=$("#tiCode");if(i)i.focus();return}
     if(e.target.id==="tiApply"){var v=($("#tiCode").value||"").trim().toUpperCase();if(CREATOR_CODES[v]){state.code=v;store.set("ot_code",v);codeErr="";if(typeof drawPlan==="function")drawPlan()}else if(v){codeErr="We don't recognise “"+v+"”. Check the spelling, or continue without a code."}draw();if(codeErr){var i2=$("#tiCode");if(i2){i2.value=v;i2.focus()}}return}
-    if(e.target.id==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}var link=payLink(plan);if(link){link+=(link.indexOf("?")<0?"?":"&")+(codeOK()?"prefilled_promo_code="+encodeURIComponent(state.code):"");location.href=link;return}PLAN=plan;state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:plan,start:new Date().toISOString(),renew:true,cancelled:false,trial:trialDays()});renderGoalGate();openSetup(true)}
+    if(e.target.id==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}if(goCheckout(plan,function(){var t=document.getElementById("tiStart");if(t)t.click()}))return;PLAN=plan;state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:plan,start:new Date().toISOString(),renew:true,cancelled:false,trial:trialDays()});renderGoalGate();openSetup(true)}
     else if(e.target.id==="tiSkip"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}openSetup(true)}
   };
   box.onkeydown=function(e){if(e.key==="Enter"&&e.target.id==="tiCode"){e.preventDefault();var a=$("#tiApply");if(a)a.click()}};
@@ -4162,8 +4171,124 @@ applySetup();
 if(!SETUP&&!location.search.match(/paid=1/)){if(!state.pro&&!store.get("ot_trialseen",null))openTrialIntro();else openSetup(true)}
 
 renderList();renderStarter();renderGoalGate();showTab("home");
-(function(){try{var q=new URLSearchParams(location.search);if(q.get("paid")==="1"){var pl=q.get("plan")==="year"?"year":"month";state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:pl,start:new Date().toISOString(),renew:true,cancelled:false,stripe:true,trial:(q.get("code")||state.code)?14:7});history.replaceState(null,"",location.pathname);try{localStorage.setItem("ot_trialseen","1")}catch(x){}setTimeout(function(){renderGoalGate();if(!SETUP)openSetup(true);else showTab("goal")},50)}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search);if(q.get("paid")==="1"){var pl=q.get("plan")==="year"?"year":"month";state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:pl,start:new Date().toISOString(),renew:true,cancelled:false,stripe:true,trial:(q.get("code")||state.code)?14:7});history.replaceState(null,"",location.pathname);try{localStorage.setItem("ot_paidat",String(Date.now()))}catch(x){}[4000,12000,30000].forEach(function(t){setTimeout(proPull,t)});try{localStorage.setItem("ot_trialseen","1")}catch(x){}setTimeout(function(){renderGoalGate();if(!SETUP)openSetup(true);else showTab("goal")},50)}}catch(e){}})();
 window.__ot={state:state,OPENINGS:OPENINGS,runLeaks:runLeaks,runGoal:runGoal,T:T,tryMove:tryMove,ms:ms,bz:function(){return BZ},bsol:function(){return bSolution()},sfx:sfx,moveSound:moveSound};
+/* ---------- accounts (Supabase): email-code sign-in, synced progress, Pro from Stripe ---------- */
+var SB={url:"https://yjrdzbxigktpqspdiqzm.supabase.co",key:"sb_publishable_OOX4TCVROZly0qi_sbNRBw_3Tw9RG-I"};
+var NOSYNC={ot_sess:1,ot_pro:1,ot_sub:1,ot_synced:1,ot_paidat:1};
+function sess(){return store.get("ot_sess",null)}
+function signedIn(){var s=sess();return !!(s&&s.refresh_token&&s.uid)}
+async function sbFetch(path,opt,auth){
+  opt=opt||{};var h=Object.assign({apikey:SB.key,"Content-Type":"application/json"},opt.headers||{});
+  if(auth){var t=await sbToken();if(!t){var ne=new Error("signed out");ne.status=401;throw ne}h.Authorization="Bearer "+t}
+  var r=await fetch(SB.url+path,Object.assign({},opt,{headers:h}));
+  if(!r.ok){var m="";try{var j=await r.json();m=j.msg||j.message||j.error_description||j.error||""}catch(e){}var er=new Error(m||("status "+r.status));er.status=r.status;throw er}
+  var tx=await r.text();return tx?JSON.parse(tx):null}
+function keepSess(j){var old=sess()||{};store.set("ot_sess",{access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:(j.user&&j.user.id)||old.uid,email:(j.user&&j.user.email)||old.email})}
+var REFRESHING=null;
+function sbToken(){var s=sess();if(!s)return Promise.resolve(null);if(Date.now()<s.exp-60000)return Promise.resolve(s.access_token);
+  if(!REFRESHING)REFRESHING=sbFetch("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:s.refresh_token})})
+    .then(function(j){keepSess(j);return j.access_token})
+    .catch(function(e){if(e.status===400||e.status===401||e.status===403){acctForget()}return null})
+    .finally(function(){REFRESHING=null});
+  return REFRESHING}
+function acctForget(){try{localStorage.removeItem("ot_sess");localStorage.removeItem("ot_synced")}catch(e){}
+  var s=store.get("ot_sub",null);if(s&&s.server){try{localStorage.removeItem("ot_sub");localStorage.removeItem("ot_pro")}catch(e){}state.pro=false;try{renderGoalGate()}catch(e){}}
+  acctPaint()}
+
+/* progress sync: every ot_* setting on this device, stored as one record per account */
+function snapLocal(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("ot_")===0&&!NOSYNC[k])o[k]=localStorage.getItem(k)}return o}
+function applyRemote(data){var ch=false;Object.keys(data||{}).forEach(function(k){if(k.indexOf("ot_")!==0||NOSYNC[k]||typeof data[k]!=="string")return;if(localStorage.getItem(k)!==data[k]){try{localStorage.setItem(k,data[k]);ch=true}catch(e){}}});return ch}
+var SYNC_T=null,SYNCING=false;
+function syncSoon(){if(!signedIn())return;clearTimeout(SYNC_T);SYNC_T=setTimeout(function(){syncPush()},2500)}
+async function syncPush(keep){if(!signedIn()||SYNCING)return false;SYNCING=true;var s=sess();
+  try{await sbFetch("/rest/v1/progress",{method:"POST",keepalive:!!keep,headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:s.uid,data:snapLocal(),updated_at:new Date().toISOString()})},true);
+    try{localStorage.setItem("ot_synced",String(Date.now()))}catch(e){}return true}
+  catch(e){return false}finally{SYNCING=false;acctPaint()}}
+async function syncPull(){var s=sess();var rows=await sbFetch("/rest/v1/progress?select=data,updated_at&user_id=eq."+s.uid,{method:"GET"},true);
+  var r=rows&&rows[0];return r?{row:r}:null}
+// on sign-in: the account's saved progress wins; anything only on this device is kept and added to the account
+async function syncOnSignIn(){var p=await syncPull(),ch=p?applyRemote(p.row.data):false;await syncPush();return ch}
+// on each visit: if another device saved more recently, load that; otherwise save this device
+async function syncBoot(){if(!signedIn())return;
+  try{var p=await syncPull(),last=+localStorage.getItem("ot_synced")||0;
+    if(p&&Date.parse(p.row.updated_at)>last+5000){var ch=applyRemote(p.row.data);try{localStorage.setItem("ot_synced",String(Date.now()))}catch(e){}if(ch){location.reload();return}}
+    else syncSoon()}catch(e){}
+  proPull()}
+async function proPull(){if(!signedIn())return null;var s=sess();
+  try{var rows=await sbFetch("/rest/v1/profiles?select=pro,plan,pro_until&id=eq."+s.uid,{method:"GET"},true),p=rows&&rows[0];if(!p)return null;
+    var was=state.pro,justPaid=Date.now()-(+localStorage.getItem("ot_paidat")||0)<120000;
+    if(p.pro){state.pro=true;localStorage.setItem("ot_pro","true");localStorage.setItem("ot_sub",JSON.stringify({server:true,plan:p.plan||"month",until:p.pro_until,stripe:true}))}
+    else if(!justPaid){state.pro=false;localStorage.removeItem("ot_pro");localStorage.removeItem("ot_sub")}
+    if(was!==state.pro||p.pro){try{$("#goalOut").innerHTML="";renderGoalGate()}catch(e){}}
+    acctPaint();return p}catch(e){return null}}
+
+/* account dialog */
+var ACCT={step:"email",email:"",msg:"",err:false,why:"",sub:"",after:null,del:false};
+function acctPaint(){var b=$("#acctBtn");if(b){var on=signedIn();b.classList.toggle("signed",on);b.setAttribute("aria-label",on?"Account (signed in)":"Account: sign in to save progress")}
+  var d=$("#acct");if(d&&!d.hidden&&signedIn())acctDraw()}
+function acctMsg(t,err){ACCT.msg=t;ACCT.err=!!err;var m=$("#acct .amsg");if(m){m.textContent=t;m.classList.toggle("err",!!err)}}
+function agoTxt(ts){var m=Math.round((Date.now()-ts)/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
+function acctOpen(why,after,sub){ACCT.why=why||"";ACCT.sub=sub||"";ACCT.after=after||null;ACCT.msg="";ACCT.err=false;ACCT.del=false;if(!(ACCT.step==="code"&&ACCT.email))ACCT.step="email";acctDraw();modalOpen($("#acct"),"Account")}
+function acctDraw(){var b=$("#acct"),s=sess(),h,msg='<p class="amsg'+(ACCT.err?' err':'')+'" role="status" aria-live="polite">'+esc(ACCT.msg)+'</p>';
+  if(signedIn()){var last=+localStorage.getItem("ot_synced")||0;
+    h='<h2>Your account</h2><p style="margin:0 0 6px;color:var(--mute)">Signed in as <b style="color:var(--text)">'+esc(s.email||"")+'</b></p>'
+     +'<div class="scroller"><div><small>Plan</small><b>'+(state.pro?"Pro":"Free")+'</b></div>'+(state.pro?'':'<button class="btn" data-acct="pro">See Pro</button>')+'</div>'
+     +'<div class="scroller"><div><small>Progress</small><b>'+(last?'Saved '+agoTxt(last):'Not saved yet')+'</b></div><button class="btn" data-acct="sync">Save now</button></div>'
+     +msg+'<button class="btn" data-acct="out" style="width:100%;margin-top:12px">Sign out</button>'
+     +'<button class="btn" data-acct="del" style="width:100%;margin-top:8px;color:var(--accent2)">'+(ACCT.del?'Tap again to delete everything':'Delete my account')+'</button>'
+     +(ACCT.del?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">This deletes your account and saved progress for good, and cancels Pro if you have it. Progress on this device stays.</p>':'');
+  }else if(ACCT.step==="email"){
+    h='<h2>'+esc(ACCT.why||"Save your progress")+'</h2><p style="margin:0;color:var(--mute)">'+esc(ACCT.sub||"Sign in to keep your lessons, puzzle rating, saved blunders and Pro on any phone or computer.")+' No password: we email you a code.</p>'
+     +'<label for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" value="'+esc(ACCT.email)+'">'
+     +msg+'<button class="btn primary" data-acct="send" style="width:100%;margin-top:10px">Email me a code</button>'
+     +'<p style="color:var(--mute);font-size:12px;margin:10px 0 0">New here? The same code creates your free account. Everything you\'ve done on this device comes with you.</p>';
+  }else{
+    h='<h2>Check your email</h2><p style="margin:0;color:var(--mute)">We sent a code to <b style="color:var(--text)">'+esc(ACCT.email)+'</b>. It can take a minute. Check spam too.</p>'
+     +'<label for="acCode">Code</label><input class="in" id="acCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]*">'
+     +msg+'<button class="btn primary" data-acct="verify" style="width:100%;margin-top:10px">Sign in</button>'
+     +'<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-acct="back" style="flex:1">Different email</button><button class="btn" data-acct="send" style="flex:1">New code</button></div>';
+  }
+  b.innerHTML='<div class="box sbox"><button class="closex" data-acct="x" aria-label="Close">✕</button>'+h+'</div>'}
+document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var d=$("#acct");if(!d||d.hidden)return;var t=e.target;if(t&&t.id==="acEmail"){e.preventDefault();var b=d.querySelector('[data-acct=send]');if(b)b.click()}if(t&&t.id==="acCode"){e.preventDefault();var v=d.querySelector('[data-acct=verify]');if(v)v.click()}});
+document.addEventListener("click",async function(e){
+  if(e.target.closest("#acctBtn")){acctOpen();return}
+  var a=e.target.closest("[data-acct]");if(!a)return;var k=a.dataset.acct,box=$("#acct");
+  if(k==="x"){modalClose(box);return}
+  if(k==="back"){ACCT.step="email";ACCT.msg="";acctDraw();var ie=$("#acEmail");if(ie)ie.focus();return}
+  if(k==="pro"){modalClose(box);showTab("goal");return}
+  if(k==="send"){var ei=$("#acEmail"),em=((ei&&ei.value)||ACCT.email).trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){acctMsg("Type a valid email address.",true);return}
+    ACCT.email=em;a.disabled=true;acctMsg("Sending…");
+    try{await sbFetch("/auth/v1/otp",{method:"POST",body:JSON.stringify({email:em,create_user:true})});ACCT.step="code";ACCT.msg="";ACCT.err=false;acctDraw();var c=$("#acCode");if(c)c.focus()}
+    catch(er){a.disabled=false;acctMsg(er.status===429?"Too many codes asked for. Wait a minute, then try again.":"Couldn't send the code. Check your connection and try again.",true)}
+    return}
+  if(k==="verify"){var code=(($("#acCode")||{}).value||"").replace(/\D/g,"");
+    if(code.length<6){acctMsg("Type the code from the email.",true);return}
+    a.disabled=true;acctMsg("Signing in…");
+    try{var j=await sbFetch("/auth/v1/verify",{method:"POST",body:JSON.stringify({type:"email",email:ACCT.email,token:code})});
+      keepSess(j);ACCT.step="email";acctMsg("Loading your progress…");
+      var changed=false;try{changed=await syncOnSignIn()}catch(se){}
+      await proPull();acctPaint();
+      var after=ACCT.after;ACCT.after=null;
+      if(after){modalClose(box);after();return}
+      if(changed){location.reload();return}
+      ACCT.msg="You're signed in. Your progress is saved to your account.";ACCT.err=false;acctDraw()}
+    catch(er){a.disabled=false;acctMsg(er.status===400||er.status===403||er.status===401?"That code didn't work or has expired. Check it, or tap New code.":"Couldn't sign in. Check your connection and try again.",true)}
+    return}
+  if(k==="sync"){a.disabled=true;acctMsg("Saving…");var ok=await syncPush();acctDraw();acctMsg(ok?"Saved.":"Couldn't save right now. It will try again automatically.",!ok);return}
+  if(k==="out"){a.disabled=true;await syncPush();try{await sbFetch("/auth/v1/logout",{method:"POST"},true)}catch(x){}
+    acctForget();ACCT.msg="Signed out. Your progress is still on this device and saved in your account.";ACCT.err=false;acctDraw();return}
+  if(k==="del"){if(!ACCT.del){ACCT.del=true;acctDraw();return}
+    a.disabled=true;acctMsg("Deleting…");
+    try{await sbFetch("/functions/v1/delete-account",{method:"POST",body:"{}"},true);acctForget();ACCT.del=false;ACCT.msg="Your account is deleted.";ACCT.err=false;acctDraw()}
+    catch(er){a.disabled=false;acctMsg("Couldn't delete the account. Try again, or email us and we'll do it for you.",true)}
+    return}
+});
+// save whenever progress changes, and when the page is hidden
+(function(){var set0=store.set;store.set=function(k,v){set0.call(store,k,v);if(!NOSYNC[k])syncSoon()}})();
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&SYNC_T&&signedIn()){clearTimeout(SYNC_T);SYNC_T=null;syncPush(true)}});
+acctPaint();syncBoot();
 })();
 </script>
 </body>
