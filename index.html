@@ -63,10 +63,10 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
   <div class="splits" id="homeSplits">
     <div class="shead" aria-hidden="true"><span></span><span></span><span>Now</span><span>vs PB</span></div>
     <button class="srow" id="dailyCard"></button>
-    <button class="srow" data-go="basics" id="startHere"><span class="gl" data-ic="learn"></span><span><b>Learn</b><small id="startHereSub">Lessons, tactics and rated puzzles.</small></span><span class="v" id="learnV">—</span><span class="dt" id="learnD">—</span></button>
-    <button class="srow" data-go="openings"><span class="gl" data-ic="practice"></span><span><b>Practice</b><small id="pracSub">No opening started yet</small></span><span class="v" id="pracV">—</span><span class="dt" id="pracD">—</span></button>
-    <button class="srow" data-go="puzzles"><span class="gl" data-ic="puzzles"></span><span><b>Puzzles</b><small id="puzSub">Today's famous-game puzzle is waiting</small></span><span class="v" id="puzV">—</span><span class="dt">—</span></button>
-    <button class="srow" data-go="leaks"><span class="gl" data-ic="review"></span><span><b>Review</b><small id="revSub">Import your games to find your blunders</small></span><span class="v" id="revV">—</span><span class="dt">—</span></button>
+    <button class="srow" data-go="basics" id="startHere"><span class="gl" data-ic="learn"></span><span><b>Learn</b><small id="startHereSub">Lessons, tactics and rated puzzles.</small></span><span class="v" id="learnV"><span aria-hidden="true">–</span><span class="sr-only">none yet</span></span><span class="dt" id="learnD"><span aria-hidden="true">–</span><span class="sr-only">none yet</span></span></button>
+    <button class="srow" data-go="openings"><span class="gl" data-ic="practice"></span><span><b>Practice</b><small id="pracSub">No opening started yet</small></span><span class="v" id="pracV"><span aria-hidden="true">–</span><span class="sr-only">none yet</span></span><span class="dt" id="pracD"><span aria-hidden="true">–</span><span class="sr-only">none yet</span></span></button>
+    <button class="srow" data-go="puzzles"><span class="gl" data-ic="puzzles"></span><span><b>Puzzles</b><small id="puzSub">Today's famous-game puzzle is waiting</small></span><span class="v" id="puzV"><span aria-hidden="true">–</span><span class="sr-only">none yet</span></span><span class="dt"><span aria-hidden="true">–</span><span class="sr-only">none yet</span></span></button>
+    <button class="srow" data-go="leaks"><span class="gl" data-ic="review"></span><span><b>Review</b><small id="revSub">Import your games to find your blunders</small></span><span class="v" id="revV"><span aria-hidden="true">–</span><span class="sr-only">none yet</span></span><span class="dt"><span aria-hidden="true">–</span><span class="sr-only">none yet</span></span></button>
     <button class="srow pro" data-go="goal"><span class="gl" data-ic="pro"></span><span><b>Goal planner</b><small id="proSub">Pro · a week-by-week plan to your rating goal</small></span><span class="v"></span><span class="dt"></span></button>
   </div>
 </section>
@@ -97,8 +97,9 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
     <h2 style="font-size:16px;margin:16px 0 8px">Training tools</h2>
     <div class="ratedbox" id="ratedBox"></div>
     <button class="btn" id="bReview" style="margin:8px 0 2px"></button>
-    <div id="bPacks"></div>
+    <h2 style="font-size:16px;margin:18px 0 8px">Lessons</h2>
     <div id="bChapters"></div>
+    <div id="bPacks"></div>
     <p style="color:var(--mute);font-size:12px;margin:10px 0 0">Practice puzzles from the Lichess puzzle database (CC0). Game analysis by Stockfish (GPLv3, <a href="https://github.com/official-stockfish/Stockfish" target="_blank" rel="noopener">source</a>).</p>
     <div class="bch" id="bNextWrap"><h2 style="margin:0 0 8px;font-size:16px">Keep learning</h2><div id="bNextLinks" style="font-size:14px;line-height:1.9"></div></div>
   </div>
@@ -249,8 +250,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
       <div class="tags" id="trTags"></div>
       <div style="color:var(--mute);font-size:14px" id="trIdea"></div>
       <div class="course" id="trCourse"></div>
-      <div class="lbl" style="color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:-4px">Jump to one line (leaves the course)</div>
-      <div class="lines" id="trLines"></div>
+      <div id="trLines"></div>
       <div class="seg" id="trMode"><button data-m="learn" class="on">1. Watch &amp; learn</button><button data-m="drill">2. Your turn</button></div>
       <div class="msg" id="trMsg" role="status" aria-live="polite"></div>
       <div class="moves" id="trMoves"></div>
@@ -332,9 +332,10 @@ textarea{min-height:130px;font-family:ui-monospace,Menlo,Consolas,monospace;font
 </style>
 <section id="tab-leaks" hidden>
 <div id="leakMain">
-  <div class="panel">
+  <div class="revbar" id="revBar" hidden></div>
+  <div class="panel" id="revSetup">
     <h2>Review your games</h2>
-    <p>Paste your games as PGN (the game's text file, which you can export from Lichess or Chess.com). It finds the first move where you stepped away from known opening moves, shows the mistakes you repeat most, and turns each one into practice. It compares against opening theory only, so it does not judge the rest of the game.</p>
+    <p>Connect your Lichess or Chess.com account to see your recent games, go through each one move by move with Stockfish, and find the mistakes you repeat.</p>
     <details style="margin:0 0 10px"><summary style="cursor:pointer;color:var(--accent);font-size:14px">How do I get my games?</summary>
       <ol style="color:var(--mute);font-size:14px;padding-left:20px;margin:8px 0">
         <li>Open a game you played on Lichess or Chess.com.</li>
@@ -355,13 +356,15 @@ textarea{min-height:130px;font-family:ui-monospace,Menlo,Consolas,monospace;font
       <div id="cnSaved" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0"></div>
       <p id="cnMsg" role="status" aria-live="polite" style="color:var(--mute);font-size:14px;margin:8px 0 0">Connect once and your username is saved on this device. Public games only, no password needed.</p>
     </div>
-    <p style="margin:0 0 6px;color:var(--mute);font-size:14px">Or paste games manually:</p>
+    <details class="paste"><summary>Paste games instead</summary>
+    
     <textarea id="pgnIn" aria-label="Your games as PGN text" placeholder="[Event &quot;…&quot;]&#10;[White &quot;you&quot;]&#10;[Black &quot;opponent&quot;]&#10;&#10;1. e4 e5 2. Nf3 …"></textarea>
     <div class="row">
       <label>Your username (as in the PGN)<input class="in" id="uname" placeholder="e.g. demo"></label>
       <button class="btn primary" id="runLeaks">Analyze games</button>
       <button class="btn" id="sampleBtn">Load sample games</button>
     </div>
+    </details>
   </div>
   <div id="leakOut"></div>
 </div>
@@ -781,6 +784,28 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .gr-mv.inacc{color:var(--accent2)}.gr-mv.mistake,.gr-mv.blunder{color:var(--bad)}
 .gr-k.inacc{color:var(--accent2)}.gr-k.mistake,.gr-k.blunder{color:var(--bad)}.gr-k.best,.gr-k.good{color:var(--accent)}
 .sq.best{box-shadow:inset 0 0 0 4px var(--accent)}
+
+/* fewer screens of scrolling */
+.revbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.rb-who{min-width:0}.rb-who b{font-size:16px}.rb-who small{display:block;color:var(--mute);font-size:13px;min-height:18px}
+.rb-btns{display:flex;gap:8px}.rb-btns .btn{min-height:44px}
+details.paste{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+details.paste>summary,details.bch>summary{cursor:pointer;list-style:none}
+details.paste>summary{color:var(--text);font-weight:700;min-height:44px;display:flex;align-items:center}
+details.paste>summary::-webkit-details-marker,details.bch>summary::-webkit-details-marker{display:none}
+details.paste>summary::before,details.bch>summary h3 span::before{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);margin-right:10px;transition:transform .2s;vertical-align:middle}
+details[open].paste>summary::before,details[open].bch>summary h3 span::before{transform:rotate(45deg)}
+details.bch>summary{min-height:44px;display:block}
+details.bch>summary h3{margin:0}
+details.bch:not([open]){padding-bottom:14px}
+details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2px solid var(--text);outline-offset:2px;border-radius:4px}
+.ratedbox .btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.ratedbox .btns .btn{margin:0}
+.tr-linelbl{display:block;font-weight:700;font-size:14px;margin:4px 0 6px}.tr-linelbl small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+#trLineSel{width:100%;min-height:48px}
+@media (max-width:520px){#trBtns{flex-wrap:nowrap;gap:6px}#trBtns .btn{flex:1 1 0;min-width:0;padding:8px 4px;font-size:14px;justify-content:center;text-align:center;white-space:nowrap}#trBtns small{display:none}}@media (max-width:380px){#trBtns .btn{font-size:13px;padding:8px 2px}#trBtns{gap:4px}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 <section id="tab-goal" hidden>
   <div class="myplan" id="myPlan" hidden></div>
@@ -2998,6 +3023,7 @@ function payLink(plan){return codeOK()?(plan==="year"?STRIPE.creatorYearly:STRIP
 var $=function(s,r){return (r||document).querySelector(s)};
 /* icons: one stroke set */
 var ICO={chev:'<path d="M9 6l6 6-6 6"/>',back:'<path d="M15 6l-6 6 6 6"/>',today:'<circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6M12 2v3"/>',learn:'<path d="M3 20h5v-5h5v-5h5V5h3"/>',practice:'<path d="M6 21V3M6 14c0-4 4-6 12-6M15 5l3 3-3 3"/>',puzzles:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',review:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',pro:'<path d="M12 3l2.6 6 6.4.3-5 4.3 1.6 6.4-5.6-3.4-5.6 3.4 1.6-6.4-5-4.3 6.4-.3z"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',alert:'<path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.6v.1"/>',gauge:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/>'};function ic(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[n]||"")+'</svg>'}
+var NIL_HTML='<span aria-hidden="true">–</span><span class="sr-only">none yet</span>';
 var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(k==="ot_hr"&&v>0){try{var h=JSON.parse(localStorage.getItem("ot_rhist")||"[]"),day=Math.floor(Date.now()/864e5);if(h.length&&h[h.length-1][0]===day)h[h.length-1][1]=Math.round(v);else h.push([day,Math.round(v)]);if(h.length>400)h=h.slice(-400);localStorage.setItem("ot_rhist",JSON.stringify(h))}catch(e){}}}};
 var state={pro:!!store.get("ot_pro",false),code:store.get("ot_code",""),prog:store.get("ot_prog",{})};
 
@@ -3018,7 +3044,7 @@ function showTab(t){
   if(t==="explorer")initExplorer();
   if(t==="puzzles")initPuzzles();
   if(t==="basics")basicsList();
-  if(t==="leaks"){try{var ac=cnLoad(),st=ac.lichess?"lichess":ac.chesscom?"chesscom":null;if(st&&!$("#pgnIn").value.trim()){cnSetSite(st);$("#cnUser").value=ac[st];cnImport()}}catch(e){}}
+  if(t==="leaks"){try{var ac=cnLoad(),st=ac.lichess?"lichess":ac.chesscom?"chesscom":null;if(st&&!$("#pgnIn").value.trim()){cnSetSite(st);$("#cnUser").value=ac[st];cnImport()}REV_EDIT=false;revRender()}catch(e){}}
   if(t==="home"){basicsHomeCard();dailyCard();homeOrder()}
   try{window.scrollTo(0,0)}catch(e){}
 }
@@ -3254,10 +3280,11 @@ function openTrainer(id){
   T.free=false;T.peek=false;courseLoad();renderLines();runStep();try{window.scrollTo(0,0)}catch(e){}
 }
 function renderLines(){
-  $("#trLines").innerHTML=T.o.lines.map(function(l,i){return '<button data-i="'+i+'" class="'+(i===T.li?"on":"")+'">'+esc(l.n)+(state.prog[lineKey(T.o,i)]?" ✓":"")+'</button>'}).join("");
+  var done=T.o.lines.filter(function(l,i){return state.prog[lineKey(T.o,i)]}).length;
+  $("#trLines").innerHTML='<label class="tr-linelbl" for="trLineSel">Practise one line <small>'+T.o.lines.length+' lines · '+done+' learned · leaves the course</small></label><select class="in" id="trLineSel">'+(T.free?'':'<option value="" selected>Whole course (all lines)</option>')+T.o.lines.map(function(l,i){return '<option value="'+i+'"'+(T.free&&i===T.li?' selected':'')+'>'+esc(l.n)+(state.prog[lineKey(T.o,i)]?" ✓":"")+'</option>'}).join("")+'</select>';
   $("#trMode").style.display=T.free?"":"none";
 }
-$("#trLines").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;T.li=+b.dataset.i;T.free=true;T.peek=false;T.mode="learn";syncMode();renderLines();drawCourse();loadLine()});
+$("#trLines").addEventListener("change",function(e){var b=e.target.closest("select");if(!b||b.value==="")return;T.li=+b.value;T.free=true;T.peek=false;T.mode="learn";syncMode();renderLines();drawCourse();loadLine()});
 $("#trMode").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;T.mode=b.dataset.m;syncMode();loadLine()});
 $("#trBack").addEventListener("click",function(){stopAuto();T.busy=false;T.pos=null;$("#trainer").classList.remove("on");showTab("openings")});
 
@@ -3288,8 +3315,8 @@ function drawMoves(){$("#trMoves").innerHTML=(T.pos?"":"<div style=\"margin-bott
 function drawBtns(){
   var h="";
   if(T.pos){h='<button class="btn" id="bHint">Hint</button><button class="btn" id="bShow">Show me</button><button class="btn" id="bReset">Start over</button>'}
-  else if(T.mode==="learn"){var end=T.ply>=T.toks.length;h='<button class="btn" id="bPrev" title="Left arrow">◀ Back</button><button class="btn'+(end?"":" primary")+'" id="bNext" title="Right arrow"'+(end?" disabled":"")+'>Next ▶</button><button class="btn" id="bAuto" title="Space">▶ Play</button><button class="btn" id="bReset">Restart line</button><button class="btn'+(end?" primary":"")+'" id="bTry">'+(T.peek?"Back to your turn":"Your turn")+'</button>'}
-  else{h='<button class="btn" id="bHint">Hint</button><button class="btn" id="bShow">Show me</button><button class="btn" id="bReset">Restart line</button><button class="btn" id="bWatch">Watch again</button>'+(!T.free&&C.streak>0?'<small style="color:var(--mute);font-size:12px;flex-basis:100%">Hint or Show me restarts your '+C.streak+' of '+needFor(C.steps[C.i]||{t:"drill"})+' count.</small>':'')}
+  else if(T.mode==="learn"){var end=T.ply>=T.toks.length;h='<button class="btn" id="bPrev" title="Left arrow">◀ Back</button><button class="btn'+(end?"":" primary")+'" id="bNext" title="Right arrow"'+(end?" disabled":"")+'>Next ▶</button><button class="btn" id="bAuto" title="Space">▶ Play</button><button class="btn" id="bReset">Restart</button><button class="btn'+(end?" primary":"")+'" id="bTry">'+(T.peek?"Back to your turn":"Your turn")+'</button>'}
+  else{h='<button class="btn" id="bHint">Hint</button><button class="btn" id="bShow">Show me</button><button class="btn" id="bReset">Restart</button><button class="btn" id="bWatch">Watch again</button>'+(!T.free&&C.streak>0?'<small style="color:var(--mute);font-size:12px;flex-basis:100%">Hint or Show me restarts your '+C.streak+' of '+needFor(C.steps[C.i]||{t:"drill"})+' count.</small>':'')}
   $("#trBtns").innerHTML=h;
 }
 $("#trBtns").addEventListener("click",function(e){
@@ -3636,7 +3663,7 @@ function xRender(){
   $("#xMoves").innerHTML=movesText(X.seq,X.seq.length);
   var kids=sortedKids();
   $("#xChips").innerHTML=X.mode==="browse"?'<div class="xcount" style="flex-basis:100%">Next moves · the number is how many known variations use it</div>'+kids.map(function(k){return '<button data-san="'+esc(k.san)+'">'+esc(k.san)+' <small>'+k.n+'</small></button>'}).join(""):"";
-  $("#xBtns").innerHTML=X.mode==="drill"?'<button class="btn" id="xHint">Hint</button><button class="btn" id="xShow">Show me</button><button class="btn" id="xNew">New sideline</button>':'<button class="btn" id="xUndo">Undo</button><button class="btn" id="xReset">Restart line</button>';
+  $("#xBtns").innerHTML=X.mode==="drill"?'<button class="btn" id="xHint">Hint</button><button class="btn" id="xShow">Show me</button><button class="btn" id="xNew">New sideline</button>':'<button class="btn" id="xUndo">Undo</button><button class="btn" id="xReset">Restart</button>';
 }
 function xFinish(){
   X.busy=true;
@@ -3851,8 +3878,8 @@ async function cnImport(){
       for(var i=0;i<pick.length;i++){var x=await ccFetch(pick[i].replace(/^https:\/\/api\.chess\.com\/pub\//,"")+"/pgn");if(x.ok)pgn+="\n\n"+await x.text()}
     }
     if(!pgn.trim()){msg.textContent="No games found for "+u+".";return}
-    $("#pgnIn").value=pgn.trim();$("#uname").value=u;cnSave(s,u);
-    await rp;
+    $("#pgnIn").value=pgn.trim();$("#uname").value=u;REV_EDIT=false;cnSave(s,u);
+    await rp;REV_EDIT=false;
     var n=splitGames(pgn).length;msg.textContent="Imported "+n+" games and your ratings. Analyzing…";runLeaks();
   }catch(e){
     rp.then(function(R){var m=mainRating(R);if(m){applyRating(m.r);$("#leakOut").innerHTML=ratingsPanel(R)}});
@@ -3921,13 +3948,22 @@ function cnSave(s,u){var a=cnLoad();a[s]=u;try{localStorage.setItem("ot_accts",J
 function cnRender(){
   var a=cnLoad(),h="",names={lichess:"Lichess",chesscom:"Chess.com"};
   Object.keys(names).forEach(function(s){if(a[s])h+='<span class="pill" style="display:inline-flex;gap:8px;align-items:center;border:1px solid var(--accent);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px">✓ '+names[s]+': <b>'+esc(a[s])+'</b> <button class="btn" data-cn-import="'+s+'" style="padding:4px 10px">Import</button><button class="btn" data-cn-off="'+s+'" style="padding:4px 10px" aria-label="Disconnect '+names[s]+'">✕</button></span>'});
-  $("#cnSaved").innerHTML=h;
+  $("#cnSaved").innerHTML=h;if(typeof revRender==="function")revRender();
 }
 document.addEventListener("click",function(e){
   var i=e.target.closest("[data-cn-import]"),o=e.target.closest("[data-cn-off]");
   if(i){var s=i.dataset.cnImport;cnSetSite(s);$("#cnUser").value=cnLoad()[s]||"";cnImport()}
   if(o){var a=cnLoad();delete a[o.dataset.cnOff];try{localStorage.setItem("ot_accts",JSON.stringify(a))}catch(x){}cnRender();$("#cnMsg").textContent="Disconnected. Your username was removed from this device."}
 });
+// connected: one compact bar on top, the setup form only when asked for
+var REV_EDIT=false;
+function revRender(){var a=cnLoad(),st=a.lichess?"lichess":a.chesscom?"chesscom":null,bar=$("#revBar"),set=$("#revSetup");if(!bar||!set)return;
+  if(st&&!REV_EDIT){bar.hidden=false;set.hidden=true;bar.innerHTML='<div class="rb-who"><b>'+(st==="lichess"?"Lichess":"Chess.com")+'</b> · '+esc(a[st])+'<small id="revStat" role="status" aria-live="polite">'+esc(($("#cnMsg")||{}).textContent&&/Import|Analy|reach|found|Couldn/.test($("#cnMsg").textContent)?$("#cnMsg").textContent:"")+'</small></div><div class="rb-btns"><button class="btn" data-rev="refresh">Refresh games</button><button class="btn" data-rev="change">Change</button></div>'}
+  else{bar.hidden=true;set.hidden=false}}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-rev]");if(!b)return;
+  if(b.dataset.rev==="refresh"){var a=cnLoad(),st=a.lichess?"lichess":"chesscom";cnSetSite(st);$("#cnUser").value=a[st];cnImport()}
+  else{REV_EDIT=true;revRender();var u=$("#cnUser");if(u)u.focus()}});
+new MutationObserver(function(){var r=$("#revStat"),m=$("#cnMsg");if(r&&m)r.textContent=m.textContent}).observe($("#cnMsg"),{childList:true,characterData:true,subtree:true});
 cnRender();var _c=cnLoad();if(_c.lichess||_c.chesscom){var _s=_c.lichess?"lichess":"chesscom";cnSetSite(_s);$("#cnUser").value=_c[_s]}
 function runLeaks(){
   if(!TREE)buildTree();
@@ -4148,7 +4184,8 @@ function basicsList(){
    +'<button class="btn" id="bPlace"><span class="gl">'+ic("gauge")+'</span><span>'+(store.get("ot_placed",null)?'Retake skill check':'Find my level')+'<small>8 puzzles, about 2 minutes</small></span></button></div>'+(hiddenR()?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">Your estimated strength: <b style="color:var(--text)">about '+Math.round(hiddenR()/50)*50+'</b>. It updates as you solve rated puzzles.</p>':'');
   $("#bPacks").innerHTML=packsHTML();
   $("#bChapters").innerHTML=curCh().map(function(c,ci){var d=c.lessons.filter(function(l){return p[l.id]}).length;
-    return '<div class="bch"><h3><span>'+(ci+1)+'. '+esc(c.name)+'</span><small style="color:var(--mute)">'+d+'/'+c.lessons.length+'</small></h3><div class="bls">'+c.lessons.map(function(l,li){var isNx=nx0&&nx0[0]===ci&&nx0[1]===li,pb=pbGet("L:"+l.id);return '<button class="'+(p[l.id]?"done":isNx?"next":"")+'" data-bl="'+ci+','+li+'"><span>'+(isNx?"<b>Next:</b> ":"")+esc(l.title)+'</span><span class="v">'+(p[l.id]?(pb?"✓ PB "+fmtT(pb):"✓ done"):isNx?'<span style="font-family:Barlow,sans-serif">start</span>':(l.min?l.min+"–"+l.max:""))+'</span></button>'}).join("")+'</div></div>'}).join("");
+    var open=nx0?nx0[0]===ci:ci===0;
+    return '<details class="bch"'+(open?' open':'')+'><summary><h3><span>'+(ci+1)+'. '+esc(c.name)+'</span><small style="color:var(--mute)">'+d+'/'+c.lessons.length+'</small></h3></summary><div class="bls">'+c.lessons.map(function(l,li){var isNx=nx0&&nx0[0]===ci&&nx0[1]===li,pb=pbGet("L:"+l.id);return '<button class="'+(p[l.id]?"done":isNx?"next":"")+'" data-bl="'+ci+','+li+'"><span>'+(isNx?"<b>Next:</b> ":"")+esc(l.title)+'</span><span class="v">'+(p[l.id]?(pb?"✓ PB "+fmtT(pb):"✓ done"):isNx?'<span style="font-family:Barlow,sans-serif">start</span>':(l.min?l.min+"–"+l.max:""))+'</span></button>'}).join("")+'</div></details>'}).join("");
   $("#bNextWrap").hidden=cur>2;
   $("#bNextLinks").innerHTML=BASICS_NEXT.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>'}).join("<br>")+'<br><span style="color:var(--mute)">When the basics feel easy, try your first opening: </span><a href="#" id="bToOpen">London System or Italian Game</a>';
 }
@@ -4398,7 +4435,7 @@ function dailyFinished(){var st=dailyState(),t=today();if(st.last===t)return st.
 function alertHome(m){var el=$("#dailySub");if(el)el.textContent=m}
 function dailyCard(){var el=$("#dailyCard");if(!el)return;var st=dailyState(),done=dailyDoneToday();
   var live=st.last===today()||(function(){var y=new Date(Date.now()-864e5);return st.last===y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate()})(),pb=pbGet("daily");
-  el.innerHTML='<span class="gl">'+ic(done?"check":"today")+'</span><span><b>Today\'s 10</b><small id="dailySub">'+(done?"Done for today. Run it again any time.":"10 positions picked for your level")+'</small></span><span class="v">'+(live&&st.streak?'<span class="num">'+st.streak+'</span> day streak':'—')+'</span><span class="dt">'+lastDelta("daily")+'</span>';}
+  el.innerHTML='<span class="gl">'+ic(done?"check":"today")+'</span><span><b>Today\'s 10</b><small id="dailySub">'+(done?"Done for today. Run it again any time.":"10 positions picked for your level")+'</small></span><span class="v">'+(live&&st.streak?'<span class="num">'+st.streak+'</span> day streak':NIL_HTML)+'</span><span class="dt">'+lastDelta("daily")+'</span>';}
 
 /* ---------- creator packs: branded puzzles from a creator's own games ---------- */
 var PACKS=[{id:"classics",name:"Classic masters",by:"Free pack",code:"CHESS10"}];
@@ -4494,7 +4531,7 @@ function homeRender(){pillRender();
     var dlt=base!==null&&h.length>1?Math.round(r)-base:null,start=Math.max(0,g-400),pct=Math.max(2,Math.min(100,Math.round(100*(r-start)/(g-start))));
     el.innerHTML='<div class="k">Rating run · goal '+g+'</div><div class="rt"><span class="num">'+Math.round(r)+'</span><span class="of">/ '+g+'</span></div>'
       +'<div class="d">'+(dlt===null?"Your run starts now. Every rated puzzle and imported game updates it.":'<span class="num '+(dlt>0?"up":dlt<0?"down":"")+'">'+(dlt>0?"+":"")+dlt+'</span> in the last 30 days · <span class="num">'+(g-Math.round(r))+'</span> to go')+'</div><div class="track" aria-hidden="true"><i style="width:'+pct+'%"></i></div>'}
-  else el.innerHTML='<div class="k">New run · level '+curLv()+'</div><div class="rt"><span class="num">—</span><span class="of2">no rating yet</span></div><div class="d">Take the 2-minute skill check, or import your games in Review, and your rating run starts.</div>';
+  else el.innerHTML='<div class="k">New run · level '+curLv()+'</div><div class="rt"><span class="num"><span aria-hidden="true">–</span><span class="sr-only">none yet</span></span><span class="of2">no rating yet</span></div><div class="d">Take the 2-minute skill check, or import your games in Review, and your rating run starts.</div>';
   /* the one main action */
   var go=$("#goBtn"),learnFirst=(lvKey()==="beginner"&&!bCount()[0])||dailyDoneToday();
   if(learnFirst){var nx=bFirstOpen();go.textContent=nx?"Resume: "+curCh()[nx[0]].lessons[nx[1]].title:"Open Learn";go.dataset.act="learn"}
@@ -4502,11 +4539,11 @@ function homeRender(){pillRender();
   var d=$("#dailyCard"),s=$("#startHere");if(learnFirst)d.parentNode.insertBefore(s,d);else s.parentNode.insertBefore(d,s);
   d.classList.toggle("cur",!learnFirst);s.classList.toggle("cur",learnFirst);
   /* row values */
-  var learned=Object.keys(state.prog||{}).length;$("#pracV").innerHTML=learned?'<span class="num">'+learned+'</span> lines':"—";$("#pracD").innerHTML=lastDelta("practice");$("#learnD").innerHTML=lastDelta("learn");
+  var learned=Object.keys(state.prog||{}).length;$("#pracV").innerHTML=learned?'<span class="num">'+learned+'</span> lines':NIL_HTML;$("#pracD").innerHTML=lastDelta("practice");$("#learnD").innerHTML=lastDelta("learn");
   var cs=store.get("ot_course",{}),last=null;Object.keys(cs).forEach(function(k){if(cs[k].i)last=k});var lo=last&&OPENINGS.filter(function(o){return o.id===last})[0];
   $("#pracSub").textContent=lo?"Continue: "+lo.name:"No opening started yet";
-  var ps=store.get("ot_streak",{last:"",n:0}),pl=ps.last===dkey(new Date())||ps.last===dkey(new Date(Date.now()-864e5));$("#puzV").innerHTML=pl&&ps.n?'<span class="num">'+ps.n+'</span> day streak':"—";$("#puzSub").textContent=dkey(new Date())===ps.last?"Today's puzzle solved":"Today's famous-game puzzle is waiting";
-  var due=dueBlunders().length,nb=blunders().length;$("#revV").innerHTML=nb?'<span class="num">'+due+'</span> due':"—";$("#revV").className="v"+(due?" x":"");$("#proSub").textContent=state.pro?"Pro · active":"Pro · a week-by-week plan to your rating goal";
+  var ps=store.get("ot_streak",{last:"",n:0}),pl=ps.last===dkey(new Date())||ps.last===dkey(new Date(Date.now()-864e5));$("#puzV").innerHTML=pl&&ps.n?'<span class="num">'+ps.n+'</span> day streak':NIL_HTML;$("#puzSub").textContent=dkey(new Date())===ps.last?"Today's puzzle solved":"Today's famous-game puzzle is waiting";
+  var due=dueBlunders().length,nb=blunders().length;$("#revV").innerHTML=nb?'<span class="num">'+due+'</span> due':NIL_HTML;$("#revV").className="v"+(due?" x":"");$("#proSub").textContent=state.pro?"Pro · active":"Pro · a week-by-week plan to your rating goal";
   $("#revSub").textContent=nb?due+" of your "+nb+" saved blunders are due again":"Import your games and find where they go wrong";
 }
 document.addEventListener("click",function(e){var g=e.target.closest("#goBtn");if(!g)return;if(g.dataset.act==="daily")openDaily();else{var nx=bFirstOpen();showTab("basics");if(nx)openLesson(nx[0],nx[1])}});
@@ -4519,7 +4556,7 @@ function splitResult(k,ms){var all=store.get("ot_pb",{})||{},old=all[k]||null,is
   var la=store.get("ot_last",{})||{};la[area]={pb:isPB,first:!old,d:old?ms-old:0};store.set("ot_last",la);
   if(isPB&&old)setTimeout(function(){sfx("mate")},250);
   return '<span class="split '+cls+'"><span class="k">Split</span><span class="t num">'+fmtT(ms)+'</span>'+(dl?'<span class="dl num">'+dl+'</span>':'')+(isPB?'<span class="badge">'+(old?"New PB":"PB set")+'</span>':'<span class="k">PB <span class="num">'+fmtT(old)+'</span></span>')+'</span>'}
-function lastDelta(area){var l=(store.get("ot_last",{})||{})[area];if(!l)return "—";if(l.first)return '<span class="g">PB set</span>';return '<span class="num '+(l.pb?"g":"x")+'">'+(l.pb?"−":"+")+fmtT(Math.abs(l.d))+'</span>'}
+function lastDelta(area){var l=(store.get("ot_last",{})||{})[area];if(!l)return NIL_HTML;if(l.first)return '<span class="g">PB set</span>';return '<span class="num '+(l.pb?"g":"x")+'">'+(l.pb?"−":"+")+fmtT(Math.abs(l.d))+'</span>'}
 /* ---------- first-run setup ---------- */
 var LEVELS={beginner:{n:"Beginner",d:"Just learning the moves",r:700,starters:["london","italian","caroclassical","scandi","scotch","petrov","qgdblack","qg"],f:"Beginner"},intermediate:{n:"Intermediate",d:"I play online · 800–1599",r:1200,starters:["italian","scotch","qg","qgdblack","petrov","caroclassical","london","scandi"],f:""},advanced:{n:"Advanced",d:"Club player · 1600+",r:1800,starters:["qg","qgdblack","petrov","italian","scotch","caroclassical","london","scandi"],f:""}};
 function lvKey(){return (SETUP&&SETUP.level)||"beginner"}
