@@ -178,6 +178,12 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 .bt-marble{--lt:#e6e6e2;--dk:#7a7a80}
 .prev{display:grid;grid-template-columns:repeat(4,1fr);width:100%;aspect-ratio:2/1;border-radius:6px;overflow:hidden;font-size:20px;line-height:1}
 .prev i{display:flex;align-items:center;justify-content:center;font-style:normal}.prev .l{background:var(--lt)}.prev .d{background:var(--dk)}
+.sbox{max-width:420px}
+.bigprev .prev{font-size:44px;aspect-ratio:2/1;border-radius:10px}
+.scroller{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;background:var(--panel2);border-radius:12px;padding:6px}
+.scroller>div{text-align:center;flex:1}.scroller small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.05em}.scroller b{display:block;font-size:17px}.scroller .cnt{font-size:11px;color:var(--mute)}
+.arw{width:48px;height:48px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:18px;cursor:pointer}
+.linkbtn{display:block;width:100%;margin-top:10px;background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
 .opts.many{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.opts>*{min-width:0}
 .opt{padding:6px}
 .coord{position:absolute;font-size:9px;opacity:.65;color:#222}
@@ -3189,24 +3195,54 @@ function prevHTML(st,bt){var ps=[{type:"k",color:"w"},{type:"n",color:"w"},{type
   return '<div class="prev ps-'+st+' bt-'+bt+'">'+ps.map(function(p,i){var r=Math.floor(i/4),f=i%4;return '<i class="'+((r+f)%2?"d":"l")+'"><span class="pc '+(p.color==="w"?"w":"k")+'">'+PG(p,st)+'</span></i>'}).join("")+'</div>'}
 function openSetup(first){
   var sel={style:pieceStyle(),board:boardTheme(),level:lvKey()},box=$("#setup");
+  function idx(list,v){for(var i=0;i<list.length;i++)if(list[i][0]===v)return i;return 0}
   function draw(){
-    box.innerHTML='<div class="box"><h2>'+(first?"Welcome! Set up your board":"Settings")+'</h2><p style="color:var(--mute);margin:0">'+(first?"We only ask this once. Change it any time with the ⚙ button.":"Change how your board looks and what we suggest first.")+'</p>'
-    +'<h3>Pieces</h3><div class="opts many">'+PSTYLES.map(function(s){return '<button class="opt'+(sel.style===s[0]?" on":"")+'" data-st="'+s[0]+'">'+prevHTML(s[0],sel.board)+'<small>'+s[1]+'</small></button>'}).join("")+'</div>'
-    +'<h3>Board</h3><div class="opts many">'+BTHEMES.map(function(s){return '<button class="opt'+(sel.board===s[0]?" on":"")+'" data-bt="'+s[0]+'">'+prevHTML(sel.style==="blind"?"classic":sel.style,s[0])+'<small>'+s[1]+'</small></button>'}).join("")+'</div>'
-    +'<h3>Your chess level</h3><div class="opts">'+Object.keys(LEVELS).map(function(k){return '<button class="opt'+(sel.level===k?" on":"")+'" data-lv="'+k+'">'+LEVELS[k].n+'<small>'+LEVELS[k].d+'</small></button>'}).join("")+'</div><p style="color:var(--mute);font-size:13px;margin:12px 0 0">Level picks which openings we suggest first and your starting rating in the goal planner. Nothing is locked.'+(sel.style==="blind"?' <b style="color:var(--accent2)">Blindfold hides all pieces. It is a hard training mode.</b>':'')+'</p><div style="margin-top:12px;text-align:right;position:sticky;bottom:0"><button class="btn primary" id="setupDone">'+(first?"Start":"Save")+'</button></div></div>';
+    var pi=idx(PSTYLES,sel.style),bi=idx(BTHEMES,sel.board);
+    box.innerHTML='<div class="box sbox"><h2>'+(first?"Set up your board":"Settings")+'</h2>'
+    +'<div class="bigprev">'+prevHTML(sel.style,sel.board)+'</div>'
+    +'<div class="scroller"><button class="arw" data-sp="-1" aria-label="Previous pieces">◀</button><div><small>Pieces</small><b>'+PSTYLES[pi][1]+'</b><span class="cnt">'+(pi+1)+' / '+PSTYLES.length+'</span></div><button class="arw" data-sp="1" aria-label="Next pieces">▶</button></div>'
+    +'<div class="scroller"><button class="arw" data-sb="-1" aria-label="Previous board">◀</button><div><small>Board</small><b>'+BTHEMES[bi][1]+'</b><span class="cnt">'+(bi+1)+' / '+BTHEMES.length+'</span></div><button class="arw" data-sb="1" aria-label="Next board">▶</button></div>'
+    +(sel.style==="blind"?'<p style="color:var(--accent2);font-size:13px;margin:6px 0 0">Blindfold hides the pieces. It is a hard training mode.</p>':'')
+    +'<h3>Your chess level</h3><div class="opts">'+Object.keys(LEVELS).map(function(k){return '<button class="opt'+(sel.level===k?" on":"")+'" data-lv="'+k+'">'+LEVELS[k].n+'<small>'+LEVELS[k].d+'</small></button>'}).join("")+'</div>'
+    +'<button class="btn primary" id="setupDone" style="width:100%;margin-top:14px">'+(first?"Start":"Save")+'</button></div>';
   }
+  function step(list,key,d){var i=idx(list,sel[key]);i=(i+d+list.length)%list.length;sel[key]=list[i][0];draw()}
   draw();box.hidden=false;
+  var sx=null;
+  box.ontouchstart=function(e){if(e.target.closest(".bigprev"))sx=e.touches[0].clientX};
+  box.ontouchend=function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)step(PSTYLES,"style",dx<0?1:-1)};
   box.onclick=function(e){
-    var a=e.target.closest("[data-st]"),c=e.target.closest("[data-bt]"),b=e.target.closest("[data-lv]");
-    if(a){sel.style=a.dataset.st;draw()}
-    else if(c){sel.board=c.dataset.bt;draw()}
+    var p=e.target.closest("[data-sp]"),q=e.target.closest("[data-sb]"),b=e.target.closest("[data-lv]");
+    if(p)step(PSTYLES,"style",+p.dataset.sp);
+    else if(q)step(BTHEMES,"board",+q.dataset.sb);
     else if(b){sel.level=b.dataset.lv;draw()}
     else if(e.target.id==="setupDone"){
       SETUP={style:sel.style,board:sel.board,level:sel.level};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}
       box.hidden=true;applySetup();renderStarter();renderList();
-      if(first&&sel.level==="beginner"&&!bCount()[0])showTab("basics");
       try{if(T.game)renderBoard();if(X.game)xRender();if(P.game)pDraw()}catch(x){}
+      if(first&&sel.level==="beginner"&&!bCount()[0])showTab("basics");
     }
+  };
+}
+/* first run: free trial offer comes before setup */
+function openTrialIntro(){
+  var box=$("#setup"),plan="month";
+  function draw(){
+    box.innerHTML='<div class="box sbox"><h2>Anyone can learn chess.</h2><p style="color:var(--mute);margin:4px 0 10px">Try Pro free for 7 days. Pick a plan:</p>'
+    +'<div class="plans"><button class="plan'+(plan==="month"?" on":"")+'" data-tp="month"><b>Monthly</b><span class="amt">$4<span class="per">/month</span></span><small>billed every month</small><small class="tiny">&nbsp;</small></button>'
+    +'<button class="plan'+(plan==="year"?" on":"")+'" data-tp="year"><span class="save">Save $13</span><b>Yearly</b><span class="amt">$35<span class="per">/year</span></span><small>billed once a year</small><small class="tiny">about $2.92 a month</small></button></div>'
+    +'<div class="notricks">✓ <span><b>No tricks. Monthly means monthly.</b> Nothing is charged for 7 days, and you can cancel in one tap.</span></div>'
+    +'<p class="billnote">'+(plan==="month"?'7 days free, then <b>$4 every month</b> plus sales tax where it applies.':'7 days free, then <b>$35 once a year</b> plus sales tax where it applies.')+'</p>'
+    +'<button class="btn primary" id="tiStart" style="width:100%">Start 7-day free trial</button>'
+    +'<button class="linkbtn" id="tiSkip">Continue with the free version</button></div>';
+  }
+  draw();box.hidden=false;
+  box.ontouchstart=box.ontouchend=null;
+  box.onclick=function(e){
+    var p=e.target.closest("[data-tp]");
+    if(p){plan=p.dataset.tp;draw();return}
+    if(e.target.id==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}var link=plan==="year"?STRIPE.yearly:STRIPE.monthly;if(link){location.href=link;return}PLAN=plan;state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:plan,start:new Date().toISOString(),renew:true,cancelled:false});renderGoalGate();openSetup(true)}
+    else if(e.target.id==="tiSkip"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}openSetup(true)}
   };
 }
 function applySetup(){
@@ -3215,10 +3251,10 @@ function applySetup(){
 }
 $("#gearBtn").addEventListener("click",function(){openSetup(false)});
 applySetup();
-if(!SETUP)openSetup(true);
+if(!SETUP&&!location.search.match(/paid=1/)){if(!state.pro&&!store.get("ot_trialseen",null))openTrialIntro();else openSetup(true)}
 
 renderList();renderStarter();renderGoalGate();showTab("home");
-(function(){try{var q=new URLSearchParams(location.search);if(q.get("paid")==="1"){var pl=q.get("plan")==="year"?"year":"month";state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:pl,start:new Date().toISOString(),renew:true,cancelled:false,stripe:true});history.replaceState(null,"",location.pathname);setTimeout(function(){showTab("goal")},50)}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search);if(q.get("paid")==="1"){var pl=q.get("plan")==="year"?"year":"month";state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:pl,start:new Date().toISOString(),renew:true,cancelled:false,stripe:true});history.replaceState(null,"",location.pathname);try{localStorage.setItem("ot_trialseen","1")}catch(x){}setTimeout(function(){renderGoalGate();if(!SETUP)openSetup(true);else showTab("goal")},50)}}catch(e){}})();
 window.__ot={state:state,OPENINGS:OPENINGS,runLeaks:runLeaks,runGoal:runGoal,T:T,tryMove:tryMove,ms:ms};
 })();
 </script>
