@@ -2799,7 +2799,7 @@ function codeOK(){return !!(state.code&&CREATOR_CODES[state.code])}
 function trialDays(){return codeOK()?14:7}
 // Stripe checkout needs an account, so the payment is tied to it. Returns true if it took over.
 function goCheckout(plan,retry){var link=payLink(plan);if(!link)return false;
-  if(!signedIn()){acctOpen("Create your free account first",retry,"Pro is tied to your account, so it works on every device and you can manage it anytime.");return true}
+  if(!signedIn()){acctOpen("Create your account first",retry,"Pro is tied to your account, so it works on every device and you can manage it anytime.");return true}
   var qs=[],ss=sess();if(state.code)qs.push("prefilled_promo_code="+encodeURIComponent(state.code));qs.push("client_reference_id="+encodeURIComponent(ss.uid));if(ss.email)qs.push("prefilled_email="+encodeURIComponent(ss.email));
   location.href=link+(link.indexOf("?")<0?"?":"&")+qs.join("&");return true}
 function payLink(plan){return codeOK()?(plan==="year"?STRIPE.creatorYearly:STRIPE.creatorMonthly):(plan==="year"?STRIPE.yearly:STRIPE.monthly)}
@@ -4292,7 +4292,7 @@ function acctDraw(){var b=$("#acct"),s=sess(),h,msg='<p class="amsg'+(ACCT.err?'
     h='<h2>'+esc(ACCT.why||"Save your progress")+'</h2><p style="margin:0;color:var(--mute)">'+esc(ACCT.sub||"Sign in to keep your lessons, puzzle rating, saved blunders and Pro on any phone or computer.")+' No password: we email you a code.</p>'
      +'<label for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" value="'+esc(ACCT.email)+'">'
      +msg+'<button class="btn primary" data-acct="send" style="width:100%;margin-top:10px">Email me a code</button>'
-     +'<p style="color:var(--mute);font-size:12px;margin:10px 0 0">New here? The same code creates your free account. Everything you\'ve done on this device comes with you.</p>';
+     +'<p style="color:var(--mute);font-size:12px;margin:10px 0 0">New here? The same code creates your account. Everything you\'ve done on this device comes with you.</p>';
   }else{
     h='<h2>Check your email</h2><p style="margin:0;color:var(--mute)">We sent a code to <b style="color:var(--text)">'+esc(ACCT.email)+'</b>. It can take a minute. Check spam too.</p>'
      +'<label for="acCode">Code</label><input class="in" id="acCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]*">'
@@ -4311,7 +4311,7 @@ document.addEventListener("click",async function(e){
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){acctMsg("Type a valid email address.",true);return}
     ACCT.email=em;a.disabled=true;acctMsg("Sending…");
     try{await sbFetch("/auth/v1/otp",{method:"POST",body:JSON.stringify({email:em,create_user:true})});ACCT.step="code";ACCT.msg="";ACCT.err=false;acctDraw();var c=$("#acCode");if(c)c.focus()}
-    catch(er){a.disabled=false;acctMsg(er.status===429?"Too many codes asked for. Wait a minute, then try again.":"Couldn't send the code. Check your connection and try again.",true)}
+    catch(er){a.disabled=false;acctMsg(er.status===429?"Too many codes asked for. Wait a minute, then try again.":er.status?"Couldn't send the code (error "+er.status+(er.message&&er.message.indexOf("status")<0?": "+er.message:"")+"). Try again in a minute.":"Couldn't reach the sign-in server. If you opened this inside another app, open it in your browser instead.",true)}
     return}
   if(k==="verify"){var code=(($("#acCode")||{}).value||"").replace(/\D/g,"");
     if(code.length<6){acctMsg("Type the code from the email.",true);return}
