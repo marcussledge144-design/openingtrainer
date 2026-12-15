@@ -684,6 +684,7 @@ a{color:var(--text);text-decoration:underline}
   <div class="myplan" id="myPlan" hidden></div>
   <div class="lock">
     <div id="goalBody">
+      <div id="beginT"></div>
       <div class="panel">
         <h2>Rating goal planner</h2>
         <p>Set a target rating and a deadline. Get a realistic verdict, a weekly training split, rating milestones, and the openings that fit your level.</p>
@@ -695,6 +696,7 @@ a{color:var(--text);text-decoration:underline}
         </div>
         <div class="row"><label>Side you want to prepare<select class="in" id="gSide"><option value="both">Both colours</option><option value="white">White</option><option value="black">Black</option></select></label>
         <button class="btn primary" id="gRun">Build my plan</button></div>
+        <p id="gSrc" style="color:var(--mute);font-size:13px;margin:8px 0 0"></p>
       </div>
       <div id="goalOut"></div>
     </div>
@@ -3404,6 +3406,7 @@ async function cnImport(){
   var u=$("#cnUser").value.trim(),msg=$("#cnMsg"),s=CN.site;
   if(!u){msg.textContent="Type your username first.";return}
   msg.textContent="Importing…";
+  var rp=cnRatings(s,u).then(function(R){if(R)store.set("ot_ratings",R);return R}).catch(function(){return null});
   try{
     var pgn="";
     if(s==="lichess"){
@@ -3420,14 +3423,68 @@ async function cnImport(){
     }
     if(!pgn.trim()){msg.textContent="No games found for "+u+".";return}
     $("#pgnIn").value=pgn.trim();$("#uname").value=u;cnSave(s,u);
-    var n=splitGames(pgn).length;msg.textContent="Imported "+n+" games. Analyzing…";runLeaks();
+    await rp;
+    var n=splitGames(pgn).length;msg.textContent="Imported "+n+" games and your ratings. Analyzing…";runLeaks();
   }catch(e){
+    rp.then(function(R){var m=mainRating(R);if(m){applyRating(m.r);$("#leakOut").innerHTML=ratingsPanel(R)}});
     var ls=cnLinks(u,s).map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>'}).join(" · ");
     msg.innerHTML="Couldn't reach "+(s==="lichess"?"Lichess":"Chess.com")+" from here. "+(s==="lichess"?"Open the link, select all the text, copy it, paste it below":"Open a month below, select all the text (or save the file and open it), copy it, paste it below")+", and type your username. "+ls;
     $("#uname").value=u;
   }
 }
 document.addEventListener("click",function(e){var b=e.target.closest("#cnSite button");if(b)cnSetSite(b.dataset.site);if(e.target.closest("#cnGo"))cnImport()});
+/* ---------- official ratings from Lichess / Chess.com ---------- */
+var TC_NAMES={rapid:"Rapid",classical:"Classical",daily:"Daily",blitz:"Blitz",bullet:"Bullet"},TC_ORDER=["rapid","classical","daily","blitz","bullet"];
+async function cnRatings(site,u){
+  var out={site:site,u:u,at:Date.now(),r:{}};
+  if(site==="lichess"){
+    var r=await fetch("https://lichess.org/api/user/"+encodeURIComponent(u));if(!r.ok)return null;
+    var j=await r.json(),pf=j.perfs||{};
+    TC_ORDER.forEach(function(k){var x=pf[k];if(x&&x.rating&&x.games>0)out.r[k]={r:Math.round(x.rating),n:x.games,prov:!!x.prov}});
+  }else{
+    var a=await fetch("https://api.chess.com/pub/player/"+encodeURIComponent(u.toLowerCase())+"/stats");if(!a.ok)return null;
+    var c=await a.json();
+    TC_ORDER.forEach(function(k){var x=c["chess_"+k];if(x&&x.last&&x.last.rating){var rc=x.record||{};out.r[k]={r:x.last.rating,n:(rc.win||0)+(rc.loss||0)+(rc.draw||0)}}});
+  }
+  return Object.keys(out.r).length?out:null;
+}
+// the rating we train from: slowest time control with real games behind it
+function mainRating(R){if(!R||!R.r)return null;var best=null;
+  TC_ORDER.forEach(function(k){var x=R.r[k];if(!x)return;if(!best||(best.thin&&x.n>=10&&!x.prov))best={k:k,r:x.r,n:x.n,thin:x.n<10||x.prov}});return best}
+function applyRating(r){r=Math.round(r);store.set("ot_elo",r);store.set("ot_hr",r);if(!store.get("ot_pn",0))store.set("ot_prate",r);
+  LVSEL=lvFromR(r);store.set("ot_lv",LVSEL);var g=$("#gCur");if(g){g.value=r;var gg=$("#gGoal");if(gg&&(+gg.value<=r||!store.get("ot_goal",null)))gg.value=goalRating(r)}if($("#goalOut"))$("#goalOut").innerHTML="";drawBegin()}
+function ratingsPanel(R){var m=mainRating(R),site=R.site==="lichess"?"Lichess":"Chess.com",L=levels()[lvFromR(m.r)-1];
+  var chips=TC_ORDER.filter(function(k){return R.r[k]}).map(function(k){var x=R.r[k];return '<span style="display:inline-flex;gap:6px;align-items:baseline;border:1px solid '+(k===m.k?'var(--accent)':'var(--line)')+';border-radius:8px;padding:4px 10px;font-size:14px">'+TC_NAMES[k]+' <b class="num">'+x.r+'</b><small style="color:var(--mute)">'+x.n+' games</small></span>'}).join("");
+  return '<div class="panel"><h2>Your '+site+' ratings</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px">'+chips+'</div><p>We train from your <b>'+TC_NAMES[m.k]+' '+m.r+'</b>'+(m.thin?' (only a few games, so it may move a lot)':'')+'. That puts you in <b>'+esc(L.name)+'</b>, and it\'s now the starting point in your goal planner.</p>'+beginBtn()+'</div>'}
+/* ---------- Begin training: one next step, picked from your rating ---------- */
+function hasGames(){var a=cnLoad();return !!(a.lichess||a.chesscom||($("#pgnIn")&&$("#pgnIn").value.trim()))}
+function playSite(){var a=cnLoad();return a.chesscom&&!a.lichess?["Chess.com","https://www.chess.com/play/online"]:["Lichess","https://lichess.org/"]}
+var HOW_REVIEW='<ol style="color:var(--mute);font-size:14px;padding-left:20px;margin:8px 0 0"><li>Play a game with at least 10 minutes on the clock, so you have time to think.</li><li>Come back, open <b style="color:var(--text)">Review</b> and connect your account. Your games load by themselves.</li><li>Look at the first move where you left the known opening. That\'s the one to learn.</li><li>Tap <b style="color:var(--text)">Find my blunders</b>. Stockfish saves every big mistake so you can practice the better move.</li></ol>';
+function nextStep(){
+  var r=curRating(),nb=dueBlunders().length;
+  if(!r)return {band:"No rating yet",t:"Find your level first",d:"Connect your Lichess or Chess.com account and we read your rating. No account? Take the 2-minute skill check.",go:"connect",btn:"Connect my account",alt:["place","Take the skill check"]};
+  if(r<400){LVSEL=1;var f=bFirstOpen(),L=f?levels()[0].ch[f[0]].lessons[f[1]]:null;LVSEL=null;
+    return {band:"0–400",t:L?"Next lesson: "+L.title:"Level 1 lessons done",d:"At this stage the fastest gains come from knowing how every piece moves and spotting checkmate. One short lesson at a time.",go:"lesson1",btn:L?"Start lesson":"Go to Level 2"}}
+  if(r<800){if(!hasGames())return {band:"400–800",t:"Play a game, then review it",d:"You learn the most from your own games. Here's how a review works:",how:1,go:"play",btn:"Play on "+playSite()[0],alt:["review","I played one: review it"]};
+    return {band:"400–800",t:"Review your latest games",d:"We load your newest games and show the first place each one went wrong.",how:1,go:"review",btn:"Review my games"}}
+  if(r<1200){if(nb)return {band:"800–1200",t:"Train your saved blunders",d:nb+" position"+(nb===1?"":"s")+" from your own games "+(nb===1?"is":"are")+" due. Find the better move in each.",go:"blunders",btn:"Train my blunders"};
+    if(!hasGames())return {band:"800–1200",t:"Import your games and find your blunders",d:"Connect your account and Stockfish finds the positions where you lose material, so you can practice them.",go:"connect",btn:"Connect my account"};
+    return {band:"800–1200",t:"Find the blunders in your games",d:"Stockfish checks your recent games and saves every big mistake for practice.",go:"review",btn:"Review my games"}}
+  return {band:"1200+",t:"Drill your openings",d:"At your rating, knowing your openings deeply wins games early. Drill the main line and the sidelines your opponents play.",go:"openings",btn:"Drill my openings"}}
+function beginBtn(){return '<button class="btn primary" data-begin="1" style="margin-top:4px">Begin training</button>'}
+function drawBegin(){var el=$("#beginT");if(!el)return;var n=nextStep(),r=curRating();
+  el.innerHTML='<div class="panel" style="border-color:var(--accent)"><div style="color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase">Your next step · rating '+(r?'<span class="num">'+r+'</span> · '+n.band:'not set')+'</div><h2 style="margin:4px 0 4px">'+esc(n.t)+'</h2><p style="margin:0">'+n.d+'</p>'+(n.how?HOW_REVIEW:'')
+   +'<div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" data-step="'+n.go+'">'+esc(n.btn)+'</button>'+(n.alt?'<button class="btn" data-step="'+n.alt[0]+'">'+esc(n.alt[1])+'</button>':'')+'</div></div>';
+  var src=$("#gSrc"),R=store.get("ot_ratings",null),m=mainRating(R);if(src)src.innerHTML=m?'Current rating filled in from your '+(R.site==="lichess"?"Lichess":"Chess.com")+' '+TC_NAMES[m.k]+' rating.':(r?'Current rating filled in from your skill check or games.':'')}
+function doStep(go){
+  if(go==="connect"){showTab("leaks");var u=$("#cnUser");if(u){u.scrollIntoView({block:"center"});u.focus()}return}
+  if(go==="place"){showTab("basics");openPlacement();return}
+  if(go==="lesson1"){LVSEL=1;store.set("ot_lv",1);showTab("basics");var f=bFirstOpen();if(f)openLesson(f[0],f[1]);else{LVSEL=2;store.set("ot_lv",2);basicsList()}return}
+  if(go==="play"){window.open(playSite()[1],"_blank","noopener");return}
+  if(go==="review"){showTab("leaks");var a=cnLoad(),s=a.lichess?"lichess":a.chesscom?"chesscom":null;if(s){cnSetSite(s);$("#cnUser").value=a[s];cnImport()}else{var u2=$("#cnUser");u2.scrollIntoView({block:"center"});u2.focus()}return}
+  if(go==="blunders"){showTab("basics");openBlunders();return}
+  if(go==="openings"){showTab("openings");return}}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-step]");if(b){doStep(b.dataset.step);return}if(e.target.closest("[data-begin]")){var n=nextStep();doStep(n.go)}});
 function cnLoad(){try{var a=JSON.parse(localStorage.getItem("ot_accts")||"{}");return a&&typeof a==="object"?a:{}}catch(e){return{}}}
 function cnSave(s,u){var a=cnLoad();a[s]=u;try{localStorage.setItem("ot_accts",JSON.stringify(a))}catch(e){}cnRender()}
 function cnRender(){
@@ -3446,12 +3503,12 @@ function runLeaks(){
   var out=$("#leakOut"),txt=$("#pgnIn").value,uname=$("#uname").value.trim().toLowerCase();
   if(!txt.trim()){out.innerHTML='<div class="panel"><p>Paste at least one game first, or load the sample games.</p></div>';return}
   if(!uname){out.innerHTML='<div class="panel"><p>Enter your username so the trainer knows which side is yours.</p></div>';return}
-  var games=splitGames(txt),eloSeen=null,used=0,skipped=0,leftBook=0,oppLeft=0,losses=0,leaks={},oppLeaks={};
+  var games=splitGames(txt),eloSeen=null,eloWhen="",used=0,skipped=0,leftBook=0,oppLeft=0,losses=0,leaks={},oppLeaks={};
   games.forEach(function(p){
     var c=new Chess();if(!c.load_pgn(p)){skipped++;return}
     var h=c.header(),w=(h.White||"").toLowerCase(),b=(h.Black||"").toLowerCase(),col=w===uname?"w":b===uname?"b":null;
     if(!col){skipped++;return}
-    used++;var myElo=+(col==="w"?h.WhiteElo:h.BlackElo);if(myElo>100)eloSeen=myElo;
+    used++;var myElo=+(col==="w"?h.WhiteElo:h.BlackElo),when=(h.UTCDate||h.Date||"")+" "+(h.UTCTime||h.Time||"");if(myElo>100&&(eloSeen===null||when>=eloWhen)){eloSeen=myElo;eloWhen=when}
     var res=h.Result||"",lost=(col==="w"&&res==="0-1")||(col==="b"&&res==="1-0");if(lost)losses++;
     var hist=c.history({verbose:true}),g=new Chess();
     for(var i=0;i<hist.length&&i<30;i++){
@@ -3480,7 +3537,9 @@ function runLeaks(){
   html+='</div>';
   if(opp.length){html+='<div class="panel"><h2>Where opponents surprised you</h2><p>These are places an opponent played an unusual move. Study what they played and how you responded.</p>';opp.slice(0,8).forEach(function(r){html+='<div class="leak"><div><b>'+esc(r.move)+'</b> on move '+Math.ceil(r.ply/2)+'<br><small>Seen '+r.n+'× · you lost '+r.lost+' · usual moves here: '+r.ok.map(esc).join(", ")+'</small></div></div>'});html+='</div>'}
   html+='<div class="panel"><h2>Find my blunders</h2><p>Stockfish checks every move you made in these games (up to your last 12) and saves the positions where you lost 2 pawns or more. Then you can practice finding the better move.</p><button class="btn primary" id="scanBl">Find my blunders</button><div class="prog" id="blProg" hidden><i></i></div><div id="blOut"></div></div>';
-  if(eloSeen&&uname!=="demo"){store.set("ot_elo",eloSeen);store.set("ot_hr",eloSeen);if(!store.get("ot_pn",0))store.set("ot_prate",eloSeen);html='<div class="panel"><p>Your game rating from these games: <b>'+eloSeen+'</b>. We use it to pick your level and the ideas you practice.</p></div>'+html}
+  var RT=store.get("ot_ratings",null),official=RT&&RT.u&&RT.u.toLowerCase()===uname&&mainRating(RT);
+  if(official){applyRating(official.r);html=ratingsPanel(RT)+html}
+  else if(eloSeen&&uname!=="demo"){applyRating(eloSeen);html='<div class="panel"><p>Your rating from your latest game: <b>'+eloSeen+'</b>. We use it to pick your level, your goal plan and what you train next.</p>'+beginBtn()+'</div>'+html}
   out.innerHTML=html;
   window.__leaks=list;
 }
@@ -3515,7 +3574,7 @@ $("#sampleBtn").addEventListener("click",function(){$("#pgnIn").value=SAMPLE_PGN
 
 /* ---------- goal planner / paywall ---------- */
 function renderGoalGate(){
-  drawMyPlan();
+  drawMyPlan();var cr=curRating();if(cr&&$("#gCur")&&!$("#goalOut").innerHTML){$("#gCur").value=cr;var gg=$("#gGoal");if(+gg.value<=cr||!store.get("ot_goal",null))gg.value=goalRating(cr)}drawBegin();
   $("#paywall").style.display=state.pro?"none":"flex";
   $("#goalBody").classList.toggle("blur",!state.pro);
   pillRender();
