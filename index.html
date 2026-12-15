@@ -418,7 +418,7 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1) brightness(
 .homebtn{min-height:36px;white-space:nowrap}
 .gear{min-width:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .gear svg{width:18px;height:18px}
-.gear.acct{margin-left:auto}.gear.acct+.gear{margin-left:8px}.gear.acct.signed{color:var(--accent);border-color:var(--accent)}
+.gear.acct{margin-left:auto}.gear.acct+.gear{margin-left:8px}.gear.acct.signed{color:var(--text);border-color:var(--text)}
 #acct label{display:block;font-size:14px;color:var(--mute);margin-top:12px}#acct .in{width:100%;margin-top:4px}#acct .amsg{min-height:20px;font-size:14px;color:var(--mute);margin:8px 0 0}#acct .amsg.err{color:var(--accent2)}#acct #acCode{font-size:24px;letter-spacing:.3em;text-align:center;font-family:var(--mono,monospace)}
 /* touch devices get full 44px targets */
 @media (pointer:coarse){
@@ -693,7 +693,7 @@ a{color:var(--text);text-decoration:underline}
 .ob-back:hover{color:var(--text)}.ob-back .ic{width:22px;height:22px}
 .ob-bar{flex:1;display:flex;gap:4px}
 .ob-bar i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .3s}
-.ob-bar i.done{background:var(--accent)}.ob-bar i.now{background:var(--pb)}
+.ob-bar i.done{background:var(--mute)}.ob-bar i.now{background:var(--text)}
 .ob-body{flex:1;padding:28px 0 12px}
 .ob-body h1{font-size:30px;line-height:1.1;margin:0 0 8px;letter-spacing:-.015em;text-wrap:balance}
 .ob-body>p{color:var(--mute);margin:0 0 22px;font-size:16px;max-width:38ch}
@@ -702,8 +702,8 @@ a{color:var(--text);text-decoration:underline}
 .ob-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;margin:0 0 10px;padding:12px 14px 12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
 .ob-opt b{display:block;font-size:17px}.ob-opt small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .ob-opt .ic{width:20px;height:20px;color:var(--mute);flex:none}
-.ob-opt:hover{border-color:#3a4458}.ob-opt.on{border-color:var(--pb);background:color-mix(in srgb,var(--pb) 9%,var(--panel))}.ob-opt.on .ic{color:var(--pb)}
-.ob-opt:focus-visible,.ob-sty:focus-visible,.ob-link:focus-visible,.ob-back:focus-visible{outline:2px solid var(--pb);outline-offset:2px}
+.ob-opt:hover{border-color:#3a4458}.ob-opt.on{border-color:var(--text);background:var(--panel2)}.ob-opt.on .ic{color:var(--text)}
+.ob-opt:focus-visible,.ob-sty:focus-visible,.ob-link:focus-visible,.ob-back:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .ob-in{width:100%;font-size:18px;min-height:52px}
 .ob-msg{color:var(--accent2);font-size:14px;min-height:20px;margin:8px 0 0}
 .ob-cta{display:flex;flex-direction:column;gap:6px;padding-top:8px}
@@ -712,19 +712,19 @@ a{color:var(--text);text-decoration:underline}
 .ob-link:hover{color:var(--text)}
 .ob-chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
 .ob-chip{display:flex;flex-direction:column;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);min-width:84px}
-.ob-chip small{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.ob-chip b{font-size:24px}
-.ob-chip.main{border-color:var(--accent)}.ob-chip.main b{color:var(--accent)}
+.ob-chip small{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.ob-chip.main small{color:var(--text)}.ob-chip b{font-size:24px}
+.ob-chip.main{border-color:var(--text)}
 .ob-prev{margin:0 0 14px}#onb .ob-prev .prev{max-width:100%;font-size:52px}
 .ob-body h1:focus{outline:none}
 .setup.ob-full{background:var(--bg);align-items:flex-start;overflow:auto}.setup.ob-full .box{border:0;background:transparent;max-width:480px;max-height:none;padding:40px 4px 24px}.setup.ob-full .box h2{font-size:30px;line-height:1.1;letter-spacing:-.015em}
 .ob-styles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ob-sty{min-height:48px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
-.ob-sty.on{border-color:var(--pb);color:var(--pb)}
+.ob-sty.on{border-color:var(--text);background:var(--panel2)}
 .ob-plan{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);margin-top:18px}
 .ob-row{display:grid;grid-template-columns:96px 1fr auto;align-items:baseline;gap:10px;padding:14px 16px;border-top:1px solid var(--line);animation:obIn .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d)*180ms + 150ms)}
 .ob-row:first-child{border-top:0}
-.ob-row small{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.05em}.ob-row b{font-size:17px}.ob-row .num{color:var(--accent)}
-.ob-row.first b{color:var(--pb)}
+.ob-row small{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.05em}.ob-row b{font-size:17px}
+
 @keyframes obIn{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 </style>
 <section id="tab-goal" hidden>
@@ -3506,7 +3506,7 @@ function mainRating(R){if(!R||!R.r)return null;var best=null;
 function applyRating(r){r=Math.round(r);store.set("ot_elo",r);store.set("ot_hr",r);if(!store.get("ot_pn",0))store.set("ot_prate",r);
   LVSEL=lvFromR(r);store.set("ot_lv",LVSEL);var g=$("#gCur");if(g){g.value=r;var gg=$("#gGoal");if(gg&&(+gg.value<=r||!store.get("ot_goal",null)))gg.value=goalRating(r)}if($("#goalOut"))$("#goalOut").innerHTML="";drawBegin()}
 function ratingsPanel(R){var m=mainRating(R),site=R.site==="lichess"?"Lichess":"Chess.com",L=levels()[lvFromR(m.r)-1];
-  var chips=TC_ORDER.filter(function(k){return R.r[k]}).map(function(k){var x=R.r[k];return '<span style="display:inline-flex;gap:6px;align-items:baseline;border:1px solid '+(k===m.k?'var(--accent)':'var(--line)')+';border-radius:8px;padding:4px 10px;font-size:14px">'+TC_NAMES[k]+' <b class="num">'+x.r+'</b><small style="color:var(--mute)">'+x.n+' games</small></span>'}).join("");
+  var chips=TC_ORDER.filter(function(k){return R.r[k]}).map(function(k){var x=R.r[k];return '<span style="display:inline-flex;gap:6px;align-items:baseline;border:1px solid '+(k===m.k?'var(--text)':'var(--line)')+';border-radius:8px;padding:4px 10px;font-size:14px">'+TC_NAMES[k]+' <b class="num">'+x.r+'</b><small style="color:var(--mute)">'+x.n+' games</small></span>'}).join("");
   return '<div class="panel"><h2>Your '+site+' ratings</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px">'+chips+'</div><p>We train from your <b>'+TC_NAMES[m.k]+' '+m.r+'</b>'+(m.thin?' (only a few games, so it may move a lot)':'')+'. That puts you in <b>'+esc(L.name)+'</b>, and it\'s now the starting point in your goal planner.</p>'+beginBtn()+'</div>'}
 /* ---------- Begin training: one next step, picked from your rating ---------- */
 function hasGames(){var a=cnLoad();return !!(a.lichess||a.chesscom||($("#pgnIn")&&$("#pgnIn").value.trim()))}
@@ -3525,7 +3525,7 @@ function nextStep(){
   return {band:"1200+",t:"Drill your openings",d:"At your rating, knowing your openings deeply wins games early. Drill the main line and the sidelines your opponents play.",go:"openings",btn:"Drill my openings"}}
 function beginBtn(){return '<button class="btn primary" data-begin="1" style="margin-top:4px">Begin training</button>'}
 function drawBegin(){var el=$("#beginT");if(!el)return;var n=nextStep(),r=curRating();
-  el.innerHTML='<div class="panel" style="border-color:var(--accent)"><div style="color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase">Your next step · rating '+(r?'<span class="num">'+r+'</span> · '+n.band:'not set')+'</div><h2 style="margin:4px 0 4px">'+esc(n.t)+'</h2><p style="margin:0">'+n.d+'</p>'+(n.how?HOW_REVIEW:'')
+  el.innerHTML='<div class="panel"><h2 style="margin:0 0 2px">Next step: '+esc(n.t)+'</h2><p style="margin:0 0 6px;color:var(--mute);font-size:14px">'+(r?'Picked for your rating, <span class="num">'+r+'</span> ('+n.band+')':'Set your rating to get a step picked for you')+'</p><p style="margin:0">'+n.d+'</p>'+(n.how?HOW_REVIEW:'')
    +'<div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" data-step="'+n.go+'">'+esc(n.btn)+'</button>'+(n.alt?'<button class="btn" data-step="'+n.alt[0]+'">'+esc(n.alt[1])+'</button>':'')+'</div></div>';
   var src=$("#gSrc"),R=store.get("ot_ratings",null),m=mainRating(R);if(src)src.innerHTML=m?'Current rating filled in from your '+(R.site==="lichess"?"Lichess":"Chess.com")+' '+TC_NAMES[m.k]+' rating.':(r?'Current rating filled in from your skill check or games.':'')}
 function doStep(go){
