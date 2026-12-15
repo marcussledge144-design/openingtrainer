@@ -744,9 +744,19 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 
 /* whose move */
 .tomove{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin:0 0 8px;color:var(--text)}
-.tomove i{width:14px;height:14px;border-radius:3px;border:1px solid var(--mute);flex:none}
+.tomove i{width:13px;height:13px;border-radius:50%;border:1px solid var(--mute);flex:none}
 .tomove i.w{background:#f2f2f0}.tomove i.b{background:#14161a}
 .tomove[hidden]{display:none}
+
+/* in-depth why */
+.whydeep{margin-top:10px;font-size:14px;color:var(--text)}
+.whydeep>b{display:block;margin-bottom:4px}
+.whydeep ul{margin:0;padding-left:18px;line-height:1.5}
+.whydeep li{margin:2px 0;color:var(--text)}
+.whydeep li.whyeng{color:var(--mute)}
+
+/* board column may shrink to the screen */
+.tr-wrap{min-width:0}.tr-wrap>*{min-width:0;max-width:100%}
 </style>
 <section id="tab-goal" hidden>
   <div class="myplan" id="myPlan" hidden></div>
@@ -3172,6 +3182,64 @@ function finishLine(){
   T.busy=true;
   courseAfterFinish();
 }
+/* ---------- in-depth "why" for a correct move: the idea, what it does on the board, and Stockfish's view ---------- */
+var PNM={p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"},PV={p:1,n:3,b:3,r:5,q:9,k:100};
+function sqAttacks(g,s){ // squares a piece on s attacks (ignores pins)
+  var pc=g.get(s);if(!pc)return [];var F="abcdefgh",f=F.indexOf(s[0]),r=+s[1],out=[];
+  function at(ff,rr){return ff>=0&&ff<8&&rr>=1&&rr<=8?F[ff]+rr:null}
+  function ray(df,dr){var ff=f+df,rr=r+dr;while(ff>=0&&ff<8&&rr>=1&&rr<=8){var t=F[ff]+rr;out.push(t);if(g.get(t))break;ff+=df;rr+=dr}}
+  var t=pc.type;
+  if(t==="p"){var d=pc.color==="w"?1:-1;[at(f-1,r+d),at(f+1,r+d)].forEach(function(x){if(x)out.push(x)})}
+  else if(t==="n"){[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]].forEach(function(o){var x=at(f+o[0],r+o[1]);if(x)out.push(x)})}
+  else if(t==="k"){for(var a=-1;a<=1;a++)for(var b=-1;b<=1;b++)if(a||b){var x=at(f+a,r+b);if(x)out.push(x)}}
+  else{var dirs=t==="b"?[[1,1],[1,-1],[-1,1],[-1,-1]]:t==="r"?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];dirs.forEach(function(d){ray(d[0],d[1])})}
+  return out}
+function allSquares(){var o=[];"abcdefgh".split("").forEach(function(f){for(var r=1;r<=8;r++)o.push(f+r)});return o}
+function attackedBy(g,target,color){return allSquares().some(function(s){var p=g.get(s);return p&&p.color===color&&sqAttacks(g,s).indexOf(target)>=0})}
+function moveFacts(fen,san){
+  var g=new Chess(fen),me=g.turn(),opp=me==="w"?"b":"w",m=g.move(san);if(!m)return [];
+  var b=new Chess(fen),facts=[],P=PNM[m.piece],home=me==="w"?"1":"8";
+  if(m.flags.indexOf("k")>=0||m.flags.indexOf("q")>=0)return ["Castles: the king goes to safety behind its pawns and the rook comes toward the centre in one move."];
+  if(g.in_checkmate())return ["Checkmate."];
+  if(g.in_check())facts.push("Gives check, so your opponent has to deal with it before anything else.");
+  if(m.captured)facts.push("Captures the "+PNM[m.captured]+" on "+m.to+".");
+  if((m.piece==="n"||m.piece==="b")&&m.from[1]===home)facts.push("Develops the "+P+" from "+m.from+". Getting knights and bishops out early is the first job of the opening.");
+  var C=["d4","e4","d5","e5"],now=sqAttacks(g,m.to),was=sqAttacks(b,m.from);
+  if(m.piece==="p"&&C.indexOf(m.to)>=0)facts.push("Puts a pawn in the centre on "+m.to+".");
+  var newC=C.filter(function(s){return now.indexOf(s)>=0&&was.indexOf(s)<0});
+  if(newC.length)facts.push("Adds control of the centre: "+newC.join(" and ")+".");
+  // attacks and pins
+  now.forEach(function(s){var t=g.get(s);if(!t||t.color!==opp||t.type==="k")return;if(was.indexOf(s)>=0&&!m.captured)return;
+    var def=attackedBy(g,s,opp);facts.push("Attacks the "+PNM[t.type]+" on "+s+(def?"":", which is not defended")+".")});
+  if("bqr".indexOf(m.piece)>=0){var F="abcdefgh",f0=F.indexOf(m.to[0]),r0=+m.to[1],dirs=m.piece==="b"?[[1,1],[1,-1],[-1,1],[-1,-1]]:m.piece==="r"?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];
+    dirs.forEach(function(d){var ff=f0+d[0],rr=r0+d[1],first=null;while(ff>=0&&ff<8&&rr>=1&&rr<=8){var s=F[ff]+rr,p=g.get(s);if(p){if(!first){if(p.color!==opp)break;first={s:s,p:p}}else{if(p.color===opp&&PV[p.type]>PV[first.p.type])facts.push("Pins the "+PNM[first.p.type]+" on "+first.s+" to the "+PNM[p.type]+" behind it.");break}}ff+=d[0];rr+=d[1]}})}
+  // defends own attacked pieces
+  now.forEach(function(s){var t=g.get(s);if(t&&t.color===me&&t.type!=="k"&&attackedBy(g,s,opp)&&was.indexOf(s)<0)facts.push("Defends your "+PNM[t.type]+" on "+s+".")});
+  // opens lines for other pieces
+  allSquares().forEach(function(s){var p=g.get(s);if(!p||p.color!==me||s===m.to||"bqr".indexOf(p.type)<0)return;var gain=sqAttacks(g,s).length-sqAttacks(b,s).length;
+    if(gain>=2&&m.piece==="p")facts.push("Opens a line for your "+PNM[p.type]+" on "+s+".")});
+  // castling preparation
+  var rights=fen.split(" ")[2]||"",kr=me==="w"?["f1","g1"]:["f8","g8"],qr=me==="w"?["b1","c1","d1"]:["b8","c8","d8"];
+  var kOK=rights.indexOf(me==="w"?"K":"k")>=0,qOK=rights.indexOf(me==="w"?"Q":"q")>=0;
+  function clear(G,list){return list.every(function(s){return !G.get(s)})}
+  if(kOK&&!clear(b,kr)&&clear(g,kr))facts.push("Clears the way to castle kingside next.");
+  else if(qOK&&!clear(b,qr)&&clear(g,qr))facts.push("Clears the way to castle queenside.");
+  // keep it readable: at most four, no duplicates
+  var seen={},out=[];facts.forEach(function(x){if(!seen[x]){seen[x]=1;out.push(x)}});return out.slice(0,4)}
+var WHYN=0;
+function deepWhy(fen,san,note){
+  var id="whyEng"+(++WHYN),facts=moveFacts(fen,san);
+  var li=[];if(note)li.push('<li>'+esc(note)+'</li>');facts.forEach(function(f){li.push('<li>'+esc(f)+'</li>')});
+  li.push('<li id="'+id+'" class="whyeng">Checking with Stockfish…</li>');
+  setTimeout(function(){engEval(fen,11,3).then(function(r){var el=document.getElementById(id);if(!el||!r||!r.length)return;
+    var g=new Chess(fen),best=r[0],bm=g.moves({verbose:true}).filter(function(x){return x.from+x.to+(x.promotion||"")===best.move})[0];
+    var mine=r.filter(function(x){var mm=g.moves({verbose:true}).filter(function(y){return y.from+y.to+(y.promotion||"")===x.move})[0];return mm&&ms(mm.san)===ms(san)})[0];
+    var pawns=function(cp){var v=Math.round(clampCp(cp))/100;return (v>0?"+":"")+v.toFixed(1)};
+    var txt;if(bm&&ms(bm.san)===ms(san))txt="Stockfish agrees: this is its top choice here ("+pawns(best.cp)+" for you).";
+      else if(mine&&best.cp-mine.cp<=30)txt="Stockfish rates it as good as its top choice, "+esc(bm?bm.san:"")+" (both about "+pawns(mine.cp)+").";
+      else txt="Stockfish's first choice is "+esc(bm?bm.san:"another move")+", but this is the main theory move and keeps a sound, well-tested position.";
+    el.textContent="";el.innerHTML=txt}).catch(function(){var el=document.getElementById(id);if(el)el.remove()})},60);
+  return '<div class="whydeep"><b>Why '+esc(san)+' is a good move</b><ul>'+li.join("")+'</ul></div>'}
 /* ---------- how much a move gives up, Stockfish-checked: good / inaccuracy / mistake / blunder ---------- */
 async function judgeMove(fen,mv){
   var g=new Chess(fen);var m=g.move({from:mv.from,to:mv.to,promotion:mv.promotion||"q"});if(!m)return null;
@@ -3195,10 +3263,10 @@ function tPlayBest(){var want=T.pos?T.pos.ok[0]:T.toks[T.ply];if(!want||T.busy)r
 function xPlayBest(){var k=sortedKids()[0];if(!k||!X.game)return;var m=X.game.moves({verbose:true}).filter(function(x){return ms(x.san)===ms(k.san)})[0];if(m)xTryMove(m)}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-best]");if(!b)return;if(b.dataset.best==="t")tPlayBest();else xPlayBest()});
 function tryMove(mv){
-  var g=T.game;JUDGE_N++;
+  var g=T.game,fb=g.fen();JUDGE_N++;
   if(T.pos){
     var san=ms(mv.san);
-    if(T.pos.ok.indexOf(san)>=0){g.move({from:mv.from,to:mv.to,promotion:mv.promotion||"q"});T.last=mv;T.sel=null;T.hint=null;renderBoard();setMsg("Correct. That is the book move: <b>"+esc(san)+"</b>.","ok");T.busy=true}
+    if(T.pos.ok.indexOf(san)>=0){g.move({from:mv.from,to:mv.to,promotion:mv.promotion||"q"});T.last=mv;T.sel=null;T.hint=null;renderBoard();setMsg("Correct. That is the book move: <b>"+esc(san)+"</b>."+deepWhy(fb,mv.san,""),"ok");T.busy=true}
     else{T.sel=null;var fen2=g.fen(),ex2=explainWrong(fen2,mv,{right:T.pos.ok[0],reveal:true,opening:true});flashErr(mv,renderBoard,function(v){T.err=v});
       var fb2="Not quite. Good opening moves here: <b>"+T.pos.ok.map(esc).join(", ")+"</b>."+ex2+bestBtn("t");setMsg("Checking your move…","");
       var tk2=++JUDGE_N;judgeMove(fen2,mv).then(function(j){if(tk2!==JUDGE_N)return;setMsg(j?verdictHtml(j,castle(mv.san),T.pos.ok[0],ex2)+bestBtn("t"):fb2,j&&(j.cls==="good"||j.cls==="inacc")?"":"no")}).catch(function(){if(tk2===JUDGE_N)setMsg(fb2,"no")})}
@@ -3207,7 +3275,7 @@ function tryMove(mv){
   var want=T.toks[T.ply];
   if(ms(mv.san)===ms(want)){
     g.move({from:mv.from,to:mv.to,promotion:mv.promotion||"q"});T.last=mv;T.ply++;T.sel=null;T.hint=null;
-    renderBoard();drawMoves();setMsg("Correct: <b>"+esc(want)+"</b>."+whyHtml(noteFor(T.ply)),"ok");
+    renderBoard();drawMoves();setMsg("Correct: <b>"+esc(want)+"</b>."+deepWhy(fb,want,noteFor(T.ply)),"ok");
     if(T.ply>=T.toks.length)finishLine();else autoOpp();
   }else{
     T.mist++;T.sel=null;var fen1=g.fen(),ex=explainWrong(fen1,mv,{right:want,reveal:true,opening:true,hist:g.history({verbose:true})});flashErr(mv,renderBoard,function(v){T.err=v});
@@ -3344,8 +3412,8 @@ function xTryMove(mv){
     if(kids[0]){var tkx=++JUDGE_N;judgeMove(fx,mv).then(function(j){if(tkx!==JUDGE_N)return;setX(j?verdictHtml(j,mv.san,kids[0].san,exx)+(kids.length>1?'<span class="why">Other book moves: '+kids.slice(1,6).map(function(k){return esc(k.san)}).join(", ")+'</span>':'')+bestBtn("x"):fbx,j&&(j.cls==="good"||j.cls==="inacc")?"":"no")}).catch(function(){if(tkx===JUDGE_N)setX(fbx,"no")})}else setX(fbx,"no");
     return;
   }
-  var m=X.game.move(want);X.seq.push(want);X.last=m;X.sel=null;X.hint=null;
-  setX("Book move: <b>"+esc(want)+"</b>.","ok");xRender();
+  var fx0=X.game.fen(),m=X.game.move(want);X.seq.push(want);X.last=m;X.sel=null;X.hint=null;
+  setX("Book move: <b>"+esc(want)+"</b>."+deepWhy(fx0,want,""),"ok");xRender();
   if(!sortedKids().length){xFinish();return}
   if(X.mode==="drill")xAuto();
 }
