@@ -221,7 +221,7 @@ Solid, compact and weighted.
 Selection is chalk, not gold: the on-state fills chalk with ink-navy text; selected options get a chalk border on panel raised.
 
 ### Pills
-Header chips (4px, hairline border, Barlow 700 12px with mono numbers). The PB pill takes a gold label and a gold-tinted border.
+The header stays minimal: logo, Home and Settings only. Personal bests appear where they matter (the timer during play, the split result and the vs PB column), never as an always-on header chip.
 
 ### Inputs
 Panel raised fill, 6px, 42px minimum height.
