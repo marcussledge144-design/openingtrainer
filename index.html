@@ -3467,11 +3467,11 @@ async function cnImport(){
       if(!r.ok)throw new Error("status "+r.status);
       pgn=await r.text();
     }else{
-      var a=await fetch("https://api.chess.com/pub/player/"+encodeURIComponent(u.toLowerCase())+"/games/archives");
+      var a=await ccFetch("player/"+u.toLowerCase()+"/games/archives");
       if(a.status===404){msg.textContent="No Chess.com user named "+u+". Check the spelling.";return}
       if(!a.ok)throw new Error("status "+a.status);
       var list=(await a.json()).archives||[],pick=list.slice(-3).reverse();
-      for(var i=0;i<pick.length;i++){var x=await fetch(pick[i]+"/pgn");if(x.ok)pgn+="\n\n"+await x.text()}
+      for(var i=0;i<pick.length;i++){var x=await ccFetch(pick[i].replace(/^https:\/\/api\.chess\.com\/pub\//,"")+"/pgn");if(x.ok)pgn+="\n\n"+await x.text()}
     }
     if(!pgn.trim()){msg.textContent="No games found for "+u+".";return}
     $("#pgnIn").value=pgn.trim();$("#uname").value=u;cnSave(s,u);
@@ -3487,18 +3487,20 @@ async function cnImport(){
 document.addEventListener("click",function(e){var b=e.target.closest("#cnSite button");if(b)cnSetSite(b.dataset.site);if(e.target.closest("#cnGo"))cnImport()});
 /* ---------- official ratings from Lichess / Chess.com ---------- */
 var TC_NAMES={rapid:"Rapid",classical:"Classical",daily:"Daily",blitz:"Blitz",bullet:"Bullet"},TC_ORDER=["rapid","classical","daily","blitz","bullet"];
+// Chess.com is read through our server function (it needs a User-Agent browsers can't send, and blocks some cross-site reads)
+function ccFetch(path){return fetch(SB.url+"/functions/v1/chesscom?p="+encodeURIComponent(path))}
 async function cnRatings(site,u){
   var out={site:site,u:u,at:Date.now(),r:{}};
   if(site==="lichess"){
-    var r=await fetch("https://lichess.org/api/user/"+encodeURIComponent(u));if(!r.ok)return null;
+    var r=await fetch("https://lichess.org/api/user/"+encodeURIComponent(u));if(r.status===404)return null;if(!r.ok)throw new Error("status "+r.status);
     var j=await r.json(),pf=j.perfs||{};
     TC_ORDER.forEach(function(k){var x=pf[k];if(x&&x.rating&&x.games>0)out.r[k]={r:Math.round(x.rating),n:x.games,prov:!!x.prov}});
   }else{
-    var a=await fetch("https://api.chess.com/pub/player/"+encodeURIComponent(u.toLowerCase())+"/stats");if(!a.ok)return null;
+    var a=await ccFetch("player/"+u.toLowerCase()+"/stats");if(a.status===404)return null;if(!a.ok)throw new Error("status "+a.status);
     var c=await a.json();
     TC_ORDER.forEach(function(k){var x=c["chess_"+k];if(x&&x.last&&x.last.rating){var rc=x.record||{};out.r[k]={r:x.last.rating,n:(rc.win||0)+(rc.loss||0)+(rc.draw||0)}}});
   }
-  return Object.keys(out.r).length?out:null;
+  return out;
 }
 // the rating we train from: slowest time control with real games behind it
 function mainRating(R){if(!R||!R.r)return null;var best=null;
@@ -4427,10 +4429,12 @@ document.addEventListener("click",async function(e){
   if(v==="nouser"){OB.site="none";OB.user="";OB.R=null;OB.r=null;obNext();return}
   if(v==="find"){var u=(($("#obUser")||{}).value||"").trim();if(!u){OB.msg="Type your username first.";obDraw();return}
     OB.user=u;OB.busy=true;OB.msg="";obDraw();
-    var R=null;try{R=await cnRatings(OB.site,u)}catch(er){R=null}
-    OB.busy=false;
+    var R=null,netErr=false;try{R=await cnRatings(OB.site,u)}catch(er){netErr=true}
+    OB.busy=false;var nm=OB.site==="lichess"?"Lichess":"Chess.com";
     if(R&&mainRating(R)){OB.R=R;OB.r=mainRating(R).r;store.set("ot_ratings",R);cnSave(OB.site,u);applyRating(OB.r);try{cnSetSite(OB.site);$("#cnUser").value=u}catch(x){}obDraw()}
-    else{OB.msg="We couldn't find a rating for “"+esc(u)+"”. Check the spelling, or skip and pick your level.";obDraw()}
+    else if(netErr){OB.msg="Couldn't reach "+nm+" just now. Try again in a moment, or skip and pick your level.";obDraw()}
+    else if(R){OB.msg="Found “"+esc(u)+"” but no rated games yet. Skip and pick your level.";obDraw()}
+    else{OB.msg="No "+nm+" player called “"+esc(u)+"”. Check the spelling, or skip and pick your level.";obDraw()}
     return}
   if(v.indexOf("lv:")===0){OB.lv=v.slice(3);b.classList.add("on");setTimeout(obNext,140);return}
   if(v.indexOf("goal:")===0){OB.goal=v.slice(5);b.classList.add("on");setTimeout(obNext,140);return}
