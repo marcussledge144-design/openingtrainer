@@ -70,6 +70,8 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 <style>
 .lvtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.lvtabs button{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:7px 13px;color:var(--text);font:inherit;font-size:14px;cursor:pointer}.lvtabs button.on{background:var(--accent);color:#0b1a12;border-color:var(--accent);font-weight:700}
 .ratedbox{margin:10px 0 0}
+.mtags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.mtags span{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:13px}
+.prog{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--accent);width:0}
 .starthere{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:14px 0 4px;padding:14px;border-radius:14px;border:2px solid var(--accent);background:rgba(20,120,70,.10);color:var(--text);cursor:pointer;font:inherit}
 .starthere .ico{font-size:30px}.starthere b{display:block;font-size:17px}.starthere small{color:var(--mute);font-size:13px}.starthere .arr{margin-left:auto;font-size:22px;color:var(--accent)}
 .star{position:absolute;font-size:.6em;color:#f5b800;text-shadow:0 0 2px #000;pointer-events:none}
@@ -88,7 +90,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
     <div class="ratedbox" id="ratedBox"></div>
     <button class="btn primary" id="bReview" style="margin:8px 0 2px">↻ Mixed review (10 positions)</button><p id="bReviewNote" style="color:var(--mute);font-size:13px;margin:4px 0 0"></p>
     <div id="bChapters"></div>
-    <p style="color:var(--mute);font-size:12px;margin:10px 0 0">Practice puzzles from the Lichess puzzle database (CC0).</p>
+    <p style="color:var(--mute);font-size:12px;margin:10px 0 0">Practice puzzles from the Lichess puzzle database (CC0). Game analysis by Stockfish (GPLv3, <a href="https://github.com/official-stockfish/Stockfish" target="_blank" rel="noopener">source</a>).</p>
     <div class="bch"><h3>Keep learning (free)</h3><div id="bNextLinks" style="font-size:14px;line-height:1.9"></div></div>
   </div>
   <div id="bLesson" hidden>
@@ -3094,6 +3096,7 @@ function runLeaks(){
   list.slice(0,12).forEach(function(r,idx){html+=leakRow(r,idx,true)});
   html+='</div>';
   if(opp.length){html+='<div class="panel"><h2>Where opponents surprised you</h2><p>These are places an opponent left the library. Study what they played and how you responded.</p>';opp.slice(0,8).forEach(function(r){html+='<div class="leak"><div><b>'+esc(r.move)+'</b> on move '+Math.ceil(r.ply/2)+'<br><small>Seen '+r.n+'× · you lost '+r.lost+' · book alternatives: '+r.ok.map(esc).join(", ")+'</small></div></div>'});html+='</div>'}
+  html+='<div class="panel"><h2>Find my blunders</h2><p>Stockfish checks every move you made in these games (up to your last 12) and saves the positions where you lost 2 pawns or more. Then you can practice finding the better move.</p><button class="btn primary" id="scanBl">Find my blunders</button><div class="prog" id="blProg" hidden><i></i></div><div id="blOut"></div></div>';
   out.innerHTML=html;
   window.__leaks=list;
 }
@@ -3105,6 +3108,10 @@ function miniBoard(fen){
 function leakRow(r,idx){
   return '<div class="leak"><div style="display:flex;gap:12px;align-items:center">'+miniBoard(r.fen)+'<div><b>You played '+esc(r.move)+'</b> on move '+Math.ceil(r.ply/2)+'<br><small>'+r.n+'× · lost '+r.lost+' · book: '+r.ok.map(esc).join(", ")+'</small></div></div><button class="btn primary" data-leak="'+idx+'">Practice</button></div>';
 }
+document.addEventListener("click",function(e){if(e.target.id!=="scanBl")return;var btn=e.target,txt=$("#pgnIn").value,u=$("#uname").value.trim().toLowerCase();btn.disabled=true;btn.textContent="Analyzing…";$("#blProg").hidden=false;
+  scanBlunders(txt,u,function(d,t){$("#blProg i").style.width=Math.round(100*d/t)+"%"}).then(function(f){var all=saveBlunders(f);btn.textContent="Done";
+    $("#blOut").innerHTML='<p><b>'+f.length+' blunder'+(f.length===1?'':'s')+'</b> found'+(f.length?' and saved':'')+'. You have '+all.length+' in your training deck.</p>'+(all.length?'<button class="btn primary" id="trainBl">Train my blunders →</button>':'<p>No big mistakes found. Nice!</p>')}).catch(function(){btn.disabled=false;btn.textContent="Find my blunders";$("#blOut").innerHTML='<p>The analysis engine could not start in this browser.</p>'})});
+document.addEventListener("click",function(e){if(e.target.id==="trainBl")openBlunders()});
 $("#leakOut").addEventListener("click",function(e){var b=e.target.closest("[data-leak]");if(!b)return;var r=window.__leaks[+b.dataset.leak];startPosDrill(r.fen,r.ok,"From your games")});
 function startPosDrill(fen,ok,label){
   ["home","basics","openings","puzzles","explorer","leaks","goal"].forEach(function(n){$("#tab-"+n).hidden=true});
@@ -3246,7 +3253,7 @@ function basicsList(){
   $("#bList").hidden=false;$("#bLesson").hidden=true;var p=bProg(),L=levels(),cur=curLv();
   $("#lvTabs").innerHTML=L.map(function(x){var n=0,d=0;x.ch.forEach(function(c){c.lessons.forEach(function(l){n++;if(p[l.id])d++})});return '<button class="'+(x.lv===cur?"on":"")+'" data-lv="'+x.lv+'">Level '+x.lv+(d?' · '+d+'/'+n:'')+'</button>'}).join("");
   $("#lvSub").innerHTML='<b style="color:var(--text)">'+esc(L[cur-1].name)+'</b><br>'+esc(L[cur-1].sub);
-  $("#ratedBox").innerHTML='<div class="btns">'+(cur>1?'<button class="btn" id="bRated">⚡ Rated puzzles · rating <b>'+Math.round(prate())+'</b></button>':'')+'<button class="btn" id="bPlace">🎯 '+(hiddenR()?'Retake skill check':'Find my level (2-minute skill check)')+'</button></div>'+(hiddenR()?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">Your estimated strength: <b style="color:var(--text)">about '+Math.round(hiddenR()/50)*50+'</b>. It updates as you solve rated puzzles.</p>':'');
+  $("#ratedBox").innerHTML='<div class="btns">'+(cur>1?'<button class="btn" id="bRated">⚡ Rated puzzles · rating <b>'+Math.round(prate())+'</b></button>':'')+'<button class="btn" id="bMist">📊 Most-missed ideas at your level</button><button class="btn" id="bMyBl">🧩 Train my blunders'+(blunders().length?' ('+dueBlunders().length+' due)':'')+'</button><button class="btn" id="bPlace">🎯 '+(hiddenR()?'Retake skill check':'Find my level (2-minute skill check)')+'</button></div>'+(hiddenR()?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">Your estimated strength: <b style="color:var(--text)">about '+Math.round(hiddenR()/50)*50+'</b>. It updates as you solve rated puzzles.</p>':'');
   $("#bChapters").innerHTML=curCh().map(function(c,ci){var d=c.lessons.filter(function(l){return p[l.id]}).length;
     return '<div class="bch"><h3><span>'+(ci+1)+'. '+esc(c.name)+'</span><small style="color:var(--mute)">'+d+'/'+c.lessons.length+'</small></h3><div class="bls">'+c.lessons.map(function(l,li){return '<button class="'+(p[l.id]?"done":"")+'" data-bl="'+ci+','+li+'">'+(p[l.id]?"✓ ":"")+esc(l.title)+(l.min?' <small style="opacity:.7">'+l.min+'–'+l.max+'</small>':'')+'</button>'}).join("")+'</div></div>'}).join("");
   $("#bNextLinks").innerHTML=BASICS_NEXT.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>'}).join("<br>")+'<br><span style="color:var(--mute)">When the basics feel easy, try your first opening: </span><a href="#" id="bToOpen">London System or Italian Game →</a>';
@@ -3256,7 +3263,7 @@ $("#bChapters").addEventListener("click",function(e){var b=e.target.closest("[da
 $("#bBack").addEventListener("click",function(){clearTimeout(BZ.t);basicsList()});
 $("#bReview").addEventListener("click",openReview);
 $("#lvTabs").addEventListener("click",function(e){var b=e.target.closest("[data-lv]");if(!b)return;LVSEL=+b.dataset.lv;store.set("ot_lv",LVSEL);basicsList()});
-document.addEventListener("click",function(e){if(e.target.closest("#bRated"))openRated();if(e.target.closest("#bPlace"))openPlacement()});
+document.addEventListener("click",function(e){if(e.target.closest("#bRated"))openRated();if(e.target.closest("#bPlace"))openPlacement();if(e.target.closest("#bMist"))openMistakes();if(e.target.closest("#bMyBl"))openBlunders()});
 document.addEventListener("click",function(e){if(e.target.id==="bToOpen"){e.preventDefault();showTab("openings")}});
 /* lone-piece board for star lessons */
 function loneGame(piece,sq){
@@ -3283,7 +3290,7 @@ function bDraw(){
 }
 function bMsg(h,k){msgSound(k);var m=$("#bMsg");m.className="msg "+(k||"");m.innerHTML=h}
 function bDots(){if(!BZ.need)return "";var h='<span class="dots">';for(var k=0;k<BZ.need;k++)h+='<i class="'+(k<BZ.right?"on":"")+'"></i>';return h+'</span>'}
-function bHead(){$("#bCrumb").innerHTML=esc(BZ.crumb)+(BZ.need?' · '+BZ.right+' of '+BZ.need+' '+bDots():'')}
+function bHead(){$("#bCrumb").innerHTML=esc(BZ.crumb+(BZ.cur&&BZ.cur.title&&BZ.cur.puz?" · "+BZ.cur.title:""))+(BZ.need?' · '+BZ.right+' of '+BZ.need+' '+bDots():'')}
 function bNextBtn(){var nx=bFirstOpen();$("#bBtns").innerHTML=(BZ.review?'<button class="btn primary" id="bReviewAgain">Review again</button><button class="btn" id="bBackL">Back to lessons</button>':nx?'<button class="btn primary" id="bNextL">Next lesson →</button><button class="btn" id="bRetry">Practice again</button>':'<button class="btn primary" id="bAllDone">All lessons done! Pick your first opening →</button><button class="btn" id="bRetry">Practice again</button>')}
 function poolFor(L){
   if(L.theme){var arr=LPC[lessonPath(L.id)]||[],s=seenSet(),fresh=[],old=[];arr.forEach(function(x){(s[x[3]]?old:fresh).push(x)});return shuffle(fresh).concat(shuffle(old)).map(function(x){return {puz:true,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3],prompt:"Find the best move."}})}
@@ -3401,17 +3408,73 @@ function placeFinish(){
   $("#bBtns").innerHTML='<button class="btn primary" id="bPlaceGo">Start '+esc(L.name.split("·")[0].trim())+' →</button>';
   if($("#gCur"))$("#gCur").value=r;
 }
+/* ---------- in-browser Stockfish (GPLv3, engine/STOCKFISH-LICENSE.txt) ---------- */
+var ENG={w:null,ready:false,cur:null,q:[]};
+function engStart(){if(ENG.w)return;try{ENG.w=new Worker("engine/stockfish-19-lite-single.js")}catch(e){ENG.err=e;return}
+  ENG.w.onmessage=function(e){var l=String(e.data),c=ENG.cur;if(!c)return;
+    var m=l.match(/^info .*?depth (\d+).*?multipv (\d+) score (cp|mate) (-?\d+).* pv (\S+)/);
+    if(m){c.res[m[2]]={cp:m[3]==="cp"?+m[4]:(+m[4]>0?10000-Math.abs(+m[4])*10:-10000+Math.abs(+m[4])*10),move:m[5]}}
+    if(/^bestmove/.test(l)){ENG.cur=null;var out=Object.keys(c.res).sort(function(a,b){return a-b}).map(function(k){return c.res[k]});if(!out.length){var bm=l.split(" ")[1];out=[{cp:0,move:bm}]}c.resolve(out);engNext()}};
+  ENG.w.postMessage("uci");ENG.w.postMessage("setoption name Hash value 16");}
+function engNext(){if(ENG.cur||!ENG.q.length)return;var c=ENG.q.shift();ENG.cur=c;ENG.w.postMessage("setoption name MultiPV value "+c.mpv);ENG.w.postMessage("position fen "+c.fen);ENG.w.postMessage("go depth "+c.depth)}
+function engEval(fen,depth,mpv){engStart();return new Promise(function(res,rej){if(!ENG.w){rej(ENG.err||new Error("no engine"));return}ENG.q.push({fen:fen,depth:depth||9,mpv:mpv||1,res:{},resolve:res});engNext()})}
+/* ---------- blunder finder: scans the user's own games ---------- */
+function clampCp(x){return Math.max(-1500,Math.min(1500,x))}
+async function scanBlunders(txt,uname,onProg){
+  var games=splitGames(txt).slice(-12),found=[],todo=[];
+  games.forEach(function(p){var c=new Chess();if(!c.load_pgn(p))return;var h=c.header(),w=(h.White||"").toLowerCase(),b=(h.Black||"").toLowerCase(),col=w===uname?"w":b===uname?"b":null;if(!col)return;
+    todo.push({hist:c.history({verbose:true}).slice(0,70),col:col,opp:col==="w"?h.Black:h.White,date:h.UTCDate||h.Date||""})});
+  var total=todo.reduce(function(a,g){return a+g.hist.length+1},0),done=0;
+  for(var gi=0;gi<todo.length;gi++){var G=todo[gi],g=new Chess(),ev=[];
+    for(var i=0;i<=G.hist.length;i++){var r=await engEval(g.fen(),9,1);ev.push(clampCp(r[0].cp));done++;if(onProg)onProg(done,total);if(i<G.hist.length)g.move(G.hist[i])}
+    g=new Chess();
+    for(var j=0;j<G.hist.length;j++){var mv=G.hist[j],fen=g.fen();
+      if(mv.color===G.col){var before=ev[j],after=-ev[j+1],loss=before-after;
+        if(loss>=200&&before>=-300){var multi=await engEval(fen,12,3),best=multi[0].cp,acc=[],t=new Chess(fen);
+          multi.forEach(function(x){if(x.cp>=best-50){var m=t.moves({verbose:true}).filter(function(y){return y.from+y.to+(y.promotion||"")===x.move})[0];if(m)acc.push(m.san)}});
+          if(acc.length&&acc.map(ms).indexOf(ms(mv.san))<0)found.push({id:fen+"|"+mv.san,fen:fen,played:mv.san,accept:acc,loss:Math.round(loss),opp:G.opp,date:G.date,move:Math.floor(j/2)+1})}}
+      g.move(mv)}}
+  return found;
+}
+var BOX_DAYS=[0,1,3,7,14,30];
+function blunders(){return store.get("ot_blunders",[])||[]}
+function saveBlunders(list){var old=blunders(),map={};old.forEach(function(b){map[b.id]=b});list.forEach(function(b){if(!map[b.id]){b.box=0;b.due=0;map[b.id]=b}});var all=Object.keys(map).map(function(k){return map[k]});if(all.length>300)all=all.slice(-300);store.set("ot_blunders",all);return all}
+function dueBlunders(){var now=Date.now();return blunders().filter(function(b){return (b.due||0)<=now})}
+function blunderResult(id,ok){var all=blunders();all.forEach(function(b){if(b.id===id){b.box=ok?Math.min(5,(b.box||0)+1):0;b.due=Date.now()+BOX_DAYS[b.box]*864e5}});store.set("ot_blunders",all)}
+function openBlunders(){
+  var list=dueBlunders();if(!list.length)list=blunders().slice();if(!list.length){bMsgList("No saved blunders yet. Go to Review, load your games and tap “Find my blunders”.");return}
+  list=shuffle(list).slice(0,10);
+  BZ={l:{kind:"task",title:"My blunders"},blunder:true,right:0,need:list.length,queue:list.map(function(b){return {fen:b.fen,accept:b.accept,bid:b.id,prompt:"In your game"+(b.opp?" vs "+b.opp:"")+" you played "+b.played+" here (move "+b.move+"). Find a better move.",done:"Better: "+b.accept.join(" or ")+". Your move "+b.played+" lost about "+(b.loss/100).toFixed(1)+" pawns."}}),crumb:"My blunders",sel:null,hint:null,last:null,fails:0,done:false};
+  showTab("basics");$("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
+  $("#bTitle").textContent="Train my blunders";$("#bText").innerHTML=esc("Positions where you went wrong in your own games. Get them right and they come back less often; miss them and they come back tomorrow.");$("#bTip").hidden=false;
+  bNextItem();
+}
+/* ---------- common mistakes at your level (from 6.2M Lichess puzzles) ---------- */
+var THEME_NAMES={hangingPiece:"Free pieces",fork:"Forks",pin:"Pins",skewer:"Skewers",discoveredAttack:"Discovered attacks",doubleCheck:"Double check",mateIn1:"Mate in 1",mateIn2:"Mate in 2",mateIn3:"Mate in 3",backRankMate:"Back-rank mates",smotheredMate:"Smothered mates",trappedPiece:"Trapped pieces",capturingDefender:"Removing the defender",deflection:"Deflection",attraction:"Attraction",intermezzo:"In-between moves",clearance:"Clearance",interference:"Interference",xRayAttack:"X-ray attacks",quietMove:"Quiet moves",defensiveMove:"Finding the defence",promotion:"Promotion",advancedPawn:"Advanced pawns",exposedKing:"Exposed kings",kingsideAttack:"Kingside attacks",sacrifice:"Sacrifices",zugzwang:"Zugzwang",pawnEndgame:"Pawn endgames",rookEndgame:"Rook endgames",attackingF2F7:"Attacking f2/f7",hookMate:"Hook mates"};
+function mistakeBand(){return Math.max(4,Math.min(28,Math.floor(prate()/100)))}
+function openMistakes(){
+  var band=mistakeBand(),path="puzzles/mistakes/"+band+".json";
+  if(!LPC[path]){bMsgList("Loading…");getJSON(path).then(function(){bMsgList("");openMistakes()}).catch(function(){bMsgList("Could not load. Check your connection.")});return}
+  var d=LPC[path],top=d.themes.slice(0,5),s=seenSet(),items=[];
+  top.forEach(function(t){var arr=shuffle((d.puz[t[0]]||[]).filter(function(x){return !s[x[3]]}));if(arr.length<2)arr=shuffle((d.puz[t[0]]||[]).slice());arr.slice(0,2).forEach(function(x){items.push({puz:true,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3],title:THEME_NAMES[t[0]]||t[0]})})});
+  items=shuffle(items);
+  BZ={l:{kind:"task",title:"Common mistakes"},review:true,right:0,need:items.length,queue:items,crumb:"Common mistakes at about "+band*100,sel:null,hint:null,last:null,fails:0,done:false};
+  showTab("basics");$("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
+  $("#bTitle").textContent="Most-missed ideas at your level";
+  $("#bText").innerHTML='Puzzles rated '+band*100+'–'+(band*100+99)+' on Lichess are the ones players around your rating find hard. Across '+d.total.toLocaleString()+' of them, these ideas come up most often:<div class="mtags">'+top.map(function(t){return '<span>'+esc(THEME_NAMES[t[0]]||t[0])+' <b>'+Math.round(t[1]*100)+'%</b></span>'}).join("")+'</div><small style="color:var(--mute)">10 puzzles, 2 of each. A new set every time.</small>';
+  $("#bTip").hidden=false;bNextItem();
+}
 function bNextItem(){
   var L=BZ.l;BZ.sel=null;BZ.hint=null;BZ.last=null;BZ.fails=0;BZ.missed=false;BZ.done=false;BZ.flip=false;BZ.busy=false;
   if(!BZ.queue.length)BZ.queue=poolFor(L);
   if(!BZ.queue.length){bMsg("No puzzles for this lesson yet.");return}
   BZ.cur=BZ.queue.shift();
-  if(BZ.cur&&BZ.cur.puz){LASTK.b="";$("#bBtns").innerHTML='<button class="btn" id="bHintL">Hint</button><button class="btn" id="bRedo">Reset</button>';bHead();puzStart();return}
+  if(BZ.cur&&BZ.cur.puz){LASTK.b="";if(BZ.cur.title)$("#bCrumb").textContent=BZ.crumb+" · "+BZ.cur.title;$("#bBtns").innerHTML='<button class="btn" id="bHintL">Hint</button><button class="btn" id="bRedo">Reset</button>';bHead();puzStart();return}
   if(L.kind==="stars"){BZ.game=loneGame(L.piece,BZ.cur.from);BZ.stars=BZ.cur.stars.slice();BZ.moves=0;bMsg("Tap the piece, then a green dot. Stars left: <b>"+BZ.stars.length+"</b>");$("#bBtns").innerHTML='<button class="btn" id="bRedo">Start this round over</button>'}
   else{BZ.game=new Chess(BZ.cur.fen);bMsg((BZ.review&&BZ.cur.title?'<small style="color:var(--mute)">'+esc(BZ.cur.title)+'</small><br>':'')+"<b>"+esc(BZ.cur.prompt||"")+"</b>");$("#bBtns").innerHTML='<button class="btn" id="bHintL">Hint</button><button class="btn" id="bRedo">Reset</button>'}
   bHead();bDraw();
 }
-function bGotOne(text){if(BZ.cur&&BZ.cur.puz&&!BZ.missed)markSeen(BZ.cur.id);
+function bGotOne(text){if(BZ.blunder&&BZ.cur&&BZ.cur.bid)blunderResult(BZ.cur.bid,!BZ.missed);if(BZ.cur&&BZ.cur.puz&&!BZ.missed)markSeen(BZ.cur.id);
   if(!BZ.missed)BZ.right++;else BZ.queue.push(BZ.cur);
   BZ.done=true;bHead();
   if(BZ.right>=BZ.need){
