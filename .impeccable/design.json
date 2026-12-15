@@ -1,154 +1,258 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T06:20:00Z",
+  "generatedAt": "2026-12-15T06:56:08+00:00",
   "title": "Design System: Opening Trainer",
   "extensions": {
     "colorMeta": {
-      "felt-night": {
+      "ink-navy": {
         "role": "neutral",
-        "displayName": "Felt Night",
-        "canonical": "#14161a"
+        "displayName": "Ink Navy",
+        "canonical": "#0b0e14",
+        "tonalRamp": [
+          "#20242d",
+          "#2f3c56",
+          "#43557a",
+          "#576f9e",
+          "#788cb5",
+          "#9cabc9",
+          "#c4cdde",
+          "#f0f2f4"
+        ]
       },
-      "panel-slate": {
+      "panel-navy": {
         "role": "neutral",
-        "displayName": "Panel Slate",
-        "canonical": "#1d2026"
+        "displayName": "Panel Navy",
+        "canonical": "#121722",
+        "tonalRamp": [
+          "#1f242d",
+          "#2e3b57",
+          "#41537b",
+          "#556ca0",
+          "#768ab7",
+          "#9baaca",
+          "#c3ccdf",
+          "#f0f1f5"
+        ]
       },
       "panel-raised": {
         "role": "neutral",
         "displayName": "Panel Raised",
-        "canonical": "#252932"
+        "canonical": "#181e2b",
+        "tonalRamp": [
+          "#20242d",
+          "#2f3b55",
+          "#445479",
+          "#586e9d",
+          "#798cb4",
+          "#9dabc8",
+          "#c4ccde",
+          "#f0f1f4"
+        ]
       },
       "hairline": {
         "role": "neutral",
         "displayName": "Hairline",
-        "canonical": "#333845"
+        "canonical": "#222938",
+        "tonalRamp": [
+          "#21242c",
+          "#323c53",
+          "#475675",
+          "#5c7098",
+          "#7d8db0",
+          "#a0acc5",
+          "#c6cddc",
+          "#f0f2f4"
+        ]
       },
       "chalk": {
         "role": "neutral",
         "displayName": "Chalk",
-        "canonical": "#e8eaf0"
-      },
-      "smoke": {
-        "role": "neutral",
-        "displayName": "Smoke",
-        "canonical": "#9aa1b2"
-      },
-      "correct-mint": {
-        "role": "primary",
-        "displayName": "Correct Mint",
-        "canonical": "#6ee7a8",
+        "canonical": "#e8ebf1",
         "tonalRamp": [
-          "#0b2a1b",
-          "#11452c",
-          "#17623f",
-          "#1f8455",
-          "#38b77a",
-          "#6ee7a8",
-          "#a6f1c9",
-          "#dcfaeb"
+          "#21242c",
+          "#323d52",
+          "#475775",
+          "#5d7098",
+          "#7d8eb0",
+          "#a0acc5",
+          "#c6cddc",
+          "#f0f2f4"
         ]
       },
-      "trophy-gold": {
+      "slate-mute": {
+        "role": "neutral",
+        "displayName": "Slate Mute",
+        "canonical": "#8d96a7",
+        "tonalRamp": [
+          "#232529",
+          "#3a404b",
+          "#525b6a",
+          "#6b768a",
+          "#8992a4",
+          "#a9afbc",
+          "#cbcfd7",
+          "#f1f2f3"
+        ]
+      },
+      "pb-gold": {
+        "role": "primary",
+        "displayName": "PB Gold",
+        "canonical": "#f2c94c",
+        "tonalRamp": [
+          "#3a3012",
+          "#7c5f09",
+          "#b0880d",
+          "#e4b011",
+          "#f1c43c",
+          "#f5d470",
+          "#f9e5a9",
+          "#f9f6ec"
+        ]
+      },
+      "ahead-green": {
         "role": "secondary",
-        "displayName": "Trophy Gold",
-        "canonical": "#f5c451",
+        "displayName": "Ahead Green",
+        "canonical": "#3ddc84",
         "tonalRamp": [
-          "#2e2106",
-          "#4d370a",
-          "#735211",
-          "#a3741a",
-          "#d39f33",
-          "#f5c451",
-          "#f9da8f",
-          "#fdf1d3"
+          "#163625",
+          "#14703d",
+          "#1da057",
+          "#25cf71",
+          "#4edf8f",
+          "#7de8ad",
+          "#b1f1ce",
+          "#edf8f2"
         ]
       },
-      "miss-coral": {
+      "behind-red": {
         "role": "tertiary",
-        "displayName": "Miss Coral",
-        "canonical": "#ff7a7a",
+        "displayName": "Behind Red",
+        "canonical": "#ff5c5c",
         "tonalRamp": [
-          "#330f0f",
-          "#561919",
-          "#822626",
-          "#b53636",
-          "#e65555",
-          "#ff7a7a",
-          "#ffaeae",
-          "#ffe2e2"
+          "#3d0f0f",
+          "#850000",
+          "#bd0000",
+          "#f50000",
+          "#ff2e2e",
+          "#ff6666",
+          "#ffa3a3",
+          "#faebeb"
         ]
       },
-      "board-maple": {
+      "on-gold": {
         "role": "neutral",
-        "displayName": "Board Maple",
-        "canonical": "#ead9b8"
+        "displayName": "On-Gold",
+        "canonical": "#15110a",
+        "tonalRamp": [
+          "#2e281e",
+          "#5a492b",
+          "#80673d",
+          "#a6864f",
+          "#bca171",
+          "#ceba97",
+          "#e1d6c1",
+          "#f5f3f0"
+        ]
       },
-      "board-walnut": {
+      "on-green": {
         "role": "neutral",
-        "displayName": "Board Walnut",
-        "canonical": "#a07c55"
-      },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Paper (light mode bg)",
-        "canonical": "#f4f1ea"
-      },
-      "forest": {
-        "role": "primary",
-        "displayName": "Forest (light mode accent)",
-        "canonical": "#157a4b"
+        "displayName": "On-Green",
+        "canonical": "#06140c",
+        "tonalRamp": [
+          "#1a3324",
+          "#1f663d",
+          "#2c9157",
+          "#38bc71",
+          "#5ecf8e",
+          "#89dcad",
+          "#b8eace",
+          "#eef6f2"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Prices and big numbers on plan cards."
+        "purpose": "The current rating in the run panel. One per screen."
+      },
+      "split-time": {
+        "displayName": "Split time",
+        "purpose": "The time in a split result."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Home tile titles, stat numbers."
+        "purpose": "Panel and screen headings."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Panel and section headings, logo."
+        "purpose": "Split row names and list item names."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text and buttons."
+        "purpose": "Running text and explanations."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Row subtitles, crumbs, secondary lines."
+      },
+      "number": {
+        "displayName": "Number",
+        "purpose": "Stats and deltas in rows, counts, pills."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Captions, chips, helper notes."
-      },
-      "mono": {
-        "displayName": "Mono",
-        "purpose": "Move lists and PGN."
+        "purpose": "Column headers and data captions that name a value on the same line."
       }
     },
     "shadows": [
       {
         "name": "paywall-float",
         "value": "0 12px 40px rgba(0,0,0,.35)",
-        "purpose": "Paywall card over blurred preview only."
+        "purpose": "Paywall card over its scrim; the only floating surface."
+      },
+      {
+        "name": "square-selected",
+        "value": "inset 0 0 0 3px #fff, inset 0 0 0 5px rgba(0,0,0,.5)",
+        "purpose": "Selected board square ring, readable on any board theme."
       }
     ],
     "motion": [
       {
-        "name": "switch",
-        "value": "left .15s",
-        "purpose": "Toggle knob."
+        "name": "pb-pop",
+        "value": "0.3s cubic-bezier(.16,1,.3,1)",
+        "purpose": "PB badge entrance (scale .85 to 1 with fade)."
       },
       {
-        "name": "piece-color",
-        "value": "color .2s",
-        "purpose": "Piece theme change."
+        "name": "control-feedback",
+        "value": "border-color .15s, filter .15s",
+        "purpose": "Button hover and press."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation:none; transition:none",
+        "purpose": "All motion off under prefers-reduced-motion."
       }
     ],
     "breakpoints": [
       {
-        "name": "trainer-stack",
+        "name": "xs",
+        "value": "360px"
+      },
+      {
+        "name": "sm",
+        "value": "420px"
+      },
+      {
+        "name": "md",
+        "value": "600px"
+      },
+      {
+        "name": "stack",
         "value": "760px"
+      },
+      {
+        "name": "home-two-column",
+        "value": "900px"
       }
     ]
   },
@@ -157,92 +261,142 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one main action on a view.",
-      "html": "<button class=\"ds-btn-primary\">Next line</button>",
-      "css": ".ds-btn-primary{background:#6ee7a8;color:#0b1a12;border:1px solid #6ee7a8;border-radius:8px;padding:8px 12px;font:600 15px system-ui,sans-serif;cursor:pointer}.ds-btn-primary:hover{filter:brightness(1.08)}.ds-btn-primary:focus-visible{outline:2px solid #e8eaf0;outline-offset:2px}.ds-btn-primary:active{filter:brightness(.95)}"
+      "description": "The single main action on a screen; gold.",
+      "html": "<button class=\"ds-btn-primary\">Show the line</button>",
+      "css": ":host{--bg:#0b0e14;--panel:#121722;--panel2:#181e2b;--line:#222938;--text:#e8ebf1;--mute:#8d96a7;--accent:#3ddc84;--bad:#ff5c5c;--pb:#f2c94c;--on-pb:#15110a;--r:6px;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--ui:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}.ds-btn-primary{font:700 16px/1.2 var(--ui);min-height:40px;padding:8px 12px;border-radius:var(--r);cursor:pointer;transition:border-color .15s,filter .15s;background:var(--pb);color:var(--on-pb);border:1px solid var(--pb)}.ds-btn-primary:hover{filter:brightness(1.06)}.ds-btn-primary:active{filter:brightness(.94)}.ds-btn-primary:focus-visible{outline:2px solid var(--text);outline-offset:2px}"
+    },
+    {
+      "name": "Go Button",
+      "kind": "button",
+      "refersTo": "button-go",
+      "description": "Home's full-width resume-the-next-split action.",
+      "html": "<button class=\"ds-go\">Start today's 10</button>",
+      "css": ":host{--bg:#0b0e14;--panel:#121722;--panel2:#181e2b;--line:#222938;--text:#e8ebf1;--mute:#8d96a7;--accent:#3ddc84;--bad:#ff5c5c;--pb:#f2c94c;--on-pb:#15110a;--r:6px;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--ui:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}.ds-go{font:700 16px/1.2 var(--ui);min-height:40px;padding:8px 12px;border-radius:var(--r);cursor:pointer;transition:border-color .15s,filter .15s;display:flex;justify-content:center;align-items:center;width:100%;min-height:52px;font-size:17px;background:var(--pb);color:var(--on-pb);border:1px solid var(--pb)}.ds-go:hover{filter:brightness(1.06)}.ds-go:active{filter:brightness(.94)}.ds-go:focus-visible{outline:2px solid var(--text);outline-offset:2px}"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Everyday actions.",
+      "description": "Every non-primary action.",
       "html": "<button class=\"ds-btn\">Hint</button>",
-      "css": ".ds-btn{background:#252932;color:#e8eaf0;border:1px solid #333845;border-radius:8px;padding:8px 12px;font:15px system-ui,sans-serif;cursor:pointer}.ds-btn:hover{border-color:#6ee7a8}.ds-btn:focus-visible{outline:2px solid #6ee7a8;outline-offset:2px}.ds-btn:active{background:#1d2026}"
+      "css": ":host{--bg:#0b0e14;--panel:#121722;--panel2:#181e2b;--line:#222938;--text:#e8ebf1;--mute:#8d96a7;--accent:#3ddc84;--bad:#ff5c5c;--pb:#f2c94c;--on-pb:#15110a;--r:6px;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--ui:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}.ds-btn{font:700 16px/1.2 var(--ui);min-height:40px;padding:8px 12px;border-radius:var(--r);cursor:pointer;transition:border-color .15s,filter .15s;background:var(--panel2);color:var(--text);border:1px solid var(--line)}.ds-btn:hover{border-color:var(--mute)}.ds-btn:active{background:var(--panel)}.ds-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}.ds-btn:disabled{opacity:.4;cursor:default}"
     },
     {
-      "name": "Chip",
+      "name": "Segmented Control",
+      "kind": "nav",
+      "refersTo": "segment-on",
+      "description": "Mode and level selection; the on-state is chalk, not gold.",
+      "html": "<div class=\"ds-seg\"><button class=\"on\">Watch</button><button>Your turn</button></div>",
+      "css": ":host{--bg:#0b0e14;--panel:#121722;--panel2:#181e2b;--line:#222938;--text:#e8ebf1;--mute:#8d96a7;--accent:#3ddc84;--bad:#ff5c5c;--pb:#f2c94c;--on-pb:#15110a;--r:6px;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--ui:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}.ds-seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}.ds-seg button{font:700 15px/1.2 var(--ui);padding:8px 14px;background:var(--panel2);color:var(--text);border:0;cursor:pointer}.ds-seg button:hover{background:var(--panel)}.ds-seg button:active{background:var(--panel)}.ds-seg button:focus-visible{outline:2px solid var(--text);outline-offset:-2px}.ds-seg button.on{background:var(--text);color:var(--bg)}"
+    },
+    {
+      "name": "Pill",
       "kind": "chip",
-      "refersTo": "chip",
-      "description": "Filters, levels, line pickers.",
-      "html": "<button class=\"ds-chip\">Level 2</button><button class=\"ds-chip ds-on\">Level 3</button>",
-      "css": ".ds-chip{background:#252932;color:#e8eaf0;border:1px solid #333845;border-radius:99px;padding:6px 12px;font:14px system-ui,sans-serif;margin-right:6px;cursor:pointer}.ds-chip:hover{border-color:#6ee7a8}.ds-chip:focus-visible{outline:2px solid #6ee7a8;outline-offset:2px}.ds-chip.ds-on{background:#6ee7a8;color:#0b1a12;border-color:#6ee7a8;font-weight:700}"
-    },
-    {
-      "name": "Home Tile",
-      "kind": "card",
-      "refersTo": "home-tile",
-      "description": "Main navigation tiles on home.",
-      "html": "<button class=\"ds-tile\"><span class=\"ds-ico\">♞</span><span><b>Practice</b><small>Learn an opening move by move</small></span></button>",
-      "css": ".ds-tile{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:#1d2026;color:#e8eaf0;border:1px solid #333845;border-radius:16px;padding:20px 18px;font:15px system-ui,sans-serif;cursor:pointer}.ds-tile:hover{border-color:#6ee7a8}.ds-tile:focus-visible{outline:2px solid #6ee7a8;outline-offset:2px}.ds-ico{font-size:40px;width:48px;text-align:center;color:#6ee7a8}.ds-tile b{display:block;font-size:20px}.ds-tile small{display:block;color:#9aa1b2;font-size:14px}"
-    },
-    {
-      "name": "Message Well",
-      "kind": "custom",
-      "description": "Move feedback with why-note.",
-      "html": "<div class=\"ds-msg ds-ok\">Correct! Nf3 develops a knight.<span class=\"ds-why\">It attacks e5 and prepares castling.</span></div>",
-      "css": ".ds-msg{background:#252932;color:#e8eaf0;border-radius:8px;padding:10px 12px;font:14px system-ui,sans-serif;min-height:44px;border:1px solid transparent}.ds-ok{border-color:rgba(110,231,168,.5);background:#25352f}.ds-no{border-color:rgba(255,122,122,.5);background:#352a2e}.ds-why{display:block;margin-top:6px;color:#9aa1b2;font-size:13px}"
+      "refersTo": "pill",
+      "description": "Header chip; the PB pill takes gold.",
+      "html": "<span class=\"ds-pill pb\">PB <span class=\"n\">1342</span></span>",
+      "css": ":host{--bg:#0b0e14;--panel:#121722;--panel2:#181e2b;--line:#222938;--text:#e8ebf1;--mute:#8d96a7;--accent:#3ddc84;--bad:#ff5c5c;--pb:#f2c94c;--on-pb:#15110a;--r:6px;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--ui:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}.ds-pill{display:inline-block;font:700 12px/1.4 var(--ui);padding:3px 10px;border-radius:4px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}.ds-pill .n{font-family:var(--mono);font-weight:500;font-size:13px}.ds-pill.pb{color:var(--pb);border-color:color-mix(in srgb,var(--pb) 60%,var(--line))}"
     },
     {
       "name": "Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "Username and code fields.",
+      "description": "Text and select fields.",
       "html": "<input class=\"ds-in\" placeholder=\"Lichess username\">",
-      "css": ".ds-in{background:#252932;color:#e8eaf0;border:1px solid #333845;border-radius:8px;padding:9px 10px;font:15px system-ui,sans-serif}.ds-in:focus-visible{outline:2px solid #6ee7a8;outline-offset:1px}"
+      "css": ":host{--bg:#0b0e14;--panel:#121722;--panel2:#181e2b;--line:#222938;--text:#e8ebf1;--mute:#8d96a7;--accent:#3ddc84;--bad:#ff5c5c;--pb:#f2c94c;--on-pb:#15110a;--r:6px;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--ui:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}.ds-in{font:500 16px/1.45 var(--ui);min-height:42px;padding:8px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel2);color:var(--text)}.ds-in:hover{border-color:var(--mute)}.ds-in:focus-visible{outline:2px solid var(--text);outline-offset:1px}"
     },
     {
-      "name": "Pro Badge",
-      "kind": "chip",
-      "refersTo": "pro-badge",
-      "description": "Premium marker.",
-      "html": "<span class=\"ds-pro\">PRO</span>",
-      "css": ".ds-pro{background:#f5c451;color:#14161a;border-radius:99px;padding:3px 10px;font:700 12px system-ui,sans-serif}"
+      "name": "Run Panel",
+      "kind": "card",
+      "refersTo": "run-panel",
+      "description": "Home's rating-versus-goal panel.",
+      "html": "<div class=\"ds-run\"><div class=\"k\">Rating run &middot; goal <span class=\"m\">1500</span></div><div class=\"rt\"><span class=\"big\">1342</span><span class=\"of\">/ 1500</span></div><div class=\"d\"><span class=\"up\">+38</span> in the last 30 days &middot; 158 to go</div><div class=\"track\"><i style=\"width:62%\"></i></div></div>",
+      "css": ":host{--bg:#0b0e14;--panel:#121722;--panel2:#181e2b;--line:#222938;--text:#e8ebf1;--mute:#8d96a7;--accent:#3ddc84;--bad:#ff5c5c;--pb:#f2c94c;--on-pb:#15110a;--r:6px;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--ui:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}.ds-run{padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--text);font:500 16px/1.45 var(--ui)}.ds-run .k{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.ds-run .m{font-family:var(--mono);font-weight:500}.ds-run .rt{display:flex;align-items:baseline;gap:10px;margin-top:4px}.ds-run .big{font:500 52px/1 var(--mono);letter-spacing:-.02em}.ds-run .of{font-family:var(--mono);color:var(--mute)}.ds-run .d{font-size:15px;margin-top:6px;color:var(--mute)}.ds-run .up{font-family:var(--mono);color:var(--accent)}.ds-run .track{height:6px;background:var(--panel2);border-radius:2px;margin-top:12px;overflow:hidden}.ds-run .track i{display:block;height:100%;background:var(--pb)}"
+    },
+    {
+      "name": "Split List",
+      "kind": "custom",
+      "refersTo": "split-row",
+      "description": "Dense rows with a stat and a delta against the personal best.",
+      "html": "<div class=\"ds-splits\"><div class=\"ds-shead\"><span></span><span></span><span>Now</span><span>vs PB</span></div><button class=\"ds-srow cur\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2.5 2M10 2h4\"/></svg><span><b>Today's 10</b><small>10 positions picked for your level</small></span><span class=\"v\">7/10</span><span class=\"dt g\">-0:12</span></button><button class=\"ds-srow\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M4 20h4v-4h4v-4h4V8h4\"/></svg><span><b>Learn</b><small>Level 1 &middot; next: The rook</small></span><span class=\"v\">0/25</span><span class=\"dt x\">+0:04</span></button></div>",
+      "css": ":host{--bg:#0b0e14;--panel:#121722;--panel2:#181e2b;--line:#222938;--text:#e8ebf1;--mute:#8d96a7;--accent:#3ddc84;--bad:#ff5c5c;--pb:#f2c94c;--on-pb:#15110a;--r:6px;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--ui:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}.ds-splits{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel);font:500 16px/1.45 var(--ui);color:var(--text)}.ds-shead{display:grid;grid-template-columns:24px 1fr 86px 78px;gap:12px;padding:8px 14px;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}.ds-shead span:nth-child(n+3){text-align:right}.ds-srow{display:grid;grid-template-columns:24px 1fr 86px 78px;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:13px 14px;min-height:60px;color:var(--text);font:inherit;cursor:pointer}.ds-srow:first-of-type{border-top:0}.ds-srow svg{color:var(--mute)}.ds-srow.cur{background:var(--panel2)}.ds-srow.cur svg{color:var(--text)}.ds-srow:hover,.ds-srow:active{background:var(--panel2)}.ds-srow:focus-visible{outline:2px solid var(--text);outline-offset:-2px}.ds-srow b{display:block;font-size:17px;font-weight:700}.ds-srow small{display:block;color:var(--mute);font-size:14px;line-height:1.3}.ds-srow .v,.ds-srow .dt{font:500 15px var(--mono);letter-spacing:-.02em;text-align:right;white-space:nowrap}.ds-srow .dt.g{color:var(--pb)}.ds-srow .dt.x{color:var(--bad)}"
+    },
+    {
+      "name": "Split Result",
+      "kind": "custom",
+      "refersTo": "split-row",
+      "description": "The reward line after a run: time and delta, gold with a PB badge on a new best.",
+      "html": "<div class=\"ds-split pb\"><span class=\"k\">Split</span><span class=\"t\">0:41</span><span class=\"dl\">-0:06</span><span class=\"badge\">PB</span></div>",
+      "css": ":host{--bg:#0b0e14;--panel:#121722;--panel2:#181e2b;--line:#222938;--text:#e8ebf1;--mute:#8d96a7;--accent:#3ddc84;--bad:#ff5c5c;--pb:#f2c94c;--on-pb:#15110a;--r:6px;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--ui:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}.ds-split{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:10px 0 2px;border-top:1px solid var(--line);font-family:var(--mono);color:var(--text)}.ds-split .k{font:700 11px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.ds-split .t{font-size:24px;letter-spacing:-.02em}.ds-split .dl{font-size:15px;color:var(--accent)}.ds-split.pb{border-top-color:color-mix(in srgb,var(--pb) 50%,var(--line))}.ds-split.pb .dl{color:var(--pb)}.ds-split .badge{font:700 12px var(--ui);background:var(--pb);color:var(--on-pb);padding:2px 7px;border-radius:3px;animation:ds-pop .3s cubic-bezier(.16,1,.3,1)}@keyframes ds-pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}@media (prefers-reduced-motion:reduce){.ds-split .badge{animation:none}}"
+    },
+    {
+      "name": "Wrong-move Message",
+      "kind": "card",
+      "refersTo": "split-row",
+      "description": "Red-tinted feedback with a plain-language explanation of the miss.",
+      "html": "<div class=\"ds-msg no\">Not quite. You played h4; the line plays <b>e4</b> here.<span class=\"why\"><b>Why e4 is better:</b> Take the centre with a pawn. It also opens lines for the bishop and queen.</span></div>",
+      "css": ":host{--bg:#0b0e14;--panel:#121722;--panel2:#181e2b;--line:#222938;--text:#e8ebf1;--mute:#8d96a7;--accent:#3ddc84;--bad:#ff5c5c;--pb:#f2c94c;--on-pb:#15110a;--r:6px;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--ui:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}.ds-msg{padding:10px 12px;border-radius:var(--r);font:500 14px/1.45 var(--ui);color:var(--text);background:var(--panel2);border:1px solid transparent}.ds-msg.no{border-color:color-mix(in srgb,var(--bad) 50%,transparent);background:color-mix(in srgb,var(--bad) 9%,var(--panel2))}.ds-msg .why{display:block;margin-top:6px;color:var(--mute);font-size:13px}.ds-msg .why b{color:var(--text)}"
     }
   ],
   "narrative": {
-    "northStar": "The After-Hours Arcade Club",
-    "overview": "A chess club room late at night: dark slate walls, a single warm wooden board under the lamp, nothing on the table that isn't the game. The room is calm on purpose, because studying openings and tactics takes focus and the user is often on a phone for a few minutes a day. The arcade half shows up only when it is earned. A correct move, a nailed line, a three-in-a-row streak or a kept daily streak lights the room with mint green, a sound, and a small, quick reward. Then it goes quiet again.",
+    "northStar": "Speedrun Splits",
+    "overview": "Training is a run toward your rating goal. Every lesson, opening line and session is a split with a personal best you can beat, and the interface reads like a speedrunner's split list: a dense column of rows on an ink-navy ground, each with its stat and its delta against your best, numbers set in a monospace so they line up and tick like a timer. The home screen opens on the run itself (current rating large, the goal beside it, the change and the distance left) and one gold button to pick up the next split.\n\nColor carries meaning, never decoration. Three signal colors each have one fixed job: gold for a personal best and the single main action, green for ahead or correct, red for behind or wrong. Everything else is navy, chalk and muted slate, so a lit color always tells the player something. The reward moment is a split result: time and delta against the best, turning gold with a \"PB\" badge when the player beats it. Every wrong move gets a plain-language explanation of why it misses and why the book move is better, so being behind is always a lesson, not just a red mark.\n\nThis world replaced the earlier \"After-Hours Arcade Club\" world in a full redesign; it was not seeded. It rejects the category default of a dark slate app with one green accent, and it must never feel childish, cartoony or generic. Board themes and piece styles stay user-selectable and sit outside the chrome palette.",
     "keyCharacteristics": [
-      "Dark slate room, warm wood board as the focal point",
-      "One accent family with fixed meanings: mint correct, gold premium, coral miss",
-      "Flat surfaces separated by 1px hairlines, not shadows",
-      "Rewards are short bursts (color, sound, dots filling), never persistent noise",
-      "Phone-first: one column, big tap targets, board as wide as the screen allows"
+      "Dark only: one ink-navy ground, no light theme (the light media query is pinned to the same dark values).",
+      "Flat rows separated by 1px hairlines, dense like a split list, 6px corners.",
+      "Three signal colors with fixed meaning; gold is scarce.",
+      "Barlow for all UI text; JetBrains Mono only for numbers (ratings, counts, split times, deltas).",
+      "Stat and delta columns right-aligned so values scan down the list."
     ],
     "rules": [
       {
         "name": "The Three Signals Rule",
-        "body": "Mint is right, gold is premium, coral is wrong. A screen that uses gold for a normal button or mint for a warning is broken.",
+        "body": "Gold means personal best or the main action, green means ahead or correct, red means behind or wrong. A signal color used for any other reason is a bug.",
         "section": "colors"
       },
       {
-        "name": "The Lamp Rule",
-        "body": "The board is the warmest, brightest thing on screen. Chrome never competes with it in saturation.",
+        "name": "The One Gold Action Rule",
+        "body": "A screen has at most one gold button. Selection, tabs, links and focus use chalk, never gold.",
         "section": "colors"
+      },
+      {
+        "name": "The Board Is the Player's Rule",
+        "body": "Board themes and piece styles are user-selectable and are not part of this palette; never theme the board from chrome tokens.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Means Number Rule",
+        "body": "JetBrains Mono sets numbers and nothing else; words, even inside a split result or pill, return to Barlow.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Weights Rule",
+        "body": "Barlow ships only 500 and 700, mono only 500. Do not request other weights.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Not Shadow Rule",
+        "body": "Separate surfaces with a 1px hairline (#222938) or a tonal step. The paywall card is the one floating surface.",
+        "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep Correct Mint (#6ee7a8) as the single action and success color.",
-      "Do keep surfaces flat with 1px Hairline (#333845) borders.",
-      "Do keep readable text at 12px or larger.",
-      "Do make rewards short and specific: dots filling, a sound, a mint flash.",
-      "Do explain every wrong move in short, plain sentences a beginner can follow."
+      "**Do** keep gold (#f2c94c) for personal bests and the single main action only.",
+      "**Do** use green (#3ddc84) only for ahead or correct and red (#ff5c5c) only for behind or wrong.",
+      "**Do** set every rating, count, time, delta and price in JetBrains Mono 500; set all words in Barlow 500 or 700.",
+      "**Do** separate rows with 1px hairlines (#222938) and keep corners at 6px for surfaces.",
+      "**Do** give every wrong move a plain-language explanation.",
+      "**Do** keep board themes and piece styles user-selectable and outside the chrome palette.",
+      "**Do** honor prefers-reduced-motion by turning off animation and transitions."
     ],
     "donts": [
-      "Don't add web fonts, gradients, glass effects or decorative shadows.",
-      "Don't use Trophy Gold (#f5c451) for anything that isn't premium or a hint.",
-      "Don't let any UI chrome be brighter or warmer than the board.",
-      "Don't add persistent animation or noise outside reward moments."
+      "**Don't** add a light theme; the app is dark only.",
+      "**Don't** use gold for selection, tabs, links, focus rings or decoration; those are chalk.",
+      "**Don't** put a second gold button on a screen.",
+      "**Don't** add drop shadows to panels or cards; the paywall card is the only floating surface.",
+      "**Don't** nest a split result in a box inside a box; it is one flat line under a hairline.",
+      "**Don't** put small uppercase eyebrow or kicker labels above headings; uppercase labels only name a value or a column.",
+      "**Don't** let the chrome feel childish, cartoony or generic, and don't copy any other chess site's branding."
     ]
   }
 }
