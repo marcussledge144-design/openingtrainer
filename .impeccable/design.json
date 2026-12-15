@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T06:20:00Z",
+  "title": "Design System: Opening Trainer",
+  "extensions": {
+    "colorMeta": {
+      "felt-night": {
+        "role": "neutral",
+        "displayName": "Felt Night",
+        "canonical": "#14161a"
+      },
+      "panel-slate": {
+        "role": "neutral",
+        "displayName": "Panel Slate",
+        "canonical": "#1d2026"
+      },
+      "panel-raised": {
+        "role": "neutral",
+        "displayName": "Panel Raised",
+        "canonical": "#252932"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#333845"
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "#e8eaf0"
+      },
+      "smoke": {
+        "role": "neutral",
+        "displayName": "Smoke",
+        "canonical": "#9aa1b2"
+      },
+      "correct-mint": {
+        "role": "primary",
+        "displayName": "Correct Mint",
+        "canonical": "#6ee7a8",
+        "tonalRamp": [
+          "#0b2a1b",
+          "#11452c",
+          "#17623f",
+          "#1f8455",
+          "#38b77a",
+          "#6ee7a8",
+          "#a6f1c9",
+          "#dcfaeb"
+        ]
+      },
+      "trophy-gold": {
+        "role": "secondary",
+        "displayName": "Trophy Gold",
+        "canonical": "#f5c451",
+        "tonalRamp": [
+          "#2e2106",
+          "#4d370a",
+          "#735211",
+          "#a3741a",
+          "#d39f33",
+          "#f5c451",
+          "#f9da8f",
+          "#fdf1d3"
+        ]
+      },
+      "miss-coral": {
+        "role": "tertiary",
+        "displayName": "Miss Coral",
+        "canonical": "#ff7a7a",
+        "tonalRamp": [
+          "#330f0f",
+          "#561919",
+          "#822626",
+          "#b53636",
+          "#e65555",
+          "#ff7a7a",
+          "#ffaeae",
+          "#ffe2e2"
+        ]
+      },
+      "board-maple": {
+        "role": "neutral",
+        "displayName": "Board Maple",
+        "canonical": "#ead9b8"
+      },
+      "board-walnut": {
+        "role": "neutral",
+        "displayName": "Board Walnut",
+        "canonical": "#a07c55"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper (light mode bg)",
+        "canonical": "#f4f1ea"
+      },
+      "forest": {
+        "role": "primary",
+        "displayName": "Forest (light mode accent)",
+        "canonical": "#157a4b"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Prices and big numbers on plan cards."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Home tile titles, stat numbers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel and section headings, logo."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and buttons."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Captions, chips, helper notes."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Move lists and PGN."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paywall-float",
+        "value": "0 12px 40px rgba(0,0,0,.35)",
+        "purpose": "Paywall card over blurred preview only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "switch",
+        "value": "left .15s",
+        "purpose": "Toggle knob."
+      },
+      {
+        "name": "piece-color",
+        "value": "color .2s",
+        "purpose": "Piece theme change."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "trainer-stack",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action on a view.",
+      "html": "<button class=\"ds-btn-primary\">Next line</button>",
+      "css": ".ds-btn-primary{background:#6ee7a8;color:#0b1a12;border:1px solid #6ee7a8;border-radius:8px;padding:8px 12px;font:600 15px system-ui,sans-serif;cursor:pointer}.ds-btn-primary:hover{filter:brightness(1.08)}.ds-btn-primary:focus-visible{outline:2px solid #e8eaf0;outline-offset:2px}.ds-btn-primary:active{filter:brightness(.95)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Everyday actions.",
+      "html": "<button class=\"ds-btn\">Hint</button>",
+      "css": ".ds-btn{background:#252932;color:#e8eaf0;border:1px solid #333845;border-radius:8px;padding:8px 12px;font:15px system-ui,sans-serif;cursor:pointer}.ds-btn:hover{border-color:#6ee7a8}.ds-btn:focus-visible{outline:2px solid #6ee7a8;outline-offset:2px}.ds-btn:active{background:#1d2026}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filters, levels, line pickers.",
+      "html": "<button class=\"ds-chip\">Level 2</button><button class=\"ds-chip ds-on\">Level 3</button>",
+      "css": ".ds-chip{background:#252932;color:#e8eaf0;border:1px solid #333845;border-radius:99px;padding:6px 12px;font:14px system-ui,sans-serif;margin-right:6px;cursor:pointer}.ds-chip:hover{border-color:#6ee7a8}.ds-chip:focus-visible{outline:2px solid #6ee7a8;outline-offset:2px}.ds-chip.ds-on{background:#6ee7a8;color:#0b1a12;border-color:#6ee7a8;font-weight:700}"
+    },
+    {
+      "name": "Home Tile",
+      "kind": "card",
+      "refersTo": "home-tile",
+      "description": "Main navigation tiles on home.",
+      "html": "<button class=\"ds-tile\"><span class=\"ds-ico\">♞</span><span><b>Practice</b><small>Learn an opening move by move</small></span></button>",
+      "css": ".ds-tile{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:#1d2026;color:#e8eaf0;border:1px solid #333845;border-radius:16px;padding:20px 18px;font:15px system-ui,sans-serif;cursor:pointer}.ds-tile:hover{border-color:#6ee7a8}.ds-tile:focus-visible{outline:2px solid #6ee7a8;outline-offset:2px}.ds-ico{font-size:40px;width:48px;text-align:center;color:#6ee7a8}.ds-tile b{display:block;font-size:20px}.ds-tile small{display:block;color:#9aa1b2;font-size:14px}"
+    },
+    {
+      "name": "Message Well",
+      "kind": "custom",
+      "description": "Move feedback with why-note.",
+      "html": "<div class=\"ds-msg ds-ok\">Correct! Nf3 develops a knight.<span class=\"ds-why\">It attacks e5 and prepares castling.</span></div>",
+      "css": ".ds-msg{background:#252932;color:#e8eaf0;border-radius:8px;padding:10px 12px;font:14px system-ui,sans-serif;min-height:44px;border:1px solid transparent}.ds-ok{border-color:rgba(110,231,168,.5);background:#25352f}.ds-no{border-color:rgba(255,122,122,.5);background:#352a2e}.ds-why{display:block;margin-top:6px;color:#9aa1b2;font-size:13px}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Username and code fields.",
+      "html": "<input class=\"ds-in\" placeholder=\"Lichess username\">",
+      "css": ".ds-in{background:#252932;color:#e8eaf0;border:1px solid #333845;border-radius:8px;padding:9px 10px;font:15px system-ui,sans-serif}.ds-in:focus-visible{outline:2px solid #6ee7a8;outline-offset:1px}"
+    },
+    {
+      "name": "Pro Badge",
+      "kind": "chip",
+      "refersTo": "pro-badge",
+      "description": "Premium marker.",
+      "html": "<span class=\"ds-pro\">PRO</span>",
+      "css": ".ds-pro{background:#f5c451;color:#14161a;border-radius:99px;padding:3px 10px;font:700 12px system-ui,sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The After-Hours Arcade Club",
+    "overview": "A chess club room late at night: dark slate walls, a single warm wooden board under the lamp, nothing on the table that isn't the game. The room is calm on purpose, because studying openings and tactics takes focus and the user is often on a phone for a few minutes a day. The arcade half shows up only when it is earned. A correct move, a nailed line, a three-in-a-row streak or a kept daily streak lights the room with mint green, a sound, and a small, quick reward. Then it goes quiet again.",
+    "keyCharacteristics": [
+      "Dark slate room, warm wood board as the focal point",
+      "One accent family with fixed meanings: mint correct, gold premium, coral miss",
+      "Flat surfaces separated by 1px hairlines, not shadows",
+      "Rewards are short bursts (color, sound, dots filling), never persistent noise",
+      "Phone-first: one column, big tap targets, board as wide as the screen allows"
+    ],
+    "rules": [
+      {
+        "name": "The Three Signals Rule",
+        "body": "Mint is right, gold is premium, coral is wrong. A screen that uses gold for a normal button or mint for a warning is broken.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lamp Rule",
+        "body": "The board is the warmest, brightest thing on screen. Chrome never competes with it in saturation.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep Correct Mint (#6ee7a8) as the single action and success color.",
+      "Do keep surfaces flat with 1px Hairline (#333845) borders.",
+      "Do keep readable text at 12px or larger.",
+      "Do make rewards short and specific: dots filling, a sound, a mint flash.",
+      "Do explain every wrong move in short, plain sentences a beginner can follow."
+    ],
+    "donts": [
+      "Don't add web fonts, gradients, glass effects or decorative shadows.",
+      "Don't use Trophy Gold (#f5c451) for anything that isn't premium or a hint.",
+      "Don't let any UI chrome be brighter or warmer than the board.",
+      "Don't add persistent animation or noise outside reward moments."
+    ]
+  }
+}
