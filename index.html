@@ -42,6 +42,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 <div class="setup" id="setup" hidden></div>
 <div class="setup" id="acct" hidden></div>
 <div class="onb" id="onb" hidden></div>
+<div class="onb" id="lintro" hidden></div>
 <div class="setup promo" id="promo" hidden></div>
 
 <main>
@@ -99,12 +100,12 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
     <div id="bPacks"></div>
     <div id="bChapters"></div>
     <p style="color:var(--mute);font-size:12px;margin:10px 0 0">Practice puzzles from the Lichess puzzle database (CC0). Game analysis by Stockfish (GPLv3, <a href="https://github.com/official-stockfish/Stockfish" target="_blank" rel="noopener">source</a>).</p>
-    <div class="bch" id="bNextWrap"><h2 style="margin:0 0 8px;font-size:16px">Keep learning (free)</h2><div id="bNextLinks" style="font-size:14px;line-height:1.9"></div></div>
+    <div class="bch" id="bNextWrap"><h2 style="margin:0 0 8px;font-size:16px">Keep learning</h2><div id="bNextLinks" style="font-size:14px;line-height:1.9"></div></div>
   </div>
   <div id="bLesson" hidden>
     <button class="back" id="bBack">← All lessons</button>
     <div class="tr-wrap">
-      <div><div class="board" id="bboard" aria-label="Chess board"></div><p class="tip" id="bTip">Tap a piece, then tap a green dot to move it.</p></div>
+      <div><div class="board" id="bboard" aria-label="Chess board"></div><p class="tip" id="bTip">Drag a piece, or tap it and then a dot.</p></div>
       <div class="side">
         <h2 id="bTitle"></h2>
         <div id="bCrumb"></div>
@@ -242,7 +243,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 <section id="trainer" class="trainer">
   <button class="back" id="trBack">← All openings</button>
   <div class="tr-wrap">
-    <div><div class="board" id="board" aria-label="Chess board"></div><p class="tip">Tip: tap a piece, then tap a green dot to move it. Stuck? Tap “Show me”.</p></div>
+    <div><div class="board" id="board" aria-label="Chess board"></div><p class="tip">Drag a piece, or tap it and then a dot. Stuck? Tap “Show me”.</p></div>
     <div class="side">
       <h2 id="trTitle"></h2>
       <div class="tags" id="trTags"></div>
@@ -263,7 +264,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
   <h1 style="font-size:22px;margin:4px 0 4px">Puzzles</h1>
   <div class="seg" id="pSet" style="margin:8px 0 12px;display:inline-flex"><button data-s="daily" class="on">Puzzle of the day</button><button data-s="trap">Opening traps</button></div>
   <div class="tr-wrap">
-    <div><div class="board" id="pboard" aria-label="Chess board"></div><p class="tip">Tap a piece, then tap a green dot to move it.</p></div>
+    <div><div class="board" id="pboard" aria-label="Chess board"></div><p class="tip">Drag a piece, or tap it and then a dot.</p></div>
     <div class="side">
       <h2 id="pTitle"></h2>
       <div class="tags" id="pTags"></div>
@@ -294,7 +295,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
   <div id="xTrain" hidden>
     <button class="back" id="xBack">← All families</button>
     <div class="tr-wrap">
-      <div><div class="board" id="xboard" aria-label="Chess board"></div><p class="tip">Tip: tap a piece, then tap a green dot to move it. Stuck? Tap “Show me”.</p></div>
+      <div><div class="board" id="xboard" aria-label="Chess board"></div><p class="tip">Drag a piece, or tap it and then a dot. Stuck? Tap “Show me”.</p></div>
       <div class="side">
         <h2 id="xTitle"></h2>
         <div class="tags" id="xTags"></div>
@@ -726,6 +727,26 @@ a{color:var(--text);text-decoration:underline}
 .ob-row small{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.05em}.ob-row b{font-size:17px}
 
 @keyframes obIn{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+
+/* dragging pieces */
+#board,#xboard,#pboard,#bboard{touch-action:none;-webkit-user-select:none;user-select:none}
+#board .sq .pc,#xboard .sq .pc,#pboard .sq .pc,#bboard .sq .pc{cursor:grab}
+body.dragging,body.dragging *{cursor:grabbing!important}
+.drag-ghost{position:fixed;left:0;top:0;z-index:90;pointer-events:none;display:flex;align-items:center;justify-content:center;line-height:1;will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.sq.dragover{box-shadow:inset 0 0 0 4px rgba(232,235,241,.7)}
+
+/* lesson intro: the idea first, big */
+.li-wrap .ob-body{padding-top:8vh}
+.li-wrap h1{font-size:34px}
+.li-meta{color:var(--mute);font-size:14px;margin:0 0 22px}
+.li-text{font-size:21px;line-height:1.5;max-width:34ch;margin:0 0 18px;color:var(--text)}
+.li-need{color:var(--mute);font-size:15px;margin:0}
+
+/* whose move */
+.tomove{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin:0 0 8px;color:var(--text)}
+.tomove i{width:14px;height:14px;border-radius:3px;border:1px solid var(--mute);flex:none}
+.tomove i.w{background:#f2f2f0}.tomove i.b{background:#14161a}
+.tomove[hidden]{display:none}
 </style>
 <section id="tab-goal" hidden>
   <div class="myplan" id="myPlan" hidden></div>
@@ -2668,14 +2689,14 @@ var BASICS=[
   {id:"rook",set:"rook",need:3,kind:"stars",title:"The rook",piece:"r",from:"a1",stars:["a6","e6","e1"],text:"The rook moves in straight lines: up, down, left or right, as far as it likes. It cannot jump over pieces. Collect every star."},
   {id:"bishop",set:"bishop",need:3,kind:"stars",title:"The bishop",piece:"b",from:"c1",stars:["f4","h6","f8"],text:"The bishop moves diagonally, as far as it likes. A bishop stays on the same colour square all game. Collect every star."},
   {id:"queen",set:"queen",need:3,kind:"stars",title:"The queen",piece:"q",from:"d1",stars:["d5","h5","e8"],text:"The queen moves like a rook and a bishop together: straight or diagonal, any distance. It is your strongest piece. Collect every star."},
-  {id:"king",set:"king",need:3,kind:"stars",title:"The king",piece:"k",from:"e1",stars:["e2","f3","g4"],text:"The king moves one square in any direction. It is the most important piece: if it is trapped, you lose. Collect every star."},
+  {id:"king",set:"king",need:3,kind:"stars",title:"The king",piece:"k",from:"e1",stars:["e2","f3","g4"],text:"The king moves one square in any direction. It is the most important piece: if it is checkmated, you lose. Collect every star."},
   {id:"knight",set:"knight",need:3,kind:"stars",title:"The knight",piece:"n",from:"b1",stars:["c3","d5","f6"],text:"The knight moves in an L shape: two squares one way, then one square sideways. It is the only piece that can jump over others. Collect every star."},
   {id:"pawn",set:"pawn",need:2,kind:"stars",title:"The pawn",piece:"p",from:"e2",stars:["e4","e6","e8"],text:"Pawns move straight forward one square. On its very first move a pawn may move two squares. Pawns never move backwards. They capture one square diagonally forward. Collect every star."}
  ]},
  {id:"special",name:"Special moves",lessons:[
-  {id:"castle",set:"castle",need:3,gp:"Castle your king to safety.",gd:"Castled.",kind:"task",title:"Castling",fen:"r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",accept:["O-O"],text:"Castling moves your king to safety and brings a rook into the game, in one move. Move the king two squares toward the rook; the rook hops over. You can only castle if neither piece has moved, nothing is between them, and your king is not in check or passing through check.",prompt:"Castle kingside: move your king from e1 to g1.",done:"Your king is tucked away safely and your rook is ready to join the fight."},
+  {id:"castle",set:"castle",need:3,gp:"Castle your king to safety.",gd:"Castled.",kind:"task",title:"Castling",fen:"r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",accept:["O-O"],text:"Castling moves your king to safety and brings a rook into the game, in one move. Move the king two squares toward the rook; the rook hops over. You can only castle if neither piece has moved, nothing is between them, and your king is not in check, passing through check, or landing in check.",prompt:"Castle kingside: move your king from e1 to g1.",done:"Your king is tucked away safely and your rook is ready to join the fight."},
   {id:"promote",set:"promote",need:4,gp:"Push your pawn to the last row and make a queen.",gd:"New queen!",kind:"task",title:"Promotion",fen:"4k3/1P6/8/8/8/8/8/4K3 w - - 0 1",accept:["b8=Q","b8=Q+"],text:"When a pawn reaches the far side of the board, it turns into a queen, rook, bishop or knight. Almost always pick a queen.",prompt:"Push your pawn to b8 to make a new queen.",done:"A brand new queen! Picking a queen is almost always right."},
-  {id:"enpassant",set:"enpassant",need:3,gp:"Black just moved a pawn two squares, right beside yours. Capture it en passant.",gd:"En passant!",kind:"task",title:"En passant",fen:"4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",accept:["exd6"],text:"If an enemy pawn moves two squares and lands right beside your pawn, you may capture it as if it moved only one square. You must do it immediately, or the chance is gone. Black just played d7 to d5.",prompt:"Capture en passant: move your e5 pawn to d6.",done:"The d5 pawn is removed even though your pawn landed on d6."}
+  {id:"enpassant",set:"enpassant",need:3,gp:"Black just moved a pawn two squares, right beside yours. Capture it en passant.",gd:"En passant!",kind:"task",title:"En passant",fen:"4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",accept:["exd6"],text:"If an enemy pawn moves two squares and lands right beside your pawn, you may capture it as if it moved only one square. You must do it immediately, or the chance is gone. Look for the pawn that just jumped two squares.",prompt:"Capture en passant: move your e5 pawn to d6.",done:"The d5 pawn is removed even though your pawn landed on d6."}
  ]},
  {id:"mate",name:"Check and checkmate",lessons:[
   {id:"check",set:"check",need:5,gp:"Your king is in check. Get out of check.",gd:"Safe. Remember: move the king, block, or capture the attacker.",kind:"task",title:"Getting out of check",fen:"4k3/8/8/8/8/8/4r3/4K3 w - - 0 1",accept:["*legal"],text:"Check means your king is attacked. You must get out of check right away. There are three ways: move the king, block the attack, or capture the attacker.",prompt:"Your king is in check from the rook. Get out of check.",done:"Here the best escape is Kxe2, capturing the attacker, because the rook is undefended."},
@@ -2688,7 +2709,7 @@ var BASICS=[
  ]},
  {id:"material",name:"Piece values and free pieces",lessons:[
   {id:"values",kind:"info",title:"What pieces are worth",text:"Count pieces with points to know who is ahead.<br><br><b>Pawn = 1 · Knight = 3 · Bishop = 3 · Rook = 5 · Queen = 9</b>. The king cannot be traded, so it has no value.<br><br>Trade when you get more points than you give. Before every move, ask two questions: <b>Is anything of mine attacked and undefended?</b> and <b>Can I take something for free?</b>"},
-  {id:"free1",set:"free",need:5,gp:"One black piece is undefended. Capture it.",gd:"Free material. Always look for captures first.",kind:"task",title:"Take the free queen",fen:"4k3/8/8/3q4/8/8/3R4/4K3 w - - 0 1",accept:["Rxd5"],text:"A piece is \"hanging\" when it can be captured and nothing defends it.",prompt:"Black left the queen undefended. Take it.",done:"You won 9 points for free."},
+  {id:"free1",set:"free",need:5,gp:"One black piece is undefended. Capture it.",gd:"Free material. Always look for captures first.",kind:"task",title:"Take the free piece",fen:"4k3/8/8/3q4/8/8/3R4/4K3 w - - 0 1",accept:["Rxd5"],text:"A piece is \"hanging\" when it can be captured and nothing defends it.",prompt:"Black left the queen undefended. Take it.",done:"You won 9 points for free."},
  ]},
  {id:"tactics",name:"Simple tactics",lessons:[
   {id:"fork",set:"fork",need:5,gp:"Find the knight move that attacks two things at once.",gd:"Fork! Next move you win the piece.",kind:"task",title:"The fork",fen:"q3k3/8/8/1N6/8/8/7P/4K3 w - - 0 1",accept:["Nc7+","Nc7"],text:"A fork is one piece attacking two things at once. Knights are great at it.",prompt:"Attack the king and the queen at the same time.",done:"Nc7+. The king must move, then you take the queen."},
@@ -2705,12 +2726,12 @@ var BASICS=[
 var BASICS_NEXT=[["Lichess: Learn chess (free, interactive)","https://lichess.org/learn"],["Chessable: Everything You Need to Know About Chess (free course)","https://www.chessable.com/"],["Chess.com: beginner lessons","https://www.chess.com/lessons"]];
 if(typeof module!=="undefined")module.exports={BASICS:BASICS};
 
-var BASICS_SETS={"rook":[{"from":"a1","stars":["f1","f8","g8","g5"]},{"from":"h1","stars":["h8","h3","h4","h6"]},{"from":"d4","stars":["d6","f6","e6","e2"]},{"from":"a1","stars":["a7","b7","b1","b6"]},{"from":"h1","stars":["d1","e1","g1","g3"]}],"bishop":[{"from":"c1","stars":["f4","h2","g1","a7"]},{"from":"f1","stars":["c4","a2","b1","f5"]},{"from":"d4","stars":["e5","h8","a1","f6"]},{"from":"c1","stars":["a3","e7","c5","d4"]},{"from":"f1","stars":["c4","f7","g8","d5"]}],"queen":[{"from":"d1","stars":["d8","g8","a8","a4","a7"]},{"from":"a8","stars":["e8","c8","h3","c3","a3"]},{"from":"e4","stars":["e8","e2","e6","e1","h1"]},{"from":"d1","stars":["e1","h4","d4","b6","d8"]},{"from":"a8","stars":["h8","h6","h1","d1","d8"]}],"king":[{"from":"e1","stars":["e2","d3","e3","d2"]},{"from":"d4","stars":["d3","d2","c2","b2"]},{"from":"h8","stars":["g7","g8","f7","e8"]},{"from":"e1","stars":["f2","e2","d1","d2"]},{"from":"d4","stars":["e4","f3","f2","e3"]}],"knight":[{"from":"b1","stars":["a3","c2","e3","d1"]},{"from":"g1","stars":["h3","f4","h5","g7"]},{"from":"e4","stars":["f6","d5","e3","f5"]},{"from":"b1","stars":["a3","b5","a7","c8"]},{"from":"g1","stars":["e2","c3","b1","d2"]}],"pawn":[{"from":"a2","stars":["a4","a6","a8"]},{"from":"c2","stars":["c4","c6","c8"]},{"from":"e2","stars":["e4","e6","e8"]},{"from":"g2","stars":["g4","g6","g8"]},{"from":"h2","stars":["h4","h6","h8"]}],"promote":[{"fen":"6k1/P7/8/8/8/8/8/4K3 w - - 0 1","accept":["a8=Q"]},{"fen":"6k1/1P6/8/8/8/8/8/4K3 w - - 0 1","accept":["b8=Q"]},{"fen":"6k1/2P5/8/8/8/8/8/4K3 w - - 0 1","accept":["c8=Q"]},{"fen":"6k1/3P4/8/8/8/8/8/4K3 w - - 0 1","accept":["d8=Q"]},{"fen":"1k6/4P3/8/8/8/8/8/4K3 w - - 0 1","accept":["e8=Q"]},{"fen":"1k6/5P2/8/8/8/8/8/4K3 w - - 0 1","accept":["f8=Q"]},{"fen":"1k6/6P1/8/8/8/8/8/4K3 w - - 0 1","accept":["g8=Q"]},{"fen":"1k6/7P/8/8/8/8/8/4K3 w - - 0 1","accept":["h8=Q"]}],"enpassant":[{"fen":"4k3/8/8/pP6/8/8/8/4K3 w - a6 0 1","accept":["bxa6"]},{"fen":"4k3/8/8/1pP5/8/8/8/4K3 w - b6 0 1","accept":["cxb6"]},{"fen":"4k3/8/8/2pP4/8/8/8/4K3 w - c6 0 1","accept":["dxc6"]},{"fen":"4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1","accept":["exd6"]},{"fen":"4k3/8/8/4pP2/8/8/8/4K3 w - e6 0 1","accept":["fxe6"]},{"fen":"4k3/8/8/5pP1/8/8/8/4K3 w - f6 0 1","accept":["gxf6"]},{"fen":"4k3/8/8/6pP/8/8/8/4K3 w - g6 0 1","accept":["hxg6"]}],"castle":[{"fen":"r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4","accept":["O-O"]},{"fen":"r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5","accept":["O-O"]},{"fen":"rn1qkbnr/ppp1pppp/8/3p1b2/3P1B2/2N5/PPPQPPPP/R3KBNR w KQkq - 4 4","accept":["O-O-O"]},{"fen":"r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4","accept":["O-O"]}],"check":[{"fen":"8/8/8/5R2/6k1/8/8/4r2K w - - 0 1","accept":["*legal"]},{"fen":"8/7B/k7/8/8/1n6/8/K7 w - - 0 1","accept":["*legal"]},{"fen":"6N1/8/8/5b2/8/7k/2K5/8 w - - 0 1","accept":["*legal"]},{"fen":"8/8/4r2k/8/8/4K2B/8/8 w - - 0 1","accept":["*legal"]},{"fen":"7k/8/8/4n3/1B6/3K4/8/8 w - - 0 1","accept":["*legal"]},{"fen":"4k3/8/8/8/8/8/8/2r4K w - - 0 1","accept":["*legal"]},{"fen":"8/8/8/8/8/8/2k2K1q/8 w - - 0 1","accept":["*legal"]},{"fen":"8/3N4/8/8/1k3r2/5K2/8/8 w - - 0 1","accept":["*legal"]}],"m_queen":[{"fen":"k7/8/1K5Q/8/8/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"4k3/8/5K2/8/8/8/8/2Q5 w - - 0 1","accept":["*mate"]},{"fen":"1k6/8/1K2Q3/8/8/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"1k6/8/K7/8/3Q4/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"1k6/8/1K6/8/8/8/5Q2/8 w - - 0 1","accept":["*mate"]},{"fen":"7k/8/6K1/8/Q7/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"k7/8/K7/8/8/8/8/2Q5 w - - 0 1","accept":["*mate"]},{"fen":"1k6/8/1K6/8/8/8/8/7Q w - - 0 1","accept":["*mate"]}],"m_rooks":[{"fen":"7k/3R4/8/8/8/2R5/8/5K2 w - - 0 1","accept":["*mate"]},{"fen":"7k/5R2/8/4R3/8/8/8/K7 w - - 0 1","accept":["*mate"]},{"fen":"k7/2R5/8/8/8/8/5R2/6K1 w - - 0 1","accept":["*mate"]},{"fen":"4k3/1R6/8/8/7R/8/8/7K w - - 0 1","accept":["*mate"]},{"fen":"6k1/R7/8/8/8/8/4R3/2K5 w - - 0 1","accept":["*mate"]},{"fen":"k7/2R5/6R1/8/8/8/8/3K4 w - - 0 1","accept":["*mate"]},{"fen":"7k/R7/8/8/8/8/2R5/2K5 w - - 0 1","accept":["*mate"]},{"fen":"7k/1R6/8/2R5/8/8/8/5K2 w - - 0 1","accept":["*mate"]}],"m_back":[{"fen":"6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1","accept":["*mate"]},{"fen":"1k6/ppp5/8/8/8/8/PPP5/1K1R4 w - - 0 1","accept":["*mate"]},{"fen":"5k2/4ppp1/8/8/8/8/5PPP/R5K1 w - - 0 1","accept":["*mate"]},{"fen":"2k5/1ppp4/8/8/8/8/PPP5/1K5R w - - 0 1","accept":["*mate"]},{"fen":"7k/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1","accept":["*mate"]},{"fen":"k7/pp6/8/8/8/8/PPP5/1K2Q3 w - - 0 1","accept":["*mate"]},{"fen":"1k6/ppp5/8/8/8/8/5PPP/3R2K1 w - - 0 1","accept":["*mate"]},{"fen":"6k1/5ppp/8/8/8/8/PPP5/1K2R3 w - - 0 1","accept":["*mate"]}],"m_smother":[{"fen":"6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1","accept":["*mate"]},{"fen":"kr6/pp6/8/1N6/8/8/8/1K6 w - - 0 1","accept":["*mate"]}],"free":[{"fen":"5qR1/3k4/8/8/8/8/1P6/6K1 w - - 0 1","accept":["Rxf8"]},{"fen":"2k5/1r6/8/8/8/5B2/1KP5/8 w - - 0 1","accept":["Bxb7+"]},{"fen":"2B5/4k3/b7/8/8/8/P7/6K1 w - - 0 1","accept":["Bxa6"]},{"fen":"1k6/3B4/8/8/8/8/4b1P1/4K3 w - - 0 1","accept":["Kxe2"]},{"fen":"8/1k6/6N1/8/5n2/8/P7/K7 w - - 0 1","accept":["Nxf4"]},{"fen":"8/7k/2q5/1Q6/8/8/6P1/7K w - - 0 1","accept":["Qxc6"]},{"fen":"8/1k6/8/1q6/8/8/4Q1P1/4K3 w - - 0 1","accept":["Qxb5+"]},{"fen":"k7/8/6N1/8/8/8/1nKP4/8 w - - 0 1","accept":["Kxb2"]},{"fen":"k7/1r6/8/8/8/8/5P2/6KB w - - 0 1","accept":["Bxb7+"]},{"fen":"8/7k/8/8/8/2R3b1/1K4P1/8 w - - 0 1","accept":["Rxg3"]}],"fork":[{"fen":"5N2/6q1/8/2k5/8/8/6P1/6K1 w - - 0 1","accept":["Ne6+"]},{"fen":"8/1N1k4/8/8/8/1r6/6P1/7K w - - 0 1","accept":["Nc5+"]},{"fen":"2k5/8/2N5/3q4/8/8/7P/5K2 w - - 0 1","accept":["Ne7+"]},{"fen":"8/1r1k4/N7/8/8/8/7P/5K2 w - - 0 1","accept":["Nc5+"]},{"fen":"8/7N/8/3r3k/8/8/6P1/6K1 w - - 0 1","accept":["Nf6+"]},{"fen":"8/3k3q/4N3/8/8/8/2P5/5K2 w - - 0 1","accept":["Nf8+"]},{"fen":"8/8/5k2/2N5/8/6r1/3P4/7K w - - 0 1","accept":["Ne4+"]},{"fen":"8/8/8/k7/8/q3N3/5P2/4K3 w - - 0 1","accept":["Nc4+"]}],"skewer":[{"fen":"8/7q/8/5k2/8/8/7Q/K7 w - - 0 1","accept":["Qxh7+"]},{"fen":"8/8/8/8/3k4/8/5q2/1Q1K4 w - - 0 1","accept":["Qb6+"]},{"fen":"3q4/8/5k2/8/8/6Q1/8/7K w - - 0 1","accept":["Qh4+"]},{"fen":"5Q2/8/8/8/q2k4/8/8/6K1 w - - 0 1","accept":["Qf4+"]},{"fen":"8/8/8/q3k3/8/8/Q7/K7 w - - 0 1","accept":["Qxa5+"]},{"fen":"5Q2/8/4k3/8/8/4q3/8/7K w - - 0 1","accept":["Qe8+"]},{"fen":"8/8/8/3k4/8/8/6q1/K6Q w - - 0 1","accept":["Qxg2+"]},{"fen":"8/8/R7/8/q2k4/8/8/1K6 w - - 0 1","accept":["Rxa4+"]}],"develop":[{"fen":"rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2","accept":["Nc3","Be2","Bd3","Bc4","Ne2","Nf3"]},{"fen":"rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2","accept":["Na3","Nc3","Nd2","Bd2","Be3","Bf4","Bg5","Nf3"]},{"fen":"rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2","accept":["Na3","Nc3","Be2","Bd3","Bc4","Bb5","Ne2","Nf3"]},{"fen":"rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 2","accept":["Nc3","Nd2","Be3","Bf4","Be2","Bd3","Bb5","Ne2","Nf3","Nh3"]},{"fen":"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3","accept":["Nc3","Be2","Bd3","Bc4","Bb5"]},{"fen":"rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2","accept":["Nc3","Nd2","Bd2","Be3","Bf4","Bg5","Nf3"]},{"fen":"rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2","accept":["Na3","Nc3","Be2","Bd3","Bc4","Ne2","Nf3"]}],"first":[{"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","accept":["e4","d4","Nf3","c4"]}],"pin":[{"fen":"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 3","accept":["Bb5"]},{"fen":"rnbqkb1r/ppp1pppp/5n2/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 2 3","accept":["Bg5"]},{"fen":"rnbqkb1r/pppp1ppp/4pn2/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 2 3","accept":["Bb4"]}]};
+var BASICS_SETS={"rook":[{"from":"a1","stars":["f1","f8","g8","g5"]},{"from":"h1","stars":["h8","h3","h4","h6"]},{"from":"d4","stars":["d6","f6","e6","e2"]},{"from":"a1","stars":["a7","b7","b1","b6"]},{"from":"h1","stars":["d1","e1","g1","g3"]}],"bishop":[{"from":"c1","stars":["f4","h2","g1","a7"]},{"from":"f1","stars":["c4","a2","b1","f5"]},{"from":"d4","stars":["e5","h8","a1","f6"]},{"from":"c1","stars":["a3","e7","c5","d4"]},{"from":"f1","stars":["c4","f7","g8","d5"]}],"queen":[{"from":"d1","stars":["d8","g8","a8","a4","a7"]},{"from":"a8","stars":["e8","c8","h3","c3","a3"]},{"from":"e4","stars":["e8","e2","e6","e1","h1"]},{"from":"d1","stars":["e1","h4","d4","b6","d8"]},{"from":"a8","stars":["h8","h6","h1","d1","d8"]}],"king":[{"from":"e1","stars":["e2","d3","e3","d2"]},{"from":"d4","stars":["d3","d2","c2","b2"]},{"from":"h8","stars":["g7","g8","f7","e8"]},{"from":"e1","stars":["f2","e2","d1","d2"]},{"from":"d4","stars":["e4","f3","f2","e3"]}],"knight":[{"from":"b1","stars":["a3","c2","e3","d1"]},{"from":"g1","stars":["h3","f4","h5","g7"]},{"from":"e4","stars":["f6","d5","e3","f5"]},{"from":"b1","stars":["a3","b5","a7","c8"]},{"from":"g1","stars":["e2","c3","b1","d2"]}],"pawn":[{"from":"a2","stars":["a4","a6","a8"]},{"from":"c2","stars":["c4","c6","c8"]},{"from":"e2","stars":["e4","e6","e8"]},{"from":"g2","stars":["g4","g6","g8"]},{"from":"h2","stars":["h4","h6","h8"]}],"promote":[{"fen":"6k1/P7/8/8/8/8/8/4K3 w - - 0 1","accept":["a8=Q"]},{"fen":"6k1/1P6/8/8/8/8/8/4K3 w - - 0 1","accept":["b8=Q"]},{"fen":"6k1/2P5/8/8/8/8/8/4K3 w - - 0 1","accept":["c8=Q"]},{"fen":"6k1/3P4/8/8/8/8/8/4K3 w - - 0 1","accept":["d8=Q"]},{"fen":"1k6/4P3/8/8/8/8/8/4K3 w - - 0 1","accept":["e8=Q"]},{"fen":"1k6/5P2/8/8/8/8/8/4K3 w - - 0 1","accept":["f8=Q"]},{"fen":"1k6/6P1/8/8/8/8/8/4K3 w - - 0 1","accept":["g8=Q"]},{"fen":"1k6/7P/8/8/8/8/8/4K3 w - - 0 1","accept":["h8=Q"]}],"enpassant":[{"fen":"4k3/8/8/pP6/8/8/8/4K3 w - a6 0 1","accept":["bxa6"]},{"fen":"4k3/8/8/1pP5/8/8/8/4K3 w - b6 0 1","accept":["cxb6"]},{"fen":"4k3/8/8/2pP4/8/8/8/4K3 w - c6 0 1","accept":["dxc6"]},{"fen":"4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1","accept":["exd6"]},{"fen":"4k3/8/8/4pP2/8/8/8/4K3 w - e6 0 1","accept":["fxe6"]},{"fen":"4k3/8/8/5pP1/8/8/8/4K3 w - f6 0 1","accept":["gxf6"]},{"fen":"4k3/8/8/6pP/8/8/8/4K3 w - g6 0 1","accept":["hxg6"]}],"castle":[{"fen":"r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4","accept":["O-O"]},{"fen":"r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5","accept":["O-O"]},{"fen":"rn1qkbnr/ppp1pppp/8/3p1b2/3P1B2/2N5/PPPQPPPP/R3KBNR w KQkq - 4 4","accept":["O-O-O"]},{"fen":"r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4","accept":["O-O"]}],"check":[{"fen":"8/8/8/5R2/6k1/8/8/4r2K w - - 0 1","accept":["*legal"]},{"fen":"8/7B/k7/8/8/1n6/8/K7 w - - 0 1","accept":["*legal"]},{"fen":"6N1/8/8/5b2/8/7k/2K5/8 w - - 0 1","accept":["*legal"]},{"fen":"8/8/4r2k/8/8/4K2B/8/8 w - - 0 1","accept":["*legal"]},{"fen":"7k/8/8/4n3/1B6/3K4/8/8 w - - 0 1","accept":["*legal"]},{"fen":"4k3/8/8/8/8/8/8/2r4K w - - 0 1","accept":["*legal"]},{"fen":"8/8/8/8/8/8/2k2K1q/8 w - - 0 1","accept":["*legal"]},{"fen":"8/3N4/8/8/1k3r2/5K2/8/8 w - - 0 1","accept":["*legal"]}],"m_queen":[{"fen":"k7/8/1K5Q/8/8/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"4k3/8/5K2/8/8/8/8/2Q5 w - - 0 1","accept":["*mate"]},{"fen":"1k6/8/1K2Q3/8/8/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"1k6/8/K7/8/3Q4/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"1k6/8/1K6/8/8/8/5Q2/8 w - - 0 1","accept":["*mate"]},{"fen":"7k/8/6K1/8/Q7/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"k7/8/K7/8/8/8/8/2Q5 w - - 0 1","accept":["*mate"]},{"fen":"1k6/8/1K6/8/8/8/8/7Q w - - 0 1","accept":["*mate"]},{"fen":"8/2Q5/8/8/8/8/2K5/k7 w - - 0 1","accept":["*mate"]},{"fen":"8/7Q/8/8/8/8/3P4/k1K5 w - - 0 1","accept":["*mate"]},{"fen":"5k2/8/6K1/3Q4/8/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"8/8/8/8/1Q6/8/5K2/7k w - - 0 1","accept":["*mate"]},{"fen":"8/8/2Q5/k1K5/8/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"8/8/8/k7/2K5/1Q6/8/8 w - - 0 1","accept":["*mate"]},{"fen":"8/8/3p4/8/k1K5/8/8/2Q5 w - - 0 1","accept":["*mate"]},{"fen":"k7/8/K7/7Q/8/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"3k4/6Q1/4K3/8/8/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"8/8/8/8/8/5Q2/7k/5K2 w - - 0 1","accept":["*mate"]},{"fen":"8/8/8/8/8/8/1Q3K2/7k w - - 0 1","accept":["*mate"]},{"fen":"8/8/k7/2K5/8/8/6Q1/8 w - - 0 1","accept":["*mate"]},{"fen":"8/8/5K2/7k/7P/8/6Q1/8 w - - 0 1","accept":["*mate"]},{"fen":"8/2Q5/k1K5/8/8/8/5p2/8 w - - 0 1","accept":["*mate"]},{"fen":"8/8/8/8/8/8/8/2Q2K1k w - - 0 1","accept":["*mate"]},{"fen":"8/8/8/6Q1/8/8/7k/5K2 w - - 0 1","accept":["*mate"]}],"m_rooks":[{"fen":"7k/3R4/8/8/8/2R5/8/5K2 w - - 0 1","accept":["*mate"]},{"fen":"7k/5R2/8/4R3/8/8/8/K7 w - - 0 1","accept":["*mate"]},{"fen":"k7/2R5/8/8/8/8/5R2/6K1 w - - 0 1","accept":["*mate"]},{"fen":"4k3/1R6/8/8/7R/8/8/7K w - - 0 1","accept":["*mate"]},{"fen":"6k1/R7/8/8/8/8/4R3/2K5 w - - 0 1","accept":["*mate"]},{"fen":"k7/2R5/6R1/8/8/8/8/3K4 w - - 0 1","accept":["*mate"]},{"fen":"7k/R7/8/8/8/8/2R5/2K5 w - - 0 1","accept":["*mate"]},{"fen":"7k/1R6/8/2R5/8/8/8/5K2 w - - 0 1","accept":["*mate"]},{"fen":"3k4/5R2/4P3/8/K7/7R/8/8 w - - 0 1","accept":["*mate"]},{"fen":"8/8/1Q6/8/5K1k/8/6P1/6R1 w - - 0 1","accept":["*mate"]},{"fen":"4k3/R7/8/7N/1R6/3K4/8/8 w - - 0 1","accept":["*mate"]},{"fen":"8/8/5Q2/6R1/5K2/8/8/7k w - - 0 1","accept":["*mate"]},{"fen":"k7/8/8/8/8/5R2/1R6/5K2 w - - 0 1","accept":["*mate"]},{"fen":"8/k7/8/8/8/5P2/4R3/1R5K w - - 0 1","accept":["*mate"]},{"fen":"5k2/2R5/8/8/1K6/3N4/7R/8 w - - 0 1","accept":["*mate"]},{"fen":"8/8/1K4R1/8/8/b7/5R2/3k4 w - - 0 1","accept":["*mate"]},{"fen":"8/8/6K1/8/3R4/8/6R1/k7 w - - 0 1","accept":["*mate"]},{"fen":"8/b7/1R6/6R1/3p4/8/k7/3K4 w - - 0 1","accept":["*mate"]},{"fen":"6k1/R7/1Q6/5K2/8/8/8/7b w - - 0 1","accept":["*mate"]},{"fen":"4k3/7R/8/8/8/1R6/8/1K6 w - - 0 1","accept":["*mate"]},{"fen":"8/8/8/1P3P2/k7/4K3/1R6/6R1 w - - 0 1","accept":["*mate"]},{"fen":"k7/2R5/4R3/8/8/1K2p3/8/8 w - - 0 1","accept":["*mate"]},{"fen":"8/8/6RK/8/8/7k/8/4R3 w - - 0 1","accept":["*mate"]},{"fen":"1R6/8/8/5Q2/8/k3K3/8/8 w - - 0 1","accept":["*mate"]}],"m_back":[{"fen":"6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1","accept":["*mate"]},{"fen":"1k6/ppp5/8/8/8/8/PPP5/1K1R4 w - - 0 1","accept":["*mate"]},{"fen":"5k2/4ppp1/8/8/8/8/5PPP/R5K1 w - - 0 1","accept":["*mate"]},{"fen":"2k5/1ppp4/8/8/8/8/PPP5/1K5R w - - 0 1","accept":["*mate"]},{"fen":"7k/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1","accept":["*mate"]},{"fen":"k7/pp6/8/8/8/8/PPP5/1K2Q3 w - - 0 1","accept":["*mate"]},{"fen":"1k6/ppp5/8/8/8/8/5PPP/3R2K1 w - - 0 1","accept":["*mate"]},{"fen":"6k1/5ppp/8/8/8/8/PPP5/1K2R3 w - - 0 1","accept":["*mate"]},{"fen":"1k6/ppp5/7p/7Q/8/1p4B1/p7/7K w - - 0 1","accept":["*mate"]},{"fen":"2k5/1ppp1p2/2b5/1P6/8/8/R7/K7 w - - 0 1","accept":["*mate"]},{"fen":"K6k/6pp/8/7P/8/2P3r1/8/1B1Q4 w - - 0 1","accept":["*mate"]},{"fen":"6k1/K4ppp/8/3n4/8/p2PR3/8/7N w - - 0 1","accept":["*mate"]},{"fen":"1k6/ppp5/6p1/4P3/8/Q7/8/6K1 w - - 0 1","accept":["*mate"]},{"fen":"2k5/1pppK3/8/8/7p/8/6R1/8 w - - 0 1","accept":["*mate"]},{"fen":"7k/6pp/8/8/1R6/2K5/8/8 w - - 0 1","accept":["*mate"]},{"fen":"1k6/ppp5/8/8/8/3K4/7R/8 w - - 0 1","accept":["*mate"]},{"fen":"5k2/4ppp1/8/R1p3K1/6p1/2N5/1P6/8 w - - 0 1","accept":["*mate"]},{"fen":"7k/6pp/8/5Q2/8/7K/8/8 w - - 0 1","accept":["*mate"]},{"fen":"2k5/1ppp4/8/8/8/8/1r2PQ1K/8 w - - 0 1","accept":["*mate"]},{"fen":"k7/pp6/8/2N4K/r7/4R3/3p4/4B3 w - - 0 1","accept":["*mate"]},{"fen":"6k1/5ppp/8/8/4KQ2/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"6k1/5ppp/8/3R4/8/8/3K4/1r6 w - - 0 1","accept":["*mate"]},{"fen":"2k5/1ppp4/8/2K5/R6B/p7/2P5/4N3 w - - 0 1","accept":["*mate"]},{"fen":"2k5/1ppp4/8/1K6/8/4R3/1P2P3/8 w - - 0 1","accept":["*mate"]}],"m_smother":[{"fen":"6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1","accept":["*mate"]},{"fen":"kr6/pp6/8/1N6/8/8/8/1K6 w - - 0 1","accept":["*mate"]},{"fen":"6nk/6pr/7N/2R3p1/8/4K3/8/7R w - - 0 1","accept":["*mate"]},{"fen":"3bkr2/2Pprp2/p5R1/3N3K/8/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"6rk/6pp/4P2N/8/8/5K2/8/8 w - - 0 1","accept":["*mate"]},{"fen":"kr6/rp6/8/8/N1B5/8/5B1K/8 w - - 0 1","accept":["*mate"]},{"fen":"2rkr3/2bnp3/5RKN/8/4pB2/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"8/8/8/8/4N1K1/8/1n4pp/5Bqk w - - 0 1","accept":["*mate"]},{"fen":"6rk/2B3br/3N4/2K5/8/8/P4P2/8 w - - 0 1","accept":["*mate"]},{"fen":"8/5K2/8/8/8/8/6pr/5Nbk w - - 0 1","accept":["*mate"]},{"fen":"6nk/6pr/8/4N3/2R5/5K1p/8/8 w - - 0 1","accept":["*mate"]},{"fen":"6nq/6rk/4N1pn/8/8/8/7K/8 w - - 0 1","accept":["*mate"]},{"fen":"6nq/3N2nk/6br/6P1/8/1K6/4P3/8 w - - 0 1","accept":["*mate"]},{"fen":"kr6/rp6/8/3N4/8/8/3K4/8 w - - 0 1","accept":["*mate"]},{"fen":"8/1K6/8/p7/3N4/6p1/rb6/kn6 w - - 0 1","accept":["*mate"]},{"fen":"8/8/8/5K2/3N4/P7/rp4p1/kn6 w - - 0 1","accept":["*mate"]},{"fen":"3rkn2/3rpn2/K7/p4N2/8/8/8/6R1 w - - 0 1","accept":["*mate"]},{"fen":"2qkn3/2prp3/8/4N3/8/8/1K6/8 w - - 0 1","accept":["*mate"]},{"fen":"2rknK2/2prp3/3N4/8/8/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"2bkr3/K1pbn3/3N4/8/5P2/8/3P4/8 w - - 0 1","accept":["*mate"]},{"fen":"5Nbk/6br/8/8/8/8/8/1K6 w - - 0 1","accept":["*mate"]},{"fen":"6rk/6np/8/6N1/3P3K/8/1R2P3/8 w - - 0 1","accept":["*mate"]},{"fen":"8/8/1K6/8/8/3N4/6pp/6rk w - - 0 1","accept":["*mate"]},{"fen":"bkr5/prp1N3/7K/8/8/7n/8/8 w - - 0 1","accept":["*mate"]}],"free":[{"fen":"5qR1/3k4/8/8/8/8/1P6/6K1 w - - 0 1","accept":["Rxf8"]},{"fen":"6k1/1r6/8/8/8/5B2/1KP5/8 w - - 0 1","accept":["Bxb7+"]},{"fen":"2B5/4k3/b7/8/8/8/P7/6K1 w - - 0 1","accept":["Bxa6"]},{"fen":"1k6/3B4/8/8/8/8/4b1P1/4K3 w - - 0 1","accept":["Kxe2"]},{"fen":"8/1k6/6N1/8/5n2/8/P7/K7 w - - 0 1","accept":["Nxf4"]},{"fen":"8/7k/2q5/1Q6/8/8/6P1/7K w - - 0 1","accept":["Qxc6"]},{"fen":"8/1k6/8/1q6/8/8/4Q1P1/4K3 w - - 0 1","accept":["Qxb5+"]},{"fen":"k7/8/6N1/8/8/8/1nKP4/8 w - - 0 1","accept":["Kxb2"]},{"fen":"4k3/1r6/8/8/8/8/5P2/6KB w - - 0 1","accept":["Bxb7+"]},{"fen":"8/7k/8/8/8/2R3b1/1K4P1/8 w - - 0 1","accept":["Rxg3"]}],"fork":[{"fen":"5N2/6q1/8/2k5/8/8/6P1/6K1 w - - 0 1","accept":["Ne6+"]},{"fen":"8/1N1k4/8/8/8/1r6/6P1/7K w - - 0 1","accept":["Nc5+"]},{"fen":"2k5/8/2N5/3q4/8/8/7P/5K2 w - - 0 1","accept":["Ne7+"]},{"fen":"8/1r1k4/N7/8/8/8/7P/5K2 w - - 0 1","accept":["Nc5+"]},{"fen":"8/7N/8/3r3k/8/8/6P1/6K1 w - - 0 1","accept":["Nf6+"]},{"fen":"8/3k3q/4N3/8/8/8/2P5/5K2 w - - 0 1","accept":["Nf8+"]},{"fen":"8/8/5k2/2N5/8/6r1/3P4/7K w - - 0 1","accept":["Ne4+"]},{"fen":"8/8/8/k7/8/q3N3/5P2/4K3 w - - 0 1","accept":["Nc4+"]}],"skewer":[{"fen":"8/8/8/8/3k4/8/5q2/1Q1K4 w - - 0 1","accept":["Qb6+"]},{"fen":"3q4/8/5k2/8/8/6Q1/8/7K w - - 0 1","accept":["Qh4+"]},{"fen":"5Q2/8/8/8/q2k4/8/8/6K1 w - - 0 1","accept":["Qf4+"]},{"fen":"5Q2/8/4k3/8/8/4q3/8/7K w - - 0 1","accept":["Qe8+"]},{"fen":"8/3k3q/7p/8/5K2/8/5Q2/8 w - - 0 1","accept":["Qa7+"]},{"fen":"4Q3/8/5k2/8/8/5P2/1q6/4K3 w - - 0 1","accept":["Qh8+"]},{"fen":"8/q2k4/8/7Q/8/5K2/5P2/8 w - - 0 1","accept":["Qf7+","Qh7+"]},{"fen":"8/1k2q3/8/6P1/2Q5/5K2/8/8 w - - 0 1","accept":["Qe4+"]},{"fen":"5K2/8/8/8/3k4/3P4/Q7/6q1 w - - 0 1","accept":["Qa7+"]},{"fen":"8/8/3k2q1/Q7/8/8/5K2/8 w - - 0 1","accept":["Qa6+","Qb6+"]},{"fen":"8/8/4k2q/8/8/8/R7/6K1 w - - 0 1","accept":["Ra6+"]},{"fen":"5Q2/q2k3p/8/8/8/8/8/3K4 w - - 0 1","accept":["Qg7+","Qf7+"]}],"develop":[{"fen":"rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2","accept":["Nc3","Be2","Bd3","Bc4","Ne2","Nf3"]},{"fen":"rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2","accept":["Na3","Nc3","Nd2","Bd2","Be3","Bf4","Bg5","Nf3"]},{"fen":"rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2","accept":["Na3","Nc3","Be2","Bd3","Bc4","Bb5","Ne2","Nf3"]},{"fen":"rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 2","accept":["Nc3","Nd2","Be3","Bf4","Be2","Bd3","Bb5","Ne2","Nf3","Nh3"]},{"fen":"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3","accept":["Nc3","Be2","Bd3","Bc4","Bb5"]},{"fen":"rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2","accept":["Nc3","Nd2","Bd2","Be3","Bf4","Bg5","Nf3"]},{"fen":"rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2","accept":["Na3","Nc3","Be2","Bd3","Bc4","Ne2","Nf3"]}],"first":[{"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","accept":["e4","d4","Nf3","c4"]}],"pin":[{"fen":"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 3","accept":["Bb5"]},{"fen":"rnbqkb1r/ppp1pppp/5n2/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 2 3","accept":["Bg5"]},{"fen":"rnbqkb1r/pppp1ppp/4pn2/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 2 3","accept":["Bb4"]}]};
 
 // Learn path levels 2-5. Level 1 is BASICS (basics.js).
 // Each lesson draws rated, themed puzzles (Lichess puzzle database, CC0) from puzzles-learn.json.
 var LEARN=[
- {lv:2,name:"Level 2 · Winning material",sub:"You know the rules and have played some games (about 400–1000).",ch:[
+ {lv:2,name:"Level 2 · Winning material",sub:"You know the rules and have played some games (about 700–1100).",ch:[
   {name:"Look before you move",lessons:[
    {id:"l2_hang",title:"Free pieces",theme:"hangingPiece",min:400,max:1100,need:6,text:"Most games between new players are decided by pieces left undefended. Every move, ask: what did my opponent just leave unprotected?"},
    {id:"l2_m1",title:"Checkmate in one",theme:"mateIn1",min:400,max:1100,need:6,text:"Before anything else, look for checks. Sometimes one of them ends the game."},
@@ -2724,10 +2745,10 @@ var LEARN=[
   {name:"More ways to win material",lessons:[
    {id:"l2_disc",title:"Discovered attacks",theme:"discoveredAttack",min:500,max:1300,need:6,text:"Move one piece out of the way and a piece behind it attacks. Two threats from one move."},
    {id:"l2_trap",title:"Trapped pieces",theme:"trappedPiece",min:500,max:1400,need:5,text:"A piece with no safe squares can be won by simply attacking it."},
-   {id:"l2_promo",title:"Promote a pawn",theme:"promotion",min:400,max:1300,need:5,text:"A pawn one step from the end is often worth more than a rook. Push it, and clear the way."}
+   {id:"l2_promo",title:"Promote a pawn",theme:"promotion",min:400,max:1300,need:5,text:"A pawn one step from the end can be as strong as an extra piece. Push it, and clear the way."}
   ]}
  ]},
- {lv:3,name:"Level 3 · Thinking ahead",sub:"You know basic tactics and want to calculate deeper (about 1000–1600).",ch:[
+ {lv:3,name:"Level 3 · Thinking ahead",sub:"You know basic tactics and want to calculate deeper (about 1100–1600).",ch:[
   {name:"Two-move combinations",lessons:[
    {id:"l3_m2",title:"Checkmate in two",theme:"mateIn2",min:900,max:1700,need:6,text:"Find a forcing first move (usually a check or a sacrifice) that leaves only one reply, then mate."},
    {id:"l3_dc",title:"Double check",theme:"doubleCheck",min:900,max:1700,need:5,text:"Two pieces give check at once. The king must move, since nothing can block or capture both."},
@@ -2756,9 +2777,9 @@ var LEARN=[
    {id:"l4_xray",title:"X-ray attacks",theme:"xRayAttack",min:1500,max:2200,need:5,text:"A piece attacks or defends a square through another piece."}
   ]},
   {name:"Endgame technique",lessons:[
-   {id:"l4_zug",title:"Zugzwang",theme:"zugzwang",min:1500,max:2300,need:5,text:"Any move your opponent makes worsens their position. Sometimes the winning idea is to pass the turn."},
+   {id:"l4_zug",title:"Zugzwang",theme:"zugzwang",min:1500,max:2300,need:5,text:"Any move your opponent makes worsens their position. Sometimes the winning idea is a waiting move, so your opponent has to move."},
    {id:"l4_queenend",title:"Queen endgames",theme:"queenEndgame",min:1500,max:2300,need:5,text:"Checks everywhere. Calculate perpetual check and king safety precisely."},
-   {id:"l4_minor",title:"Bishop and knight endgames",theme:"knightEndgame",min:1500,max:2300,need:5,text:"Knights need outposts, bishops need open diagonals. Pawns on the right colour decide these."}
+   {id:"l4_minor",title:"Knight endgames",theme:"knightEndgame",min:1500,max:2300,need:5,text:"Knights are short-range and slow to switch sides. Count every move, and bring your king in to help."}
   ]}
  ]},
  {lv:5,name:"Level 5 · Expert to master",sub:"You are rated about 2100+ and want the hardest positions.",ch:[
@@ -3151,12 +3172,36 @@ function finishLine(){
   T.busy=true;
   courseAfterFinish();
 }
+/* ---------- how much a move gives up, Stockfish-checked: good / inaccuracy / mistake / blunder ---------- */
+async function judgeMove(fen,mv){
+  var g=new Chess(fen);var m=g.move({from:mv.from,to:mv.to,promotion:mv.promotion||"q"});if(!m)return null;
+  if(g.in_checkmate())return {cls:"good",loss:0};
+  var b0=await engEval(fen,10,1),before=b0&&b0[0]?clampCp(b0[0].cp):0;
+  var after=0;if(!g.game_over()){var a0=await engEval(g.fen(),10,1);after=a0&&a0[0]?-clampCp(a0[0].cp):0}
+  var loss=Math.max(0,before-after);
+  return {loss:loss,cls:loss<=30?"good":loss<=90?"inacc":loss<=250?"mistake":"blunder"};
+}
+var JUDGE_N=0;
+function verdictHtml(j,played,best,extra){
+  var bb='<b>'+esc(best)+'</b>',pp=esc(played);
+  var head={good:'<b>Good move.</b> '+pp+' is about as strong as the book move, but this line plays '+bb+'.',
+    inacc:'<b>Inaccuracy.</b> '+pp+' is playable but gives away a little. Best here: '+bb+'.',
+    mistake:'<b>Mistake.</b> '+pp+' gives away about '+(Math.round(j.loss/50)/2)+' pawns\' worth. Best here: '+bb+'.',
+    blunder:'<b>Blunder.</b> '+pp+' loses a lot. Best here: '+bb+'.'}[j.cls];
+  return head+(j.cls==="good"||j.cls==="inacc"?"":extra||"");
+}
+function bestBtn(which){return '<span class="why"><button class="btn" data-best="'+which+'">Show best move</button> or try again.</span>'}
+function tPlayBest(){var want=T.pos?T.pos.ok[0]:T.toks[T.ply];if(!want||T.busy)return;var m=T.game.moves({verbose:true}).filter(function(x){return ms(x.san)===ms(want)})[0];if(m)tryMove(m)}
+function xPlayBest(){var k=sortedKids()[0];if(!k||!X.game)return;var m=X.game.moves({verbose:true}).filter(function(x){return ms(x.san)===ms(k.san)})[0];if(m)xTryMove(m)}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-best]");if(!b)return;if(b.dataset.best==="t")tPlayBest();else xPlayBest()});
 function tryMove(mv){
-  var g=T.game;
+  var g=T.game;JUDGE_N++;
   if(T.pos){
     var san=ms(mv.san);
     if(T.pos.ok.indexOf(san)>=0){g.move({from:mv.from,to:mv.to,promotion:mv.promotion||"q"});T.last=mv;T.sel=null;T.hint=null;renderBoard();setMsg("Correct. That is the book move: <b>"+esc(san)+"</b>.","ok");T.busy=true}
-    else{T.sel=null;var ex2=explainWrong(g.fen(),mv,{right:T.pos.ok[0],reveal:true,opening:true});flashErr(mv,renderBoard,function(v){T.err=v});setMsg("Not quite. Good opening moves here: <b>"+T.pos.ok.map(esc).join(", ")+"</b>."+ex2+'<span class="why">Try again.</span>',"no")}
+    else{T.sel=null;var fen2=g.fen(),ex2=explainWrong(fen2,mv,{right:T.pos.ok[0],reveal:true,opening:true});flashErr(mv,renderBoard,function(v){T.err=v});
+      var fb2="Not quite. Good opening moves here: <b>"+T.pos.ok.map(esc).join(", ")+"</b>."+ex2+bestBtn("t");setMsg("Checking your move…","");
+      var tk2=++JUDGE_N;judgeMove(fen2,mv).then(function(j){if(tk2!==JUDGE_N)return;setMsg(j?verdictHtml(j,castle(mv.san),T.pos.ok[0],ex2)+bestBtn("t"):fb2,j&&(j.cls==="good"||j.cls==="inacc")?"":"no")}).catch(function(){if(tk2===JUDGE_N)setMsg(fb2,"no")})}
     return;
   }
   var want=T.toks[T.ply];
@@ -3165,8 +3210,10 @@ function tryMove(mv){
     renderBoard();drawMoves();setMsg("Correct: <b>"+esc(want)+"</b>."+whyHtml(noteFor(T.ply)),"ok");
     if(T.ply>=T.toks.length)finishLine();else autoOpp();
   }else{
-    T.mist++;T.sel=null;var ex=explainWrong(g.fen(),mv,{right:want,reveal:true,opening:true,hist:g.history({verbose:true})});flashErr(mv,renderBoard,function(v){T.err=v});
-    setMsg("Not quite. You played "+esc(castle(mv.san))+"; the line plays <b>"+esc(castle(want))+"</b> here."+ex+(noteFor(T.ply+1)?'<span class="why"><b style="color:var(--text)">Why '+esc(castle(want))+' is better:</b> '+esc(noteFor(T.ply+1))+'</span>':'')+'<span class="why">Try again.</span>',"no");
+    T.mist++;T.sel=null;var fen1=g.fen(),ex=explainWrong(fen1,mv,{right:want,reveal:true,opening:true,hist:g.history({verbose:true})});flashErr(mv,renderBoard,function(v){T.err=v});
+    var why1=noteFor(T.ply+1)?'<span class="why"><b style="color:var(--text)">Why '+esc(castle(want))+' is better:</b> '+esc(noteFor(T.ply+1))+'</span>':'';
+    var fb1="Not quite. You played "+esc(castle(mv.san))+"; the line plays <b>"+esc(castle(want))+"</b> here."+ex+why1+bestBtn("t");setMsg("Checking your move…","");
+    var tk1=++JUDGE_N;judgeMove(fen1,mv).then(function(j){if(tk1!==JUDGE_N)return;setMsg(j?verdictHtml(j,castle(mv.san),castle(want),ex)+(j.cls==="good"?why1.replace("is better:","is the line move:"):why1)+bestBtn("t"):fb1,j&&(j.cls==="good"||j.cls==="inacc")?"":"no")}).catch(function(){if(tk1===JUDGE_N)setMsg(fb1,"no")});
   }
 }
 function showMe(){
@@ -3291,8 +3338,11 @@ function xTryMove(mv){
   if(!want){
     X.sel=null;
     if(X.mode==="drill")X.mist++;flashErr(mv,xRender,function(v){X.err=v});
-    setX("Not quite. Good opening moves here: <b>"+kids.slice(0,6).map(function(k){return esc(k.san)}).join(", ")+"</b>."+explainWrong(X.game.fen(),mv,{right:kids[0]&&kids[0].san,reveal:true,opening:true,hist:X.game.history({verbose:true})})+'<span class="why">Try again.</span>',"no");
-    xRender();return;
+    var fx=X.game.fen(),exx=explainWrong(fx,mv,{right:kids[0]&&kids[0].san,reveal:true,opening:true,hist:X.game.history({verbose:true})}),
+      fbx="Not quite. Good opening moves here: <b>"+kids.slice(0,6).map(function(k){return esc(k.san)}).join(", ")+"</b>."+exx+bestBtn("x");
+    setX("Checking your move…","");xRender();
+    if(kids[0]){var tkx=++JUDGE_N;judgeMove(fx,mv).then(function(j){if(tkx!==JUDGE_N)return;setX(j?verdictHtml(j,mv.san,kids[0].san,exx)+(kids.length>1?'<span class="why">Other book moves: '+kids.slice(1,6).map(function(k){return esc(k.san)}).join(", ")+'</span>':'')+bestBtn("x"):fbx,j&&(j.cls==="good"||j.cls==="inacc")?"":"no")}).catch(function(){if(tkx===JUDGE_N)setX(fbx,"no")})}else setX(fbx,"no");
+    return;
   }
   var m=X.game.move(want);X.seq.push(want);X.last=m;X.sel=null;X.hint=null;
   setX("Book move: <b>"+esc(want)+"</b>.","ok");xRender();
@@ -3724,15 +3774,20 @@ document.addEventListener("click",function(e){var s=store.get("ot_sub",null);if(
 });
 
 /* ---------- pawn promotion picker ---------- */
+// The picker: Queen, Rook, Bishop or Knight. onPick(k) gets the piece letter; with canCancel, Cancel puts the pawn back.
+function promoMenu(col,onPick,canCancel,onCancel){
+  var box=$("#promo"),N={q:"Queen",r:"Rook",b:"Bishop",n:"Knight"};
+  box.innerHTML='<div class="pbox"><b id="promoH">Your pawn reached the end. Turn it into:</b><div class="prow">'+["q","r","b","n"].map(function(k){return '<button data-pp="'+k+'" aria-label="'+N[k]+'"><span class="pc '+(col==="w"?"w":"k")+'">'+PG({type:k,color:col})+'</span><small>'+N[k]+'</small></button>'}).join("")+'</div>'+(canCancel?'<button class="linkbtn" data-pp="x">Cancel</button>':'')+'</div>';
+  modalOpen(box,"Choose a promotion piece");
+  box.onclick=function(e){var b=e.target.closest("[data-pp]");if(!b&&(e.target!==box||!canCancel))return;
+    var k=b?b.dataset.pp:"x";if(k==="x"&&!canCancel)return;modalClose(box);
+    if(k==="x"){if(onCancel)onCancel();return}onPick(k)};
+}
 function promoPick(g,mv,cb){
   if(!mv.promotion&&mv.flags.indexOf("p")<0){cb(mv);return}
   var opts=g.moves({square:mv.from,verbose:true}).filter(function(m){return m.to===mv.to});
-  var box=$("#promo"),col=mv.color;
-  box.innerHTML='<div class="pbox"><b id="promoH">Promote your pawn to:</b><div class="prow">'+["q","r","b","n"].map(function(k){return '<button data-pp="'+k+'" aria-label="'+{q:"Queen",r:"Rook",b:"Bishop",n:"Knight"}[k]+'"><span class="pc '+(col==="w"?"w":"k")+'">'+PG({type:k,color:col})+'</span><small>'+{q:"Queen",r:"Rook",b:"Bishop",n:"Knight"}[k]+'</small></button>'}).join("")+'</div><button class="linkbtn" data-pp="x">Cancel</button></div>';
-  modalOpen(box,"Choose a promotion piece");
-  box.onclick=function(e){var b=e.target.closest("[data-pp]");if(!b&&e.target!==box)return;modalClose(box);
-    var k=b?b.dataset.pp:"x";if(k==="x"){try{T.sel=null;BZ.sel=null;P.sel=null;X.sel=null;if(!$("#trainer").hidden&&T.game)renderBoard();if(!$("#bLesson").hidden&&BZ.game)bDraw();if(P.game)pDraw();if(X.game)xRender()}catch(x){}return}
-    var m=opts.filter(function(o){return o.promotion===k})[0];if(m)cb(m)};
+  promoMenu(mv.color,function(k){var m=opts.filter(function(o){return o.promotion===k})[0];if(m)cb(m)},true,function(){
+    try{T.sel=null;BZ.sel=null;P.sel=null;X.sel=null;if(!$("#trainer").hidden&&T.game)renderBoard();if(!$("#bLesson").hidden&&BZ.game)bDraw();if(P.game)pDraw();if(X.game)xRender()}catch(x){}});
 }
 /* ---------- Start here (basics) ---------- */
 var BZ0=Date.now();var BZ={ci:0,li:0,l:null,game:null,sel:null,stars:null,moves:0,fails:0,hint:null,last:null,done:false};
@@ -3820,7 +3875,22 @@ function openLesson(ci,li){
   $("#bTitle").textContent=L.title;$("#bText").innerHTML=L.kind==="info"?L.text:esc(L.text)+(BZ.need>1?'<div style="color:var(--mute);font-size:13px;margin-top:6px">'+(L.kind==="stars"?'Clear <b>'+BZ.need+'</b> boards to finish.':'Get <b>'+BZ.need+'</b> right to finish. Anything you miss comes back again.')+'</div>':'');
   $("#bTip").hidden=L.kind==="info"||curLv()>1;
   if(L.kind==="info"){bHead();bMsg("Read this, then tap Got it.");$("#bBtns").innerHTML='<button class="btn primary" id="bGotIt">Got it</button>';bDraw();return}
-  bNextItem();
+  lessonIntro(L,c,ci,li,function(){BZ0=Date.now();bNextItem()});
+}
+// Each lesson opens on its idea, big and alone, before the board appears. The clock starts on Start.
+function lessonIntro(L,c,ci,li,go){
+  var box=$("#lintro"),need=BZ.need>1?(L.kind==="stars"?'Clear '+BZ.need+' boards to finish.':'Get '+BZ.need+' right to finish. Anything you miss comes back.'):'';
+  box.innerHTML='<div class="ob-wrap li-wrap"><div class="ob-top"><button class="ob-back" data-li="back" aria-label="Back to all lessons">'+ic("back")+'</button></div>'
+    +'<div class="ob-body"><h1 id="liH" tabindex="-1">'+esc(L.title)+'</h1><p class="li-meta">Level '+curLv()+' · '+esc(c.name)+' · lesson '+(li+1)+' of '+c.lessons.length+'</p>'
+    +'<p class="li-text">'+esc(L.text||"")+'</p>'+(need?'<p class="li-need">'+need+'</p>':'')+'</div>'
+    +'<div class="ob-cta"><button class="btn primary ob-go" data-li="go">Start</button></div></div>';
+  box.hidden=false;var m=document.querySelector("main"),h=document.querySelector("header.top");if(m)m.inert=true;if(h)h.inert=true;
+  box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-labelledby","liH");
+  var close=function(){box.hidden=true;box.innerHTML="";if(m)m.inert=false;if(h)h.inert=false;document.removeEventListener("keydown",kd)};
+  var kd=function(e){if(e.key==="Enter"){e.preventDefault();close();go()}else if(e.key==="Escape"){close();basicsList()}};
+  document.addEventListener("keydown",kd);
+  box.onclick=function(e){var b=e.target.closest("[data-li]");if(!b)return;close();if(b.dataset.li==="go")go();else basicsList()};
+  setTimeout(function(){var hh=$("#liH");if(hh)try{hh.focus({preventScroll:true})}catch(x){}},0);
 }
 function openReview(){$("#bBack").textContent="← All lessons";BZ0=Date.now();
   if($("#bReview").getAttribute("aria-disabled")==="true"&&!$("#bList").hidden){bMsgList("Finish your first lesson on this level, then mixed review opens up.");return}
@@ -4063,10 +4133,11 @@ $("#bboard").addEventListener("click",function(e){
     if(BZ.sel&&g.targets().indexOf(sq)>=0){
       BZ.last={from:g.sq,to:sq};g.sq=sq;BZ.moves++;BZ.sel=null;
       var i=BZ.stars.indexOf(sq);if(i>=0)BZ.stars.splice(i,1);
-      if(g.type==="p"&&sq[1]==="8"){g.type="q"}
-      bDraw();
-      if(!BZ.stars.length){BZ.missed=false;bGotOne("<b>Round complete in "+BZ.moves+" moves!</b>"+(L.piece==="p"?" Your pawn reached the end and became a queen.":""))}
-      else bMsg("Stars left: <b>"+BZ.stars.length+"</b> · Moves: "+BZ.moves);
+      var after=function(became){bDraw();
+        if(!BZ.stars.length){BZ.missed=false;bGotOne("<b>Round complete in "+BZ.moves+" moves!</b>"+(became?" Your pawn reached the end and became a "+became+".":""))}
+        else bMsg((became?"Your pawn became a <b>"+became+"</b>. ":"")+"Stars left: <b>"+BZ.stars.length+"</b> · Moves: "+BZ.moves)};
+      if(g.type==="p"&&sq[1]==="8"){bDraw();promoMenu("w",function(k){g.type=k;after({q:"queen",r:"rook",b:"bishop",n:"knight"}[k])},false);return}
+      after(null);
       return}
     BZ.sel=(sq===g.sq&&BZ.sel!==sq)?sq:null;bDraw();return}
   if(BZ.cur&&BZ.cur.puz){if(BZ.busy)return;var pp=g.get(sq);if(BZ.sel&&BZ.sel!==sq){var pm=g.moves({square:BZ.sel,verbose:true}).filter(function(m){return m.to===sq})[0];if(pm){promoPick(g,pm,puzUser);return}}if(pp&&pp.color===BZ.userColor&&g.turn()===BZ.userColor){BZ.sel=(BZ.sel===sq?null:sq);bDraw()}else{BZ.sel=null;bDraw()}return}
@@ -4456,6 +4527,63 @@ document.addEventListener("click",async function(e){
   if(v==="finish"){obFinish();return}
 });
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="obUser"){e.preventDefault();var f=$('#onb [data-ob=find]');if(f)f.click()}});
+/* ---------- drag and drop on every board (tap-to-move keeps working) ---------- */
+// Works by replaying the board's own taps: press = tap the piece, release on another square = tap that square.
+(function(){
+  var D=null,SWALLOW=0,SWSQ=null,BOARDS="#board,#xboard,#pboard,#bboard";
+  function sqAt(board,x,y){var el=document.elementFromPoint(x,y);var s=el&&el.closest&&el.closest(".sq");return s&&board.contains(s)?s:null}
+  function tap(board,sq){var s=board.querySelector('.sq[data-sq="'+sq+'"]');if(s)s.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))}
+  function endGhost(){if(!D)return;if(D.ghost)D.ghost.remove();var src=D.board.querySelector('.sq[data-sq="'+D.from+'"] .pc');if(src)src.style.opacity="";
+    var o=D.board.querySelector(".sq.dragover");if(o)o.classList.remove("dragover");document.body.classList.remove("dragging")}
+  document.addEventListener("pointerdown",function(e){
+    if(e.button!==0||D)return;var s=e.target.closest&&e.target.closest(".sq");if(!s)return;var board=s.closest(BOARDS);if(!board||!s.querySelector(".pc"))return;
+    var from=s.dataset.sq,wasSel=s.classList.contains("sel");
+    SWALLOW=Date.now()+1200;SWSQ=from;  // the browser's own click for this press (if it still comes) is replaced by ours
+    if(!wasSel)tap(board,from);
+    var now=board.querySelector('.sq[data-sq="'+from+'"]');
+    if(!now||!now.classList.contains("sel")){D=null;return}   // not a piece you can move (or a capture tap already happened)
+    D={board:board,from:from,wasSel:wasSel,x:e.clientX,y:e.clientY,moved:false,ghost:null,id:e.pointerId};
+    e.preventDefault();
+  },true);
+  document.addEventListener("pointermove",function(e){
+    if(!D||e.pointerId!==D.id)return;
+    if(!D.moved&&Math.hypot(e.clientX-D.x,e.clientY-D.y)<6)return;
+    var src=D.board.querySelector('.sq[data-sq="'+D.from+'"]');
+    if(!D.moved){D.moved=true;var pc=src&&src.querySelector(".pc");if(!pc){D=null;return}
+      var r=src.getBoundingClientRect(),g=document.createElement("div");g.className="drag-ghost";g.innerHTML=pc.outerHTML;
+      g.style.width=r.width+"px";g.style.height=r.height+"px";g.style.fontSize=getComputedStyle(src).fontSize;document.body.appendChild(g);D.ghost=g;D.w=r.width;
+      pc.style.opacity=".25";document.body.classList.add("dragging")}
+    D.ghost.style.transform="translate("+(e.clientX-D.w/2)+"px,"+(e.clientY-D.w/2)+"px) scale(1.12)";
+    var over=sqAt(D.board,e.clientX,e.clientY),o=D.board.querySelector(".sq.dragover");
+    if(o&&o!==over)o.classList.remove("dragover");if(over&&over.dataset.sq!==D.from)over.classList.add("dragover");
+    e.preventDefault();
+  },{passive:false});
+  function finish(e,cancel){
+    if(!D||e.pointerId!==D.id)return;var d=D;endGhost();D=null;
+    if(cancel)return;
+    if(d.moved){var to=sqAt(d.board,e.clientX,e.clientY);if(to&&to.dataset.sq!==d.from)tap(d.board,to.dataset.sq)}
+    else if(d.wasSel)tap(d.board,d.from);   // tapping a selected piece again puts it down
+  }
+  document.addEventListener("pointerup",function(e){if(SWALLOW)SWALLOW=Date.now()+350;finish(e,false)});
+  document.addEventListener("pointercancel",function(e){SWALLOW=0;finish(e,true)});
+  document.addEventListener("click",function(e){
+    if(!e.isTrusted||Date.now()>SWALLOW)return;var s=e.target.closest&&e.target.closest(".sq");if(!s||!s.closest(BOARDS)||s.dataset.sq!==SWSQ)return;
+    SWALLOW=0;e.stopPropagation();e.preventDefault()},true);
+})();
+
+/* ---------- whose move it is, above every board ---------- */
+(function(){
+  function tm(id,g){var b=document.getElementById(id);if(!b)return;var el=document.getElementById(id+"-tm");
+    if(!el){el=document.createElement("div");el.className="tomove";el.id=id+"-tm";el.setAttribute("aria-live","polite");b.parentNode.insertBefore(el,b)}
+    if(!g||typeof g.turn!=="function"){el.hidden=true;return}
+    var w=g.turn()==="w",txt=(w?"White":"Black")+" to move";if(el.dataset.t===txt&&!el.hidden)return;
+    el.dataset.t=txt;el.hidden=false;el.innerHTML='<i class="'+(w?"w":"b")+'" aria-hidden="true"></i>'+txt}
+  var wrap=function(fn,after){return function(){var r=fn.apply(this,arguments);try{after()}catch(e){}return r}};
+  renderBoard=wrap(renderBoard,function(){tm("board",T.game)});
+  xRender=wrap(xRender,function(){tm("xboard",X.game)});
+  pDraw=wrap(pDraw,function(){tm("pboard",P.game)});
+  bDraw=wrap(bDraw,function(){tm("bboard",BZ&&BZ.l&&BZ.l.kind==="stars"?null:BZ.game)});
+})();
 })();
 </script>
 </body>
