@@ -3235,16 +3235,18 @@ function lessonPath(id){return "puzzles/"+id+".json"}
 var SEEN=null;function seenSet(){if(!SEEN){SEEN={};(store.get("ot_seen",[])||[]).forEach(function(k){SEEN[k]=1})}return SEEN}
 function markSeen(id){if(!id)return;var s=seenSet();if(s[id])return;s[id]=1;var a=Object.keys(s);if(a.length>30000)a=a.slice(-30000);store.set("ot_seen",a)}
 function levels(){return [{lv:1,name:"Level 1 · New to chess",sub:"Never played, or just learned the rules. How the pieces move, checkmate, simple tactics and how to start a game.",ch:BASICS}].concat(typeof LEARN!=="undefined"?LEARN:[])}
-function defaultLv(){var k=lvKey();return k==="advanced"?4:k==="intermediate"?2:1}
+function hiddenR(){return store.get("ot_hr",null)}
+function lvFromR(r){return r<700?1:r<1100?2:r<1600?3:r<2100?4:5}
+function defaultLv(){var h=hiddenR();if(h)return lvFromR(h);var k=lvKey();return k==="advanced"?4:k==="intermediate"?2:1}
 var LVSEL=null;
 function curLv(){if(!LVSEL)LVSEL=store.get("ot_lv",null)||defaultLv();if(LVSEL>levels().length)LVSEL=1;return LVSEL}
 function curCh(){return levels()[curLv()-1].ch}
-function prate(){return store.get("ot_prate",null)||({1:600,2:800,3:1250,4:1800,5:2200}[defaultLv()])}
+function prate(){return store.get("ot_prate",null)||hiddenR()||({1:600,2:800,3:1250,4:1800,5:2200}[defaultLv()])}
 function basicsList(){
   $("#bList").hidden=false;$("#bLesson").hidden=true;var p=bProg(),L=levels(),cur=curLv();
   $("#lvTabs").innerHTML=L.map(function(x){var n=0,d=0;x.ch.forEach(function(c){c.lessons.forEach(function(l){n++;if(p[l.id])d++})});return '<button class="'+(x.lv===cur?"on":"")+'" data-lv="'+x.lv+'">Level '+x.lv+(d?' · '+d+'/'+n:'')+'</button>'}).join("");
   $("#lvSub").innerHTML='<b style="color:var(--text)">'+esc(L[cur-1].name)+'</b><br>'+esc(L[cur-1].sub);
-  $("#ratedBox").innerHTML=cur>1?'<button class="btn" id="bRated">⚡ Rated puzzles · your puzzle rating: <b>'+Math.round(prate())+'</b></button>':'';
+  $("#ratedBox").innerHTML='<div class="btns">'+(cur>1?'<button class="btn" id="bRated">⚡ Rated puzzles · rating <b>'+Math.round(prate())+'</b></button>':'')+'<button class="btn" id="bPlace">🎯 '+(hiddenR()?'Retake skill check':'Find my level (2-minute skill check)')+'</button></div>'+(hiddenR()?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">Your estimated strength: <b style="color:var(--text)">about '+Math.round(hiddenR()/50)*50+'</b>. It updates as you solve rated puzzles.</p>':'');
   $("#bChapters").innerHTML=curCh().map(function(c,ci){var d=c.lessons.filter(function(l){return p[l.id]}).length;
     return '<div class="bch"><h3><span>'+(ci+1)+'. '+esc(c.name)+'</span><small style="color:var(--mute)">'+d+'/'+c.lessons.length+'</small></h3><div class="bls">'+c.lessons.map(function(l,li){return '<button class="'+(p[l.id]?"done":"")+'" data-bl="'+ci+','+li+'">'+(p[l.id]?"✓ ":"")+esc(l.title)+(l.min?' <small style="opacity:.7">'+l.min+'–'+l.max+'</small>':'')+'</button>'}).join("")+'</div></div>'}).join("");
   $("#bNextLinks").innerHTML=BASICS_NEXT.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>'}).join("<br>")+'<br><span style="color:var(--mute)">When the basics feel easy, try your first opening: </span><a href="#" id="bToOpen">London System or Italian Game →</a>';
@@ -3254,7 +3256,7 @@ $("#bChapters").addEventListener("click",function(e){var b=e.target.closest("[da
 $("#bBack").addEventListener("click",function(){clearTimeout(BZ.t);basicsList()});
 $("#bReview").addEventListener("click",openReview);
 $("#lvTabs").addEventListener("click",function(e){var b=e.target.closest("[data-lv]");if(!b)return;LVSEL=+b.dataset.lv;store.set("ot_lv",LVSEL);basicsList()});
-document.addEventListener("click",function(e){if(e.target.closest("#bRated"))openRated()});
+document.addEventListener("click",function(e){if(e.target.closest("#bRated"))openRated();if(e.target.closest("#bPlace"))openPlacement()});
 document.addEventListener("click",function(e){if(e.target.id==="bToOpen"){e.preventDefault();showTab("openings")}});
 /* lone-piece board for star lessons */
 function loneGame(piece,sq){
@@ -3327,11 +3329,12 @@ function puzUser(mv){
   var c=BZ.cur,want=c.moves[BZ.ply],g=BZ.game;
   var m=g.move({from:mv.from,to:mv.to,promotion:mv.promotion||"q"});if(!m)return;
   var right=uci(m)===want||(g.in_checkmate()&&BZ.ply===c.moves.length-1);
+  if(!right&&BZ.place){g.undo();BZ.sel=null;bDraw();placeResult(false);return}
   if(!right){g.undo();BZ.fails++;BZ.missed=true;BZ.sel=null;
     if(BZ.rated){bDraw();puzRate(false);bMsg("Not quite. The best move was <b>"+esc(sanOf(g,want))+"</b>.","no");puzShowRest();return}
     var sol=BZ.fails>=2?want.slice(0,2):null;if(sol)BZ.hint=sol;bDraw();bMsg("Not quite, try again."+(sol?" Hint: move the piece on <b>"+sol+"</b>.":""),"no");return}
   BZ.last=m;BZ.ply++;BZ.sel=null;BZ.hint=null;bDraw();
-  if(BZ.ply>=c.moves.length){if(BZ.rated){puzRate(!BZ.missed);return}bGotOne("<b>Solved!</b>"+(c.moves.length>2?" That was "+Math.floor(c.moves.length/2)+" moves deep.":""));return}
+  if(BZ.ply>=c.moves.length){if(BZ.place){placeResult(true);return}if(BZ.rated){puzRate(!BZ.missed);return}bGotOne("<b>Solved!</b>"+(c.moves.length>2?" That was "+Math.floor(c.moves.length/2)+" moves deep.":""));return}
   BZ.busy=true;bMsg("<b>Good move.</b> Keep going…");clearTimeout(BZ.ot);BZ.ot=setTimeout(function(){puzOpp();bMsg("<b>Your move again.</b>")},500);
 }
 function puzShowRest(){BZ.done=true;$("#bBtns").innerHTML='<button class="btn" id="bShowSol">Show the solution</button><button class="btn primary" id="bNextItem">Next puzzle →</button>'}
@@ -3351,10 +3354,52 @@ function openRated(){
 function ratedNext(){clearTimeout(BZ.t);if(!bandsFor(prate()).every(function(p){return LPC[p]})){loadRated().then(ratedNext);return}BZ.cur=pickRated();BZ.fails=0;BZ.missed=false;BZ.done=false;BZ.sel=null;BZ.hint=null;BZ.last=null;LASTK.b="";
   $("#bText").innerHTML='Your puzzle rating: <b>'+Math.round(prate())+'</b>'+(BZ.streak>1?' · streak '+BZ.streak+' 🔥':'');$("#bCrumb").textContent="Rated puzzles";
   $("#bBtns").innerHTML='<button class="btn" id="bSkipR">Skip</button>';puzStart()}
-function puzRate(win){markSeen(BZ.cur&&BZ.cur.id);var r=prate(),pr=BZ.cur.rating,exp=1/(1+Math.pow(10,(pr-r)/400)),n=store.get("ot_pn",0),K=n<20?40:20;var nr=Math.max(400,Math.min(3200,r+K*((win?1:0)-exp)));store.set("ot_prate",nr);store.set("ot_pn",n+1);
+function puzRate(win){markSeen(BZ.cur&&BZ.cur.id);var r=prate(),pr=BZ.cur.rating,exp=1/(1+Math.pow(10,(pr-r)/400)),n=store.get("ot_pn",0),K=n<20?40:20;var nr=Math.max(400,Math.min(3200,r+K*((win?1:0)-exp)));store.set("ot_prate",nr);store.set("ot_pn",n+1);store.set("ot_hr",Math.round(nr));
   BZ.streak=win?BZ.streak+1:0;var d=Math.round(nr-r);
   $("#bText").innerHTML='Your puzzle rating: <b>'+Math.round(nr)+'</b> <span style="color:'+(d>=0?"var(--accent)":"var(--bad)")+'">('+(d>=0?"+":"")+d+')</span>';
   if(win){BZ.done=true;bMsg('<b>Solved!</b>',"ok");$("#bBtns").innerHTML='<button class="btn primary" id="bNextItem">Next puzzle →</button>';BZ.t=setTimeout(function(){if($("#bNextItem")&&BZ.rated)ratedNext()},1600)}
+}
+
+/* ---------- skill check: adaptive placement for players with no known rating ---------- */
+var PLACE_N=8;
+function openPlacement(){
+  var start={beginner:800,intermediate:1300,advanced:1800}[lvKey()]||1100;
+  var need=[];for(var k=3;k<=30;k++)need.push("puzzles/rated/"+k+".json");
+  showTab("basics");bMsgList("Loading the skill check…");
+  Promise.all([start-400,start,start+400].map(function(r){return Promise.all(bandsForR(r).map(getJSON))})).then(function(){bMsgList("");
+    BZ={l:{kind:"task",title:"Skill check"},place:true,rated:false,pr:start,step:400,qn:0,wins:0,hist:[],right:0,need:0,queue:[],crumb:"Skill check",sel:null,hint:null,last:null,fails:0,done:false};
+    $("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
+    $("#bTitle").textContent="Find my level";$("#bText").innerHTML=esc("Eight puzzles that get harder or easier as you go. Do your best; skipping is fine. This sets your starting level and is never shown to anyone else.");$("#bTip").hidden=false;
+    placeNext();
+  }).catch(function(){bMsgList("Could not load the skill check. Check your connection.")});
+}
+function bandsForR(r){var b=Math.floor(r/100),o=[];for(var k=b-1;k<=b+1;k++)if(k>=3&&k<=30)o.push("puzzles/rated/"+k+".json");return o}
+function placePick(r){var all=[];bandsForR(r).forEach(function(p){(LPC[p]||[]).forEach(function(x){all.push(x)})});var near=all.filter(function(x){return Math.abs(x[2]-r)<=80});if(!near.length)near=all;var x=near[Math.floor(Math.random()*near.length)];return {puz:true,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3]}}
+function placeNext(){
+  if(BZ.qn>=PLACE_N){placeFinish();return}
+  var r=Math.max(400,Math.min(2900,BZ.pr));
+  Promise.all(bandsForR(r).map(getJSON)).then(function(){
+    BZ.cur=placePick(r);BZ.fails=0;BZ.missed=false;BZ.done=false;BZ.sel=null;BZ.hint=null;BZ.last=null;LASTK.b="";
+    $("#bCrumb").textContent="Skill check · puzzle "+(BZ.qn+1)+" of "+PLACE_N;
+    $("#bBtns").innerHTML='<button class="btn" id="bPlaceSkip">I don\'t know</button>';puzStart();
+  });
+}
+function placeResult(win){
+  BZ.hist.push([BZ.cur.rating,win?1:0]);if(win)BZ.wins++;BZ.qn++;
+  BZ.pr+=win?BZ.step:-BZ.step;BZ.step=Math.max(75,Math.round(BZ.step*0.65));BZ.done=true;
+  bMsg(win?"<b>Solved!</b>":"No problem. Next one.",win?"ok":"");
+  $("#bBtns").innerHTML='<button class="btn primary" id="bPlaceNext">Next →</button>';clearTimeout(BZ.t);BZ.t=setTimeout(function(){if($("#bPlaceNext"))placeNext()},win?1100:900);
+}
+function placeFinish(){
+  // performance estimate: the rating where expected score matches actual score
+  var lo=300,hi=3000;for(var it=0;it<40;it++){var mid=(lo+hi)/2,exp=0;BZ.hist.forEach(function(h){exp+=1/(1+Math.pow(10,(h[0]-mid)/400))});if(exp>BZ.wins)hi=mid;else lo=mid}
+  var r=Math.round((lo+hi)/2);if(BZ.wins===0)r=Math.min(r,500);
+  store.set("ot_hr",r);store.set("ot_prate",r);store.set("ot_pn",Math.max(store.get("ot_pn",0),8));
+  LVSEL=lvFromR(r);store.set("ot_lv",LVSEL);
+  var L=levels()[LVSEL-1];BZ.done=true;
+  bMsg('<b>Skill check done.</b> You solved '+BZ.wins+' of '+PLACE_N+'.<span class="why">Estimated strength: <b>about '+Math.round(r/50)*50+'</b>. We picked <b>'+esc(L.name)+'</b> for you. It keeps adjusting as you solve rated puzzles.</span>',"ok");
+  $("#bBtns").innerHTML='<button class="btn primary" id="bPlaceGo">Start '+esc(L.name.split("·")[0].trim())+' →</button>';
+  if($("#gCur"))$("#gCur").value=r;
 }
 function bNextItem(){
   var L=BZ.l;BZ.sel=null;BZ.hint=null;BZ.last=null;BZ.fails=0;BZ.missed=false;BZ.done=false;BZ.flip=false;BZ.busy=false;
@@ -3387,6 +3432,9 @@ $("#bBtns").addEventListener("click",function(e){var id=e.target.id;
   else if(id==="bNextItem"){clearTimeout(BZ.t);if(BZ.rated)ratedNext();else bNextItem()}
   else if(id==="bSkipR"){puzRate(false);ratedNext()}
   else if(id==="bShowSol")puzPlaySolution();
+  else if(id==="bPlaceSkip"){if(!BZ.done)placeResult(false)}
+  else if(id==="bPlaceNext"){clearTimeout(BZ.t);placeNext()}
+  else if(id==="bPlaceGo")basicsList();
   else if(id==="bGotIt"){bMark(BZ.l.id);bMsg("Nice. On to the next one.","ok");bNextBtn()}
   else if(id==="bNextL"){var nx=bFirstOpen();if(nx)openLesson(nx[0],nx[1])}
   else if(id==="bAllDone")showTab("openings");
@@ -3438,6 +3486,7 @@ function openSetup(first){
     +(sel.style==="blind"?'<p style="color:var(--accent2);font-size:13px;margin:6px 0 0">Blindfold hides the pieces. It is a hard training mode.</p>':'')
     +'<div class="scroller"><div><small>Sounds</small><b>'+(sel.sound===false?"Off":"On")+'</b></div><button class="btn" id="sndT" style="min-width:96px">'+(sel.sound===false?"Turn on":"Turn off")+'</button></div>'
     +'<h3>Your chess level</h3><div class="opts">'+Object.keys(LEVELS).map(function(k){return '<button class="opt'+(sel.level===k?" on":"")+'" data-lv="'+k+'">'+LEVELS[k].n+'<small>'+LEVELS[k].d+'</small></button>'}).join("")+'</div>'
+    +(first?'<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="placeChk"'+(sel.place?" checked":"")+'> Not sure? Take a 2-minute skill check after setup</label>':'')
     +'<button class="btn primary" id="setupDone" style="width:100%;margin-top:14px">'+(first?"Start":"Save")+'</button></div>';
   }
   function step(list,key,d){var i=idx(list,sel[key]);i=(i+d+list.length)%list.length;sel[key]=list[i][0];draw()}
@@ -3449,13 +3498,15 @@ function openSetup(first){
     var p=e.target.closest("[data-sp]"),q=e.target.closest("[data-sb]"),b=e.target.closest("[data-lv]");
     if(p)step(PSTYLES,"style",+p.dataset.sp);
     else if(q)step(BTHEMES,"board",+q.dataset.sb);
+    else if(e.target.id==="placeChk"){sel.place=e.target.checked;return}
     else if(b){sel.level=b.dataset.lv;draw()}
     else if(e.target.id==="sndT"){sel.sound=!sel.sound;draw();if(sel.sound){var o=SETUP;SETUP={sound:true};sfx("move");SETUP=o}}
     else if(e.target.id==="setupDone"){
       SETUP={style:sel.style,board:sel.board,level:sel.level,sound:sel.sound};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}
       box.hidden=true;applySetup();renderStarter();renderList();
       try{if(T.game)renderBoard();if(X.game)xRender();if(P.game)pDraw()}catch(x){}
-      if(first&&sel.level==="beginner"&&!bCount()[0])showTab("basics");
+      if(first&&sel.place){showTab("basics");setTimeout(openPlacement,50)}
+      else if(first&&sel.level==="beginner"&&!bCount()[0])showTab("basics");
     }
   };
 }
@@ -3482,7 +3533,7 @@ function openTrialIntro(){
 }
 function applySetup(){
   applyStyle();var L=LEVELS[lvKey()];
-  if($("#gCur")&&!state.goalTouched)$("#gCur").value=L.r;
+  if($("#gCur")&&!state.goalTouched)$("#gCur").value=hiddenR()||L.r;
 }
 $("#gearBtn").addEventListener("click",function(){openSetup(false)});
 applySetup();
