@@ -4338,7 +4338,16 @@ document.addEventListener("click",async function(e){
 // save whenever progress changes, and when the page is hidden
 (function(){var set0=store.set;store.set=function(k,v){set0.call(store,k,v);if(!NOSYNC[k])syncSoon()}})();
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&SYNC_T&&signedIn()){clearTimeout(SYNC_T);SYNC_T=null;syncPush(true)}});
-acctPaint();syncBoot();
+// signing in from the emailed link: Supabase sends the session back in the address
+async function acctFromLink(){var h=location.hash||"";if(h.indexOf("access_token=")<0&&h.indexOf("error_description=")<0)return false;
+  var q=new URLSearchParams(h.slice(1));history.replaceState(null,"",location.pathname+location.search);
+  if(q.get("error_description")){acctOpen("That sign-in link didn't work",null,q.get("error_description").replace(/\+/g," ")+". Ask for a new code below.");return true}
+  var at=q.get("access_token"),rt=q.get("refresh_token");if(!at||!rt)return false;
+  try{var r=await fetch(SB.url+"/auth/v1/user",{headers:{apikey:SB.key,Authorization:"Bearer "+at}});if(!r.ok)throw 0;var u=await r.json();
+    keepSess({access_token:at,refresh_token:rt,expires_in:+q.get("expires_in")||3600,user:u});
+    try{await syncOnSignIn()}catch(e){}await proPull();location.reload();return true}
+  catch(e){acctOpen("That sign-in link didn't work",null,"It may have expired. Ask for a new code below.");return true}}
+acctPaint();acctFromLink().then(function(used){if(!used)syncBoot()});
 /* ---------- first run: a short quiz, one question per screen, ending in the player's plan ---------- */
 var OB,ONB_AFTER;
 var OB_GOALS={win:["Win more games","Train the mistakes that cost you games"],blunders:["Stop blundering","Find and fix the big mistakes in your own games"],openings:["Learn openings","Know what to play from move one"],zero:["Learn chess from zero","Start with how the pieces move"]};
