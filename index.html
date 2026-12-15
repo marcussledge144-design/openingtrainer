@@ -806,6 +806,14 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
 @media (max-width:520px){#trBtns{flex-wrap:nowrap;gap:6px}#trBtns .btn{flex:1 1 0;min-width:0;padding:8px 4px;font-size:14px;justify-content:center;text-align:center;white-space:nowrap}#trBtns small{display:none}}@media (max-width:380px){#trBtns .btn{font-size:13px;padding:8px 2px}#trBtns{gap:4px}}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* one-tap sign-in */
+.oauth-row{display:flex;flex-direction:column;gap:8px;margin:4px 0 0}
+.btn.oauth{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;font-weight:700}
+.btn.oauth.apple{background:#fff;color:#000;border-color:#fff}
+.btn.oauth.google{background:#fff;color:#1f1f1f;border-color:#dadce0}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:14px 0 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 </style>
 <section id="tab-goal" hidden>
   <div class="myplan" id="myPlan" hidden></div>
@@ -4710,13 +4718,25 @@ async function proPull(){if(!signedIn())return null;var s=sess();
     if(state.pro)unlockApp();else if(SETUP&&$("#onb").hidden)lockApp();
     acctPaint();return p}catch(e){return null}}
 
+/* one-tap sign-in with Google or Apple: shown only once switched on in Supabase */
+var SB_SET=null;
+function sbSettings(){if(SB_SET)return Promise.resolve(SB_SET);return fetch(SB.url+"/auth/v1/settings",{headers:{apikey:SB.key}}).then(function(r){return r.ok?r.json():{}}).then(function(j){SB_SET=j||{};return SB_SET}).catch(function(){return {}})}
+var IC_APPLE='<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.25 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>';
+var IC_GOOGLE='<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.63h6.45a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.57-5.17 3.57-8.8z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.9l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.72-4.95H1.27v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.27a12 12 0 0 0 0 10.8l4.01-3.1z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.6 4.59 1.8l3.44-3.44A11.96 11.96 0 0 0 12 0 12 12 0 0 0 1.27 6.6l4.01 3.1C6.22 6.88 8.87 4.77 12 4.77z"/></svg>';
+function oauthGo(provider){location.href=SB.url+"/auth/v1/authorize?provider="+provider+"&redirect_to="+encodeURIComponent(location.origin+location.pathname)}
+function oauthButtons(){var ex=(SB_SET&&SB_SET.external)||{},h="";
+  if(ex.apple)h+='<button class="btn oauth apple" data-oauth="apple">'+IC_APPLE+'<span>Continue with Apple</span></button>';
+  if(ex.google)h+='<button class="btn oauth google" data-oauth="google">'+IC_GOOGLE+'<span>Continue with Google</span></button>';
+  return h?'<div class="oauth-row">'+h+'</div><div class="or"><span>or use your email</span></div>':""}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-oauth]");if(b){b.disabled=true;oauthGo(b.dataset.oauth)}});
+
 /* account dialog */
 var ACCT={step:"email",email:"",msg:"",err:false,why:"",sub:"",after:null,del:false};
 function acctPaint(){var b=$("#acctBtn");if(b){var on=signedIn();b.classList.toggle("signed",on);b.setAttribute("aria-label",on?"Account (signed in)":"Account: sign in to save progress")}
   var d=$("#acct");if(d&&!d.hidden&&signedIn())acctDraw()}
 function acctMsg(t,err){ACCT.msg=t;ACCT.err=!!err;var m=$("#acct .amsg");if(m){m.textContent=t;m.classList.toggle("err",!!err)}}
 function agoTxt(ts){var m=Math.round((Date.now()-ts)/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
-function acctOpen(why,after,sub){ACCT.why=why||"";ACCT.sub=sub||"";ACCT.after=after||null;ACCT.msg="";ACCT.err=false;ACCT.del=false;if(!(ACCT.step==="code"&&ACCT.email))ACCT.step="email";acctDraw();modalOpen($("#acct"),"Account")}
+function acctOpen(why,after,sub){if(!SB_SET)sbSettings().then(function(){var d=$("#acct");if(d&&!d.hidden&&!signedIn()&&ACCT.step==="email"){var v=($("#acEmail")||{}).value;acctDraw();if(v)$("#acEmail").value=v}});ACCT.why=why||"";ACCT.sub=sub||"";ACCT.after=after||null;ACCT.msg="";ACCT.err=false;ACCT.del=false;if(!(ACCT.step==="code"&&ACCT.email))ACCT.step="email";acctDraw();modalOpen($("#acct"),"Account")}
 function acctDraw(){var b=$("#acct"),s=sess(),h,msg='<p class="amsg'+(ACCT.err?' err':'')+'" role="status" aria-live="polite">'+esc(ACCT.msg)+'</p>';
   if(signedIn()){var last=+localStorage.getItem("ot_synced")||0;
     h='<h2>Your account</h2><p style="margin:0 0 6px;color:var(--mute)">Signed in as <b style="color:var(--text)">'+esc(s.email||"")+'</b></p>'
@@ -4726,7 +4746,7 @@ function acctDraw(){var b=$("#acct"),s=sess(),h,msg='<p class="amsg'+(ACCT.err?'
      +'<button class="btn" data-acct="del" style="width:100%;margin-top:8px;color:var(--accent2)">'+(ACCT.del?'Tap again to delete everything':'Delete my account')+'</button>'
      +(ACCT.del?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">This deletes your account and saved progress for good, and cancels Pro if you have it. Progress on this device stays.</p>':'');
   }else if(ACCT.step==="email"){
-    h='<h2>'+esc(ACCT.why||"Save your progress")+'</h2><p style="margin:0;color:var(--mute)">'+esc(ACCT.sub||"Sign in to keep your lessons, puzzle rating, saved blunders and Pro on any phone or computer.")+' No password: we email you a code.</p>'
+    h='<h2>'+esc(ACCT.why||"Save your progress")+'</h2><p style="margin:0 0 12px;color:var(--mute)">'+esc(ACCT.sub||"Sign in to keep your lessons, puzzle rating, saved blunders and Pro on any phone or computer.")+' No password needed.</p>'+oauthButtons()+''
      +'<label for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" value="'+esc(ACCT.email)+'">'
      +msg+'<button class="btn primary" data-acct="send" style="width:100%;margin-top:10px">Email me a code</button>'
      +'<p style="color:var(--mute);font-size:12px;margin:10px 0 0">New here? The same code creates your account. Everything you\'ve done on this device comes with you.</p>';
@@ -4747,7 +4767,7 @@ document.addEventListener("click",async function(e){
   if(k==="send"){var ei=$("#acEmail"),em=((ei&&ei.value)||ACCT.email).trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){acctMsg("Type a valid email address.",true);return}
     ACCT.email=em;a.disabled=true;acctMsg("Sending…");
-    try{await sbFetch("/auth/v1/otp",{method:"POST",body:JSON.stringify({email:em,create_user:true})});ACCT.step="code";ACCT.msg="";ACCT.err=false;acctDraw();var c=$("#acCode");if(c)c.focus()}
+    try{await sbFetch("/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:JSON.stringify({email:em,create_user:true})});ACCT.step="code";ACCT.msg="";ACCT.err=false;acctDraw();var c=$("#acCode");if(c)c.focus()}
     catch(er){a.disabled=false;acctMsg(er.status===429?"Too many codes asked for. Wait a minute, then try again.":er.status?"Couldn't send the code (error "+er.status+(er.message&&er.message.indexOf("status")<0?": "+er.message:"")+"). Try again in a minute.":"Couldn't reach the sign-in server. If you opened this inside another app, open it in your browser instead.",true)}
     return}
   if(k==="verify"){var code=(($("#acCode")||{}).value||"").replace(/\D/g,"");
