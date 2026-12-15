@@ -57,6 +57,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 <section id="tab-home">
   <h1 style="font-size:24px;margin:4px 0 2px">What do you want to do?</h1>
   <p style="color:var(--mute);margin:0;font-size:15px"><b style="color:var(--text)">Anyone can learn chess.</b> One clear step at a time.</p>
+  <button class="starthere" id="dailyCard"></button>
   <button class="starthere" data-go="basics" id="startHere"><span class="ico">♙</span><span><b>Learn chess</b><small id="startHereSub">From your first move to master level: lessons, tactics, endgames and rated puzzles.</small></span><span class="arr">→</span></button>
   <div class="homegrid">
     <button class="tile" data-go="openings"><span class="ico">♞</span><span><b>Practice</b><small>Learn an opening move by move, with a reason for every move</small></span></button>
@@ -2465,10 +2466,11 @@ function showTab(t){
   if(t==="explorer")initExplorer();
   if(t==="puzzles")initPuzzles();
   if(t==="basics")basicsList();
-  if(t==="home")basicsHomeCard();
+  if(t==="home"){basicsHomeCard();dailyCard()}
   try{window.scrollTo(0,0)}catch(e){}
 }
 document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.go)})});
+document.addEventListener("click",function(e){if(e.target.closest("#dailyCard"))openDaily()});
 $("#homeBtn").addEventListener("click",function(){stopAuto();X.busy=false;T.busy=false;showTab("home")});
 $("#logo").addEventListener("click",function(){showTab("home")});
 
@@ -3066,12 +3068,12 @@ function runLeaks(){
   var out=$("#leakOut"),txt=$("#pgnIn").value,uname=$("#uname").value.trim().toLowerCase();
   if(!txt.trim()){out.innerHTML='<div class="panel"><p>Paste at least one game first, or load the sample games.</p></div>';return}
   if(!uname){out.innerHTML='<div class="panel"><p>Enter your username so the trainer knows which side is yours.</p></div>';return}
-  var games=splitGames(txt),used=0,skipped=0,leftBook=0,oppLeft=0,losses=0,leaks={},oppLeaks={};
+  var games=splitGames(txt),eloSeen=null,used=0,skipped=0,leftBook=0,oppLeft=0,losses=0,leaks={},oppLeaks={};
   games.forEach(function(p){
     var c=new Chess();if(!c.load_pgn(p)){skipped++;return}
     var h=c.header(),w=(h.White||"").toLowerCase(),b=(h.Black||"").toLowerCase(),col=w===uname?"w":b===uname?"b":null;
     if(!col){skipped++;return}
-    used++;
+    used++;var myElo=+(col==="w"?h.WhiteElo:h.BlackElo);if(myElo>100)eloSeen=myElo;
     var res=h.Result||"",lost=(col==="w"&&res==="0-1")||(col==="b"&&res==="1-0");if(lost)losses++;
     var hist=c.history({verbose:true}),g=new Chess();
     for(var i=0;i<hist.length&&i<30;i++){
@@ -3097,6 +3099,7 @@ function runLeaks(){
   html+='</div>';
   if(opp.length){html+='<div class="panel"><h2>Where opponents surprised you</h2><p>These are places an opponent left the library. Study what they played and how you responded.</p>';opp.slice(0,8).forEach(function(r){html+='<div class="leak"><div><b>'+esc(r.move)+'</b> on move '+Math.ceil(r.ply/2)+'<br><small>Seen '+r.n+'× · you lost '+r.lost+' · book alternatives: '+r.ok.map(esc).join(", ")+'</small></div></div>'});html+='</div>'}
   html+='<div class="panel"><h2>Find my blunders</h2><p>Stockfish checks every move you made in these games (up to your last 12) and saves the positions where you lost 2 pawns or more. Then you can practice finding the better move.</p><button class="btn primary" id="scanBl">Find my blunders</button><div class="prog" id="blProg" hidden><i></i></div><div id="blOut"></div></div>';
+  if(eloSeen&&uname!=="demo"){store.set("ot_elo",eloSeen);store.set("ot_hr",eloSeen);if(!store.get("ot_pn",0))store.set("ot_prate",eloSeen);html='<div class="panel"><p>Your game rating from these games: <b>'+eloSeen+'</b>. We use it to pick your level and the ideas you practice.</p></div>'+html}
   out.innerHTML=html;
   window.__leaks=list;
 }
@@ -3291,7 +3294,7 @@ function bDraw(){
 function bMsg(h,k){msgSound(k);var m=$("#bMsg");m.className="msg "+(k||"");m.innerHTML=h}
 function bDots(){if(!BZ.need)return "";var h='<span class="dots">';for(var k=0;k<BZ.need;k++)h+='<i class="'+(k<BZ.right?"on":"")+'"></i>';return h+'</span>'}
 function bHead(){$("#bCrumb").innerHTML=esc(BZ.crumb+(BZ.cur&&BZ.cur.title&&BZ.cur.puz?" · "+BZ.cur.title:""))+(BZ.need?' · '+BZ.right+' of '+BZ.need+' '+bDots():'')}
-function bNextBtn(){var nx=bFirstOpen();$("#bBtns").innerHTML=(BZ.review?'<button class="btn primary" id="bReviewAgain">Review again</button><button class="btn" id="bBackL">Back to lessons</button>':nx?'<button class="btn primary" id="bNextL">Next lesson →</button><button class="btn" id="bRetry">Practice again</button>':'<button class="btn primary" id="bAllDone">All lessons done! Pick your first opening →</button><button class="btn" id="bRetry">Practice again</button>')}
+function bNextBtn(){var nx=bFirstOpen();$("#bBtns").innerHTML=(BZ.review?'<button class="btn primary" id="bReviewAgain">'+(BZ.daily?'Back to home':'Review again')+'</button><button class="btn" id="bBackL">Back to lessons</button>':nx?'<button class="btn primary" id="bNextL">Next lesson →</button><button class="btn" id="bRetry">Practice again</button>':'<button class="btn primary" id="bAllDone">All lessons done! Pick your first opening →</button><button class="btn" id="bRetry">Practice again</button>')}
 function poolFor(L){
   if(L.theme){var arr=LPC[lessonPath(L.id)]||[],s=seenSet(),fresh=[],old=[];arr.forEach(function(x){(s[x[3]]?old:fresh).push(x)});return shuffle(fresh).concat(shuffle(old)).map(function(x){return {puz:true,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3],prompt:"Find the best move."}})}
   if(L.kind==="stars"){var r=(BASICS_SETS[L.set]||[]).slice();r.unshift({from:L.from,stars:L.stars});return r}
@@ -3451,7 +3454,7 @@ function openBlunders(){
 }
 /* ---------- common mistakes at your level (from 6.2M Lichess puzzles) ---------- */
 var THEME_NAMES={hangingPiece:"Free pieces",fork:"Forks",pin:"Pins",skewer:"Skewers",discoveredAttack:"Discovered attacks",doubleCheck:"Double check",mateIn1:"Mate in 1",mateIn2:"Mate in 2",mateIn3:"Mate in 3",backRankMate:"Back-rank mates",smotheredMate:"Smothered mates",trappedPiece:"Trapped pieces",capturingDefender:"Removing the defender",deflection:"Deflection",attraction:"Attraction",intermezzo:"In-between moves",clearance:"Clearance",interference:"Interference",xRayAttack:"X-ray attacks",quietMove:"Quiet moves",defensiveMove:"Finding the defence",promotion:"Promotion",advancedPawn:"Advanced pawns",exposedKing:"Exposed kings",kingsideAttack:"Kingside attacks",sacrifice:"Sacrifices",zugzwang:"Zugzwang",pawnEndgame:"Pawn endgames",rookEndgame:"Rook endgames",attackingF2F7:"Attacking f2/f7",hookMate:"Hook mates"};
-function mistakeBand(){return Math.max(4,Math.min(28,Math.floor(prate()/100)))}
+function mistakeBand(){var r=store.get("ot_elo",null)||prate();return Math.max(4,Math.min(28,Math.floor(r/100)))}
 function openMistakes(){
   var band=mistakeBand(),path="puzzles/mistakes/"+band+".json";
   if(!LPC[path]){bMsgList("Loading…");getJSON(path).then(function(){bMsgList("");openMistakes()}).catch(function(){bMsgList("Could not load. Check your connection.")});return}
@@ -3464,6 +3467,29 @@ function openMistakes(){
   $("#bText").innerHTML='Puzzles rated '+band*100+'–'+(band*100+99)+' on Lichess are the ones players around your rating find hard. Across '+d.total.toLocaleString()+' of them, these ideas come up most often:<div class="mtags">'+top.map(function(t){return '<span>'+esc(THEME_NAMES[t[0]]||t[0])+' <b>'+Math.round(t[1]*100)+'%</b></span>'}).join("")+'</div><small style="color:var(--mute)">10 puzzles, 2 of each. A new set every time.</small>';
   $("#bTip").hidden=false;bNextItem();
 }
+
+/* ---------- today's training: due blunders + most-missed ideas, with a daily streak ---------- */
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function dailyState(){return store.get("ot_daily",{last:null,streak:0})}
+function dailyDoneToday(){return dailyState().last===today()}
+function openDaily(){
+  var band=mistakeBand(),path="puzzles/mistakes/"+band+".json";
+  if(!LPC[path]){getJSON(path).then(openDaily).catch(function(){alertHome("Could not load today's training. Check your connection.")});return}
+  var d=LPC[path],s=seenSet(),items=[];
+  shuffle(dueBlunders()).slice(0,3).forEach(function(b){items.push({fen:b.fen,accept:b.accept,bid:b.id,title:"Your blunder",prompt:"From your game"+(b.opp?" vs "+b.opp:"")+": you played "+b.played+" here. Find a better move.",done:"Better: "+b.accept.join(" or ")+"."})});
+  var pool=[];d.themes.slice(0,5).forEach(function(t){(d.puz[t[0]]||[]).forEach(function(x){if(!s[x[3]])pool.push({puz:true,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3],title:THEME_NAMES[t[0]]||t[0]})})});
+  shuffle(pool).slice(0,10-items.length).forEach(function(x){items.push(x)});
+  items=shuffle(items);
+  BZ={l:{kind:"task",title:"Today's training"},review:true,daily:true,blunder:true,right:0,need:items.length,queue:items,crumb:"Today's training",sel:null,hint:null,last:null,fails:0,done:false};
+  showTab("basics");$("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
+  $("#bTitle").textContent="Today's training";$("#bText").innerHTML=esc("10 positions picked for you: blunders from your own games that are due again, plus the ideas players at your level miss most. About 10 minutes.");$("#bTip").hidden=false;
+  bNextItem();
+}
+function dailyFinished(){var st=dailyState(),t=today();if(st.last===t)return st.streak;var y=new Date(Date.now()-864e5),ys=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();st.streak=st.last===ys?st.streak+1:1;st.last=t;store.set("ot_daily",st);return st.streak}
+function alertHome(m){var el=$("#dailySub");if(el)el.textContent=m}
+function dailyCard(){var el=$("#dailyCard");if(!el)return;var st=dailyState(),done=dailyDoneToday(),due=dueBlunders().length;
+  var live=st.last===today()||(function(){var y=new Date(Date.now()-864e5);return st.last===y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate()})();
+  el.innerHTML='<span class="ico">'+(done?"✅":"🔥")+'</span><span><b>'+(done?"Today's training done":"Today's training")+'</b><small id="dailySub">'+(done?"Come back tomorrow to keep your streak.":"10 positions for you"+(due?", including "+Math.min(3,due)+" of your own blunders":"")+". About 10 minutes.")+(live&&st.streak?" · Streak: "+st.streak+" day"+(st.streak>1?"s":""):"")+'</small></span><span class="arr">→</span>';}
 function bNextItem(){
   var L=BZ.l;BZ.sel=null;BZ.hint=null;BZ.last=null;BZ.fails=0;BZ.missed=false;BZ.done=false;BZ.flip=false;BZ.busy=false;
   if(!BZ.queue.length)BZ.queue=poolFor(L);
@@ -3479,6 +3505,7 @@ function bGotOne(text){if(BZ.blunder&&BZ.cur&&BZ.cur.bid)blunderResult(BZ.cur.bi
   BZ.done=true;bHead();
   if(BZ.right>=BZ.need){
     if(!BZ.review)bMark(BZ.l.id);
+    if(BZ.daily){var sk=dailyFinished();text+='<span class="why">🔥 Daily streak: <b>'+sk+' day'+(sk>1?'s':'')+'</b></span>'}
     bMsg(text+(BZ.review?'<span class="why">Review done: '+BZ.right+' of '+BZ.need+' right first try.</span>':'<span class="why"><b>Lesson complete!</b></span>'),"ok");bNextBtn();return}
   bMsg(text+(BZ.missed?'<span class="why">You needed a try or a hint, so this one will come back later.</span>':'<span class="why">'+BZ.right+' of '+BZ.need+' done.</span>'),"ok");
   $("#bBtns").innerHTML='<button class="btn primary" id="bNextItem">Next →</button>';
@@ -3501,7 +3528,7 @@ $("#bBtns").addEventListener("click",function(e){var id=e.target.id;
   else if(id==="bGotIt"){bMark(BZ.l.id);bMsg("Nice. On to the next one.","ok");bNextBtn()}
   else if(id==="bNextL"){var nx=bFirstOpen();if(nx)openLesson(nx[0],nx[1])}
   else if(id==="bAllDone")showTab("openings");
-  else if(id==="bReviewAgain")openReview();
+  else if(id==="bReviewAgain"){if(BZ.daily)showTab("home");else openReview()}
   else if(id==="bBackL")basicsList();
   else if(id==="bHintL"){var s=bSolution();if(s){BZ.hint=s.from;BZ.missed=true;bDraw();bMsg("Hint: move the piece on <b>"+s.from+"</b>.")}}
 });
