@@ -331,6 +331,7 @@ textarea{min-height:130px;font-family:ui-monospace,Menlo,Consolas,monospace;font
 .mini .l{background:var(--lt)}.mini .d{background:var(--dk)}
 </style>
 <section id="tab-leaks" hidden>
+<div id="leakMain">
   <div class="panel">
     <h2>Review your games</h2>
     <p>Paste your games as PGN (the game's text file, which you can export from Lichess or Chess.com). It finds the first move where you stepped away from known opening moves, shows the mistakes you repeat most, and turns each one into practice. It compares against opening theory only, so it does not judge the rest of the game.</p>
@@ -363,6 +364,8 @@ textarea{min-height:130px;font-family:ui-monospace,Menlo,Consolas,monospace;font
     </div>
   </div>
   <div id="leakOut"></div>
+</div>
+<div id="gReview" hidden></div>
 </section>
 
 <!-- GOAL (PRO) -->
@@ -757,6 +760,27 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 
 /* board column may shrink to the screen */
 .tr-wrap{min-width:0}.tr-wrap>*{min-width:0;max-width:100%}
+
+/* recent games and game review */
+.gr-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.gr-row{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px 12px;background:var(--panel);border:0;border-top:1px solid var(--line);color:var(--text);font:inherit;text-align:left;cursor:pointer;min-height:56px}
+.gr-row:first-child{border-top:0}.gr-row:hover{background:var(--panel2)}
+.gr-res{font-weight:700;font-size:13px}.gr-res.won{color:var(--accent)}.gr-res.lost{color:var(--bad)}.gr-res.drew{color:var(--mute)}
+.gr-main b{display:block;font-size:15px}.gr-main small,.gr-side small{display:block;color:var(--mute);font-size:13px}
+.gr-side{text-align:right}
+.gr-nav{display:flex;gap:6px;margin-top:8px}.gr-nav .btn{flex:1;justify-content:center;text-align:center}
+.gr-head h2{margin:0 0 2px}.gr-sum{margin:10px 0}.gr-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px}.gr-stats span{min-width:0}
+.gr-stats span{border:1px solid var(--line);border-radius:var(--r);padding:6px 8px}.gr-stats small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.04em}.gr-stats b{font-size:20px}
+.gr-graph svg{width:100%;height:60px;display:block;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);margin:0 0 10px}
+.gr-graph .mid{stroke:var(--line);stroke-width:1}.gr-graph .ev{fill:none;stroke:var(--text);stroke-width:1.6;vector-effect:non-scaling-stroke}.gr-graph .cur{stroke:var(--mute);stroke-width:1;stroke-dasharray:2 2;vector-effect:non-scaling-stroke}
+.gr-moves{max-height:260px;overflow:auto;margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.gr-pair{display:grid;grid-template-columns:34px 1fr 1fr;gap:4px;align-items:center}
+.gr-pair .n{color:var(--mute);font-size:13px}
+.gr-mv{background:transparent;border:0;color:var(--text);font:inherit;font-size:14px;text-align:left;padding:4px 6px;border-radius:4px;cursor:pointer;min-height:32px}
+.gr-mv:hover{background:var(--panel2)}.gr-mv.on{background:var(--panel2);outline:1px solid var(--text)}
+.gr-mv.inacc{color:var(--accent2)}.gr-mv.mistake,.gr-mv.blunder{color:var(--bad)}
+.gr-k.inacc{color:var(--accent2)}.gr-k.mistake,.gr-k.blunder{color:var(--bad)}.gr-k.best,.gr-k.good{color:var(--accent)}
+.sq.best{box-shadow:inset 0 0 0 4px var(--accent)}
 </style>
 <section id="tab-goal" hidden>
   <div class="myplan" id="myPlan" hidden></div>
@@ -2994,6 +3018,7 @@ function showTab(t){
   if(t==="explorer")initExplorer();
   if(t==="puzzles")initPuzzles();
   if(t==="basics")basicsList();
+  if(t==="leaks"){try{var ac=cnLoad(),st=ac.lichess?"lichess":ac.chesscom?"chesscom":null;if(st&&!$("#pgnIn").value.trim()){cnSetSite(st);$("#cnUser").value=ac[st];cnImport()}}catch(e){}}
   if(t==="home"){basicsHomeCard();dailyCard();homeOrder()}
   try{window.scrollTo(0,0)}catch(e){}
 }
@@ -3037,7 +3062,7 @@ function boardHTML(g,o){
   for(var r=0;r<8;r++)for(var f=0;f<8;f++){
     var rr=o.flip?7-r:r,ff=o.flip?7-f:f;
     var name="abcdefgh"[ff]+(8-rr),p=b[rr][ff];
-    var cls="sq "+(((rr+ff)%2===0)?"l":"d")+(o.sel===name?" sel":"")+(o.hint===name?" hint":"")+((o.last&&(o.last.from===name||o.last.to===name))?" last":"")+(legalT[name]?" tgt"+(p?" cap":""):"")+(o.err&&o.err.indexOf(name)>=0?" err":"");
+    var cls="sq "+(((rr+ff)%2===0)?"l":"d")+(o.sel===name?" sel":"")+(o.hint===name?" hint":"")+((o.last&&(o.last.from===name||o.last.to===name))?" last":"")+(legalT[name]?" tgt"+(p?" cap":""):"")+(o.err&&o.err.indexOf(name)>=0?" err":"")+(o.best&&o.best.indexOf(name)>=0?" best":"");
     html+='<button class="'+cls+'" data-sq="'+name+'" aria-label="'+name+(p?", "+(p.color==="w"?"white ":"black ")+PNAME[p.type]:"")+(o.stars&&o.stars[name]?", star":"")+(o.sel===name?", selected":"")+'">'+
       (f===0?'<span class="coord r">'+(8-rr)+'</span>':'')+(r===7?'<span class="coord f">'+"abcdefgh"[ff]+'</span>':'')+
       (o.stars&&o.stars[name]?'<span class="star">★</span>':'')+(p?'<span class="pc '+(p.color==="w"?"w":"k")+'">'+PG(p)+'</span>':'')+'</button>';
@@ -3377,6 +3402,103 @@ function deepWhy(fen,san,note){
       else txt="Stockfish's first choice is "+esc(bm?bm.san:"another move")+", but this is the main theory move and keeps a sound, well-tested position.";
     el.textContent="";el.innerHTML=txt}).catch(function(){var el=document.getElementById(id);if(el)el.remove()})},60);
   return '<div class="whydeep"><b>Why '+esc(san)+' is a good move</b><ul>'+li.join("")+'</ul></div>'}
+/* ---------- recent games, newest first, and a move-by-move review of each one ---------- */
+var GR={games:[],cur:null,i:0,an:{},showBest:false,job:0};
+function grParse(txt,uname){
+  var out=[];splitGames(txt).forEach(function(p){var c=new Chess();if(!c.load_pgn(p))return;var h=c.header(),w=(h.White||""),b=(h.Black||""),col=w.toLowerCase()===uname?"w":b.toLowerCase()===uname?"b":null;if(!col)return;
+    var res=h.Result||"*",won=(col==="w"&&res==="1-0")||(col==="b"&&res==="0-1"),lost=(col==="w"&&res==="0-1")||(col==="b"&&res==="1-0");
+    var op=h.Opening||"";if(!op&&h.ECOUrl){op=decodeURIComponent(h.ECOUrl.split("/").pop()||"").replace(/-/g," ").replace(/\s\d.*$/,"")}
+    var tc=h.TimeControl||"";if(/^\d+\+\d+$/.test(tc)){var a=tc.split("+");tc=Math.round(+a[0]/60)+"+"+a[1]}else if(/^\d+$/.test(tc))tc=Math.round(+tc/60)+" min";else if(/^1\/\d+$/.test(tc))tc="Daily";
+    var d=(h.UTCDate||h.Date||"").replace(/\./g,"-"),t=h.UTCTime||h.EndTime||"";
+    out.push({pgn:p,col:col,me:col==="w"?w:b,opp:col==="w"?b:w,oppElo:col==="w"?h.BlackElo:h.WhiteElo,myElo:col==="w"?h.WhiteElo:h.BlackElo,res:won?"W":lost?"L":"D",opening:op,tc:tc,date:d,when:d+" "+t,moves:c.history().length,site:h.Site||""})});
+  out.sort(function(a,b){return a.when<b.when?1:a.when>b.when?-1:0});
+  return out}
+function grDate(d){if(!d||!/^\d{4}-\d{2}-\d{2}/.test(d))return d||"";var x=new Date(d+"T12:00:00Z");return x.toLocaleDateString(undefined,{month:"short",day:"numeric"})}
+function grListHtml(games){
+  if(!games.length)return "";
+  var rows=games.slice(0,30).map(function(g,i){var cls=g.res==="W"?"won":g.res==="L"?"lost":"drew",an=GR.an[g.when+g.opp];
+    return '<button class="gr-row" data-rg="'+i+'"><span class="gr-res '+cls+'">'+(g.res==="W"?"Won":g.res==="L"?"Lost":"Draw")+'</span>'
+      +'<span class="gr-main"><b>vs '+esc(g.opp)+(g.oppElo&&g.oppElo!=="?"?' <span class="num">'+esc(g.oppElo)+'</span>':'')+'</b><small>'+(g.col==="w"?"White":"Black")+(g.opening?' · '+esc(g.opening):'')+(g.tc?' · '+esc(g.tc):'')+'</small></span>'
+      +'<span class="gr-side"><small>'+esc(grDate(g.date))+'</small>'+(an&&an.acc!=null?'<small class="num">'+an.acc+'%</small>':'<small>Review</small>')+'</span></button>'}).join("");
+  return '<div class="panel"><h2>Your recent games</h2><p style="margin:0 0 10px">Newest first. Tap a game to go through it move by move with Stockfish.</p><div class="gr-list">'+rows+'</div></div>'}
+// accuracy per move from the change in winning chances (the method most sites use)
+function winPct(cp){return 50+50*(2/(1+Math.exp(-0.00368208*cp))-1)}
+function moveAcc(before,after){var d=Math.max(0,winPct(before)-winPct(after));return Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*d)-3.1669))}
+function grClass(loss,isBest){return isBest?"best":loss<=30?"good":loss<=90?"inacc":loss<=250?"mistake":"blunder"}
+var GR_LABEL={best:"Best move",good:"Good move",inacc:"Inaccuracy",mistake:"Mistake",blunder:"Blunder",book:"Book move"};
+var GR_MARK={best:"",good:"",inacc:"?!",mistake:"?",blunder:"??"};
+function openGameReview(idx){
+  var g=GR.games[idx];if(!g)return;GR.cur=g;GR.i=0;GR.showBest=false;
+  var c=new Chess();c.load_pgn(g.pgn);var hist=c.history({verbose:true}),w=new Chess(),fens=[w.fen()];hist.forEach(function(m){w.move(m);fens.push(w.fen())});
+  g.hist=hist;g.fens=fens;var key=g.when+g.opp;if(!GR.an[key])GR.an[key]={ev:[],best:[],done:false};g.an=GR.an[key];
+  $("#leakMain").hidden=true;var box=$("#gReview");box.hidden=false;try{window.scrollTo(0,0)}catch(e){}
+  box.innerHTML='<button class="back" data-gr="list">← All games</button>'
+    +'<div class="tr-wrap"><div><div class="board" id="rboard" aria-label="Game board"></div>'
+    +'<div class="gr-nav"><button class="btn" data-gr="first" aria-label="Start">|◀</button><button class="btn" data-gr="prev" aria-label="Previous move">◀</button><button class="btn" data-gr="next" aria-label="Next move">▶</button><button class="btn" data-gr="last" aria-label="End">▶|</button></div>'
+    +'<p class="tip">Use the arrow keys or the buttons to step through the game.</p></div>'
+    +'<div class="side"><div class="gr-head"><h2>vs '+esc(g.opp)+'</h2><p style="margin:0">'+(g.res==="W"?"You won":g.res==="L"?"You lost":"Draw")+' with '+(g.col==="w"?"White":"Black")+(g.opening?' · '+esc(g.opening):'')+(g.date?' · '+esc(grDate(g.date)):'')+'</p>'
+    +'<div id="grSum" class="gr-sum"></div><div id="grGraph" class="gr-graph"></div><div id="grNow" class="msg" role="status" aria-live="polite"></div><div id="grMoves" class="gr-moves"></div></div></div></div>';
+  grDraw();grAnalyse(g)}
+function grDraw(){
+  var g=GR.cur;if(!g)return;var i=GR.i,an=g.an,ch=new Chess(g.fens[i]),last=i>0?g.hist[i-1]:null,o={flip:g.col==="b",last:last};
+  var bm=GR.showBest&&i>0&&an.best[i-1]?an.best[i-1]:null;
+  $("#rboard").innerHTML=boardHTML(GR.showBest&&bm?new Chess(g.fens[i-1]):ch,GR.showBest&&bm?{flip:o.flip,best:[bm.from,bm.to]}:o);
+  // the current move
+  var now="";
+  if(i===0)now="Start of the game. Press ▶ to play through it.";
+  else{var m=g.hist[i-1],mine=m.color===g.col,num=Math.ceil(i/2)+(m.color==="w"?". ":"... "),k=an.cls&&an.cls[i-1];
+    if(!an.ev.length||an.ev[i]==null)now='<b>'+num+esc(m.san)+'</b>. Analysing…';
+    else{var loss=an.loss[i-1],b=an.best[i-1];
+      now='<b>'+num+esc(m.san)+(GR_MARK[k]||"")+'</b> '+(mine?'You played this. ':'Your opponent played this. ')+'<b class="gr-k '+k+'">'+GR_LABEL[k]+'.</b>';
+      if(k!=="best"&&b)now+=' Best was <b>'+esc(b.san)+'</b>'+(loss>30?', about '+(Math.round(loss/10)/10).toFixed(1)+' pawns better':'')+'.';
+      var e=grEvalTxt(an.ev[i],i);now+='<span class="why">Evaluation now: <span class="num">'+e+'</span></span>';
+      if(mine&&(k==="mistake"||k==="blunder"||k==="inacc")&&b){now+='<span class="why"><button class="btn" data-gr="best">'+(GR.showBest?"Back to the game":"Show the best move")+'</button> <button class="btn" data-gr="save">Save to my blunder drills</button></span>'}}}
+  $("#grNow").innerHTML=now;$("#grNow").className="msg "+(an.cls&&i>0&&g.hist[i-1].color===g.col?({blunder:"no",mistake:"no",inacc:""}[an.cls[i-1]]||""):"");
+  // move list
+  var h="";for(var j=0;j<g.hist.length;j+=2){h+='<div class="gr-pair"><span class="n num">'+(j/2+1)+'.</span>'+grCell(j)+(g.hist[j+1]?grCell(j+1):'<span></span>')+'</div>'}
+  $("#grMoves").innerHTML=h;var on=$("#grMoves .on");if(on)try{on.scrollIntoView({block:"nearest"})}catch(e){}
+  grGraph()}
+function grCell(j){var g=GR.cur,an=g.an,k=an.cls&&an.cls[j],mine=g.hist[j].color===g.col;
+  return '<button class="gr-mv'+(GR.i===j+1?' on':'')+(mine&&k&&GR_MARK[k]?' '+k:'')+'" data-gi="'+(j+1)+'">'+esc(g.hist[j].san)+(mine&&k?GR_MARK[k]:'')+'</button>'}
+function grEvalTxt(cpStm,i){var g=GR.cur,cpW=(i%2===0?1:-1)*cpStm,me=g.col==="w"?cpW:-cpW;
+  if(Math.abs(cpStm)>=1400)return me>0?"you are winning":"your opponent is winning";
+  var v=me/100;return (v>0?"+":"")+v.toFixed(1)+(v>0.3?" (you are better)":v<-0.3?" (your opponent is better)":" (about equal)")}
+function grGraph(){var g=GR.cur,an=g.an,el=$("#grGraph");if(!el)return;var n=g.fens.length,W=300,H=60;
+  if(!an.ev.length){el.innerHTML="";return}
+  var pts=[];for(var i=0;i<n;i++){if(an.ev[i]==null)break;var cpW=(i%2===0?1:-1)*an.ev[i],me=g.col==="w"?cpW:-cpW,y=H/2-Math.max(-500,Math.min(500,me))/500*(H/2-3);pts.push((i/(n-1)*W).toFixed(1)+","+y.toFixed(1))}
+  var x=(GR.i/(n-1)*W).toFixed(1);
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Evaluation over the game, above the middle line means you were better"><line x1="0" x2="'+W+'" y1="'+H/2+'" y2="'+H/2+'" class="mid"/><polyline points="'+pts.join(" ")+'" class="ev"/><line x1="'+x+'" x2="'+x+'" y1="0" y2="'+H+'" class="cur"/></svg>'}
+async function grAnalyse(g){
+  var an=g.an,my=++GR.job;if(an.done){grDraw();grSummary();return}
+  an.cls=an.cls||[];an.loss=an.loss||[];
+  for(var i=an.ev.length;i<g.fens.length;i++){
+    if(GR.cur!==g||my!==GR.job)return;
+    var ch=new Chess(g.fens[i]);
+    if(ch.game_over()){an.ev[i]=ch.in_checkmate()?-1500:0;an.best[i]=null}
+    else{var r;try{r=await engEval(g.fens[i],10,1)}catch(e){$("#grSum").textContent="Stockfish couldn't start on this device, so moves can't be rated.";return}
+      an.ev[i]=r&&r[0]?clampCp(r[0].cp):0;var bm=r&&r[0]?ch.moves({verbose:true}).filter(function(x){return x.from+x.to+(x.promotion||"")===r[0].move})[0]:null;an.best[i]=bm?{san:bm.san,from:bm.from,to:bm.to}:null}
+    if(i>0){var m=g.hist[i-1],loss=Math.max(0,an.ev[i-1]+an.ev[i]),isBest=an.best[i-1]&&an.best[i-1].san===m.san;an.loss[i-1]=isBest?0:loss;an.cls[i-1]=i<=6&&loss<=60?(isBest?"best":"good"):grClass(loss,isBest)}
+    $("#grSum").innerHTML='<div class="prog"><i style="width:'+Math.round(100*(i+1)/g.fens.length)+'%"></i></div><small>Stockfish is checking move '+Math.max(1,Math.ceil(i/2))+' of '+Math.ceil(g.hist.length/2)+'…</small>';
+    if(i===GR.i||i===GR.i+1||i%6===0)grDraw()}
+  an.done=true;grSummary();grDraw();
+  var rl=$("#leakOut .gr-list");if(rl){var k=GR.games.indexOf(g);var btn=rl.querySelector('[data-rg="'+k+'"] .gr-side small:last-child');if(btn)btn.textContent=an.acc+"%"}}
+function grSummary(){var g=GR.cur,an=g.an,acc=[],cnt={inacc:0,mistake:0,blunder:0},worst=null;
+  g.hist.forEach(function(m,j){if(m.color!==g.col||an.ev[j+1]==null)return;var b=an.ev[j],a=-an.ev[j+1];acc.push(moveAcc(b,a));if(cnt[an.cls[j]]!=null)cnt[an.cls[j]]++;if(!worst||an.loss[j]>an.loss[worst-1])worst=j+1});
+  an.acc=acc.length?Math.round(acc.reduce(function(x,y){return x+y},0)/acc.length):null;
+  $("#grSum").innerHTML='<div class="gr-stats"><span><small>Accuracy</small><b class="num">'+(an.acc==null?"–":an.acc+"%")+'</b></span><span><small>Inaccuracies</small><b class="num">'+cnt.inacc+'</b></span><span><small>Mistakes</small><b class="num">'+cnt.mistake+'</b></span><span><small>Blunders</small><b class="num">'+cnt.blunder+'</b></span></div>'
+    +(worst&&an.loss[worst-1]>90?'<button class="btn" data-gi="'+worst+'" style="margin-top:8px">Jump to your biggest mistake (move '+Math.ceil(worst/2)+')</button>':'')}
+function grGo(i){var g=GR.cur;if(!g)return;GR.i=Math.max(0,Math.min(g.fens.length-1,i));GR.showBest=false;try{moveSound("r",GR.i>0?g.hist[GR.i-1]:null)}catch(e){}grDraw()}
+document.addEventListener("click",function(e){
+  var r=e.target.closest("[data-rg]");if(r){openGameReview(+r.dataset.rg);return}
+  var gi=e.target.closest("#gReview [data-gi]");if(gi){grGo(+gi.dataset.gi);return}
+  var b=e.target.closest("#gReview [data-gr]");if(!b)return;var a=b.dataset.gr,g=GR.cur;
+  if(a==="list"){GR.job++;GR.cur=null;$("#gReview").hidden=true;$("#gReview").innerHTML="";$("#leakMain").hidden=false;return}
+  if(a==="first")grGo(0);else if(a==="prev")grGo(GR.i-1);else if(a==="next")grGo(GR.i+1);else if(a==="last")grGo(g.fens.length-1);
+  else if(a==="best"){GR.showBest=!GR.showBest;grDraw()}
+  else if(a==="save"){var j=GR.i-1,m=g.hist[j],bm=g.an.best[j];saveBlunders([{id:g.fens[j]+"|"+m.san,fen:g.fens[j],played:m.san,accept:[bm.san],loss:Math.round(g.an.loss[j]),opp:g.opp,date:g.date,move:Math.ceil(GR.i/2)}]);b.textContent="Saved to your blunder drills";b.disabled=true}
+});
+document.addEventListener("keydown",function(e){var box=$("#gReview");if(!box||box.hidden||!GR.cur)return;if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(e.key==="ArrowRight"){e.preventDefault();grGo(GR.i+1)}else if(e.key==="ArrowLeft"){e.preventDefault();grGo(GR.i-1)}else if(e.key==="Home")grGo(0);else if(e.key==="End")grGo(GR.cur.fens.length-1)});
 /* ---------- how much a move gives up, Stockfish-checked: good / inaccuracy / mistake / blunder ---------- */
 async function judgeMove(fen,mv){
   var g=new Chess(fen);var m=g.move({from:mv.from,to:mv.to,promotion:mv.promotion||"q"});if(!m)return null;
@@ -3717,7 +3839,7 @@ async function cnImport(){
   try{
     var pgn="";
     if(s==="lichess"){
-      var r=await fetch("https://lichess.org/api/games/user/"+encodeURIComponent(u)+"?max=50&moves=true&tags=true&clocks=false&evals=false&opening=false",{headers:{Accept:"application/x-chess-pgn"}});
+      var r=await fetch("https://lichess.org/api/games/user/"+encodeURIComponent(u)+"?max=50&moves=true&tags=true&clocks=false&evals=false&opening=true",{headers:{Accept:"application/x-chess-pgn"}});
       if(r.status===404){msg.textContent="No Lichess user named "+u+". Check the spelling.";return}
       if(!r.ok)throw new Error("status "+r.status);
       pgn=await r.text();
@@ -3849,6 +3971,7 @@ function runLeaks(){
   var RT=store.get("ot_ratings",null),official=RT&&RT.u&&RT.u.toLowerCase()===uname&&mainRating(RT);
   if(official){applyRating(official.r);html=ratingsPanel(RT)+html}
   else if(eloSeen&&uname!=="demo"){applyRating(eloSeen);html='<div class="panel"><p>Your rating from your latest game: <b>'+eloSeen+'</b>. We use it to pick your level, your goal plan and what you train next.</p>'+beginBtn()+'</div>'+html}
+  GR.games=grParse(txt,uname);html=grListHtml(GR.games)+html;
   out.innerHTML=html;
   window.__leaks=list;
 }
