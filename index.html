@@ -3703,7 +3703,8 @@ function subInfo(){var s=store.get("ot_sub",null);if(!s)return null;if(s.server)
   var remind=new Date(next.getTime()-7*864e5);return {s:s,trialEnd:trialEnd,next:next,remind:remind}}
 function drawMyPlan(){
   var el=$("#myPlan"),I=state.pro?subInfo():null;if(!I){el.hidden=true;return}
-  if(I.server){var sv=I.s;el.hidden=false;el.innerHTML='<b>Your subscription: Pro · '+(sv.plan==="year"?"$35/year":"$4/month")+'</b><div style="color:var(--mute);margin-top:4px">'+(sv.until?'Paid through <b>'+fmtD(new Date(sv.until))+'</b>. ':'')+'Signed in as '+esc((sess()||{}).email||"")+'.</div><div class="row"><span style="color:var(--mute);font-size:12px">Cancel, turn off renewal, change card or get receipts in the secure Stripe portal.</span><a class="btn primary" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a></div>';return}
+  if(I.server){var sv=I.s;el.hidden=false;if(sv.plan==="comp"){el.innerHTML='<b>Your plan: Pro · complimentary</b><div style="color:var(--mute);margin-top:4px">Full access at no charge. Signed in as '+esc((sess()||{}).email||"")+'.</div>';return}
+    el.innerHTML='<b>Your subscription: Pro · '+(sv.plan==="year"?"$35/year":"$4/month")+'</b><div style="color:var(--mute);margin-top:4px">'+(sv.until?'Paid through <b>'+fmtD(new Date(sv.until))+'</b>. ':'')+'Signed in as '+esc((sess()||{}).email||"")+'.</div><div class="row"><span style="color:var(--mute);font-size:12px">Cancel, turn off renewal, change card or get receipts in the secure Stripe portal.</span><a class="btn primary" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a></div>';return}
   var s=I.s,yr=s.plan==="year",price=yr?"$35/year":"$4/month";el.hidden=false;
   var status;
   if(s.cancelled)status=(new Date()<I.trialEnd?'Cancelled during your free trial. You will not be charged. Pro ends on <b>'+fmtD(I.trialEnd)+'</b>.':'Cancelled. You keep Pro until <b>'+fmtD(I.next)+'</b> and will not be charged again.');
