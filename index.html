@@ -2435,7 +2435,32 @@ function boardHTML(g,o){
   }
   return html;
 }
-function renderBoard(){$("#board").innerHTML=boardHTML(T.game,{flip:T.flip,sel:T.sel,hint:T.hint,last:T.last})}
+/* ---------- sounds (synthesized, original) ---------- */
+var AC=null,LASTK={};
+function soundOn(){return !(SETUP&&SETUP.sound===false)}
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function knock(t0,freq,vol,len){var a=ac();if(!a)return;var n=Math.floor(a.sampleRate*len),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
+  for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,6);
+  var s=a.createBufferSource();s.buffer=buf;var f=a.createBiquadFilter();f.type="bandpass";f.frequency.value=freq;f.Q.value=1.4;var g=a.createGain();g.gain.value=vol;s.connect(f);f.connect(g);g.connect(a.destination);s.start(a.currentTime+t0);
+  var o=a.createOscillator(),og=a.createGain();o.frequency.setValueAtTime(freq/6,a.currentTime+t0);o.frequency.exponentialRampToValueAtTime(freq/12,a.currentTime+t0+0.08);og.gain.setValueAtTime(vol*0.5,a.currentTime+t0);og.gain.exponentialRampToValueAtTime(0.001,a.currentTime+t0+0.09);o.connect(og);og.connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+0.1)}
+function tone(t0,f1,f2,vol,len){var a=ac();if(!a)return;var o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.setValueAtTime(f1,a.currentTime+t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+t0+len);g.gain.setValueAtTime(0.0001,a.currentTime+t0);g.gain.exponentialRampToValueAtTime(vol,a.currentTime+t0+0.01);g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+len);o.connect(g);g.connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+len+0.02)}
+function sfx(kind){if(!soundOn())return;try{
+  if(kind==="move")knock(0,1500,1.1,0.06);
+  else if(kind==="capture"){knock(0,1100,1.6,0.08);knock(0.035,2200,0.7,0.04)}
+  else if(kind==="castle"){knock(0,1500,1.0,0.06);knock(0.11,1300,1.0,0.06)}
+  else if(kind==="check"){knock(0,1400,1.2,0.06);tone(0.03,880,0,0.12,0.16)}
+  else if(kind==="mate"){knock(0,1200,1.4,0.07);tone(0.05,523,0,0.14,0.18);tone(0.2,659,0,0.14,0.18);tone(0.35,784,0,0.16,0.35)}
+  else if(kind==="promote"){knock(0,1500,1.1,0.06);tone(0.05,660,1320,0.12,0.22)}
+  else if(kind==="good")tone(0,784,0,0.10,0.12),tone(0.09,1175,0,0.10,0.22);
+  else if(kind==="bad")tone(0,220,160,0.14,0.22);
+}catch(e){}}
+function moveSound(key,last){
+  var k=last?(last.from+last.to+(last.san||"")):"";if(LASTK[key]===k)return;LASTK[key]=k;if(!last)return;
+  var s=last.san||"",f=last.flags||"";
+  if(s.indexOf("#")>=0)sfx("mate");else if(s.indexOf("+")>=0)sfx("check");else if(f.indexOf("p")>=0||/=/.test(s))sfx("promote");else if(f.indexOf("k")>=0||f.indexOf("q")>=0)sfx("castle");else if(f.indexOf("c")>=0||f.indexOf("e")>=0)sfx("capture");else sfx("move");
+}
+function msgSound(k){if(k==="ok")setTimeout(function(){sfx("good")},120);else if(k==="no")sfx("bad")}
+function renderBoard(){moveSound("t",T.last);$("#board").innerHTML=boardHTML(T.game,{flip:T.flip,sel:T.sel,hint:T.hint,last:T.last})}
 $("#board").addEventListener("click",function(e){
   var s=e.target.closest(".sq");if(!s||T.busy)return;
   if(T.mode==="learn"&&!T.pos)return;
@@ -2452,7 +2477,7 @@ $("#board").addEventListener("click",function(e){
 /* ---------- trainer ---------- */
 function noteFor(ply){var w=(typeof WHY!=="undefined")&&T.o&&WHY[T.o.id+":"+T.li];return w&&w[ply]?w[ply]:""}
 function whyHtml(n){return n?'<span class="why">Why: '+esc(n)+'</span>':""}
-function setMsg(t,k){var m=$("#trMsg");m.className="msg "+(k||"");m.innerHTML=t}
+function setMsg(t,k){if(k==="no")msgSound(k);var m=$("#trMsg");m.className="msg "+(k||"");m.innerHTML=t}
 
 /* ---------- course: watch, 3 clean in a row, add next line, mix ---------- */
 var C={steps:[],i:0,streak:0,bag:[]};
@@ -2608,6 +2633,7 @@ function autoOpp(){
   }
 }
 function finishLine(){
+  setTimeout(function(){sfx("good")},150);
   var k=lineKey(T.o,T.li),prev=state.prog[k];
   if(!prev||T.mist<prev.best){state.prog[k]={best:T.mist}}
   store.set("ot_prog",state.prog);renderLines();
@@ -2711,7 +2737,7 @@ function verdict(cp){
   if(a<=200)return "Stockfish: clearly better for "+side;
   return "Stockfish: "+side+" is much better here, so this is a trap or a risky gamble";
 }
-function setX(t,k){var m=$("#xMsg");m.className="msg "+(k||"");m.innerHTML=t}
+function setX(t,k){if(k==="no")msgSound(k);var m=$("#xMsg");m.className="msg "+(k||"");m.innerHTML=t}
 function startX(){
   X.gen=(X.gen||0)+1;X.game=new Chess();X.seq=[];X.sel=null;X.hint=null;X.last=null;X.busy=false;X.mist=0;X.flip=(X.side==="b");
   setX(X.mode==="drill"?"Your move. The computer plays a random variation from this family, so you practice handling surprises. Not sure? Tap Show me.":"Explore: tap a move below (the number is how many known variations use it) or play it on the board.");
@@ -2719,6 +2745,7 @@ function startX(){
 }
 function sortedKids(){var k=X.tree[xKey()]||{};return Object.keys(k).sort(function(a,b){return k[b]-k[a]}).map(function(s){return {san:s,n:k[s]}})}
 function xRender(){
+  moveSound("x",X.last);
   $("#xboard").innerHTML=boardHTML(X.game,{flip:X.flip,sel:X.sel,hint:X.hint,last:X.last});
   var ev=verdict(xEval());$("#xName").innerHTML="<b>"+esc(xName())+"</b>"+(ev?'<span class="why">'+ev+" (quick check at the end of the named line)</span>":"");
   $("#xMoves").innerHTML=movesText(X.seq,X.seq.length);
@@ -2832,8 +2859,9 @@ function loadPuz(){
   setP(sideName(p.turn)+" to move. Find the best move.");
   pDraw();
 }
-function setP(t,k){var m=$("#pMsg");m.className="msg "+(k||"");m.innerHTML=t}
+function setP(t,k){msgSound(k);var m=$("#pMsg");m.className="msg "+(k||"");m.innerHTML=t}
 function pDraw(){
+  moveSound("p",P.last);
   $("#pboard").innerHTML=boardHTML(P.game,{flip:P.flip,sel:P.sel,hint:P.hint,last:P.last});
   var h='';
   if(!P.solved)h='<button class="btn" id="pHint">Hint</button><button class="btn" id="pShow">Show answer</button>';
@@ -3155,11 +3183,12 @@ function loneGame(piece,sq){
   return G;
 }
 function bDraw(){
+  moveSound("b",BZ.last);
   var L=BZ.l,o={sel:BZ.sel,hint:BZ.hint,last:BZ.last};
   if(L.kind==="stars"){var st={};BZ.stars.forEach(function(s){st[s]=1});o.stars=st}
   $("#bboard").innerHTML=L.kind==="info"?boardHTML(new Chess(),{}):boardHTML(BZ.game,o);
 }
-function bMsg(h,k){var m=$("#bMsg");m.className="msg "+(k||"");m.innerHTML=h}
+function bMsg(h,k){msgSound(k);var m=$("#bMsg");m.className="msg "+(k||"");m.innerHTML=h}
 function bDots(){if(!BZ.need)return "";var h='<span class="dots">';for(var k=0;k<BZ.need;k++)h+='<i class="'+(k<BZ.right?"on":"")+'"></i>';return h+'</span>'}
 function bHead(){$("#bCrumb").innerHTML=esc(BZ.crumb)+(BZ.need?' · '+BZ.right+' of '+BZ.need+' '+bDots():'')}
 function bNextBtn(){var nx=bFirstOpen();$("#bBtns").innerHTML=(BZ.review?'<button class="btn primary" id="bReviewAgain">Review again</button><button class="btn" id="bBackL">Back to lessons</button>':nx?'<button class="btn primary" id="bNextL">Next lesson →</button><button class="btn" id="bRetry">Practice again</button>':'<button class="btn primary" id="bAllDone">All lessons done! Pick your first opening →</button><button class="btn" id="bRetry">Practice again</button>')}
@@ -3254,7 +3283,7 @@ var BTHEMES=[["brown","Brown"],["green","Green"],["blue","Blue"],["ice","Ice"],[
 function prevHTML(st,bt){var ps=[{type:"k",color:"w"},{type:"n",color:"w"},{type:"q",color:"b"},{type:"p",color:"b"},{type:"p",color:"w"},{type:"b",color:"w"},{type:"r",color:"b"},{type:"n",color:"b"}];
   return '<div class="prev ps-'+st+' bt-'+bt+'">'+ps.map(function(p,i){var r=Math.floor(i/4),f=i%4;return '<i class="'+((r+f)%2?"d":"l")+'"><span class="pc '+(p.color==="w"?"w":"k")+'">'+PG(p,st)+'</span></i>'}).join("")+'</div>'}
 function openSetup(first){
-  var sel={style:pieceStyle(),board:boardTheme(),level:lvKey()},box=$("#setup");
+  var sel={style:pieceStyle(),board:boardTheme(),level:lvKey(),sound:!(SETUP&&SETUP.sound===false)},box=$("#setup");
   function idx(list,v){for(var i=0;i<list.length;i++)if(list[i][0]===v)return i;return 0}
   function draw(){
     var pi=idx(PSTYLES,sel.style),bi=idx(BTHEMES,sel.board);
@@ -3263,6 +3292,7 @@ function openSetup(first){
     +'<div class="scroller"><button class="arw" data-sp="-1" aria-label="Previous pieces">◀</button><div><small>Pieces</small><b>'+PSTYLES[pi][1]+'</b><span class="cnt">'+(pi+1)+' / '+PSTYLES.length+'</span></div><button class="arw" data-sp="1" aria-label="Next pieces">▶</button></div>'
     +'<div class="scroller"><button class="arw" data-sb="-1" aria-label="Previous board">◀</button><div><small>Board</small><b>'+BTHEMES[bi][1]+'</b><span class="cnt">'+(bi+1)+' / '+BTHEMES.length+'</span></div><button class="arw" data-sb="1" aria-label="Next board">▶</button></div>'
     +(sel.style==="blind"?'<p style="color:var(--accent2);font-size:13px;margin:6px 0 0">Blindfold hides the pieces. It is a hard training mode.</p>':'')
+    +'<div class="scroller"><div><small>Sounds</small><b>'+(sel.sound===false?"Off":"On")+'</b></div><button class="btn" id="sndT" style="min-width:96px">'+(sel.sound===false?"Turn on":"Turn off")+'</button></div>'
     +'<h3>Your chess level</h3><div class="opts">'+Object.keys(LEVELS).map(function(k){return '<button class="opt'+(sel.level===k?" on":"")+'" data-lv="'+k+'">'+LEVELS[k].n+'<small>'+LEVELS[k].d+'</small></button>'}).join("")+'</div>'
     +'<button class="btn primary" id="setupDone" style="width:100%;margin-top:14px">'+(first?"Start":"Save")+'</button></div>';
   }
@@ -3276,8 +3306,9 @@ function openSetup(first){
     if(p)step(PSTYLES,"style",+p.dataset.sp);
     else if(q)step(BTHEMES,"board",+q.dataset.sb);
     else if(b){sel.level=b.dataset.lv;draw()}
+    else if(e.target.id==="sndT"){sel.sound=!sel.sound;draw();if(sel.sound){var o=SETUP;SETUP={sound:true};sfx("move");SETUP=o}}
     else if(e.target.id==="setupDone"){
-      SETUP={style:sel.style,board:sel.board,level:sel.level};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}
+      SETUP={style:sel.style,board:sel.board,level:sel.level,sound:sel.sound};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}
       box.hidden=true;applySetup();renderStarter();renderList();
       try{if(T.game)renderBoard();if(X.game)xRender();if(P.game)pDraw()}catch(x){}
       if(first&&sel.level==="beginner"&&!bCount()[0])showTab("basics");
@@ -3315,7 +3346,7 @@ if(!SETUP&&!location.search.match(/paid=1/)){if(!state.pro&&!store.get("ot_trial
 
 renderList();renderStarter();renderGoalGate();showTab("home");
 (function(){try{var q=new URLSearchParams(location.search);if(q.get("paid")==="1"){var pl=q.get("plan")==="year"?"year":"month";state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:pl,start:new Date().toISOString(),renew:true,cancelled:false,stripe:true});history.replaceState(null,"",location.pathname);try{localStorage.setItem("ot_trialseen","1")}catch(x){}setTimeout(function(){renderGoalGate();if(!SETUP)openSetup(true);else showTab("goal")},50)}}catch(e){}})();
-window.__ot={state:state,OPENINGS:OPENINGS,runLeaks:runLeaks,runGoal:runGoal,T:T,tryMove:tryMove,ms:ms,bz:function(){return BZ},bsol:function(){return bSolution()}};
+window.__ot={state:state,OPENINGS:OPENINGS,runLeaks:runLeaks,runGoal:runGoal,T:T,tryMove:tryMove,ms:ms,bz:function(){return BZ},bsol:function(){return bSolution()},sfx:sfx,moveSound:moveSound};
 })();
 </script>
 </body>
