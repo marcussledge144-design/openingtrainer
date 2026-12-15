@@ -41,6 +41,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 <header class="top"><button class="homebtn" id="homeBtn" hidden>← Home</button><div class="logo" id="logo">Opening<span>Trainer</span></div><button class="pill" id="planPill" hidden>Free plan</button><button class="gear acct" id="acctBtn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button><button class="gear" id="gearBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 <div class="setup" id="setup" hidden></div>
 <div class="setup" id="acct" hidden></div>
+<div class="onb" id="onb" hidden></div>
 <div class="setup promo" id="promo" hidden></div>
 
 <main>
@@ -682,6 +683,49 @@ a{color:var(--text);text-decoration:underline}
   .tr-wrap .side{padding-bottom:72px}
 }
 
+
+/* first-run quiz */
+.onb{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto}
+.onb[hidden]{display:none}
+.ob-wrap{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+.ob-top{display:flex;align-items:center;gap:12px;height:44px}
+.ob-back{width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;color:var(--mute);border-radius:var(--r);cursor:pointer}
+.ob-back:hover{color:var(--text)}.ob-back .ic{width:22px;height:22px}
+.ob-bar{flex:1;display:flex;gap:4px}
+.ob-bar i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .3s}
+.ob-bar i.done{background:var(--accent)}.ob-bar i.now{background:var(--pb)}
+.ob-body{flex:1;padding:28px 0 12px}
+.ob-body h1{font-size:30px;line-height:1.1;margin:0 0 8px;letter-spacing:-.015em;text-wrap:balance}
+.ob-body>p{color:var(--mute);margin:0 0 22px;font-size:16px;max-width:38ch}
+.ob-body>p b{color:var(--text)}
+.ob-hero{padding-top:12vh}.ob-hero .logo{font-size:18px;margin-bottom:28px}.ob-hero h1{font-size:40px}
+.ob-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;margin:0 0 10px;padding:12px 14px 12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.ob-opt b{display:block;font-size:17px}.ob-opt small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.ob-opt .ic{width:20px;height:20px;color:var(--mute);flex:none}
+.ob-opt:hover{border-color:#3a4458}.ob-opt.on{border-color:var(--pb);background:color-mix(in srgb,var(--pb) 9%,var(--panel))}.ob-opt.on .ic{color:var(--pb)}
+.ob-opt:focus-visible,.ob-sty:focus-visible,.ob-link:focus-visible,.ob-back:focus-visible{outline:2px solid var(--pb);outline-offset:2px}
+.ob-in{width:100%;font-size:18px;min-height:52px}
+.ob-msg{color:var(--accent2);font-size:14px;min-height:20px;margin:8px 0 0}
+.ob-cta{display:flex;flex-direction:column;gap:6px;padding-top:8px}
+.ob-go{width:100%;min-height:54px;justify-content:center;font-size:17px;text-align:center}
+.ob-link{background:transparent;border:0;color:var(--mute);font:inherit;font-size:15px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ob-link:hover{color:var(--text)}
+.ob-chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.ob-chip{display:flex;flex-direction:column;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);min-width:84px}
+.ob-chip small{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.ob-chip b{font-size:24px}
+.ob-chip.main{border-color:var(--accent)}.ob-chip.main b{color:var(--accent)}
+.ob-prev{margin:0 0 14px}#onb .ob-prev .prev{max-width:100%;font-size:52px}
+.ob-body h1:focus{outline:none}
+.setup.ob-full{background:var(--bg);align-items:flex-start;overflow:auto}.setup.ob-full .box{border:0;background:transparent;max-width:480px;max-height:none;padding:40px 4px 24px}.setup.ob-full .box h2{font-size:30px;line-height:1.1;letter-spacing:-.015em}
+.ob-styles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ob-sty{min-height:48px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.ob-sty.on{border-color:var(--pb);color:var(--pb)}
+.ob-plan{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);margin-top:18px}
+.ob-row{display:grid;grid-template-columns:96px 1fr auto;align-items:baseline;gap:10px;padding:14px 16px;border-top:1px solid var(--line);animation:obIn .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d)*180ms + 150ms)}
+.ob-row:first-child{border-top:0}
+.ob-row small{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.05em}.ob-row b{font-size:17px}.ob-row .num{color:var(--accent)}
+.ob-row.first b{color:var(--pb)}
+@keyframes obIn{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 </style>
 <section id="tab-goal" hidden>
   <div class="myplan" id="myPlan" hidden></div>
@@ -2761,7 +2805,7 @@ function goCheckout(plan,retry){var link=payLink(plan);if(!link)return false;
 function payLink(plan){return codeOK()?(plan==="year"?STRIPE.creatorYearly:STRIPE.creatorMonthly):(plan==="year"?STRIPE.yearly:STRIPE.monthly)}
 var $=function(s,r){return (r||document).querySelector(s)};
 /* icons: one stroke set */
-var ICO={today:'<circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6M12 2v3"/>',learn:'<path d="M3 20h5v-5h5v-5h5V5h3"/>',practice:'<path d="M6 21V3M6 14c0-4 4-6 12-6M15 5l3 3-3 3"/>',puzzles:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',review:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',pro:'<path d="M12 3l2.6 6 6.4.3-5 4.3 1.6 6.4-5.6-3.4-5.6 3.4 1.6-6.4-5-4.3 6.4-.3z"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',alert:'<path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.6v.1"/>',gauge:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/>'};function ic(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[n]||"")+'</svg>'}
+var ICO={chev:'<path d="M9 6l6 6-6 6"/>',back:'<path d="M15 6l-6 6 6 6"/>',today:'<circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6M12 2v3"/>',learn:'<path d="M3 20h5v-5h5v-5h5V5h3"/>',practice:'<path d="M6 21V3M6 14c0-4 4-6 12-6M15 5l3 3-3 3"/>',puzzles:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',review:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',pro:'<path d="M12 3l2.6 6 6.4.3-5 4.3 1.6 6.4-5.6-3.4-5.6 3.4 1.6-6.4-5-4.3 6.4-.3z"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',alert:'<path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.6v.1"/>',gauge:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/>'};function ic(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[n]||"")+'</svg>'}
 var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(k==="ot_hr"&&v>0){try{var h=JSON.parse(localStorage.getItem("ot_rhist")||"[]"),day=Math.floor(Date.now()/864e5);if(h.length&&h[h.length-1][0]===day)h[h.length-1][1]=Math.round(v);else h.push([day,Math.round(v)]);if(h.length>400)h=h.slice(-400);localStorage.setItem("ot_rhist",JSON.stringify(h))}catch(e){}}}};
 var state={pro:!!store.get("ot_pro",false),code:store.get("ot_code",""),prog:store.get("ot_prog",{})};
 
@@ -4157,18 +4201,19 @@ function openTrialIntro(){
     if(p){plan=p.dataset.tp;draw();var f=box.querySelector('[data-tp="'+plan+'"]');if(f)f.focus();return}
     if(e.target.id==="tiCodeOpen"){codeOpen=true;draw();var i=$("#tiCode");if(i)i.focus();return}
     if(e.target.id==="tiApply"){var v=($("#tiCode").value||"").trim().toUpperCase();if(CREATOR_CODES[v]){state.code=v;store.set("ot_code",v);codeErr="";if(typeof drawPlan==="function")drawPlan()}else if(v){codeErr="We don't recognise “"+v+"”. Check the spelling, or continue without a code."}draw();if(codeErr){var i2=$("#tiCode");if(i2){i2.value=v;i2.focus()}}return}
-    if(e.target.id==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}if(goCheckout(plan,function(){var t=document.getElementById("tiStart");if(t)t.click()}))return;PLAN=plan;state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:plan,start:new Date().toISOString(),renew:true,cancelled:false,trial:trialDays()});renderGoalGate();openSetup(true)}
-    else if(e.target.id==="tiSkip"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}openSetup(true)}
+    if(e.target.id==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}if(goCheckout(plan,function(){var t=document.getElementById("tiStart");if(t)t.click()}))return;PLAN=plan;state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:plan,start:new Date().toISOString(),renew:true,cancelled:false,trial:trialDays()});renderGoalGate();obAfterTrial()}
+    else if(e.target.id==="tiSkip"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}obAfterTrial()}
   };
   box.onkeydown=function(e){if(e.key==="Enter"&&e.target.id==="tiCode"){e.preventDefault();var a=$("#tiApply");if(a)a.click()}};
 }
+function obAfterTrial(){if(SETUP){$("#setup").classList.remove("ob-full");modalClose($("#setup"));var f=ONB_AFTER;ONB_AFTER=null;if(f)f()}else openSetup(true)}
 function applySetup(){
   applyStyle();var L=LEVELS[lvKey()];
   if($("#gCur")&&!state.goalTouched)$("#gCur").value=hiddenR()||L.r;
 }
 $("#gearBtn").addEventListener("click",function(){openSetup(false)});
 applySetup();
-if(!SETUP&&!location.search.match(/paid=1/)){if(!state.pro&&!store.get("ot_trialseen",null))openTrialIntro();else openSetup(true)}
+if(!SETUP&&!location.search.match(/paid=1/))setTimeout(openOnboard,0);
 
 renderList();renderStarter();renderGoalGate();showTab("home");
 (function(){try{var q=new URLSearchParams(location.search);if(q.get("paid")==="1"){var pl=q.get("plan")==="year"?"year":"month";state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:pl,start:new Date().toISOString(),renew:true,cancelled:false,stripe:true,trial:(q.get("code")||state.code)?14:7});history.replaceState(null,"",location.pathname);try{localStorage.setItem("ot_paidat",String(Date.now()))}catch(x){}[4000,12000,30000].forEach(function(t){setTimeout(proPull,t)});try{localStorage.setItem("ot_trialseen","1")}catch(x){}setTimeout(function(){renderGoalGate();if(!SETUP)openSetup(true);else showTab("goal")},50)}}catch(e){}})();
@@ -4289,6 +4334,111 @@ document.addEventListener("click",async function(e){
 (function(){var set0=store.set;store.set=function(k,v){set0.call(store,k,v);if(!NOSYNC[k])syncSoon()}})();
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&SYNC_T&&signedIn()){clearTimeout(SYNC_T);SYNC_T=null;syncPush(true)}});
 acctPaint();syncBoot();
+/* ---------- first run: a short quiz, one question per screen, ending in the player's plan ---------- */
+var OB,ONB_AFTER;
+var OB_GOALS={win:["Win more games","Train the mistakes that cost you games"],blunders:["Stop blundering","Find and fix the big mistakes in your own games"],openings:["Learn openings","Know what to play from move one"],zero:["Learn chess from zero","Start with how the pieces move"]};
+var OB_TIME=[[5,"5 min a day","Casual"],[10,"10 min a day","Regular"],[20,"20 min a day","Serious"],[30,"30+ min a day","Intense"]];
+var OB_STYLES=["classic","modern","wood","neon"];
+function obSteps(){var s=["hi","site"];if(OB.site&&OB.site!=="none")s.push("user");if(!OB.r)s.push("level");s.push("goal","time","pieces","plan");return s}
+function openOnboard(){OB={i:0,site:null,user:"",R:null,r:null,lv:null,goal:null,mins:null,style:pieceStyle()||"classic",msg:"",busy:false};
+  var box=$("#onb");box.hidden=false;var m=document.querySelector("main"),h=document.querySelector("header.top");if(m)m.inert=true;if(h)h.inert=true;
+  box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Get started");obDraw()}
+function obClose(){var box=$("#onb");box.hidden=true;box.innerHTML="";var m=document.querySelector("main"),h=document.querySelector("header.top");if(m)m.inert=false;if(h)h.inert=false}
+function obOpt(val,title,sub,on){return '<button class="ob-opt'+(on?' on':'')+'" data-ob="'+val+'"><span><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+ic("chev")+'</button>'}
+function obLevelName(){var lv=OB.r?lvFromR(OB.r):(OB.lv==="new"?1:OB.lv==="rules"?1:OB.lv==="some"?2:OB.lv==="lots"?3:1);return levels()[Math.min(lv,levels().length)-1].name}
+function obDraw(){
+  var box=$("#onb"),steps=obSteps(),k=steps[OB.i],n=steps.length,body="",cta="";
+  var bar='<div class="ob-top">'+(OB.i>0?'<button class="ob-back" data-ob="back" aria-label="Back">'+ic("back")+'</button>':'<span class="ob-back"></span>')
+    +'<div class="ob-bar" role="progressbar" aria-valuemin="1" aria-valuemax="'+n+'" aria-valuenow="'+(OB.i+1)+'" aria-label="Step '+(OB.i+1)+' of '+n+'">'+steps.map(function(_,j){return '<i class="'+(j<OB.i?'done':j===OB.i?'now':'')+'"></i>'}).join("")+'</div></div>';
+  if(k==="hi"){
+    body='<div class="ob-hero"><div class="logo">Opening<span>Trainer</span></div><h1>Anyone can learn chess.</h1><p>Answer a few quick questions and we\'ll build your training plan. It takes about a minute.</p></div>';
+    cta='<button class="btn primary ob-go" data-ob="next">Get started</button><button class="ob-link" data-ob="signin">I already have an account</button>';
+  }else if(k==="site"){
+    body='<h1>Do you play online?</h1><p>Connect your account and we\'ll read your real rating. Just your username, no password.</p>'
+      +obOpt("site:lichess","Lichess","",OB.site==="lichess")+obOpt("site:chesscom","Chess.com","",OB.site==="chesscom")+obOpt("site:none","Not yet","I'll pick my level instead",OB.site==="none");
+  }else if(k==="user"){
+    var nm=OB.site==="lichess"?"Lichess":"Chess.com";
+    if(OB.R){var m=mainRating(OB.R);
+      body='<h1>Found you.</h1><div class="ob-chips">'+TC_ORDER.filter(function(t){return OB.R.r[t]}).map(function(t){var x=OB.R.r[t];return '<span class="ob-chip'+(t===m.k?' main':'')+'"><small>'+TC_NAMES[t]+'</small><b class="num">'+x.r+'</b></span>'}).join("")+'</div>'
+        +'<p>We\'ll train from your <b>'+TC_NAMES[m.k]+' '+m.r+'</b>. That starts you at <b>'+esc(obLevelName())+'</b>.</p>';
+      cta='<button class="btn primary ob-go" data-ob="next">Continue</button>';
+    }else{
+      body='<h1>What\'s your '+nm+' username?</h1><p>We only read your public rating and games.</p><input class="in ob-in" id="obUser" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="'+nm+' username" value="'+esc(OB.user)+'"><p class="ob-msg" role="status" aria-live="polite">'+OB.msg+'</p>';
+      cta='<button class="btn primary ob-go" data-ob="find"'+(OB.busy?' disabled':'')+'>'+(OB.busy?'Looking you up…':'Find my rating')+'</button><button class="ob-link" data-ob="nouser">Skip, I\'ll pick my level</button>';
+    }
+  }else if(k==="level"){
+    body='<h1>Where are you at?</h1><p>No wrong answers. You can change it any time.</p>'
+      +obOpt("lv:new","New to chess","I'm learning how the pieces move",OB.lv==="new")
+      +obOpt("lv:rules","I know the rules","I've played a few games",OB.lv==="rules")
+      +obOpt("lv:some","I play sometimes","Around 800 to 1200",OB.lv==="some")
+      +obOpt("lv:lots","I play a lot","1200 and up",OB.lv==="lots")
+      +obOpt("lv:test","Not sure","Find out with a 2-minute skill check",OB.lv==="test");
+  }else if(k==="goal"){
+    body='<h1>What do you want most?</h1><p>We\'ll put this first in your plan.</p>'+Object.keys(OB_GOALS).map(function(g){return obOpt("goal:"+g,OB_GOALS[g][0],OB_GOALS[g][1],OB.goal===g)}).join("");
+  }else if(k==="time"){
+    body='<h1>How much time a day?</h1><p>Short and daily beats long and rare.</p>'+OB_TIME.map(function(t){return obOpt("time:"+t[0],t[1],t[2],OB.mins===t[0])}).join("");
+  }else if(k==="pieces"){
+    var board=boardTheme();
+    body='<h1>Pick your pieces.</h1><p>More styles and boards are in settings.</p><div class="ob-prev">'+prevHTML(OB.style,board)+'</div><div class="ob-styles">'
+      +OB_STYLES.map(function(s){var nm2=(PSTYLES.filter(function(p){return p[0]===s})[0]||[s,s])[1];return '<button class="ob-sty'+(OB.style===s?' on':'')+'" data-ob="sty:'+s+'" aria-pressed="'+(OB.style===s)+'">'+esc(nm2)+'</button>'}).join("")+'</div>';
+    cta='<button class="btn primary ob-go" data-ob="next">Continue</button>';
+  }else if(k==="plan"){
+    var step=obFirstStep(),g=OB_GOALS[OB.goal||"win"];
+    body='<h1>Your plan is ready.</h1><div class="ob-plan">'
+      +'<div class="ob-row" style="--d:0"><small>Start at</small><b>'+esc(obLevelName())+'</b>'+(OB.r?'<span class="num">'+OB.r+'</span>':'')+'</div>'
+      +'<div class="ob-row" style="--d:1"><small>Focus</small><b>'+esc(g[0])+'</b></div>'
+      +'<div class="ob-row" style="--d:2"><small>Daily goal</small><b>'+(OB.mins||10)+' minutes</b></div>'
+      +'<div class="ob-row first" style="--d:3"><small>First step</small><b>'+esc(step.t)+'</b></div></div>';
+    cta='<button class="btn primary ob-go" data-ob="finish">'+esc(step.btn)+'</button>';
+  }
+  box.innerHTML='<div class="ob-wrap">'+bar+'<div class="ob-body" data-k="'+k+'">'+body+'</div><div class="ob-cta">'+cta+'</div></div>';
+  var f=box.querySelector("#obUser")||box.querySelector(".ob-body h1");if(f){if(f.tagName==="H1")f.tabIndex=-1;try{f.focus({preventScroll:true})}catch(e){}}
+}
+// first step, from rating band plus what they said they want most
+function obFirstStep(){
+  if(OB.lv==="test")return {t:"Take the 2-minute skill check",btn:"Start the skill check",go:"place"};
+  var r=OB.r;
+  if(OB.goal==="zero"||OB.lv==="new"||(r&&r<400))return {t:"Lesson 1: how the rook moves",btn:"Start lesson 1",go:"lesson1"};
+  if(OB.goal==="openings")return {t:"Drill your first opening",btn:"Pick my first opening",go:"openings"};
+  if(OB.goal==="blunders"||OB.goal==="win"){if(OB.site&&OB.site!=="none"&&OB.user)return {t:"Find the blunders in your games",btn:"Review my games",go:"review"};
+    if(OB.lv==="rules")return {t:"Lesson 1: how the rook moves",btn:"Start lesson 1",go:"lesson1"};
+    return {t:"Play a game, then review it",btn:"Start training",go:"home"}}
+  return {t:"Your first lesson",btn:"Start training",go:"home"}}
+function obNext(){OB.msg="";OB.i=Math.min(OB.i+1,obSteps().length-1);obDraw()}
+function obFinish(){
+  var lvKeyMap={new:"beginner",rules:"beginner",some:"intermediate",lots:"advanced",test:"beginner"};
+  var key=OB.r?(OB.r<800?"beginner":OB.r<1600?"intermediate":"advanced"):(lvKeyMap[OB.lv]||"beginner");
+  SETUP={style:OB.style,board:boardTheme(),level:key,sound:true};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}
+  store.set("ot_goalpick",OB.goal||"win");store.set("ot_daily",OB.mins||10);
+  if(!OB.r&&OB.lv&&OB.lv!=="test"){LVSEL=OB.lv==="some"?2:OB.lv==="lots"?3:1;store.set("ot_lv",LVSEL)}
+  if($("#gHrs"))$("#gHrs").value=Math.max(1,Math.round((OB.mins||10)*7/60));
+  applySetup();renderStarter();renderList();try{if(T.game)renderBoard()}catch(x){}
+  var step=obFirstStep();obClose();
+  var go=function(){if(step.go==="home"){showTab("home");return}doStep(step.go)};
+  if(!state.pro&&!store.get("ot_trialseen",null)){ONB_AFTER=go;$("#setup").classList.add("ob-full");openTrialIntro()}else go();
+}
+document.addEventListener("click",async function(e){
+  var b=e.target.closest("#onb [data-ob]");if(!b)return;var v=b.dataset.ob;
+  if(v==="back"){OB.i=Math.max(0,OB.i-1);if(obSteps()[OB.i]==="user")OB.R=OB.R;obDraw();return}
+  if(v==="next"){obNext();return}
+  if(v==="signin"){obClose();acctOpen("Welcome back",function(){if(!SETUP){SETUP={style:"classic",board:boardTheme(),level:lvKey(),sound:true};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}}location.reload()},"Sign in and your progress, level and Pro come with you.");
+    var x=$("#acct .closex");if(x)x.addEventListener("click",function(){if(!signedIn())openOnboard()},{once:true});return}
+  if(v.indexOf("site:")===0){OB.site=v.slice(5);OB.R=null;OB.r=null;if(OB.site==="none")OB.user="";b.classList.add("on");setTimeout(obNext,140);return}
+  if(v==="nouser"){OB.site="none";OB.user="";OB.R=null;OB.r=null;obNext();return}
+  if(v==="find"){var u=(($("#obUser")||{}).value||"").trim();if(!u){OB.msg="Type your username first.";obDraw();return}
+    OB.user=u;OB.busy=true;OB.msg="";obDraw();
+    var R=null;try{R=await cnRatings(OB.site,u)}catch(er){R=null}
+    OB.busy=false;
+    if(R&&mainRating(R)){OB.R=R;OB.r=mainRating(R).r;store.set("ot_ratings",R);cnSave(OB.site,u);applyRating(OB.r);try{cnSetSite(OB.site);$("#cnUser").value=u}catch(x){}obDraw()}
+    else{OB.msg="We couldn't find a rating for “"+esc(u)+"”. Check the spelling, or skip and pick your level.";obDraw()}
+    return}
+  if(v.indexOf("lv:")===0){OB.lv=v.slice(3);b.classList.add("on");setTimeout(obNext,140);return}
+  if(v.indexOf("goal:")===0){OB.goal=v.slice(5);b.classList.add("on");setTimeout(obNext,140);return}
+  if(v.indexOf("time:")===0){OB.mins=+v.slice(5);b.classList.add("on");setTimeout(obNext,140);return}
+  if(v.indexOf("sty:")===0){OB.style=v.slice(4);var o=SETUP;SETUP={style:OB.style,board:boardTheme(),sound:true};try{applyStyle()}catch(x){}SETUP=o;obDraw();return}
+  if(v==="finish"){obFinish();return}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="obUser"){e.preventDefault();var f=$('#onb [data-ob=find]');if(f)f.click()}});
 })();
 </script>
 </body>

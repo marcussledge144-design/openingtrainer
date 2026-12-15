@@ -36,7 +36,8 @@ Used solo, self-directed, typically short daily sessions (puzzle-of-the-day, str
 - Review: Connect Lichess/Chess.com by username (remembered across visits, no OAuth); live API fetch of games where the hosting origin allows cross-origin requests (does not work from inside a Claude artifact sandbox, works from the real GitHub Pages site); manual PGN paste as fallback.
 - Creator packs: puzzle sets built from specific games/players (e.g., a demo "Classic masters" pack from historic games), engine-verified.
 - 12 piece styles, 13 board themes, synthesized (non-copyrighted) move/capture/check/castle/checkmate/promotion sound effects, mute toggle.
-- First-run flow: mandatory free-trial screen, then one-time scroll-through setup (piece style, board theme, level, sound).
+- First-run flow: one-question-per-screen quiz (play online? → Lichess/Chess.com username pulls real ratings, or pick a level / take the skill check → main goal → daily time → piece style) ending in a personal plan with the first step; then the free-trial offer (skippable), then straight into that first step. Returning users can sign in from the first screen.
+- Accounts: email-code sign-in (Supabase), progress synced per account, Pro status set server-side from Stripe webhooks, in-app account deletion.
 - Monetization: Stripe subscription paywall ($4/mo or $35/yr, currently test mode), 7-day free trial standard / 14-day for creator-code referrals, creator affiliate program with tiered commission and one-time 20%-off-first-payment promo codes.
 - Constraint: must not incorporate proprietary training material from the owner's union/apprenticeship program (separate confidentiality constraint, unrelated to chess content).
 - Constraint: cannot import copyrighted creator video content (e.g., specific YouTuber commentary) directly — common-mistake-by-rating data is derived from the open Lichess puzzle database instead, not from any creator's proprietary material.
