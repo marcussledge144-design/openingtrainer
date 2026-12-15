@@ -2449,7 +2449,7 @@ var STRIPE={
   creatorMonthly:"https://buy.stripe.com/test_8x200caPCaNVbdNdfN3AY02",  // TEST MODE: $4/month, 14-day trial (creator codes)
   creatorYearly:"https://buy.stripe.com/test_6oU14gbTG1dl5Tt7Vt3AY03"    // TEST MODE: $35/year, 14-day trial (creator codes)
 };
-var CREATOR_CODES={"CHESS10":{text:"14-day free trial + 10% off your first payment",pack:"classics",by:"Demo creator"}}; // each code is also a Stripe promotion code
+var CREATOR_CODES={"CHESS10":{text:"14-day free trial + 20% off your first payment",pack:"classics",by:"Demo creator"}}; // each code is also a Stripe promotion code
 function codeOK(){return !!(state.code&&CREATOR_CODES[state.code])}
 function trialDays(){return codeOK()?14:7}
 function payLink(plan){return codeOK()?(plan==="year"?STRIPE.creatorYearly:STRIPE.creatorMonthly):(plan==="year"?STRIPE.yearly:STRIPE.monthly)}
