@@ -1,0 +1,65 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+
+Static single-file site: vanilla HTML/CSS/JS, chess.js for rules, in-browser Stockfish (WASM) for engine analysis. No framework, no build step. Hosted free on GitHub Pages (`marcussledge144-design.github.io/openingtrainer`); data (openings DB, puzzle sets) shipped as JSON alongside `index.html`.
+
+## Users
+
+Chess players across the full skill spectrum, from people who started playing today to near-grandmaster level, with no single primary segment — the product is built to meet each user where they are and advance them from there. A meaningful share arrive via chess's current social-media/streamer-driven popularity and are brand new to the game.
+
+## Product Purpose
+
+A paid-subscription chess training app that teaches openings, tactics, and error correction through spaced repetition. Users drill openings/defenses until mastered (3-in-a-row correct, then mixed review), solve puzzles leveled 1–5 from true beginner through advanced, train the specific mistakes most common at their own rating, and review their real games (imported from Lichess/Chess.com) to find recurring blunders. Success = measurable rating improvement and retention via daily training habits (streaks, daily puzzle).
+
+## Positioning
+
+Unlike Chess.com or Chessable, this trains toward the user's actual weaknesses rather than a generic curriculum: it imports the user's real Elo and recent games, identifies the most common mistakes for players at that exact rating band (derived from the Lichess puzzle database), and runs a mastery-based repetition engine (watch the correct line with "why" explanations, then recall it from memory, 3x before moving on, then mixed review) rather than one-and-done lessons. It also scans the user's own imported games with an in-browser Stockfish engine to find and spaced-repeat their personal recurring blunders — training on their own mistakes, not just canned puzzles.
+
+## Operating Context
+
+Used solo, self-directed, typically short daily sessions (puzzle-of-the-day, streak-driven). No classroom/instructor context. Users connect their existing Lichess and/or Chess.com usernames (no OAuth, just remembered usernames in localStorage) to pull games/PGNs for the Review/leak-finder feature.
+
+## Capabilities and Constraints
+
+- Home screen: Practice (openings/defenses), Puzzles, Review — plus a "Start here" beginner path and a daily puzzle/streak card.
+- Practice: full Lichess opening database (all mainlines + sidelines) with Stockfish-checked "why" explanations per move; Watch-first → Your-turn (recall) flow; mastery/course engine with streaks and mixed review.
+- Learn chess: Level 1 "Start here" (25 beginner lessons: piece movement, special moves, check/mate, material, simple tactics) plus Levels 2–5 backed by the real Lichess puzzle database (~71,000 puzzles total: ~33,500 lesson-specific + ~37,500 rating-banded), with an adaptive 8-puzzle skill-check to place new users.
+- "Train my blunders": in-browser Stockfish scans the user's own imported games for ≥200cp losing moves, then spaced-repeats (Leitner-style) those specific blunder positions.
+- "Most-missed ideas"/common-mistakes trainer: per-100-point rating band, surfaces the top Lichess puzzle themes players at that level miss most, with practice sets.
+- Review: Connect Lichess/Chess.com by username (remembered across visits, no OAuth); live API fetch of games where the hosting origin allows cross-origin requests (does not work from inside a Claude artifact sandbox, works from the real GitHub Pages site); manual PGN paste as fallback.
+- Creator packs: puzzle sets built from specific games/players (e.g., a demo "Classic masters" pack from historic games), engine-verified.
+- 12 piece styles, 13 board themes, synthesized (non-copyrighted) move/capture/check/castle/checkmate/promotion sound effects, mute toggle.
+- First-run flow: mandatory free-trial screen, then one-time scroll-through setup (piece style, board theme, level, sound).
+- Monetization: Stripe subscription paywall ($4/mo or $35/yr, currently test mode), 7-day free trial standard / 14-day for creator-code referrals, creator affiliate program with tiered commission and one-time 20%-off-first-payment promo codes.
+- Constraint: must not incorporate proprietary training material from the owner's union/apprenticeship program (separate confidentiality constraint, unrelated to chess content).
+- Constraint: cannot import copyrighted creator video content (e.g., specific YouTuber commentary) directly — common-mistake-by-rating data is derived from the open Lichess puzzle database instead, not from any creator's proprietary material.
+
+## Brand Commitments
+
+Name in use: "Opening Trainer" / "OpeningTrainer" (repo and working title; not yet confirmed as final branding). No formal logo, color system, or voice guide established yet.
+
+## Evidence on Hand
+
+- Full Lichess chess-openings dataset (CC0 licensed), `openings-db.json`.
+- Lichess puzzle database (CC0 licensed), filtered into ~71,000 verified puzzles across lesson, rating-band, and common-mistake sets.
+- Stockfish WASM engine (GPLv3; license file and credit included in-app).
+- No testimonials, case studies, press, or real user data yet (pre-launch, test-mode Stripe).
+
+## Product Principles
+
+- Train the person's actual weaknesses (their rating, their games, their mistakes), not a fixed generic curriculum.
+- Repetition to real mastery (3-in-a-row, then mixed review) rather than one-pass lessons.
+- Meet true beginners with real depth and pacing, not an afterthought bolted onto an advanced tool.
+- Make daily practice feel good (satisfying feedback, sounds, streaks) so habits form.
+- Respect data licensing and give credit (Lichess, Stockfish) without implying endorsement.
+
+## Accessibility & Inclusion
+
+Not yet established.
