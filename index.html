@@ -38,7 +38,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 .opt .pv{font-size:28px;line-height:1.1;letter-spacing:2px}
 .gear{margin-left:8px;background:transparent;border:1px solid var(--line);border-radius:99px;color:var(--mute);font-size:14px;padding:2px 9px;cursor:pointer}
 </style>
-<header class="top"><button class="homebtn" id="homeBtn" hidden>← Home</button><div class="logo" id="logo">Opening<span>Trainer</span></div><button class="pill" id="planPill" data-go="goal">Free plan</button><button class="gear" id="gearBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+<header class="top"><button class="homebtn" id="homeBtn" hidden>← Home</button><div class="logo" id="logo">Opening<span>Trainer</span></div><button class="pill" id="planPill" hidden>Free plan</button><button class="gear" id="gearBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 <div class="setup" id="setup" hidden></div>
 <div class="setup promo" id="promo" hidden></div>
 
@@ -540,6 +540,7 @@ h1{letter-spacing:-.01em}
 .pill{border-radius:4px;font-family:var(--mono);font-size:12px;border-color:var(--line);color:var(--mute)}
 .pill.pro{background:none;color:var(--pb);border-color:var(--pb)}
 .homebtn,.gear{border-radius:var(--r);border-color:var(--line)}
+.gear{margin-left:auto}
 /* buttons: gold is the one action color */
 .btn{border-radius:var(--r);background:var(--panel2);border-color:var(--line);font-weight:700}
 .btn.primary{background:var(--pb);border-color:var(--pb);color:var(--on-pb)}
@@ -3970,7 +3971,7 @@ function basicsHomeCard(){var c=bCount(),el=$("#startHereSub");if(!el)return;
   $("#learnV").innerHTML='<span class="num">'+d+'/'+n+'</span>';$("#learnV").className="v"}
 function homeOrder(){homeRender()}
 /* ---------- home: the run panel and split rows ---------- */
-function pillRender(){var h=store.get("ot_rhist",[])||[],r=curRating(),best=r||0;h.forEach(function(x){if(x[1]>best)best=x[1]});var el=$("#planPill");if(!el)return;
+function pillRender(){var h=store.get("ot_rhist",[])||[],r=curRating(),best=r||0;h.forEach(function(x){if(x[1]>best)best=x[1]});var el=$("#planPill");if(!el)return;el.hidden=true;return;
   el.innerHTML=best?'PB <span class="num">'+Math.round(best)+'</span>':'No rating';el.setAttribute("aria-label",best?"Best rating "+Math.round(best)+". Open goal planner":"No rating yet. Open goal planner");el.classList.toggle("pro",!!best)}
 function curRating(){return store.get("ot_hr",null)||store.get("ot_prate",null)||null}
 function goalRating(r){var g=store.get("ot_goal",null);if(g&&g>r)return g;return Math.ceil((r+1)/100)*100+100}
