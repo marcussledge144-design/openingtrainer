@@ -90,6 +90,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
     <p id="lvSub" style="color:var(--mute);font-size:14px;margin:8px 0 0"></p>
     <div class="ratedbox" id="ratedBox"></div>
     <button class="btn primary" id="bReview" style="margin:8px 0 2px">↻ Mixed review (10 positions)</button><p id="bReviewNote" style="color:var(--mute);font-size:13px;margin:4px 0 0"></p>
+    <div id="bPacks"></div>
     <div id="bChapters"></div>
     <p style="color:var(--mute);font-size:12px;margin:10px 0 0">Practice puzzles from the Lichess puzzle database (CC0). Game analysis by Stockfish (GPLv3, <a href="https://github.com/official-stockfish/Stockfish" target="_blank" rel="noopener">source</a>).</p>
     <div class="bch"><h3>Keep learning (free)</h3><div id="bNextLinks" style="font-size:14px;line-height:1.9"></div></div>
@@ -2444,9 +2445,14 @@ function applyStyle(){document.body.className=document.body.className.replace(/\
 var STRIPE={
   monthly:"https://buy.stripe.com/test_14AfZae1OcW3bdNfnV3AY00",   // TEST MODE: $4/month, 7-day trial
   yearly:"https://buy.stripe.com/test_aFa8wIaPC09hdlVdfN3AY01",    // TEST MODE: $35/year, 7-day trial
-  portal:"https://billing.stripe.com/p/login/test_14AfZae1OcW3bdNfnV3AY00"     // TEST MODE customer portal login
+  portal:"https://billing.stripe.com/p/login/test_14AfZae1OcW3bdNfnV3AY00",     // TEST MODE customer portal login
+  creatorMonthly:"https://buy.stripe.com/test_8x200caPCaNVbdNdfN3AY02",  // TEST MODE: $4/month, 14-day trial (creator codes)
+  creatorYearly:"https://buy.stripe.com/test_6oU14gbTG1dl5Tt7Vt3AY03"    // TEST MODE: $35/year, 14-day trial (creator codes)
 };
-var CREATOR_CODES={"CHESS10":"10% off your first payment"}; // placeholder list; real codes need a backend
+var CREATOR_CODES={"CHESS10":{text:"14-day free trial + 10% off your first payment",pack:"classics",by:"Demo creator"}}; // each code is also a Stripe promotion code
+function codeOK(){return !!(state.code&&CREATOR_CODES[state.code])}
+function trialDays(){return codeOK()?14:7}
+function payLink(plan){return codeOK()?(plan==="year"?STRIPE.creatorYearly:STRIPE.creatorMonthly):(plan==="year"?STRIPE.yearly:STRIPE.monthly)}
 var $=function(s,r){return (r||document).querySelector(s)};
 var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 var state={pro:!!store.get("ot_pro",false),code:store.get("ot_code",""),prog:store.get("ot_prog",{})};
@@ -3145,13 +3151,13 @@ function previewGoal(){ // locked preview uses fixed sample numbers
   $("#goalOut").innerHTML='<div class="panel"><h2>Your plan</h2><div class="verdict">Realistic: about 17 rating points per month needed.</div><table><tr><th>Week</th><th>Target</th><th>Focus</th></tr><tr><td>1–4</td><td>1070</td><td>Tactics + 2 openings</td></tr><tr><td>5–8</td><td>1140</td><td>Endgames + review</td></tr></table></div>';
 }
 $("#startTrial").addEventListener("click",function(){
-  var link=PLAN==="year"?STRIPE.yearly:STRIPE.monthly;
+  var link=payLink(PLAN);
   if(link){var u=link+(link.indexOf("?")<0?"?":"&")+(state.code?"prefilled_promo_code="+encodeURIComponent(state.code):"");window.location.href=u;return}
   state.pro=true;store.set("ot_pro",true);var d=new Date();store.set("ot_sub",{plan:PLAN,start:d.toISOString(),renew:true,cancelled:false});$("#goalOut").innerHTML="";renderGoalGate()});
 $("#applyCode").addEventListener("click",function(){
   var v=$("#creatorCode").value.trim().toUpperCase(),m=$("#codeMsg");
   if(!v){m.textContent="";return}
-  if(CREATOR_CODES[v]){state.code=v;store.set("ot_code",v);m.style.color="var(--accent)";m.textContent="Code "+v+" applied: "+CREATOR_CODES[v]+". (Demo only.)"}
+  if(CREATOR_CODES[v]){state.code=v;store.set("ot_code",v);m.style.color="var(--accent)";m.textContent="Code "+v+" applied: "+CREATOR_CODES[v].text+".";if(typeof drawPlan==="function")drawPlan()}
   else{m.style.color="var(--bad)";m.textContent="That code isn't valid."}
 });
 function rateK(r){return r<800?8:r<1200?6:r<1600?4:r<2000?2.5:1.2}
@@ -3191,9 +3197,9 @@ var PLAN="month";
 function drawPlan(){
   [].forEach.call(document.querySelectorAll("#plans .plan"),function(b){b.classList.toggle("on",b.dataset.plan===PLAN)});
   $("#billNote").innerHTML=PLAN==="month"
-   ?'7 days free, then <b>$4 charged every month</b> (plus sales tax where it applies). Cancel anytime and you stop paying from the next month. We email you before your trial ends.'
-   :'7 days free, then <b>$35 charged once</b> for 12 months, plus sales tax where it applies (that is $13 less than 12 months at $4). Renews yearly. You can turn off renewal any time, and we email you a week before it renews.';
-  $("#startTrial").textContent=PLAN==="month"?"Start free trial · then $4/month":"Start free trial · then $35/year";
+   ?trialDays()+' days free, then <b>$4 charged every month</b> (plus sales tax where it applies). Cancel anytime and you stop paying from the next month. We email you before your trial ends.'
+   :trialDays()+' days free, then <b>$35 charged once</b> for 12 months, plus sales tax where it applies (that is $13 less than 12 months at $4). Renews yearly. You can turn off renewal any time, and we email you a week before it renews.';
+  $("#startTrial").textContent="Start "+trialDays()+"-day free trial · then "+(PLAN==="month"?"$4/month":"$35/year");
 }
 document.addEventListener("click",function(e){var b=e.target.closest("#plans .plan");if(b){PLAN=b.dataset.plan;drawPlan()}});
 drawPlan();
@@ -3257,6 +3263,7 @@ function basicsList(){
   $("#lvTabs").innerHTML=L.map(function(x){var n=0,d=0;x.ch.forEach(function(c){c.lessons.forEach(function(l){n++;if(p[l.id])d++})});return '<button class="'+(x.lv===cur?"on":"")+'" data-lv="'+x.lv+'">Level '+x.lv+(d?' · '+d+'/'+n:'')+'</button>'}).join("");
   $("#lvSub").innerHTML='<b style="color:var(--text)">'+esc(L[cur-1].name)+'</b><br>'+esc(L[cur-1].sub);
   $("#ratedBox").innerHTML='<div class="btns">'+(cur>1?'<button class="btn" id="bRated">⚡ Rated puzzles · rating <b>'+Math.round(prate())+'</b></button>':'')+'<button class="btn" id="bMist">📊 Most-missed ideas at your level</button><button class="btn" id="bMyBl">🧩 Train my blunders'+(blunders().length?' ('+dueBlunders().length+' due)':'')+'</button><button class="btn" id="bPlace">🎯 '+(hiddenR()?'Retake skill check':'Find my level (2-minute skill check)')+'</button></div>'+(hiddenR()?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">Your estimated strength: <b style="color:var(--text)">about '+Math.round(hiddenR()/50)*50+'</b>. It updates as you solve rated puzzles.</p>':'');
+  $("#bPacks").innerHTML=packsHTML();
   $("#bChapters").innerHTML=curCh().map(function(c,ci){var d=c.lessons.filter(function(l){return p[l.id]}).length;
     return '<div class="bch"><h3><span>'+(ci+1)+'. '+esc(c.name)+'</span><small style="color:var(--mute)">'+d+'/'+c.lessons.length+'</small></h3><div class="bls">'+c.lessons.map(function(l,li){return '<button class="'+(p[l.id]?"done":"")+'" data-bl="'+ci+','+li+'">'+(p[l.id]?"✓ ":"")+esc(l.title)+(l.min?' <small style="opacity:.7">'+l.min+'–'+l.max+'</small>':'')+'</button>'}).join("")+'</div></div>'}).join("");
   $("#bNextLinks").innerHTML=BASICS_NEXT.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>'}).join("<br>")+'<br><span style="color:var(--mute)">When the basics feel easy, try your first opening: </span><a href="#" id="bToOpen">London System or Italian Game →</a>';
@@ -3331,7 +3338,7 @@ function puzStart(){
   var c=BZ.cur;BZ.game=new Chess(c.fen);BZ.ply=0;BZ.flip=BZ.game.turn()==="w";BZ.userColor=BZ.game.turn()==="w"?"b":"w";BZ.busy=true;
   bDraw();
   bMsg((BZ.rated?'<small style="color:var(--mute)">Puzzle rated '+c.rating+'</small><br>':'')+'Watch your opponent\'s move…');
-  clearTimeout(BZ.ot);BZ.ot=setTimeout(function(){puzOpp();bMsg((BZ.rated?'<small style="color:var(--mute)">Puzzle rated '+c.rating+'</small><br>':'')+'<b>You play '+(BZ.userColor==="w"?"White":"Black")+'. Find the best move.</b>')},600);
+  clearTimeout(BZ.ot);BZ.ot=setTimeout(function(){puzOpp();bMsg((BZ.rated?'<small style="color:var(--mute)">Puzzle rated '+c.rating+'</small><br>':'')+'<b>You play '+(BZ.userColor==="w"?"White":"Black")+'. '+(c.packPrompt?'Find the move that was played here.':'Find the best move.')+'</b>')},600);
 }
 function puzOpp(){var c=BZ.cur,u=c.moves[BZ.ply];var m=BZ.game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});BZ.last=m;BZ.ply++;BZ.busy=false;bDraw()}
 function sanOf(g,u){var x=g.moves({verbose:true}).filter(function(m){return uci(m)===u})[0];return x?x.san:u}
@@ -3490,6 +3497,19 @@ function alertHome(m){var el=$("#dailySub");if(el)el.textContent=m}
 function dailyCard(){var el=$("#dailyCard");if(!el)return;var st=dailyState(),done=dailyDoneToday(),due=dueBlunders().length;
   var live=st.last===today()||(function(){var y=new Date(Date.now()-864e5);return st.last===y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate()})();
   el.innerHTML='<span class="ico">'+(done?"✅":"🔥")+'</span><span><b>'+(done?"Today's training done":"Today's training")+'</b><small id="dailySub">'+(done?"Come back tomorrow to keep your streak.":"10 positions for you"+(due?", including "+Math.min(3,due)+" of your own blunders":"")+". About 10 minutes.")+(live&&st.streak?" · Streak: "+st.streak+" day"+(st.streak>1?"s":""):"")+'</small></span><span class="arr">→</span>';}
+
+/* ---------- creator packs: branded puzzles from a creator's own games ---------- */
+var PACKS=[{id:"classics",name:"Classic masters",by:"Demo pack",code:"CHESS10"}];
+function packsHTML(){var mine=codeOK()?CREATOR_CODES[state.code].pack:null;
+  return '<div class="bch"><h3><span>Creator packs</span></h3><p style="color:var(--mute);font-size:13px;margin:0 0 8px">Find the winning moves your favourite players found in their own games.</p><div class="bls">'+PACKS.map(function(p){return '<button data-pack="'+p.id+'"'+(p.id===mine?' class="done"':'')+'>'+(p.id===mine?"★ ":"")+esc(p.name)+' <small style="opacity:.7">'+esc(p.by)+'</small></button>'}).join("")+'</div></div>'}
+function openPack(id){var path="puzzles/packs/"+id+".json";
+  if(!LPC[path]){bMsgList("Loading…");getJSON(path).then(function(){bMsgList("");openPack(id)}).catch(function(){bMsgList("Could not load this pack.")});return}
+  var P=LPC[path],items=shuffle(P.puz.map(function(x){return {puz:true,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3],title:x[4],packPrompt:true}}));
+  BZ={l:{kind:"task",title:P.name},review:true,right:0,need:Math.min(10,items.length),queue:items,crumb:P.name,sel:null,hint:null,last:null,fails:0,done:false};
+  showTab("basics");$("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
+  $("#bTitle").textContent=P.name;$("#bText").innerHTML=esc(P.blurb);$("#bTip").hidden=false;bNextItem();
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-pack]");if(b)openPack(b.dataset.pack)});
 function bNextItem(){
   var L=BZ.l;BZ.sel=null;BZ.hint=null;BZ.last=null;BZ.fails=0;BZ.missed=false;BZ.done=false;BZ.flip=false;BZ.busy=false;
   if(!BZ.queue.length)BZ.queue=poolFor(L);
@@ -3604,12 +3624,13 @@ function openSetup(first){
 function openTrialIntro(){
   var box=$("#setup"),plan="month";
   function draw(){
-    box.innerHTML='<div class="box sbox"><h2>Anyone can learn chess.</h2><p style="color:var(--mute);margin:4px 0 10px">Try Pro free for 7 days. Pick a plan:</p>'
+    box.innerHTML='<div class="box sbox"><h2>Anyone can learn chess.</h2><p style="color:var(--mute);margin:4px 0 10px">Try Pro free for '+trialDays()+' days. Pick a plan:</p>'
     +'<div class="plans"><button class="plan'+(plan==="month"?" on":"")+'" data-tp="month"><b>Monthly</b><span class="amt">$4<span class="per">/month</span></span><small>billed every month</small><small class="tiny">&nbsp;</small></button>'
     +'<button class="plan'+(plan==="year"?" on":"")+'" data-tp="year"><span class="save">Save $13</span><b>Yearly</b><span class="amt">$35<span class="per">/year</span></span><small>billed once a year</small><small class="tiny">about $2.92 a month</small></button></div>'
-    +'<div class="notricks">✓ <span><b>No tricks. Monthly means monthly.</b> Nothing is charged for 7 days, and you can cancel in one tap.</span></div>'
-    +'<p class="billnote">'+(plan==="month"?'7 days free, then <b>$4 every month</b> plus sales tax where it applies.':'7 days free, then <b>$35 once a year</b> plus sales tax where it applies.')+'</p>'
-    +'<button class="btn primary" id="tiStart" style="width:100%">Start 7-day free trial</button>'
+    +'<div class="notricks">✓ <span><b>No tricks. Monthly means monthly.</b> Nothing is charged for '+trialDays()+' days, and you can cancel in one tap.</span></div>'
+    +'<p class="billnote">'+(plan==="month"?trialDays()+' days free, then <b>$4 every month</b> plus sales tax where it applies.':trialDays()+' days free, then <b>$35 once a year</b> plus sales tax where it applies.')+'</p>'
+    +'<div class="row" style="margin:0 0 10px"><input class="in" id="tiCode" placeholder="Creator code (optional)" value="'+esc(state.code||"")+'" style="flex:1;text-transform:uppercase"><button class="btn" id="tiApply">Apply</button></div>'+(codeOK()?'<p style="color:var(--accent);font-size:13px;margin:-4px 0 10px">✓ '+esc(CREATOR_CODES[state.code].text)+'</p>':'')
+    +'<button class="btn primary" id="tiStart" style="width:100%">Start '+trialDays()+'-day free trial</button>'
     +'<button class="linkbtn" id="tiSkip">Continue with the free version</button></div>';
   }
   draw();box.hidden=false;
@@ -3617,7 +3638,8 @@ function openTrialIntro(){
   box.onclick=function(e){
     var p=e.target.closest("[data-tp]");
     if(p){plan=p.dataset.tp;draw();return}
-    if(e.target.id==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}var link=plan==="year"?STRIPE.yearly:STRIPE.monthly;if(link){location.href=link;return}PLAN=plan;state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:plan,start:new Date().toISOString(),renew:true,cancelled:false});renderGoalGate();openSetup(true)}
+    if(e.target.id==="tiApply"){var v=($("#tiCode").value||"").trim().toUpperCase();if(CREATOR_CODES[v]){state.code=v;store.set("ot_code",v)}else if(v){alert("That code isn't valid.")}draw();return}
+    if(e.target.id==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}var link=payLink(plan);if(link){link+=(link.indexOf("?")<0?"?":"&")+(codeOK()?"prefilled_promo_code="+encodeURIComponent(state.code):"");location.href=link;return}PLAN=plan;state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:plan,start:new Date().toISOString(),renew:true,cancelled:false});renderGoalGate();openSetup(true)}
     else if(e.target.id==="tiSkip"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}openSetup(true)}
   };
 }
