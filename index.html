@@ -27,8 +27,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tab{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;color:var(--mute);white-space:nowrap}
 .tab[aria-selected=true]{color:var(--text);border-bottom-color:var(--accent)}
 main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
+.setup{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px}
+.setup .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:520px;width:100%;max-height:92vh;overflow:auto}
+.setup[hidden]{display:none}
+.setup h2{margin:0 0 4px}.setup h3{margin:14px 0 6px;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--text);padding:10px 6px;text-align:center;cursor:pointer;font:inherit}
+.opt.on{border-color:var(--accent);background:rgba(20,120,70,.12)}
+.opt small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.opt .pv{font-size:28px;line-height:1.1;letter-spacing:2px}
+.gear{margin-left:8px;background:transparent;border:1px solid var(--line);border-radius:99px;color:var(--mute);font-size:14px;padding:2px 9px;cursor:pointer}
 </style>
-<header class="top"><button class="homebtn" id="homeBtn" hidden>← Home</button><div class="logo" id="logo">Opening<span>Trainer</span></div><div class="pill" id="planPill">Free plan</div></header>
+<header class="top"><button class="homebtn" id="homeBtn" hidden>← Home</button><div class="logo" id="logo">Opening<span>Trainer</span></div><div class="pill" id="planPill">Free plan</div><button class="gear" id="gearBtn" aria-label="Settings">⚙</button></header>
+<div class="setup" id="setup" hidden></div>
 
 <main>
 
@@ -44,12 +55,46 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 </style>
 <section id="tab-home">
   <h1 style="font-size:24px;margin:4px 0 2px">What do you want to do?</h1>
-  <p style="color:var(--mute);margin:0;font-size:15px">Learn chess openings, one clear step at a time.</p>
+  <p style="color:var(--mute);margin:0;font-size:15px"><b style="color:var(--text)">Anyone can learn chess.</b> One clear step at a time.</p>
+  <button class="starthere" data-go="basics" id="startHere"><span class="ico">♙</span><span><b>New to chess? Start here</b><small id="startHereSub">How the pieces move, checkmate, simple tactics and how to start a game. About 20 minutes.</small></span><span class="arr">→</span></button>
   <div class="homegrid">
     <button class="tile" data-go="openings"><span class="ico">♞</span><span><b>Practice</b><small>Learn an opening move by move, with a reason for every move</small></span></button>
     <button class="tile" data-go="puzzles"><span class="ico">♛</span><span><b>Puzzles</b><small>A new famous-game puzzle every day, plus opening traps</small></span></button>
     <button class="tile" data-go="leaks"><span class="ico">♜</span><span><b>Review</b><small>Paste your games and see where your openings go wrong</small></span></button>
     <button class="tile small" data-go="goal">★ Pro · Rating goal planner</button>
+  </div>
+</section>
+
+<!-- BASICS -->
+<style>
+.starthere{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:14px 0 4px;padding:14px;border-radius:14px;border:2px solid var(--accent);background:rgba(20,120,70,.10);color:var(--text);cursor:pointer;font:inherit}
+.starthere .ico{font-size:30px}.starthere b{display:block;font-size:17px}.starthere small{color:var(--mute);font-size:13px}.starthere .arr{margin-left:auto;font-size:22px;color:var(--accent)}
+.star{position:absolute;font-size:.6em;color:#f5b800;text-shadow:0 0 2px #000;pointer-events:none}
+.bch{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.bch h3{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between}
+.bls{display:flex;flex-wrap:wrap;gap:6px}
+.bls button{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.bls button.done{border-color:var(--accent);color:var(--accent)}
+</style>
+<section id="tab-basics" hidden>
+  <div id="bList">
+    <h1 style="font-size:22px;margin:4px 0 2px">Start here</h1>
+    <p style="color:var(--mute);margin:0 0 4px;font-size:15px">Short hands-on lessons. Do them in order, about 20 minutes in total. Then pick your first opening.</p>
+    <div id="bChapters"></div>
+    <div class="bch"><h3>Keep learning (free)</h3><div id="bNextLinks" style="font-size:14px;line-height:1.9"></div></div>
+  </div>
+  <div id="bLesson" hidden>
+    <button class="back" id="bBack">← All lessons</button>
+    <div class="tr-wrap">
+      <div><div class="board" id="bboard" aria-label="Chess board"></div><p class="tip" id="bTip">Tap a piece, then tap a green dot to move it.</p></div>
+      <div class="side">
+        <div class="st" style="color:var(--mute);font-size:12px;text-transform:uppercase" id="bCrumb"></div>
+        <h2 id="bTitle"></h2>
+        <div id="bText" style="font-size:15px;line-height:1.5"></div>
+        <div class="msg" id="bMsg"></div>
+        <div class="btns" id="bBtns"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -111,8 +156,30 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 .sq.hint{box-shadow:inset 0 0 0 3px var(--accent2)}
 .sq.last::after{content:"";position:absolute;inset:0;background:rgba(255,230,90,.35);pointer-events:none}
 .sq.tgt::before{content:"";position:absolute;width:26%;height:26%;border-radius:50%;background:rgba(20,120,70,.55)}
-.pc.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 1px #000}
-.pc.k{color:#141414;text-shadow:0 0 1px #888}
+@font-face{font-family:"NotoChess";src:url(data:font/woff2;base64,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) format("woff2")}
+.pc{font-family:var(--pf,inherit);font-weight:var(--pwt,normal);font-size:calc(1em*var(--ps,1));transition:color .2s}
+.pc.w{color:var(--wc,#fff)!important;text-shadow:var(--wsh,0 0 2px #000,0 0 2px #000,0 1px 1px #000)!important}
+.pc.k{color:var(--kc,#141414)!important;text-shadow:var(--ksh,0 0 1px #888)!important}
+.ps-letters{--pf:Inter,system-ui,sans-serif;--pwt:800;--ps:.72}
+.ps-modern{--pf:NotoChess,serif;--ps:.95}
+.ps-neon{--wc:#bff9ff;--wsh:0 0 4px #2ee6ff,0 0 10px #2ee6ff;--kc:#ffd0f2;--ksh:0 0 4px #ff3bc8,0 0 10px #ff3bc8}
+.ps-royal{--wc:#ffe08a;--wsh:0 1px 0 #8a5a00,0 0 3px #6b4500,0 2px 4px rgba(0,0,0,.5);--kc:#c7ccd6;--ksh:0 1px 0 #30343c,0 0 3px #1c1f25,0 2px 4px rgba(0,0,0,.5)}
+.ps-wood{--wc:#f6e3c0;--wsh:0 0 2px #5a3a1a,0 1px 2px #3b2410;--kc:#4a2a12;--ksh:0 0 1px #c9a27a}
+.ps-bold{--ps:1.08;--wsh:2px 3px 0 #000,0 0 2px #000,0 0 2px #000;--ksh:2px 3px 0 rgba(0,0,0,.45),0 0 1px #fff}
+.ps-pastel{--wc:#d9fff0;--wsh:0 0 2px #2c7a5a,0 1px 1px #2c7a5a;--kc:#6a4ca8;--ksh:0 0 1px #fff}
+.ps-ink{--wc:#fff;--wsh:0 0 1px #000,0 0 1px #000;--kc:#111;--ksh:none}
+.ps-retro{--pf:"Courier New",monospace;--pwt:900;--ps:.8;--wc:#fff;--wsh:2px 2px 0 #000;--kc:#000;--ksh:2px 2px 0 rgba(255,255,255,.5)}
+.ps-blind{--wc:transparent;--wsh:none;--kc:transparent;--ksh:none}
+.bt-brown{--lt:#ead9b8;--dk:#a07c55}.bt-green{--lt:#eeeed2;--dk:#769656}.bt-blue{--lt:#dee3e6;--dk:#8ca2ad}.bt-ice{--lt:#e8f3fb;--dk:#7fa6c9}
+.bt-purple{--lt:#efe6fb;--dk:#8f6fc2}.bt-coral{--lt:#f7e1d7;--dk:#d0806a}.bt-walnut{--lt:#c9a37a;--dk:#6b4428}.bt-night{--lt:#56606f;--dk:#2c333f}
+.bt-tournament{--lt:#f0f0e4;--dk:#3e7a5a}.bt-sand{--lt:#f4e8c8;--dk:#c9a86a}.bt-pink{--lt:#fbe2ea;--dk:#d88aa6}.bt-gray{--lt:#d6d6d6;--dk:#8a8a8a}
+.bt-marble .sq.l,.bt-marble .mini .l,.bt-marble.prev .l{background:linear-gradient(135deg,#f2f2f0,#dcdcd6 60%,#f4f4f2)}
+.bt-marble .sq.d,.bt-marble .mini .d,.bt-marble.prev .d{background:linear-gradient(135deg,#8d8d93,#6c6c74 55%,#9a9aa0)}
+.bt-marble{--lt:#e6e6e2;--dk:#7a7a80}
+.prev{display:grid;grid-template-columns:repeat(4,1fr);width:100%;aspect-ratio:2/1;border-radius:6px;overflow:hidden;font-size:20px;line-height:1}
+.prev i{display:flex;align-items:center;justify-content:center;font-style:normal}.prev .l{background:var(--lt)}.prev .d{background:var(--dk)}
+.opts.many{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.opts>*{min-width:0}
+.opt{padding:6px}
 .coord{position:absolute;font-size:9px;opacity:.65;color:#222}
 .coord.r{top:2px;left:3px}.coord.f{bottom:1px;right:3px}
 .side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -128,6 +195,10 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 .msg.ok{border-left:4px solid var(--accent)}.msg.no{border-left:4px solid var(--bad)}
 .moves{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--mute);line-height:1.8}
 .moves b{color:var(--text)}
+.course{border:1px solid var(--accent);border-radius:10px;padding:10px 12px;font-size:14px}
+.course .st{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.course .bar{height:6px;background:var(--panel2);border-radius:99px;margin:8px 0;overflow:hidden}.course .bar i{display:block;height:100%;background:var(--accent)}
+.dots{display:inline-flex;gap:5px;vertical-align:middle;margin-left:6px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--accent)}.dots i.on{background:var(--accent)}
 .msg .why{display:block;margin-top:6px;color:var(--mute);font-size:13px}
 .more{margin-top:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .more details{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -146,8 +217,9 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
       <h2 id="trTitle"></h2>
       <div class="tags" id="trTags"></div>
       <div style="color:var(--mute);font-size:14px" id="trIdea"></div>
+      <div class="course" id="trCourse"></div>
       <div class="lines" id="trLines"></div>
-      <div class="seg" id="trMode"><button data-m="drill" class="on">Practice (you play)</button><button data-m="learn">Watch (step through)</button></div>
+      <div class="seg" id="trMode"><button data-m="learn" class="on">1. Watch &amp; learn</button><button data-m="drill">2. Your turn</button></div>
       <div class="msg" id="trMsg"></div>
       <div class="moves" id="trMoves"></div>
       <div class="btns" id="trBtns"></div>
@@ -267,6 +339,16 @@ textarea{min-height:130px;font-family:ui-monospace,Menlo,Consolas,monospace;font
 .pwcard{background:var(--panel);border:1px solid var(--accent2);border-radius:14px;padding:18px;max-width:380px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .pwcard h2{margin:0 0 4px;font-size:19px}
 .price{font-size:26px;font-weight:700;margin:6px 0}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.plan{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--text);font:inherit;cursor:pointer}
+.plan.on{border-color:var(--accent);background:rgba(20,120,70,.12)}
+.plan .amt{font-size:26px;font-weight:800}.plan .per{font-size:13px;font-weight:600;color:var(--mute)}.plan .tiny{font-size:11px;opacity:.8}
+.notricks{display:flex;gap:8px;align-items:center;background:rgba(20,120,70,.12);border-radius:10px;padding:8px 10px;font-size:13px;margin:8px 0}
+.myplan{background:var(--panel);border:1px solid var(--accent);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:14px}
+.myplan .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.switch{width:46px;height:26px;border-radius:99px;border:0;background:var(--line);position:relative;cursor:pointer}.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}.switch.on{background:var(--accent)}.switch.on::after{left:23px}.plan small{color:var(--mute);font-size:12px}
+.plan .save{position:absolute;top:-10px;background:var(--accent2);color:#1a1300;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.billnote{font-size:13px;color:var(--mute);margin:6px 0 10px;line-height:1.45}
 .price small{font-size:13px;color:var(--mute);font-weight:400}
 .pwcard ul{margin:8px 0 12px;padding-left:18px;color:var(--mute);font-size:14px}
 .code{display:flex;gap:6px;margin-top:10px}
@@ -280,6 +362,7 @@ th{color:var(--mute);font-weight:500;font-size:12px}
 .bar i{display:block;height:100%}
 </style>
 <section id="tab-goal" hidden>
+  <div class="myplan" id="myPlan" hidden></div>
   <div class="lock">
     <div id="goalBody">
       <div class="panel">
@@ -299,12 +382,17 @@ th{color:var(--mute);font-weight:500;font-size:12px}
     <div class="paywall" id="paywall">
       <div class="pwcard">
         <h2>★ Pro: Goal planner</h2>
-        <div class="price">$6 <small>/ month · 7-day free trial</small></div>
+        <div class="plans" id="plans">
+          <button class="plan on" data-plan="month"><b>Monthly</b><span class="amt">$4<span class="per">/month</span></span><small>billed every month</small><small class="tiny">&nbsp;</small></button>
+          <button class="plan" data-plan="year"><span class="save">Save $13</span><b>Yearly</b><span class="amt">$35<span class="per">/year</span></span><small>billed once a year</small><small class="tiny">works out to about $2.92 a month</small></button>
+        </div>
+        <div class="notricks">✓ <span><b>No tricks. Monthly means monthly.</b> You see the real charge before you pay, and cancelling is one tap.</span></div>
         <ul><li>Rating goal with a week-by-week plan</li><li>Milestones and a realistic-timeline check</li><li>Opening picks matched to your level</li></ul>
+        <p class="billnote" id="billNote"></p>
         <button class="btn primary" id="startTrial" style="width:100%">Start free trial</button>
         <div class="code"><input class="in" id="creatorCode" placeholder="Creator code (optional)"><button class="btn" id="applyCode">Apply</button></div>
         <div id="codeMsg" class="note"></div>
-        <div class="note">Demo build: no real payment is taken yet. Billing and creator-code tracking need a backend (e.g. Stripe) before launch.</div>
+        <div class="note"><span id="demoNote">Test mode: checkout is a Stripe test page. Use card 4242 4242 4242 4242; no real money moves.</span></div>
       </div>
     </div>
   </div>
@@ -2207,12 +2295,65 @@ var WHY={"italian:0":{"1":"Take the centre with a pawn. It also opens lines for 
 var PUZ_DAILY=[{"id":"opera-19","fen":"rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq b6 0 10","turn":"w","best":"Nxb5","accept":["Nxb5"],"cp":535,"title":"The Opera Game","players":"Paul Morphy vs Duke of Brunswick and Count Isouard","year":1858,"place":"Paris","why":"Morphy sacrifices a knight to rip open Black's king. All of his pieces are already developed."},{"id":"opera-31","fen":"4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16","turn":"w","best":"Qb8+","accept":["Qb8+"],"cp":9998,"title":"The Opera Game","players":"Paul Morphy vs Duke of Brunswick and Count Isouard","year":1858,"place":"Paris","why":"A queen sacrifice that forces checkmate. Black's only legal reply opens the door."},{"id":"opera-33","fen":"1n2kb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 w k - 0 17","turn":"w","best":"Rd8#","accept":["Rd8#"],"cp":9999,"title":"The Opera Game","players":"Paul Morphy vs Duke of Brunswick and Count Isouard","year":1858,"place":"Paris","why":"The finish: the rook delivers mate."},{"id":"immortal-43","fen":"r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 1 22","turn":"w","best":"Qf6+","accept":["Qf6+","Qxf7"],"cp":9998,"title":"The Immortal Game","players":"Adolf Anderssen vs Lionel Kieseritzky","year":1851,"place":"London","why":"White gives up his queen. The follow-up is a bishop checkmate that Black cannot stop."},{"id":"immortal-45","fen":"r1bk3r/p2p1pNp/n2B1n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 w - - 0 23","turn":"w","best":"Be7#","accept":["Be7#"],"cp":9999,"title":"The Immortal Game","players":"Adolf Anderssen vs Lionel Kieseritzky","year":1851,"place":"London","why":"Checkmate with a bishop. White has given up both rooks and the queen, and still wins."},{"id":"evergreen-39","fen":"1r2k1r1/pbppnp1p/1bn2P2/8/Q7/B1PB1q2/P4PPP/3RR1K1 w - - 0 20","turn":"w","best":"Rxe7+","accept":["Rxe7+"],"cp":522,"title":"The Evergreen Game","players":"Adolf Anderssen vs Jean Dufresne","year":1852,"place":"Berlin","why":"The rook sacrifice that starts the final attack."},{"id":"legal-9","fen":"rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5","turn":"w","best":"Nxe5","accept":["Nxe5"],"cp":244,"title":"Légal's Mate","players":"Légal de Kermeur vs Saint Brie (traditional)","year":1750,"place":"Paris","why":"White leaves his queen to be captured. The reason is a forced mate with just minor pieces."},{"id":"legal-13","fen":"rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R w KQ - 1 7","turn":"w","best":"Nd5#","accept":["Nd5#"],"cp":9999,"title":"Légal's Mate","players":"Légal de Kermeur vs Saint Brie (traditional)","year":1750,"place":"Paris","why":"Checkmate with the knight. The king has no escape."},{"id":"reti-17","fen":"rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9","turn":"w","best":"Qd8+","accept":["Qd8+"],"cp":9997,"title":"Réti vs Tartakower","players":"Richard Réti vs Savielly Tartakower","year":1910,"place":"Vienna","why":"White gives up his queen on purpose. Two bishops will do the rest."},{"id":"reti-21","fen":"rnb2b1r/ppk2ppp/2p5/4q1B1/4n3/8/PPP2PPP/2KR1BNR w - - 2 11","turn":"w","best":"Bd8#","accept":["Bd8#"],"cp":9999,"title":"Réti vs Tartakower","players":"Richard Réti vs Savielly Tartakower","year":1910,"place":"Vienna","why":"Checkmate with a bishop. Black's own pieces box in the king."},{"id":"lasker-21","fen":"rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11","turn":"w","best":"Qxh7+","accept":["Qxh7+"],"cp":9991,"title":"Lasker vs Thomas","players":"Emanuel Lasker vs Sir George Thomas","year":1912,"place":"London","why":"A queen sacrifice that drags the king out into the open."},{"id":"byrne-22","fen":"r2q1rk1/pp2ppbp/1np2np1/2Q3B1/3PP1b1/2N2N2/PP3PPP/3RKB1R b K - 6 11","turn":"b","best":"Na4","accept":["Na4"],"cp":287,"title":"The Game of the Century","players":"Donald Byrne vs Bobby Fischer","year":1956,"place":"New York","why":"The knight attacks White's queen and starts a famous attack. White's king soon feels very uncomfortable."},{"id":"byrne-34","fen":"r3r1k1/pp3pbp/1qp3p1/2B5/2BP2b1/Q1n2N2/P4PPP/3R1K1R b - - 3 17","turn":"b","best":"Be6","accept":["Be6"],"cp":305,"title":"The Game of the Century","players":"Donald Byrne vs Bobby Fischer","year":1956,"place":"New York","why":"A bishop move that offers Black's queen. If White takes it, Black wins material and gets a strong attack."}];
 var PUZ_TRAPS=[{"id":"t0","fen":"rn1qkbnr/p1ppp1pp/1p6/5P2/3P4/3B4/PPP2PbP/RNBQK1NR w KQkq - 0 5","turn":"w","best":"Qh5+","accept":["Qh5+"],"cp":214,"name":"Owen Defense: Matovinsky Gambit"},{"id":"t1","fen":"rnb1k2r/ppp2ppp/8/3q4/4nP2/5N2/PPP1QbPP/RNBK1B1R w kq - 0 9","turn":"w","best":"Nfd2","accept":["Nfd2"],"cp":359,"name":"King's Gambit Declined: Falkbeer Countergambit, Alapin Variation"},{"id":"t2","fen":"rnb1kbnr/pppp1p1p/8/8/2BqPp2/2N2Q2/PPPP2PP/R1B2R1K b kq - 4 8","turn":"b","best":"Qxc4","accept":["Qxc4"],"cp":270,"name":"King's Gambit Accepted: Double Muzio Gambit, Baldwin Gambit"},{"id":"t3","fen":"rnbqk2r/ppp2p1p/3b4/3PN2n/2BP1BpP/8/PPP3P1/RN1QK2R b KQkq - 0 9","turn":"b","best":"Nxf4","accept":["Nxf4"],"cp":275,"name":"King's Gambit Accepted: Kieseritzky Gambit, Anderssen-Cordel Gambit"},{"id":"t4","fen":"rnbqkbnr/pppp3p/6p1/4p2Q/4P3/8/PPPP1PPP/RNB1KB1R w KQkq - 0 5","turn":"w","best":"Qxe5+","accept":["Qxe5+"],"cp":462,"name":"King's Pawn Game: Damiano Defense, Damiano Gambit"},{"id":"t5","fen":"rnb1kbnr/ppppq2p/6p1/4Q3/4P3/8/PPPP1PPP/RNB1KB1R w KQkq - 1 6","turn":"w","best":"Qxh8","accept":["Qxh8"],"cp":454,"name":"King's Pawn Game: Damiano Defense, Damiano Gambit"},{"id":"t6","fen":"rnb1kb1r/ppppqNpp/5n2/8/2B1p3/8/PPPP1PPP/RNBQK2R w KQkq - 2 6","turn":"w","best":"Nxh8","accept":["Nxh8"],"cp":374,"name":"Latvian Gambit: Corkscrew Gambit"},{"id":"t7","fen":"r1bqkbnr/pppp1ppp/2n5/4N3/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 0 3","turn":"b","best":"Nxe5","accept":["Nxe5"],"cp":329,"name":"King's Pawn Game: Schulze-Müller Gambit"},{"id":"t8","fen":"r4rk1/2pqbppp/p1n1b3/1p1pP3/3Nn3/1BP5/PP3PPP/RNBQR1K1 w - - 5 12","turn":"w","best":"Nxe6","accept":["Nxe6"],"cp":563,"name":"Ruy Lopez: Open, Tarrasch Trap"},{"id":"t9","fen":"r4rk1/2pqb1pp/p1n1p3/1p1pP3/4n3/1BP5/PP3PPP/RNBQR1K1 w - - 0 13","turn":"w","best":"Rxe4","accept":["Rxe4"],"cp":555,"name":"Ruy Lopez: Open, Tarrasch Trap"},{"id":"t10","fen":"r1bqk2r/2p1bppp/p2p1n2/1p6/3QP3/1B6/PPP2PPP/RNB1R1K1 b kq - 0 10","turn":"b","best":"c5","accept":["c5"],"cp":499,"name":"Ruy Lopez: Noah's Ark Trap"},{"id":"t11","fen":"rn1qkbnr/ppp2p2/3p4/6pp/2B1PpP1/5N2/PPPP2P1/RNBQ1RK1 b kq - 0 7","turn":"b","best":"hxg4","accept":["hxg4"],"cp":232,"name":"King's Gambit Accepted: Middleton Countergambit"},{"id":"t12","fen":"rnbqkb1r/pppp2pp/5n2/4N3/2B1p3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5","turn":"w","best":"Nf7","accept":["Nf7"],"cp":392,"name":"Latvian Gambit: Corkscrew Gambit"},{"id":"t13","fen":"r1b1kbnr/pp1p1ppp/3P1qn1/1N6/5P2/8/PPP3PP/R1BQKB1R b KQkq - 2 11","turn":"b","best":"Nxf4","accept":["Nxf4"],"cp":207,"name":"Four Knights Game: Halloween Gambit, Plasma Variation"}];
 
+var BASICS=[
+ {id:"pieces",name:"How the pieces move",lessons:[
+  {id:"rook",kind:"stars",title:"The rook",piece:"r",from:"a1",stars:["a6","e6","e1"],text:"The rook moves in straight lines: up, down, left or right, as far as it likes. It cannot jump over pieces. Collect every star."},
+  {id:"bishop",kind:"stars",title:"The bishop",piece:"b",from:"c1",stars:["f4","h6","f8"],text:"The bishop moves diagonally, as far as it likes. A bishop stays on the same colour square all game. Collect every star."},
+  {id:"queen",kind:"stars",title:"The queen",piece:"q",from:"d1",stars:["d5","h5","e8"],text:"The queen moves like a rook and a bishop together: straight or diagonal, any distance. It is your strongest piece. Collect every star."},
+  {id:"king",kind:"stars",title:"The king",piece:"k",from:"e1",stars:["e2","f3","g4"],text:"The king moves one square in any direction. It is the most important piece: if it is trapped, you lose. Collect every star."},
+  {id:"knight",kind:"stars",title:"The knight",piece:"n",from:"b1",stars:["c3","d5","f6"],text:"The knight moves in an L shape: two squares one way, then one square sideways. It is the only piece that can jump over others. Collect every star."},
+  {id:"pawn",kind:"stars",title:"The pawn",piece:"p",from:"e2",stars:["e4","e6","e8"],text:"Pawns move straight forward one square. On its very first move a pawn may move two squares. Pawns never move backwards. They capture one square diagonally forward. Collect every star."}
+ ]},
+ {id:"special",name:"Special moves",lessons:[
+  {id:"castle",kind:"task",title:"Castling",fen:"r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",accept:["O-O"],text:"Castling moves your king to safety and brings a rook into the game, in one move. Move the king two squares toward the rook; the rook hops over. You can only castle if neither piece has moved, nothing is between them, and your king is not in check or passing through check.",prompt:"Castle kingside: move your king from e1 to g1.",done:"Your king is tucked away safely and your rook is ready to join the fight."},
+  {id:"promote",kind:"task",title:"Promotion",fen:"4k3/1P6/8/8/8/8/8/4K3 w - - 0 1",accept:["b8=Q","b8=Q+"],text:"When a pawn reaches the far side of the board, it turns into a queen, rook, bishop or knight. Almost always pick a queen.",prompt:"Push your pawn to b8 to make a new queen.",done:"A brand new queen! (This app always promotes to a queen.)"},
+  {id:"enpassant",kind:"task",title:"En passant",fen:"4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",accept:["exd6"],text:"If an enemy pawn moves two squares and lands right beside your pawn, you may capture it as if it moved only one square. You must do it immediately, or the chance is gone. Black just played d7 to d5.",prompt:"Capture en passant: move your e5 pawn to d6.",done:"The d5 pawn is removed even though your pawn landed on d6."}
+ ]},
+ {id:"mate",name:"Check and checkmate",lessons:[
+  {id:"check",kind:"task",title:"Getting out of check",fen:"4k3/8/8/8/8/8/4r3/4K3 w - - 0 1",accept:["*legal"],text:"Check means your king is attacked. You must get out of check right away. There are three ways: move the king, block the attack, or capture the attacker.",prompt:"Your king is in check from the rook. Get out of check.",done:"Here the best escape is Kxe2, capturing the attacker, because the rook is undefended."},
+  {id:"m1",kind:"task",title:"Checkmate: back rank",fen:"6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",accept:["*mate"],text:"Checkmate means the king is in check and has no way out. That ends the game. A king stuck behind its own pawns is a classic target.",prompt:"Find checkmate in one move.",done:"Re8#. The black pawns block the king's escape squares."},
+  {id:"m2",kind:"task",title:"Checkmate: the ladder",fen:"6k1/R7/8/8/8/8/8/1R4K1 w - - 0 1",accept:["*mate"],text:"Two rooks can push a king to the edge and mate it. One rook guards a row, the other gives check on the next row.",prompt:"Find checkmate in one move.",done:"Rb8#. The rook on a7 stops the king coming forward."},
+  {id:"m3",kind:"task",title:"Checkmate: king and queen",fen:"4k3/8/4K3/8/8/8/8/7Q w - - 0 1",accept:["*mate"],text:"With help from your own king, the queen can mate a king on the edge.",prompt:"Find checkmate in one move.",done:"The queen checks along the back row and your king covers d7, e7 and f7."},
+  {id:"m4",kind:"task",title:"Checkmate: smothered",fen:"6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",accept:["*mate"],text:"Sometimes a king is surrounded by its own pieces. A knight check can then be checkmate.",prompt:"Find checkmate in one move.",done:"Nf7#. The king's own rook and pawns trap it."},
+  {id:"m5",kind:"task",title:"Checkmate: Scholar's mate",fen:"r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",accept:["*mate"],text:"f7 is the weakest square at the start of the game, because only the king guards it. Beginners lose to this trap all the time, so learn to spot it from both sides.",prompt:"Find checkmate in one move.",done:"Qxf7#. The bishop on c4 protects the queen, so the king cannot capture it."}
+ ]},
+ {id:"material",name:"Piece values and free pieces",lessons:[
+  {id:"values",kind:"info",title:"What pieces are worth",text:"Count pieces with points to know who is ahead.<br><br><b>Pawn = 1 · Knight = 3 · Bishop = 3 · Rook = 5 · Queen = 9</b>. The king cannot be traded, so it has no value.<br><br>Trade when you get more points than you give. Before every move, ask two questions: <b>Is anything of mine attacked and undefended?</b> and <b>Can I take something for free?</b>"},
+  {id:"free1",kind:"task",title:"Take the free queen",fen:"4k3/8/8/3q4/8/8/3R4/4K3 w - - 0 1",accept:["Rxd5"],text:"A piece is \"hanging\" when it can be captured and nothing defends it.",prompt:"Black left the queen undefended. Take it.",done:"You won 9 points for free."},
+  {id:"free2",kind:"task",title:"Take the free knight",fen:"4k3/8/8/8/5n2/8/7P/2B1K3 w - - 0 1",accept:["Bxf4"],text:"Hanging pieces are easy to miss, especially along diagonals. Look at every capture first.",prompt:"One black piece is undefended. Capture it.",done:"Bxf4. You won 3 points for free."}
+ ]},
+ {id:"tactics",name:"Simple tactics",lessons:[
+  {id:"fork",kind:"task",title:"The fork",fen:"q3k3/8/8/1N6/8/8/7P/4K3 w - - 0 1",accept:["Nc7+","Nc7"],text:"A fork is one piece attacking two things at once. Knights are great at it.",prompt:"Attack the king and the queen at the same time.",done:"Nc7+. The king must move, then you take the queen."},
+  {id:"skewer",kind:"task",title:"The skewer",fen:"4q3/8/8/8/4k3/8/8/R5K1 w - - 0 1",accept:["Re1+","Re1"],text:"A skewer attacks a valuable piece that must move, exposing a piece behind it.",prompt:"Check the king so the queen behind it is exposed.",done:"Re1+. When the king steps aside, Rxe8 wins the queen."},
+  {id:"pin",kind:"task",title:"The pin",fen:"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 3",accept:["Bb5"],text:"A pin stops a piece from moving because something more valuable is behind it.",prompt:"Pin the c6 knight to the black king with your bishop.",done:"Bb5. The knight on c6 cannot move without exposing the king."}
+ ]},
+ {id:"opening",name:"How to start a game",lessons:[
+  {id:"principles",kind:"info",title:"Three opening rules",text:"You do not need to memorise openings yet. Follow three rules:<br><br><b>1. Control the centre.</b> Put a pawn on e4 or d4.<br><b>2. Develop your pieces.</b> Bring out knights and bishops before moving the same piece twice. Do not bring the queen out early.<br><b>3. Castle early.</b> Get your king safe within the first 10 moves."},
+  {id:"first",kind:"task",title:"A good first move",fen:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",accept:["e4","d4","Nf3","c4"],text:"Rule 1: control the centre.",prompt:"Play a good first move.",done:"Good. e4, d4, Nf3 and c4 are the four most popular first moves."},
+  {id:"develop",kind:"task",title:"Develop a piece",fen:"rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",accept:["Nf3","Nc3","Bc4"],text:"Rule 2: bring out your pieces.",prompt:"Bring a knight or bishop into the game.",done:"Nice. Nf3 also attacks the e5 pawn."},
+  {id:"castle2",kind:"task",title:"Get your king safe",fen:"r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",accept:["O-O"],text:"Rule 3: castle early.",prompt:"Your pieces are out. Make your king safe.",done:"Castled. You followed all three rules. You are ready for your first real opening."}
+ ]}
+];
+var BASICS_NEXT=[["Lichess: Learn chess (free, interactive)","https://lichess.org/learn"],["Chessable: Everything You Need to Know About Chess (free course)","https://www.chessable.com/"],["Chess.com: beginner lessons","https://www.chess.com/lessons"]];
+if(typeof module!=="undefined")module.exports={BASICS:BASICS};
+
 </script>
 <script>
 (function(){
 "use strict";
-var PIECES={p:"♟︎",n:"♞",b:"♝",r:"♜",q:"♛",k:"♚"};
-var CREATOR_CODES={"CHESS10":"10% off first 3 months","WELCOME":"Extended 14-day trial"}; // placeholder list; real codes need a backend
+var PIECES={p:"♟︎",n:"♞",b:"♝",r:"♜",q:"♛",k:"♚"},PIECES_O={p:"♙",n:"♘",b:"♗",r:"♖",q:"♕",k:"♔"};
+var SETUP=(function(){try{return JSON.parse(localStorage.getItem("ot_setup")||"null")}catch(e){return null}})();
+function pieceStyle(){return (SETUP&&SETUP.style)||"classic"}
+function PG(p,st){var s=st||pieceStyle();if(s==="letters"||s==="retro")return p.type==="p"?"P":p.type.toUpperCase();if(s==="outline"||s==="ink")return p.color==="w"?PIECES_O[p.type]:PIECES[p.type];return PIECES[p.type]}
+function boardTheme(){return (SETUP&&SETUP.board)||"brown"}
+function applyStyle(){document.body.className=document.body.className.replace(/\b(ps|bt)-\w+/g,"").trim()+" ps-"+pieceStyle()+" bt-"+boardTheme()}
+/* ===== STRIPE SETUP: paste your Payment Link and customer portal URLs here ===== */
+var STRIPE={
+  monthly:"https://buy.stripe.com/test_14AfZae1OcW3bdNfnV3AY00",   // TEST MODE: $4/month, 7-day trial
+  yearly:"https://buy.stripe.com/test_aFa8wIaPC09hdlVdfN3AY01",    // TEST MODE: $35/year, 7-day trial
+  portal:"https://billing.stripe.com/p/login/test_14AfZae1OcW3bdNfnV3AY00"     // TEST MODE customer portal login
+};
+var CREATOR_CODES={"CHESS10":"10% off your first payment"}; // placeholder list; real codes need a backend
 var $=function(s,r){return (r||document).querySelector(s)};
 var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 var state={pro:!!store.get("ot_pro",false),code:store.get("ot_code",""),prog:store.get("ot_prog",{})};
@@ -2224,17 +2365,19 @@ function movesText(arr,upto){var out="";for(var i=0;i<arr.length;i++){if(i%2===0
 
 /* ---------- tabs ---------- */
 function showTab(t){
-  ["home","openings","puzzles","explorer","leaks","goal"].forEach(function(n){$("#tab-"+n).hidden=(n!==t)});
+  ["home","basics","openings","puzzles","explorer","leaks","goal"].forEach(function(n){$("#tab-"+n).hidden=(n!==t)});
   $("#trainer").classList.remove("on");
   $("#homeBtn").hidden=(t==="home");
   if(t==="openings"){renderStarter();renderList()}
   if(t==="goal")renderGoalGate();
   if(t==="explorer")initExplorer();
   if(t==="puzzles")initPuzzles();
+  if(t==="basics")basicsList();
+  if(t==="home")basicsHomeCard();
   try{window.scrollTo(0,0)}catch(e){}
 }
 document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.go)})});
-$("#homeBtn").addEventListener("click",function(){X.busy=false;T.busy=false;showTab("home")});
+$("#homeBtn").addEventListener("click",function(){stopAuto();X.busy=false;T.busy=false;showTab("home")});
 $("#logo").addEventListener("click",function(){showTab("home")});
 
 /* ---------- opening list ---------- */
@@ -2251,8 +2394,9 @@ function renderList(){
   }).join("")||'<p style="color:var(--mute)">No openings match.</p>';
 }
 var STARTERS=["london","italian","caroclassical","scandi","scotch","petrov","qgdblack","qg"];
+function starters(){return LEVELS[lvKey()].starters}
 function renderStarter(){
-  $("#starter").innerHTML=STARTERS.map(function(id){var o=OPENINGS.filter(function(x){return x.id===id})[0];if(!o)return "";
+  $("#starter").innerHTML=starters().map(function(id){var o=OPENINGS.filter(function(x){return x.id===id})[0];if(!o)return "";
     var d=o.lines.filter(function(_,i){return state.prog[lineKey(o,i)]}).length;
     return '<button class="card" data-id="'+o.id+'"><h3>'+esc(o.name)+'</h3><p>'+esc(o.idea)+'</p><div class="tags"><span class="tag '+(o.side==="white"?"w":"b")+'">You play '+(o.side==="white"?"White":"Black")+'</span></div>'+(d?'<span class="done">✓ '+d+"/"+o.lines.length+' learned</span>':'')+'</button>'}).join("");
 }
@@ -2272,7 +2416,7 @@ function boardHTML(g,o){
     var cls="sq "+(((rr+ff)%2===0)?"l":"d")+(o.sel===name?" sel":"")+(o.hint===name?" hint":"")+((o.last&&(o.last.from===name||o.last.to===name))?" last":"")+(legalT[name]?" tgt":"");
     html+='<button class="'+cls+'" data-sq="'+name+'" aria-label="'+name+(p?" "+p.color+p.type:"")+'">'+
       (f===0?'<span class="coord r">'+(8-rr)+'</span>':'')+(r===7?'<span class="coord f">'+"abcdefgh"[ff]+'</span>':'')+
-      (p?'<span class="pc '+(p.color==="w"?"w":"k")+'">'+PIECES[p.type]+'</span>':'')+'</button>';
+      (o.stars&&o.stars[name]?'<span class="star">★</span>':'')+(p?'<span class="pc '+(p.color==="w"?"w":"k")+'">'+PG(p)+'</span>':'')+'</button>';
   }
   return html;
 }
@@ -2294,30 +2438,108 @@ $("#board").addEventListener("click",function(e){
 function noteFor(ply){var w=(typeof WHY!=="undefined")&&T.o&&WHY[T.o.id+":"+T.li];return w&&w[ply]?w[ply]:""}
 function whyHtml(n){return n?'<span class="why">Why: '+esc(n)+'</span>':""}
 function setMsg(t,k){var m=$("#trMsg");m.className="msg "+(k||"");m.innerHTML=t}
+
+/* ---------- course: watch, 3 clean in a row, add next line, mix ---------- */
+var C={steps:[],i:0,streak:0,bag:[]};
+var NEED=3;
+function courseSteps(o){var s=[];o.lines.forEach(function(_,k){s.push({t:"watch",l:k});s.push({t:"drill",l:k});if(k>0)s.push({t:"mix",upto:k})});return s}
+function courseLoad(){var all=store.get("ot_course",{});C.steps=courseSteps(T.o);C.i=Math.min((all[T.o.id]||{}).i||0,C.steps.length);C.streak=0;C.bag=[]}
+function courseSave(){var all=store.get("ot_course",{});all[T.o.id]={i:C.i};store.set("ot_course",all)}
+function needFor(s){return s.t==="mix"?Math.max(NEED,s.upto+1):NEED}
+function stepLabel(s){
+  if(!s)return "Course complete";
+  if(s.t==="watch")return "Watch: "+T.o.lines[s.l].n;
+  if(s.t==="drill")return "Practice: "+T.o.lines[s.l].n;
+  return "Mixed review: lines 1 to "+(s.upto+1);
+}
+function drawCourse(){
+  var el=$("#trCourse");
+  $("#trMode").style.display=T.free?"":"none";
+  if(T.free){el.innerHTML='<div class="st">Free practice</div>You are practicing a single line outside the course. <button class="btn" id="bCourse" style="margin-top:6px">Back to the course</button>';return}
+  var s=C.steps[C.i],n=C.steps.length,pct=Math.round(100*C.i/n);
+  var dots="";if(s&&s.t!=="watch"){var nd=needFor(s);dots='<span class="dots">';for(var k=0;k<nd;k++)dots+='<i class="'+(k<C.streak?"on":"")+'"></i>';dots+='</span>'}
+  el.innerHTML='<div class="st">Step '+Math.min(C.i+1,n)+' of '+n+'</div><b>'+esc(stepLabel(s))+'</b>'+dots+'<div class="bar"><i style="width:'+pct+'%"></i></div>'+(s&&s.t!=="watch"?'<small style="color:var(--mute)">Play it '+needFor(s)+' times in a row with no mistakes, hints or “Show me”.</small>':'');
+}
+document.addEventListener("click",function(e){if(e.target.id==="bCourse"){T.free=false;T.peek=false;runStep()}else if(e.target.id==="bRestartCourse"){C.i=0;C.streak=0;C.bag=[];courseSave();runStep()}else if(e.target.id==="bReviewAll"){T.review=true;C.streak=0;C.bag=[];runStep()}});
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function nextMixLine(upto){if(!C.bag.length){var b=[];for(var k=0;k<=upto;k++)b.push(k);C.bag=shuffle(b);if(C.bag[0]===T.li&&C.bag.length>1)C.bag.push(C.bag.shift())}return C.bag.shift()}
+function runStep(){
+  T.free=false;T.peek=false;
+  var s=C.steps[C.i];
+  if(!s&&T.review)s={t:"mix",upto:T.o.lines.length-1,review:true};
+  if(!s){
+    drawCourse();T.mode="drill";syncMode();T.li=T.o.lines.length-1;loadLine();T.busy=true;
+    setMsg("<b>You finished the "+esc(T.o.name)+" course.</b> Every line is learned. Keep it fresh with a review.","ok");
+    $("#trBtns").innerHTML='<button class="btn primary" id="bReviewAll">Review all lines</button><button class="btn" id="bRestartCourse">Restart course</button>';
+    return;
+  }
+  if(s.t==="watch"){T.mode="learn";T.li=s.l}
+  else if(s.t==="drill"){T.mode="drill";T.li=s.l}
+  else{T.mode="drill";T.li=nextMixLine(s.upto)}
+  syncMode();renderLines();drawCourse();loadLine();
+  if(s.t==="watch")setMsg("<b>New line: "+esc(T.o.lines[s.l].n)+".</b> Tap <b>Next</b> or <b>Play</b> to see every move and why it is played. Then tap <b>Start practicing</b>.");
+  else if(s.t==="mix")setMsg("<b>Mixed review.</b> This run is <b>"+esc(T.o.lines[T.li].n)+"</b>. Watch for where your opponent changes the move order. "+(T.game.turn()===T.userColor?"Your move.":""));
+}
+function courseTry(){
+  if(T.free||T.peek){T.peek=false;T.mode="drill";syncMode();loadLine();drawCourse();return}
+  var s=C.steps[C.i];
+  if(s&&s.t==="watch"){C.i++;C.streak=0;C.bag=[];courseSave()}
+  runStep();
+}
+function courseAfterFinish(){
+  if(T.free||T.peek||T.pos)return;
+  var s=C.steps[C.i];if(!s&&T.review)s={t:"mix",upto:T.o.lines.length-1,review:true};
+  if(!s||s.t==="watch")return;
+  var clean=T.mist===0,need=needFor(s);
+  C.streak=clean?C.streak+1:0;
+  if(C.streak>=need){
+    C.streak=0;C.bag=[];
+    if(s.review){T.review=false;drawCourse();setMsg("<b>Review complete.</b> All lines are still solid.","ok");$("#trBtns").innerHTML='<button class="btn primary" id="bReviewAll">Review again</button>';return}
+    C.i++;courseSave();drawCourse();
+    var nx=C.steps[C.i];
+    setMsg("<b>"+need+" clean in a row. Nice!</b> "+(nx?"Next: "+esc(stepLabel(nx))+".":"That was the last step."),"ok");
+    $("#trBtns").innerHTML='<button class="btn primary" id="bNextStep">Continue →</button>';
+    return;
+  }
+  drawCourse();
+  if(clean)setMsg("<b>Clean run! "+C.streak+" of "+need+".</b> Again from the start…","ok");
+  else setMsg("That run had a mistake or help, so the streak starts over (0 of "+need+"). Again from the start…","no");
+  $("#trBtns").innerHTML='<button class="btn primary" id="bAgain">Go now</button><button class="btn" id="bWatch">Watch again</button>';
+  clearTimeout(T.againT);T.againT=setTimeout(function(){if($("#bAgain"))runStep()},clean?1600:2600);
+}
 function openTrainer(id){
-  T.o=OPENINGS.filter(function(o){return o.id===id})[0];T.li=0;T.mode="drill";T.pos=null;
-  ["home","openings","puzzles","explorer","leaks","goal"].forEach(function(n){$("#tab-"+n).hidden=true});
+  T.o=OPENINGS.filter(function(o){return o.id===id})[0];T.li=0;T.mode="learn";T.pos=null;stopAuto();syncMode();
+  ["home","basics","openings","puzzles","explorer","leaks","goal"].forEach(function(n){$("#tab-"+n).hidden=true});
   $("#trainer").classList.add("on");
   $("#trTitle").textContent=T.o.name;
   $("#trTags").innerHTML='<span class="tag '+(T.o.side==="white"?"w":"b")+'">You play '+(T.o.side==="white"?"White":"Black")+'</span><span class="tag">'+T.o.level+'</span><span class="tag">'+esc(T.o.style)+'</span>';
   $("#trIdea").textContent=T.o.idea;
-  renderLines();loadLine();
+  T.free=false;T.peek=false;courseLoad();renderLines();runStep();
 }
 function renderLines(){
   $("#trLines").innerHTML=T.o.lines.map(function(l,i){return '<button data-i="'+i+'" class="'+(i===T.li?"on":"")+'">'+esc(l.n)+(state.prog[lineKey(T.o,i)]?" ✓":"")+'</button>'}).join("");
-  $("#trMode").style.display="";
+  $("#trMode").style.display=T.free?"":"none";
 }
-$("#trLines").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;T.li=+b.dataset.i;renderLines();loadLine()});
-$("#trMode").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;T.mode=b.dataset.m;[].forEach.call($("#trMode").children,function(x){x.classList.toggle("on",x===b)});loadLine()});
-$("#trBack").addEventListener("click",function(){T.busy=false;T.pos=null;$("#trainer").classList.remove("on");showTab("openings")});
+$("#trLines").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;T.li=+b.dataset.i;T.free=true;T.peek=false;T.mode="learn";syncMode();renderLines();drawCourse();loadLine()});
+$("#trMode").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;T.mode=b.dataset.m;syncMode();loadLine()});
+$("#trBack").addEventListener("click",function(){stopAuto();T.busy=false;T.pos=null;$("#trainer").classList.remove("on");showTab("openings")});
 
+function syncMode(){[].forEach.call($("#trMode").children,function(x){x.classList.toggle("on",x.dataset.m===T.mode)})}
+function stopAuto(){clearTimeout(T.againT);if(T.timer){clearInterval(T.timer);T.timer=null}var b=$("#bAuto");if(b)b.textContent="▶ Play"}
+function toggleAuto(){
+  if(T.timer){stopAuto();return}
+  if(T.ply>=T.toks.length){T.game=new Chess();T.ply=0;T.last=null;renderBoard();drawMoves()}
+  $("#bAuto").textContent="⏸ Pause";
+  var step=function(){if(T.ply>=T.toks.length){stopAuto();return}learnStep(1);if(T.ply>=T.toks.length)stopAuto()};
+  step();T.timer=setInterval(step,3200);
+}
 function loadLine(){
-  T.pos=null;T.busy=false;T.sel=null;T.hint=null;T.last=null;T.mist=0;T.ply=0;
+  stopAuto();T.pos=null;T.busy=false;T.sel=null;T.hint=null;T.last=null;T.mist=0;T.ply=0;
   T.toks=T.o.lines[T.li].m.split(/\s+/);T.game=new Chess();
   T.userColor=T.o.side==="white"?"w":"b";T.flip=T.o.side==="black";
-  $("#trMode").style.display="";
+  $("#trMode").style.display=T.free?"":"none";
   if(T.mode==="learn"){
-    setMsg("Step through the line with the buttons. "+esc(T.o.idea));
+    setMsg("<b>Step 1: watch.</b> Tap <b>Next</b> (or <b>Play</b>) to see each move and why it is played. "+esc(T.o.idea)+"<span class=\"why\">When you have seen the whole line, tap <b>Your turn</b> and try to play it from memory.</span>");
     drawBtns();renderBoard();drawMoves();
   }else{
     setMsg("Your move. Play the book move for "+(T.o.side==="white"?"White":"Black")+".");
@@ -2328,8 +2550,8 @@ function drawMoves(){$("#trMoves").innerHTML=(T.pos?"":"<div style=\"margin-bott
 function drawBtns(){
   var h="";
   if(T.pos){h='<button class="btn" id="bHint">Hint</button><button class="btn primary" id="bShow">Show me</button><button class="btn" id="bReset">Retry</button>'}
-  else if(T.mode==="learn"){h='<button class="btn" id="bPrev">◀ Back</button><button class="btn primary" id="bNext">Next ▶</button><button class="btn" id="bReset">Restart</button>'}
-  else{h='<button class="btn" id="bHint">Hint</button><button class="btn primary" id="bShow">Show me</button><button class="btn" id="bReset">Restart</button>'}
+  else if(T.mode==="learn"){h='<button class="btn" id="bPrev">◀ Back</button><button class="btn primary" id="bNext">Next ▶</button><button class="btn" id="bAuto">▶ Play</button><button class="btn" id="bReset">Restart</button><button class="btn primary" id="bTry">'+(T.free?"Your turn →":T.peek?"Back to practice →":"Start practicing →")+'</button>'}
+  else{h='<button class="btn" id="bHint">Hint</button><button class="btn primary" id="bShow">Show me</button><button class="btn" id="bReset">Restart</button><button class="btn" id="bWatch">Watch again</button>'}
   $("#trBtns").innerHTML=h;
 }
 $("#trBtns").addEventListener("click",function(e){
@@ -2337,8 +2559,13 @@ $("#trBtns").addEventListener("click",function(e){
   if(id==="bReset"){T.pos?startPosDrill(T.pos.fen,T.pos.ok,T.pos.label):loadLine()}
   else if(id==="bHint")hint();
   else if(id==="bShow")showMe();
-  else if(id==="bNext")learnStep(1);
-  else if(id==="bPrev")learnStep(-1);
+  else if(id==="bNext"){stopAuto();learnStep(1)}
+  else if(id==="bAuto")toggleAuto();
+  else if(id==="bTry")courseTry();
+  else if(id==="bWatch"){T.peek=!T.free;T.mode="learn";syncMode();loadLine();if(T.peek)setMsg("Watching <b>"+esc(T.o.lines[T.li].n)+"</b> again. Tap <b>Back to practice</b> when ready. This does not reset your streak.")}
+  else if(id==="bNextStep"){runStep()}
+  else if(id==="bAgain"){runStep()}
+  else if(id==="bPrev"){stopAuto();learnStep(-1)}
 });
 function learnStep(d){
   if(d>0&&T.ply<T.toks.length){var m=T.game.move(T.toks[T.ply]);T.last=m;T.ply++}
@@ -2347,7 +2574,7 @@ function learnStep(d){
   var ln=noteFor(T.ply);
   if(T.ply===0)setMsg("Back at the start. Tap Next to step through the line.");
   else setMsg("<b>"+esc(T.toks[T.ply-1])+"</b> (move "+Math.ceil(T.ply/2)+")."+whyHtml(ln||"A standard move in this line."));
-  if(T.ply===T.toks.length)setMsg($("#trMsg").innerHTML+"<span class=\"why\">End of this line. "+esc(T.o.lines[T.li].n)+" is complete.</span>","ok");
+  if(T.ply===T.toks.length)setMsg($("#trMsg").innerHTML+"<span class=\"why\">End of the line. Now tap <b>Your turn</b> and play it from memory.</span>","ok");
 }
 function autoOpp(){
   if(T.pos)return;
@@ -2371,6 +2598,7 @@ function finishLine(){
   store.set("ot_prog",state.prog);renderLines();
   setMsg(T.mist===0?"Perfect! You played the whole line without a mistake.":"Line finished. You needed help or retries "+T.mist+" time"+(T.mist>1?"s":"")+". Try again for a clean run.","ok");
   T.busy=true;
+  courseAfterFinish();
 }
 function tryMove(mv){
   var g=T.game;
@@ -2753,7 +2981,7 @@ function runLeaks(){
 }
 function miniBoard(fen){
   var c=new Chess(fen),b=c.board(),h="";
-  for(var r=0;r<8;r++)for(var f=0;f<8;f++){var p=b[r][f];h+='<i class="'+(((r+f)%2===0)?"l":"d")+'">'+(p?'<span class="pc '+(p.color==="w"?"w":"k")+'">'+PIECES[p.type]+'</span>':'')+'</i>'}
+  for(var r=0;r<8;r++)for(var f=0;f<8;f++){var p=b[r][f];h+='<i class="'+(((r+f)%2===0)?"l":"d")+'">'+(p?'<span class="pc '+(p.color==="w"?"w":"k")+'">'+PG(p)+'</span>':'')+'</i>'}
   return '<div class="mini">'+h+'</div>';
 }
 function leakRow(r,idx){
@@ -2761,7 +2989,7 @@ function leakRow(r,idx){
 }
 $("#leakOut").addEventListener("click",function(e){var b=e.target.closest("[data-leak]");if(!b)return;var r=window.__leaks[+b.dataset.leak];startPosDrill(r.fen,r.ok,"From your games")});
 function startPosDrill(fen,ok,label){
-  ["home","openings","puzzles","explorer","leaks","goal"].forEach(function(n){$("#tab-"+n).hidden=true});
+  ["home","basics","openings","puzzles","explorer","leaks","goal"].forEach(function(n){$("#tab-"+n).hidden=true});
   $("#trainer").classList.add("on");
   T.pos={fen:fen,ok:ok,label:label};T.game=new Chess(fen);T.userColor=T.game.turn();T.flip=T.userColor==="b";
   T.sel=null;T.hint=null;T.last=null;T.busy=false;T.mode="drill";
@@ -2777,6 +3005,7 @@ $("#sampleBtn").addEventListener("click",function(){$("#pgnIn").value=SAMPLE_PGN
 
 /* ---------- goal planner / paywall ---------- */
 function renderGoalGate(){
+  drawMyPlan();
   $("#paywall").style.display=state.pro?"none":"flex";
   $("#goalBody").classList.toggle("blur",!state.pro);
   $("#planPill").textContent=state.pro?"Pro":"Free plan";
@@ -2787,7 +3016,10 @@ function renderGoalGate(){
 function previewGoal(){ // locked preview uses fixed sample numbers
   $("#goalOut").innerHTML='<div class="panel"><h2>Your plan</h2><div class="verdict">Realistic: about 17 rating points per month needed.</div><table><tr><th>Week</th><th>Target</th><th>Focus</th></tr><tr><td>1–4</td><td>1070</td><td>Tactics + 2 openings</td></tr><tr><td>5–8</td><td>1140</td><td>Endgames + review</td></tr></table></div>';
 }
-$("#startTrial").addEventListener("click",function(){state.pro=true;store.set("ot_pro",true);$("#goalOut").innerHTML="";renderGoalGate()});
+$("#startTrial").addEventListener("click",function(){
+  var link=PLAN==="year"?STRIPE.yearly:STRIPE.monthly;
+  if(link){var u=link+(link.indexOf("?")<0?"?":"&")+(state.code?"prefilled_promo_code="+encodeURIComponent(state.code):"");window.location.href=u;return}
+  state.pro=true;store.set("ot_pro",true);var d=new Date();store.set("ot_sub",{plan:PLAN,start:d.toISOString(),renew:true,cancelled:false});$("#goalOut").innerHTML="";renderGoalGate()});
 $("#applyCode").addEventListener("click",function(){
   var v=$("#creatorCode").value.trim().toUpperCase(),m=$("#codeMsg");
   if(!v){m.textContent="";return}
@@ -2824,8 +3056,170 @@ $("#gRun").addEventListener("click",function(){if(state.pro)runGoal()});
 $("#goalOut").addEventListener("click",function(e){var b=e.target.closest("[data-open]");if(b&&state.pro)openTrainer(b.dataset.open)});
 
 /* ---------- init ---------- */
+
+
+
+var PLAN="month";
+function drawPlan(){
+  [].forEach.call(document.querySelectorAll("#plans .plan"),function(b){b.classList.toggle("on",b.dataset.plan===PLAN)});
+  $("#billNote").innerHTML=PLAN==="month"
+   ?'7 days free, then <b>$4 charged every month</b> (plus sales tax where it applies). Cancel anytime and you stop paying from the next month. We email you before your trial ends.'
+   :'7 days free, then <b>$35 charged once</b> for 12 months, plus sales tax where it applies (that is $13 less than 12 months at $4). Renews yearly. You can turn off renewal any time, and we email you a week before it renews.';
+  $("#startTrial").textContent=PLAN==="month"?"Start free trial · then $4/month":"Start free trial · then $35/year";
+}
+document.addEventListener("click",function(e){var b=e.target.closest("#plans .plan");if(b){PLAN=b.dataset.plan;drawPlan()}});
+drawPlan();
+
+/* ---------- plan management (demo: stored on this device; real version runs on Stripe) ---------- */
+function fmtD(d){return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}
+function subInfo(){var s=store.get("ot_sub",null);if(!s)return null;var st=new Date(s.start),trialEnd=new Date(st.getTime()+7*864e5),next=new Date(trialEnd);
+  if(s.plan==="year"){var now=new Date();while(next<now)next.setFullYear(next.getFullYear()+1)}else{var now2=new Date();while(next<now2)next.setMonth(next.getMonth()+1)}
+  var remind=new Date(next.getTime()-7*864e5);return {s:s,trialEnd:trialEnd,next:next,remind:remind}}
+function drawMyPlan(){
+  var el=$("#myPlan"),I=state.pro?subInfo():null;if(!I){el.hidden=true;return}
+  var s=I.s,yr=s.plan==="year",price=yr?"$35/year":"$4/month";el.hidden=false;
+  var status;
+  if(s.cancelled)status=(new Date()<I.trialEnd?'Cancelled during your free trial. You will not be charged. Pro ends on <b>'+fmtD(I.trialEnd)+'</b>.':'Cancelled. You keep Pro until <b>'+fmtD(I.next)+'</b> and will not be charged again.');
+  else if(yr&&!s.renew)status='Auto-renew is off. Pro ends on <b>'+fmtD(I.next)+'</b>. No more charges.';
+  else if(new Date()<I.trialEnd){var rn=new Date(I.trialEnd);if(yr)rn.setFullYear(rn.getFullYear()+1);else rn.setMonth(rn.getMonth()+1);
+    status='Free trial until <b>'+fmtD(I.trialEnd)+'</b>. First charge: <b>'+(yr?"$35":"$4")+' on '+fmtD(I.trialEnd)+'</b>. We email you before your trial ends.'+(yr?' Then it renews on '+fmtD(rn)+', and we email you a reminder a week before, on '+fmtD(new Date(rn.getTime()-7*864e5))+'.':' Then $4 on the same date each month.')}
+  else status='Next charge: <b>'+(yr?"$35":"$4")+' on '+fmtD(I.next)+'</b>.'+(yr?' We email you a reminder on '+fmtD(I.remind)+', a week before.':'');
+  el.innerHTML='<b>Your plan: Pro · '+price+'</b><div style="color:var(--mute);margin-top:4px">'+status+'</div>'
+   +(yr?'<div class="row"><span>Auto-renew yearly</span><button class="switch'+(s.renew&&!s.cancelled?" on":"")+'" id="renewSw" aria-label="Auto-renew"'+(s.cancelled?" disabled":"")+'></button></div>':'')
+   +(s.cancelled?'<div class="row"><span></span><button class="btn" id="undoCancel">Keep my plan</button></div>':'<div class="row"><span style="color:var(--mute);font-size:12px">'+(yr?'Turning off renewal keeps Pro until the date above.':'Cancel and you stop paying from next month.')+'</span><button class="btn" id="cancelPlan">Cancel plan</button></div>')
+   +(STRIPE.portal&&s.stripe?'<div class="row"><span style="color:var(--mute);font-size:12px">Cancel, turn off renewal, change card or get receipts in the secure Stripe portal.</span><a class="btn primary" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a></div>':'<div style="color:var(--mute);font-size:11px;margin-top:8px">Demo: changes are saved on this device only. No real charges.</div>');
+}
+document.addEventListener("click",function(e){var s=store.get("ot_sub",null);if(!s)return;
+  if(e.target.id==="renewSw"){s.renew=!s.renew;store.set("ot_sub",s);drawMyPlan()}
+  else if(e.target.id==="cancelPlan"){s.cancelled=true;s.renew=false;store.set("ot_sub",s);drawMyPlan()}
+  else if(e.target.id==="undoCancel"){s.cancelled=false;s.renew=true;store.set("ot_sub",s);drawMyPlan()}
+});
+/* ---------- Start here (basics) ---------- */
+var BZ={ci:0,li:0,l:null,game:null,sel:null,stars:null,moves:0,fails:0,hint:null,last:null,done:false};
+function bProg(){return store.get("ot_basics",{})}
+function bMark(id){var p=bProg();p[id]=1;store.set("ot_basics",p)}
+function bCount(){var p=bProg(),n=0,d=0;BASICS.forEach(function(c){c.lessons.forEach(function(l){n++;if(p[l.id])d++})});return [d,n]}
+function basicsList(){
+  $("#bList").hidden=false;$("#bLesson").hidden=true;var p=bProg();
+  $("#bChapters").innerHTML=BASICS.map(function(c,ci){var d=c.lessons.filter(function(l){return p[l.id]}).length;
+    return '<div class="bch"><h3><span>'+(ci+1)+'. '+esc(c.name)+'</span><small style="color:var(--mute)">'+d+'/'+c.lessons.length+'</small></h3><div class="bls">'+c.lessons.map(function(l,li){return '<button class="'+(p[l.id]?"done":"")+'" data-bl="'+ci+','+li+'">'+(p[l.id]?"✓ ":"")+esc(l.title)+'</button>'}).join("")+'</div></div>'}).join("");
+  $("#bNextLinks").innerHTML=BASICS_NEXT.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>'}).join("<br>")+'<br><span style="color:var(--mute)">When the basics feel easy, try your first opening: </span><a href="#" id="bToOpen">London System or Italian Game →</a>';
+}
+function bFirstOpen(){var p=bProg();for(var c=0;c<BASICS.length;c++)for(var l=0;l<BASICS[c].lessons.length;l++)if(!p[BASICS[c].lessons[l].id])return [c,l];return null}
+$("#bChapters").addEventListener("click",function(e){var b=e.target.closest("[data-bl]");if(!b)return;var a=b.dataset.bl.split(",");openLesson(+a[0],+a[1])});
+$("#bBack").addEventListener("click",basicsList);
+document.addEventListener("click",function(e){if(e.target.id==="bToOpen"){e.preventDefault();showTab("openings")}});
+/* lone-piece board for star lessons */
+function loneGame(piece,sq){
+  var G={sq:sq,type:piece};
+  G.board=function(){var b=[];for(var r=0;r<8;r++){b.push([]);for(var f=0;f<8;f++){var n="abcdefgh"[f]+(8-r);b[r].push(n===G.sq?{type:G.type,color:"w"}:null)}}return b};
+  G.get=function(s){return s===G.sq?{type:G.type,color:"w"}:null};
+  G.targets=function(){var f="abcdefgh".indexOf(G.sq[0]),r=+G.sq[1],out=[],T0=G.type;
+    function add(ff,rr){if(ff>=0&&ff<8&&rr>=1&&rr<=8)out.push("abcdefgh"[ff]+rr)}
+    function slide(d){d.forEach(function(v){var ff=f+v[0],rr=r+v[1];while(ff>=0&&ff<8&&rr>=1&&rr<=8){out.push("abcdefgh"[ff]+rr);ff+=v[0];rr+=v[1]}})}
+    var S=[[1,0],[-1,0],[0,1],[0,-1]],D=[[1,1],[1,-1],[-1,1],[-1,-1]];
+    if(T0==="r")slide(S);else if(T0==="b")slide(D);else if(T0==="q")slide(S.concat(D));
+    else if(T0==="k")S.concat(D).forEach(function(v){add(f+v[0],r+v[1])});
+    else if(T0==="n")[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]].forEach(function(v){add(f+v[0],r+v[1])});
+    else if(T0==="p"){if(r<8)add(f,r+1);if(r===2)add(f,4)}
+    return out};
+  G.moves=function(o){if(o.square!==G.sq)return[];return G.targets().map(function(t){return {from:G.sq,to:t}})};
+  return G;
+}
+function bDraw(){
+  var L=BZ.l,o={sel:BZ.sel,hint:BZ.hint,last:BZ.last};
+  if(L.kind==="stars"){var st={};BZ.stars.forEach(function(s){st[s]=1});o.stars=st}
+  $("#bboard").innerHTML=L.kind==="info"?boardHTML(new Chess(),{}):boardHTML(BZ.game,o);
+}
+function bMsg(h,k){var m=$("#bMsg");m.className="msg "+(k||"");m.innerHTML=h}
+function bNextBtn(){var nx=bFirstOpen();$("#bBtns").innerHTML=nx?'<button class="btn primary" id="bNextL">Next lesson →</button><button class="btn" id="bRetry">Try again</button>':'<button class="btn primary" id="bAllDone">All lessons done! Pick your first opening →</button>'}
+function openLesson(ci,li){
+  var c=BASICS[ci],L=c.lessons[li];BZ={ci:ci,li:li,l:L,game:null,sel:null,stars:null,moves:0,fails:0,hint:null,last:null,done:false};
+  $("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
+  $("#bCrumb").textContent=c.name+" · "+(li+1)+" of "+c.lessons.length;$("#bTitle").textContent=L.title;$("#bText").innerHTML=L.kind==="info"?L.text:esc(L.text);
+  $("#bTip").hidden=L.kind==="info";
+  if(L.kind==="stars"){BZ.game=loneGame(L.piece,L.from);BZ.stars=L.stars.slice();bMsg("Tap the piece, then a green dot. Stars left: <b>"+BZ.stars.length+"</b>");$("#bBtns").innerHTML='<button class="btn" id="bRetry">Start over</button>'}
+  else if(L.kind==="task"){BZ.game=new Chess(L.fen);bMsg("<b>"+esc(L.prompt)+"</b>");$("#bBtns").innerHTML='<button class="btn" id="bHintL">Hint</button><button class="btn" id="bRetry">Reset</button>'}
+  else{bMsg("Read this, then tap Got it.");$("#bBtns").innerHTML='<button class="btn primary" id="bGotIt">Got it →</button>'}
+  bDraw();
+}
+function bSolution(){var L=BZ.l,g=new Chess(L.fen),mv=g.moves({verbose:true});
+  if(L.accept[0]==="*mate")return mv.filter(function(m){var x=new Chess(L.fen);x.move(m.san);return x.in_checkmate()})[0];
+  if(L.accept[0]==="*legal")return mv[0];
+  return mv.filter(function(m){return L.accept.map(ms).indexOf(ms(m.san))>=0})[0]}
+function bOK(san,g){var L=BZ.l;if(L.accept[0]==="*legal")return true;if(L.accept[0]==="*mate")return g.in_checkmate();return L.accept.map(ms).indexOf(ms(san))>=0}
+function bFinish(){BZ.done=true;bMark(BZ.l.id);bNextBtn()}
+$("#bBtns").addEventListener("click",function(e){var id=e.target.id;
+  if(id==="bRetry")openLesson(BZ.ci,BZ.li);
+  else if(id==="bGotIt"){bFinish();bMsg("Nice. On to the next one.","ok")}
+  else if(id==="bNextL"){var nx=bFirstOpen();if(nx)openLesson(nx[0],nx[1])}
+  else if(id==="bAllDone")showTab("openings");
+  else if(id==="bHintL"){var s=bSolution();if(s){BZ.hint=s.from;bDraw();bMsg("Hint: move the piece on <b>"+s.from+"</b>.")}}
+});
+$("#bboard").addEventListener("click",function(e){
+  var s=e.target.closest(".sq");if(!s||BZ.done||!BZ.game)return;var sq=s.dataset.sq,L=BZ.l,g=BZ.game;
+  if(L.kind==="stars"){
+    if(BZ.sel&&g.targets().indexOf(sq)>=0){
+      BZ.last={from:g.sq,to:sq};g.sq=sq;BZ.moves++;BZ.sel=null;
+      var i=BZ.stars.indexOf(sq);if(i>=0)BZ.stars.splice(i,1);
+      if(g.type==="p"&&sq[1]==="8"){g.type="q"}
+      bDraw();
+      if(!BZ.stars.length){bMsg("<b>All stars collected in "+BZ.moves+" moves!</b>"+(L.piece==="p"?" Your pawn reached the end and became a queen.":""),"ok");bFinish()}
+      else bMsg("Stars left: <b>"+BZ.stars.length+"</b> · Moves: "+BZ.moves);
+      return}
+    BZ.sel=(sq===g.sq&&BZ.sel!==sq)?sq:null;bDraw();return}
+  if(L.kind!=="task")return;
+  var p=g.get(sq);
+  if(BZ.sel&&BZ.sel!==sq){var mv=g.moves({square:BZ.sel,verbose:true}).filter(function(m){return m.to===sq})[0];
+    if(mv){var m=g.move({from:mv.from,to:mv.to,promotion:"q"});BZ.sel=null;BZ.hint=null;
+      if(bOK(m.san,g)){BZ.last=m;bDraw();bMsg("<b>Correct: "+esc(m.san)+".</b> "+esc(L.done),"ok");bFinish()}
+      else{g.undo();BZ.fails++;bDraw();var sol=BZ.fails>=2?bSolution():null;if(sol)BZ.hint=sol.from,bDraw();bMsg("Not quite. "+esc(m.san)+" is legal but not what we are looking for. "+esc(L.prompt)+(sol?" Hint: use the piece on <b>"+sol.from+"</b>.":""),"no")}
+      return}}
+  if(p&&p.color===g.turn()){BZ.sel=(BZ.sel===sq?null:sq);bDraw()}else{BZ.sel=null;bDraw()}
+});
+function basicsHomeCard(){var c=bCount(),el=$("#startHereSub");if(!el)return;
+  if(c[0]>=c[1])el.textContent="All "+c[1]+" lessons done ✓. Revisit any time.";else if(c[0])el.textContent=c[0]+" of "+c[1]+" lessons done. Tap to continue.";
+  $("#startHere").style.order="";}
+/* ---------- first-run setup ---------- */
+var LEVELS={beginner:{n:"Beginner",d:"New or under 800",r:700,starters:["london","italian","caroclassical","scandi","scotch","petrov","qgdblack","qg"],f:"Beginner"},intermediate:{n:"Intermediate",d:"800 to 1600",r:1200,starters:["italian","scotch","qg","qgdblack","petrov","caroclassical","london","scandi"],f:""},advanced:{n:"Advanced",d:"1600 and up",r:1800,starters:["qg","qgdblack","petrov","italian","scotch","caroclassical","london","scandi"],f:""}};
+function lvKey(){return (SETUP&&SETUP.level)||"beginner"}
+var PSTYLES=[["classic","Classic"],["outline","Outline"],["modern","Modern"],["royal","Gold & silver"],["wood","Wood"],["neon","Neon"],["bold","Bold 3D"],["pastel","Pastel"],["ink","Ink"],["retro","Retro"],["letters","Letters"],["blind","Blindfold"]];
+var BTHEMES=[["brown","Brown"],["green","Green"],["blue","Blue"],["ice","Ice"],["purple","Purple"],["coral","Coral"],["walnut","Walnut"],["marble","Marble"],["night","Night"],["tournament","Tournament"],["sand","Sand"],["pink","Pink"],["gray","Gray"]];
+function prevHTML(st,bt){var ps=[{type:"k",color:"w"},{type:"n",color:"w"},{type:"q",color:"b"},{type:"p",color:"b"},{type:"p",color:"w"},{type:"b",color:"w"},{type:"r",color:"b"},{type:"n",color:"b"}];
+  return '<div class="prev ps-'+st+' bt-'+bt+'">'+ps.map(function(p,i){var r=Math.floor(i/4),f=i%4;return '<i class="'+((r+f)%2?"d":"l")+'"><span class="pc '+(p.color==="w"?"w":"k")+'">'+PG(p,st)+'</span></i>'}).join("")+'</div>'}
+function openSetup(first){
+  var sel={style:pieceStyle(),board:boardTheme(),level:lvKey()},box=$("#setup");
+  function draw(){
+    box.innerHTML='<div class="box"><h2>'+(first?"Welcome! Set up your board":"Settings")+'</h2><p style="color:var(--mute);margin:0">'+(first?"We only ask this once. Change it any time with the ⚙ button.":"Change how your board looks and what we suggest first.")+'</p>'
+    +'<h3>Pieces</h3><div class="opts many">'+PSTYLES.map(function(s){return '<button class="opt'+(sel.style===s[0]?" on":"")+'" data-st="'+s[0]+'">'+prevHTML(s[0],sel.board)+'<small>'+s[1]+'</small></button>'}).join("")+'</div>'
+    +'<h3>Board</h3><div class="opts many">'+BTHEMES.map(function(s){return '<button class="opt'+(sel.board===s[0]?" on":"")+'" data-bt="'+s[0]+'">'+prevHTML(sel.style==="blind"?"classic":sel.style,s[0])+'<small>'+s[1]+'</small></button>'}).join("")+'</div>'
+    +'<h3>Your chess level</h3><div class="opts">'+Object.keys(LEVELS).map(function(k){return '<button class="opt'+(sel.level===k?" on":"")+'" data-lv="'+k+'">'+LEVELS[k].n+'<small>'+LEVELS[k].d+'</small></button>'}).join("")+'</div><p style="color:var(--mute);font-size:13px;margin:12px 0 0">Level picks which openings we suggest first and your starting rating in the goal planner. Nothing is locked.'+(sel.style==="blind"?' <b style="color:var(--accent2)">Blindfold hides all pieces. It is a hard training mode.</b>':'')+'</p><div style="margin-top:12px;text-align:right;position:sticky;bottom:0"><button class="btn primary" id="setupDone">'+(first?"Start":"Save")+'</button></div></div>';
+  }
+  draw();box.hidden=false;
+  box.onclick=function(e){
+    var a=e.target.closest("[data-st]"),c=e.target.closest("[data-bt]"),b=e.target.closest("[data-lv]");
+    if(a){sel.style=a.dataset.st;draw()}
+    else if(c){sel.board=c.dataset.bt;draw()}
+    else if(b){sel.level=b.dataset.lv;draw()}
+    else if(e.target.id==="setupDone"){
+      SETUP={style:sel.style,board:sel.board,level:sel.level};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}
+      box.hidden=true;applySetup();renderStarter();renderList();
+      if(first&&sel.level==="beginner"&&!bCount()[0])showTab("basics");
+      try{if(T.game)renderBoard();if(X.game)xRender();if(P.game)pDraw()}catch(x){}
+    }
+  };
+}
+function applySetup(){
+  applyStyle();var L=LEVELS[lvKey()];
+  if($("#gCur")&&!state.goalTouched)$("#gCur").value=L.r;
+}
+$("#gearBtn").addEventListener("click",function(){openSetup(false)});
+applySetup();
+if(!SETUP)openSetup(true);
+
 renderList();renderStarter();renderGoalGate();showTab("home");
-window.__ot={state:state,OPENINGS:OPENINGS,runLeaks:runLeaks,runGoal:runGoal};
+(function(){try{var q=new URLSearchParams(location.search);if(q.get("paid")==="1"){var pl=q.get("plan")==="year"?"year":"month";state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:pl,start:new Date().toISOString(),renew:true,cancelled:false,stripe:true});history.replaceState(null,"",location.pathname);setTimeout(function(){showTab("goal")},50)}}catch(e){}})();
+window.__ot={state:state,OPENINGS:OPENINGS,runLeaks:runLeaks,runGoal:runGoal,T:T,tryMove:tryMove,ms:ms};
 })();
 </script>
 </body>
