@@ -1,5 +1,5 @@
 ---
-name: Opening Trainer
+name: ChessSplits
 description: Chess training as a speedrun toward your rating goal, where every lesson, line and session is a split with a personal best to beat.
 colors:
   ink-navy: "#0b0e14"
@@ -116,10 +116,10 @@ components:
     height: "42px"
 ---
 
-# Design System: Opening Trainer
+# Design System: ChessSplits
 
 <!-- impeccable:design-map -->
-Name: Opening Trainer
+Name: ChessSplits
 Colors: primary: pb-gold #f2c94c; secondary: ahead-green #3ddc84; tertiary: behind-red #ff5c5c; neutral: ink-navy #0b0e14; neutral: panel-navy #121722; neutral: panel-raised #181e2b (+5 more in the sidecar)
 Fonts: JetBrains Mono (display, split-time, number); Barlow (headline, title, body, body-small, label)
 Type sizes: display 52px, split-time 24px, headline 18px, title 17px, body 16px, body-small 14px, number 15px, label 11px

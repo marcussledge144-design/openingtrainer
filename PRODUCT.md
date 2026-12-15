@@ -44,7 +44,7 @@ Used solo, self-directed, typically short daily sessions (puzzle-of-the-day, str
 
 ## Brand Commitments
 
-Name in use: "Opening Trainer" / "OpeningTrainer" (repo and working title; not yet confirmed as final branding). No formal logo, color system, or voice guide established yet.
+Name: "ChessSplits" (chosen Dec 2026; the repo is still named openingtrainer).
 
 ## Evidence on Hand
 
