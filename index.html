@@ -40,6 +40,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 </style>
 <header class="top"><button class="homebtn" id="homeBtn" hidden>← Home</button><div class="logo" id="logo">Opening<span>Trainer</span></div><div class="pill" id="planPill">Free plan</div><button class="gear" id="gearBtn" aria-label="Settings">⚙</button></header>
 <div class="setup" id="setup" hidden></div>
+<div class="setup promo" id="promo" hidden></div>
 
 <main>
 
@@ -80,6 +81,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
   <div id="bList">
     <h1 style="font-size:22px;margin:4px 0 2px">Start here</h1>
     <p style="color:var(--mute);margin:0 0 4px;font-size:15px">Short hands-on lessons. Do them in order, about 20 minutes in total. Then pick your first opening.</p>
+    <button class="btn primary" id="bReview" style="margin:8px 0 2px">↻ Mixed review (10 positions)</button><p id="bReviewNote" style="color:var(--mute);font-size:13px;margin:4px 0 0"></p>
     <div id="bChapters"></div>
     <div class="bch"><h3>Keep learning (free)</h3><div id="bNextLinks" style="font-size:14px;line-height:1.9"></div></div>
   </div>
@@ -179,6 +181,12 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 .prev{display:grid;grid-template-columns:repeat(4,1fr);width:100%;aspect-ratio:2/1;border-radius:6px;overflow:hidden;font-size:20px;line-height:1}
 .prev i{display:flex;align-items:center;justify-content:center;font-style:normal}.prev .l{background:var(--lt)}.prev .d{background:var(--dk)}
 .sbox{max-width:420px}
+.promo .pbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;width:100%;max-width:360px;text-align:center}
+.prow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.prow button{background:var(--lt);border:2px solid var(--line);border-radius:12px;padding:8px 4px;cursor:pointer;font:inherit;color:#222}
+.prow button:hover{border-color:var(--accent)}
+.prow .pc{display:block;font-size:40px;line-height:1.1}
+.prow small{font-size:11px}
 .bigprev .prev{font-size:44px;aspect-ratio:2/1;border-radius:10px}
 .scroller{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;background:var(--panel2);border-radius:12px;padding:6px}
 .scroller>div{text-align:center;flex:1}.scroller small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.05em}.scroller b{display:block;font-size:17px}.scroller .cnt{font-size:11px;color:var(--mute)}
@@ -2303,45 +2311,46 @@ var PUZ_TRAPS=[{"id":"t0","fen":"rn1qkbnr/p1ppp1pp/1p6/5P2/3P4/3B4/PPP2PbP/RNBQK
 
 var BASICS=[
  {id:"pieces",name:"How the pieces move",lessons:[
-  {id:"rook",kind:"stars",title:"The rook",piece:"r",from:"a1",stars:["a6","e6","e1"],text:"The rook moves in straight lines: up, down, left or right, as far as it likes. It cannot jump over pieces. Collect every star."},
-  {id:"bishop",kind:"stars",title:"The bishop",piece:"b",from:"c1",stars:["f4","h6","f8"],text:"The bishop moves diagonally, as far as it likes. A bishop stays on the same colour square all game. Collect every star."},
-  {id:"queen",kind:"stars",title:"The queen",piece:"q",from:"d1",stars:["d5","h5","e8"],text:"The queen moves like a rook and a bishop together: straight or diagonal, any distance. It is your strongest piece. Collect every star."},
-  {id:"king",kind:"stars",title:"The king",piece:"k",from:"e1",stars:["e2","f3","g4"],text:"The king moves one square in any direction. It is the most important piece: if it is trapped, you lose. Collect every star."},
-  {id:"knight",kind:"stars",title:"The knight",piece:"n",from:"b1",stars:["c3","d5","f6"],text:"The knight moves in an L shape: two squares one way, then one square sideways. It is the only piece that can jump over others. Collect every star."},
-  {id:"pawn",kind:"stars",title:"The pawn",piece:"p",from:"e2",stars:["e4","e6","e8"],text:"Pawns move straight forward one square. On its very first move a pawn may move two squares. Pawns never move backwards. They capture one square diagonally forward. Collect every star."}
+  {id:"rook",set:"rook",need:3,kind:"stars",title:"The rook",piece:"r",from:"a1",stars:["a6","e6","e1"],text:"The rook moves in straight lines: up, down, left or right, as far as it likes. It cannot jump over pieces. Collect every star."},
+  {id:"bishop",set:"bishop",need:3,kind:"stars",title:"The bishop",piece:"b",from:"c1",stars:["f4","h6","f8"],text:"The bishop moves diagonally, as far as it likes. A bishop stays on the same colour square all game. Collect every star."},
+  {id:"queen",set:"queen",need:3,kind:"stars",title:"The queen",piece:"q",from:"d1",stars:["d5","h5","e8"],text:"The queen moves like a rook and a bishop together: straight or diagonal, any distance. It is your strongest piece. Collect every star."},
+  {id:"king",set:"king",need:3,kind:"stars",title:"The king",piece:"k",from:"e1",stars:["e2","f3","g4"],text:"The king moves one square in any direction. It is the most important piece: if it is trapped, you lose. Collect every star."},
+  {id:"knight",set:"knight",need:3,kind:"stars",title:"The knight",piece:"n",from:"b1",stars:["c3","d5","f6"],text:"The knight moves in an L shape: two squares one way, then one square sideways. It is the only piece that can jump over others. Collect every star."},
+  {id:"pawn",set:"pawn",need:2,kind:"stars",title:"The pawn",piece:"p",from:"e2",stars:["e4","e6","e8"],text:"Pawns move straight forward one square. On its very first move a pawn may move two squares. Pawns never move backwards. They capture one square diagonally forward. Collect every star."}
  ]},
  {id:"special",name:"Special moves",lessons:[
-  {id:"castle",kind:"task",title:"Castling",fen:"r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",accept:["O-O"],text:"Castling moves your king to safety and brings a rook into the game, in one move. Move the king two squares toward the rook; the rook hops over. You can only castle if neither piece has moved, nothing is between them, and your king is not in check or passing through check.",prompt:"Castle kingside: move your king from e1 to g1.",done:"Your king is tucked away safely and your rook is ready to join the fight."},
-  {id:"promote",kind:"task",title:"Promotion",fen:"4k3/1P6/8/8/8/8/8/4K3 w - - 0 1",accept:["b8=Q","b8=Q+"],text:"When a pawn reaches the far side of the board, it turns into a queen, rook, bishop or knight. Almost always pick a queen.",prompt:"Push your pawn to b8 to make a new queen.",done:"A brand new queen! (This app always promotes to a queen.)"},
-  {id:"enpassant",kind:"task",title:"En passant",fen:"4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",accept:["exd6"],text:"If an enemy pawn moves two squares and lands right beside your pawn, you may capture it as if it moved only one square. You must do it immediately, or the chance is gone. Black just played d7 to d5.",prompt:"Capture en passant: move your e5 pawn to d6.",done:"The d5 pawn is removed even though your pawn landed on d6."}
+  {id:"castle",set:"castle",need:3,gp:"Castle your king to safety.",gd:"Castled.",kind:"task",title:"Castling",fen:"r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",accept:["O-O"],text:"Castling moves your king to safety and brings a rook into the game, in one move. Move the king two squares toward the rook; the rook hops over. You can only castle if neither piece has moved, nothing is between them, and your king is not in check or passing through check.",prompt:"Castle kingside: move your king from e1 to g1.",done:"Your king is tucked away safely and your rook is ready to join the fight."},
+  {id:"promote",set:"promote",need:4,gp:"Push your pawn to the last row and make a queen.",gd:"New queen!",kind:"task",title:"Promotion",fen:"4k3/1P6/8/8/8/8/8/4K3 w - - 0 1",accept:["b8=Q","b8=Q+"],text:"When a pawn reaches the far side of the board, it turns into a queen, rook, bishop or knight. Almost always pick a queen.",prompt:"Push your pawn to b8 to make a new queen.",done:"A brand new queen! (This app always promotes to a queen.)"},
+  {id:"enpassant",set:"enpassant",need:3,gp:"Black just moved a pawn two squares, right beside yours. Capture it en passant.",gd:"En passant!",kind:"task",title:"En passant",fen:"4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",accept:["exd6"],text:"If an enemy pawn moves two squares and lands right beside your pawn, you may capture it as if it moved only one square. You must do it immediately, or the chance is gone. Black just played d7 to d5.",prompt:"Capture en passant: move your e5 pawn to d6.",done:"The d5 pawn is removed even though your pawn landed on d6."}
  ]},
  {id:"mate",name:"Check and checkmate",lessons:[
-  {id:"check",kind:"task",title:"Getting out of check",fen:"4k3/8/8/8/8/8/4r3/4K3 w - - 0 1",accept:["*legal"],text:"Check means your king is attacked. You must get out of check right away. There are three ways: move the king, block the attack, or capture the attacker.",prompt:"Your king is in check from the rook. Get out of check.",done:"Here the best escape is Kxe2, capturing the attacker, because the rook is undefended."},
-  {id:"m1",kind:"task",title:"Checkmate: back rank",fen:"6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",accept:["*mate"],text:"Checkmate means the king is in check and has no way out. That ends the game. A king stuck behind its own pawns is a classic target.",prompt:"Find checkmate in one move.",done:"Re8#. The black pawns block the king's escape squares."},
-  {id:"m2",kind:"task",title:"Checkmate: the ladder",fen:"6k1/R7/8/8/8/8/8/1R4K1 w - - 0 1",accept:["*mate"],text:"Two rooks can push a king to the edge and mate it. One rook guards a row, the other gives check on the next row.",prompt:"Find checkmate in one move.",done:"Rb8#. The rook on a7 stops the king coming forward."},
-  {id:"m3",kind:"task",title:"Checkmate: king and queen",fen:"4k3/8/4K3/8/8/8/8/7Q w - - 0 1",accept:["*mate"],text:"With help from your own king, the queen can mate a king on the edge.",prompt:"Find checkmate in one move.",done:"The queen checks along the back row and your king covers d7, e7 and f7."},
-  {id:"m4",kind:"task",title:"Checkmate: smothered",fen:"6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",accept:["*mate"],text:"Sometimes a king is surrounded by its own pieces. A knight check can then be checkmate.",prompt:"Find checkmate in one move.",done:"Nf7#. The king's own rook and pawns trap it."},
+  {id:"check",set:"check",need:5,gp:"Your king is in check. Get out of check.",gd:"Safe. Remember: move the king, block, or capture the attacker.",kind:"task",title:"Getting out of check",fen:"4k3/8/8/8/8/8/4r3/4K3 w - - 0 1",accept:["*legal"],text:"Check means your king is attacked. You must get out of check right away. There are three ways: move the king, block the attack, or capture the attacker.",prompt:"Your king is in check from the rook. Get out of check.",done:"Here the best escape is Kxe2, capturing the attacker, because the rook is undefended."},
+  {id:"m1",set:"m_back",need:5,gp:"Find checkmate in one move.",gd:"Checkmate on the back rank.",kind:"task",title:"Checkmate: back rank",fen:"6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",accept:["*mate"],text:"Checkmate means the king is in check and has no way out. That ends the game. A king stuck behind its own pawns is a classic target.",prompt:"Find checkmate in one move.",done:"Re8#. The black pawns block the king's escape squares."},
+  {id:"m2",set:"m_rooks",need:5,gp:"Find checkmate in one move with your rooks.",gd:"Checkmate!",kind:"task",title:"Checkmate: the ladder",fen:"6k1/R7/8/8/8/8/8/1R4K1 w - - 0 1",accept:["*mate"],text:"Two rooks can push a king to the edge and mate it. One rook guards a row, the other gives check on the next row.",prompt:"Find checkmate in one move.",done:"Rb8#. The rook on a7 stops the king coming forward."},
+  {id:"m3",set:"m_queen",need:5,gp:"Find checkmate in one move with your queen.",gd:"Checkmate!",kind:"task",title:"Checkmate: king and queen",fen:"4k3/8/4K3/8/8/8/8/7Q w - - 0 1",accept:["*mate"],text:"With help from your own king, the queen can mate a king on the edge.",prompt:"Find checkmate in one move.",done:"The queen checks along the back row and your king covers d7, e7 and f7."},
+  {id:"m4",set:"m_smother",need:3,gp:"Find checkmate in one move.",gd:"Smothered mate!",kind:"task",title:"Checkmate: smothered",fen:"6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",accept:["*mate"],text:"Sometimes a king is surrounded by its own pieces. A knight check can then be checkmate.",prompt:"Find checkmate in one move.",done:"Nf7#. The king's own rook and pawns trap it."},
   {id:"m5",kind:"task",title:"Checkmate: Scholar's mate",fen:"r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",accept:["*mate"],text:"f7 is the weakest square at the start of the game, because only the king guards it. Beginners lose to this trap all the time, so learn to spot it from both sides.",prompt:"Find checkmate in one move.",done:"Qxf7#. The bishop on c4 protects the queen, so the king cannot capture it."}
  ]},
  {id:"material",name:"Piece values and free pieces",lessons:[
   {id:"values",kind:"info",title:"What pieces are worth",text:"Count pieces with points to know who is ahead.<br><br><b>Pawn = 1 · Knight = 3 · Bishop = 3 · Rook = 5 · Queen = 9</b>. The king cannot be traded, so it has no value.<br><br>Trade when you get more points than you give. Before every move, ask two questions: <b>Is anything of mine attacked and undefended?</b> and <b>Can I take something for free?</b>"},
-  {id:"free1",kind:"task",title:"Take the free queen",fen:"4k3/8/8/3q4/8/8/3R4/4K3 w - - 0 1",accept:["Rxd5"],text:"A piece is \"hanging\" when it can be captured and nothing defends it.",prompt:"Black left the queen undefended. Take it.",done:"You won 9 points for free."},
-  {id:"free2",kind:"task",title:"Take the free knight",fen:"4k3/8/8/8/5n2/8/7P/2B1K3 w - - 0 1",accept:["Bxf4"],text:"Hanging pieces are easy to miss, especially along diagonals. Look at every capture first.",prompt:"One black piece is undefended. Capture it.",done:"Bxf4. You won 3 points for free."}
+  {id:"free1",set:"free",need:5,gp:"One black piece is undefended. Capture it.",gd:"Free material. Always look for captures first.",kind:"task",title:"Take the free queen",fen:"4k3/8/8/3q4/8/8/3R4/4K3 w - - 0 1",accept:["Rxd5"],text:"A piece is \"hanging\" when it can be captured and nothing defends it.",prompt:"Black left the queen undefended. Take it.",done:"You won 9 points for free."},
  ]},
  {id:"tactics",name:"Simple tactics",lessons:[
-  {id:"fork",kind:"task",title:"The fork",fen:"q3k3/8/8/1N6/8/8/7P/4K3 w - - 0 1",accept:["Nc7+","Nc7"],text:"A fork is one piece attacking two things at once. Knights are great at it.",prompt:"Attack the king and the queen at the same time.",done:"Nc7+. The king must move, then you take the queen."},
-  {id:"skewer",kind:"task",title:"The skewer",fen:"4q3/8/8/8/4k3/8/8/R5K1 w - - 0 1",accept:["Re1+","Re1"],text:"A skewer attacks a valuable piece that must move, exposing a piece behind it.",prompt:"Check the king so the queen behind it is exposed.",done:"Re1+. When the king steps aside, Rxe8 wins the queen."},
-  {id:"pin",kind:"task",title:"The pin",fen:"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 3",accept:["Bb5"],text:"A pin stops a piece from moving because something more valuable is behind it.",prompt:"Pin the c6 knight to the black king with your bishop.",done:"Bb5. The knight on c6 cannot move without exposing the king."}
+  {id:"fork",set:"fork",need:5,gp:"Find the knight move that attacks two things at once.",gd:"Fork! Next move you win the piece.",kind:"task",title:"The fork",fen:"q3k3/8/8/1N6/8/8/7P/4K3 w - - 0 1",accept:["Nc7+","Nc7"],text:"A fork is one piece attacking two things at once. Knights are great at it.",prompt:"Attack the king and the queen at the same time.",done:"Nc7+. The king must move, then you take the queen."},
+  {id:"skewer",set:"skewer",need:5,gp:"Give check so the queen behind the king is exposed.",gd:"Skewer! When the king moves, you win the queen.",kind:"task",title:"The skewer",fen:"4q3/8/8/8/4k3/8/8/R5K1 w - - 0 1",accept:["Re1+","Re1"],text:"A skewer attacks a valuable piece that must move, exposing a piece behind it.",prompt:"Check the king so the queen behind it is exposed.",done:"Re1+. When the king steps aside, Rxe8 wins the queen."},
+  {id:"pin",set:"pin",need:3,gp:"Pin a knight to the king (or queen) behind it.",gd:"Pinned. That knight now cannot move freely.",kind:"task",title:"The pin",fen:"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 3",accept:["Bb5"],text:"A pin stops a piece from moving because something more valuable is behind it.",prompt:"Pin the c6 knight to the black king with your bishop.",done:"Bb5. The knight on c6 cannot move without exposing the king."}
  ]},
  {id:"opening",name:"How to start a game",lessons:[
   {id:"principles",kind:"info",title:"Three opening rules",text:"You do not need to memorise openings yet. Follow three rules:<br><br><b>1. Control the centre.</b> Put a pawn on e4 or d4.<br><b>2. Develop your pieces.</b> Bring out knights and bishops before moving the same piece twice. Do not bring the queen out early.<br><b>3. Castle early.</b> Get your king safe within the first 10 moves."},
   {id:"first",kind:"task",title:"A good first move",fen:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",accept:["e4","d4","Nf3","c4"],text:"Rule 1: control the centre.",prompt:"Play a good first move.",done:"Good. e4, d4, Nf3 and c4 are the four most popular first moves."},
-  {id:"develop",kind:"task",title:"Develop a piece",fen:"rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",accept:["Nf3","Nc3","Bc4"],text:"Rule 2: bring out your pieces.",prompt:"Bring a knight or bishop into the game.",done:"Nice. Nf3 also attacks the e5 pawn."},
+  {id:"develop",set:"develop",need:5,gp:"Bring a knight or bishop into the game.",gd:"Developed. Knights and bishops first!",kind:"task",title:"Develop a piece",fen:"rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",accept:["Nf3","Nc3","Bc4"],text:"Rule 2: bring out your pieces.",prompt:"Bring a knight or bishop into the game.",done:"Nice. Nf3 also attacks the e5 pawn."},
   {id:"castle2",kind:"task",title:"Get your king safe",fen:"r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",accept:["O-O"],text:"Rule 3: castle early.",prompt:"Your pieces are out. Make your king safe.",done:"Castled. You followed all three rules. You are ready for your first real opening."}
  ]}
 ];
 var BASICS_NEXT=[["Lichess: Learn chess (free, interactive)","https://lichess.org/learn"],["Chessable: Everything You Need to Know About Chess (free course)","https://www.chessable.com/"],["Chess.com: beginner lessons","https://www.chess.com/lessons"]];
 if(typeof module!=="undefined")module.exports={BASICS:BASICS};
+
+var BASICS_SETS={"rook":[{"from":"a1","stars":["f1","f8","g8","g5"]},{"from":"h1","stars":["h8","h3","h4","h6"]},{"from":"d4","stars":["d6","f6","e6","e2"]},{"from":"a1","stars":["a7","b7","b1","b6"]},{"from":"h1","stars":["d1","e1","g1","g3"]}],"bishop":[{"from":"c1","stars":["f4","h2","g1","a7"]},{"from":"f1","stars":["c4","a2","b1","f5"]},{"from":"d4","stars":["e5","h8","a1","f6"]},{"from":"c1","stars":["a3","e7","c5","d4"]},{"from":"f1","stars":["c4","f7","g8","d5"]}],"queen":[{"from":"d1","stars":["d8","g8","a8","a4","a7"]},{"from":"a8","stars":["e8","c8","h3","c3","a3"]},{"from":"e4","stars":["e8","e2","e6","e1","h1"]},{"from":"d1","stars":["e1","h4","d4","b6","d8"]},{"from":"a8","stars":["h8","h6","h1","d1","d8"]}],"king":[{"from":"e1","stars":["e2","d3","e3","d2"]},{"from":"d4","stars":["d3","d2","c2","b2"]},{"from":"h8","stars":["g7","g8","f7","e8"]},{"from":"e1","stars":["f2","e2","d1","d2"]},{"from":"d4","stars":["e4","f3","f2","e3"]}],"knight":[{"from":"b1","stars":["a3","c2","e3","d1"]},{"from":"g1","stars":["h3","f4","h5","g7"]},{"from":"e4","stars":["f6","d5","e3","f5"]},{"from":"b1","stars":["a3","b5","a7","c8"]},{"from":"g1","stars":["e2","c3","b1","d2"]}],"pawn":[{"from":"a2","stars":["a4","a6","a8"]},{"from":"c2","stars":["c4","c6","c8"]},{"from":"e2","stars":["e4","e6","e8"]},{"from":"g2","stars":["g4","g6","g8"]},{"from":"h2","stars":["h4","h6","h8"]}],"promote":[{"fen":"6k1/P7/8/8/8/8/8/4K3 w - - 0 1","accept":["a8=Q"]},{"fen":"6k1/1P6/8/8/8/8/8/4K3 w - - 0 1","accept":["b8=Q"]},{"fen":"6k1/2P5/8/8/8/8/8/4K3 w - - 0 1","accept":["c8=Q"]},{"fen":"6k1/3P4/8/8/8/8/8/4K3 w - - 0 1","accept":["d8=Q"]},{"fen":"1k6/4P3/8/8/8/8/8/4K3 w - - 0 1","accept":["e8=Q"]},{"fen":"1k6/5P2/8/8/8/8/8/4K3 w - - 0 1","accept":["f8=Q"]},{"fen":"1k6/6P1/8/8/8/8/8/4K3 w - - 0 1","accept":["g8=Q"]},{"fen":"1k6/7P/8/8/8/8/8/4K3 w - - 0 1","accept":["h8=Q"]}],"enpassant":[{"fen":"4k3/8/8/pP6/8/8/8/4K3 w - a6 0 1","accept":["bxa6"]},{"fen":"4k3/8/8/1pP5/8/8/8/4K3 w - b6 0 1","accept":["cxb6"]},{"fen":"4k3/8/8/2pP4/8/8/8/4K3 w - c6 0 1","accept":["dxc6"]},{"fen":"4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1","accept":["exd6"]},{"fen":"4k3/8/8/4pP2/8/8/8/4K3 w - e6 0 1","accept":["fxe6"]},{"fen":"4k3/8/8/5pP1/8/8/8/4K3 w - f6 0 1","accept":["gxf6"]},{"fen":"4k3/8/8/6pP/8/8/8/4K3 w - g6 0 1","accept":["hxg6"]}],"castle":[{"fen":"r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4","accept":["O-O"]},{"fen":"r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5","accept":["O-O"]},{"fen":"rn1qkbnr/ppp1pppp/8/3p1b2/3P1B2/2N5/PPPQPPPP/R3KBNR w KQkq - 4 4","accept":["O-O-O"]},{"fen":"r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4","accept":["O-O"]}],"check":[{"fen":"8/8/8/5R2/6k1/8/8/4r2K w - - 0 1","accept":["*legal"]},{"fen":"8/7B/k7/8/8/1n6/8/K7 w - - 0 1","accept":["*legal"]},{"fen":"6N1/8/8/5b2/8/7k/2K5/8 w - - 0 1","accept":["*legal"]},{"fen":"8/8/4r2k/8/8/4K2B/8/8 w - - 0 1","accept":["*legal"]},{"fen":"7k/8/8/4n3/1B6/3K4/8/8 w - - 0 1","accept":["*legal"]},{"fen":"4k3/8/8/8/8/8/8/2r4K w - - 0 1","accept":["*legal"]},{"fen":"8/8/8/8/8/8/2k2K1q/8 w - - 0 1","accept":["*legal"]},{"fen":"8/3N4/8/8/1k3r2/5K2/8/8 w - - 0 1","accept":["*legal"]}],"m_queen":[{"fen":"k7/8/1K5Q/8/8/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"4k3/8/5K2/8/8/8/8/2Q5 w - - 0 1","accept":["*mate"]},{"fen":"1k6/8/1K2Q3/8/8/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"1k6/8/K7/8/3Q4/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"1k6/8/1K6/8/8/8/5Q2/8 w - - 0 1","accept":["*mate"]},{"fen":"7k/8/6K1/8/Q7/8/8/8 w - - 0 1","accept":["*mate"]},{"fen":"k7/8/K7/8/8/8/8/2Q5 w - - 0 1","accept":["*mate"]},{"fen":"1k6/8/1K6/8/8/8/8/7Q w - - 0 1","accept":["*mate"]}],"m_rooks":[{"fen":"7k/3R4/8/8/8/2R5/8/5K2 w - - 0 1","accept":["*mate"]},{"fen":"7k/5R2/8/4R3/8/8/8/K7 w - - 0 1","accept":["*mate"]},{"fen":"k7/2R5/8/8/8/8/5R2/6K1 w - - 0 1","accept":["*mate"]},{"fen":"4k3/1R6/8/8/7R/8/8/7K w - - 0 1","accept":["*mate"]},{"fen":"6k1/R7/8/8/8/8/4R3/2K5 w - - 0 1","accept":["*mate"]},{"fen":"k7/2R5/6R1/8/8/8/8/3K4 w - - 0 1","accept":["*mate"]},{"fen":"7k/R7/8/8/8/8/2R5/2K5 w - - 0 1","accept":["*mate"]},{"fen":"7k/1R6/8/2R5/8/8/8/5K2 w - - 0 1","accept":["*mate"]}],"m_back":[{"fen":"6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1","accept":["*mate"]},{"fen":"1k6/ppp5/8/8/8/8/PPP5/1K1R4 w - - 0 1","accept":["*mate"]},{"fen":"5k2/4ppp1/8/8/8/8/5PPP/R5K1 w - - 0 1","accept":["*mate"]},{"fen":"2k5/1ppp4/8/8/8/8/PPP5/1K5R w - - 0 1","accept":["*mate"]},{"fen":"7k/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1","accept":["*mate"]},{"fen":"k7/pp6/8/8/8/8/PPP5/1K2Q3 w - - 0 1","accept":["*mate"]},{"fen":"1k6/ppp5/8/8/8/8/5PPP/3R2K1 w - - 0 1","accept":["*mate"]},{"fen":"6k1/5ppp/8/8/8/8/PPP5/1K2R3 w - - 0 1","accept":["*mate"]}],"m_smother":[{"fen":"6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1","accept":["*mate"]},{"fen":"kr6/pp6/8/1N6/8/8/8/1K6 w - - 0 1","accept":["*mate"]}],"free":[{"fen":"5qR1/3k4/8/8/8/8/1P6/6K1 w - - 0 1","accept":["Rxf8"]},{"fen":"2k5/1r6/8/8/8/5B2/1KP5/8 w - - 0 1","accept":["Bxb7+"]},{"fen":"2B5/4k3/b7/8/8/8/P7/6K1 w - - 0 1","accept":["Bxa6"]},{"fen":"1k6/3B4/8/8/8/8/4b1P1/4K3 w - - 0 1","accept":["Kxe2"]},{"fen":"8/1k6/6N1/8/5n2/8/P7/K7 w - - 0 1","accept":["Nxf4"]},{"fen":"8/7k/2q5/1Q6/8/8/6P1/7K w - - 0 1","accept":["Qxc6"]},{"fen":"8/1k6/8/1q6/8/8/4Q1P1/4K3 w - - 0 1","accept":["Qxb5+"]},{"fen":"k7/8/6N1/8/8/8/1nKP4/8 w - - 0 1","accept":["Kxb2"]},{"fen":"k7/1r6/8/8/8/8/5P2/6KB w - - 0 1","accept":["Bxb7+"]},{"fen":"8/7k/8/8/8/2R3b1/1K4P1/8 w - - 0 1","accept":["Rxg3"]}],"fork":[{"fen":"5N2/6q1/8/2k5/8/8/6P1/6K1 w - - 0 1","accept":["Ne6+"]},{"fen":"8/1N1k4/8/8/8/1r6/6P1/7K w - - 0 1","accept":["Nc5+"]},{"fen":"2k5/8/2N5/3q4/8/8/7P/5K2 w - - 0 1","accept":["Ne7+"]},{"fen":"8/1r1k4/N7/8/8/8/7P/5K2 w - - 0 1","accept":["Nc5+"]},{"fen":"8/7N/8/3r3k/8/8/6P1/6K1 w - - 0 1","accept":["Nf6+"]},{"fen":"8/3k3q/4N3/8/8/8/2P5/5K2 w - - 0 1","accept":["Nf8+"]},{"fen":"8/8/5k2/2N5/8/6r1/3P4/7K w - - 0 1","accept":["Ne4+"]},{"fen":"8/8/8/k7/8/q3N3/5P2/4K3 w - - 0 1","accept":["Nc4+"]}],"skewer":[{"fen":"8/7q/8/5k2/8/8/7Q/K7 w - - 0 1","accept":["Qxh7+"]},{"fen":"8/8/8/8/3k4/8/5q2/1Q1K4 w - - 0 1","accept":["Qb6+"]},{"fen":"3q4/8/5k2/8/8/6Q1/8/7K w - - 0 1","accept":["Qh4+"]},{"fen":"5Q2/8/8/8/q2k4/8/8/6K1 w - - 0 1","accept":["Qf4+"]},{"fen":"8/8/8/q3k3/8/8/Q7/K7 w - - 0 1","accept":["Qxa5+"]},{"fen":"5Q2/8/4k3/8/8/4q3/8/7K w - - 0 1","accept":["Qe8+"]},{"fen":"8/8/8/3k4/8/8/6q1/K6Q w - - 0 1","accept":["Qxg2+"]},{"fen":"8/8/R7/8/q2k4/8/8/1K6 w - - 0 1","accept":["Rxa4+"]}],"develop":[{"fen":"rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2","accept":["Nc3","Be2","Bd3","Bc4","Ne2","Nf3"]},{"fen":"rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2","accept":["Na3","Nc3","Nd2","Bd2","Be3","Bf4","Bg5","Nf3"]},{"fen":"rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2","accept":["Na3","Nc3","Be2","Bd3","Bc4","Bb5","Ne2","Nf3"]},{"fen":"rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 2","accept":["Nc3","Nd2","Be3","Bf4","Be2","Bd3","Bb5","Ne2","Nf3","Nh3"]},{"fen":"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3","accept":["Nc3","Be2","Bd3","Bc4","Bb5"]},{"fen":"rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2","accept":["Nc3","Nd2","Bd2","Be3","Bf4","Bg5","Nf3"]},{"fen":"rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2","accept":["Na3","Nc3","Be2","Bd3","Bc4","Ne2","Nf3"]}],"first":[{"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","accept":["e4","d4","Nf3","c4"]}],"pin":[{"fen":"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 3","accept":["Bb5"]},{"fen":"rnbqkb1r/ppp1pppp/5n2/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 2 3","accept":["Bg5"]},{"fen":"rnbqkb1r/pppp1ppp/4pn2/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 2 3","accept":["Bb4"]}]};
 
 </script>
 <script>
@@ -2435,7 +2444,7 @@ $("#board").addEventListener("click",function(e){
   var p=g.get(sq);
   if(T.sel&&T.sel!==sq){
     var mv=g.moves({square:T.sel,verbose:true}).filter(function(m){return m.to===sq})[0];
-    if(mv){tryMove(mv);return}
+    if(mv){promoPick(g,mv,tryMove);return}
   }
   if(p&&p.color===userC){T.sel=(T.sel===sq?null:sq);T.hint=null;renderBoard()}else{T.sel=null;renderBoard()}
 });
@@ -2610,13 +2619,13 @@ function tryMove(mv){
   var g=T.game;
   if(T.pos){
     var san=ms(mv.san);
-    if(T.pos.ok.indexOf(san)>=0){g.move({from:mv.from,to:mv.to,promotion:"q"});T.last=mv;T.sel=null;T.hint=null;renderBoard();setMsg("Correct. That is the book move: <b>"+esc(san)+"</b>.","ok");T.busy=true}
+    if(T.pos.ok.indexOf(san)>=0){g.move({from:mv.from,to:mv.to,promotion:mv.promotion||"q"});T.last=mv;T.sel=null;T.hint=null;renderBoard();setMsg("Correct. That is the book move: <b>"+esc(san)+"</b>.","ok");T.busy=true}
     else{T.sel=null;renderBoard();setMsg("Not quite. Good opening moves here: <b>"+T.pos.ok.map(esc).join(", ")+"</b>. Try again.","no")}
     return;
   }
   var want=T.toks[T.ply];
   if(ms(mv.san)===ms(want)){
-    g.move({from:mv.from,to:mv.to,promotion:"q"});T.last=mv;T.ply++;T.sel=null;T.hint=null;
+    g.move({from:mv.from,to:mv.to,promotion:mv.promotion||"q"});T.last=mv;T.ply++;T.sel=null;T.hint=null;
     renderBoard();drawMoves();setMsg("Correct: <b>"+esc(want)+"</b>."+whyHtml(noteFor(T.ply)),"ok");
     if(T.ply>=T.toks.length)finishLine();else autoOpp();
   }else{
@@ -2759,7 +2768,7 @@ $("#xboard").addEventListener("click",function(e){
   var p=g.get(sq);
   if(X.sel&&X.sel!==sq){
     var mv=g.moves({square:X.sel,verbose:true}).filter(function(m){return m.to===sq})[0];
-    if(mv){xTryMove(mv);return}
+    if(mv){promoPick(g,mv,xTryMove);return}
   }
   if(p&&p.color===mine){X.sel=(X.sel===sq?null:sq);X.hint=null}else X.sel=null;
   xRender();
@@ -2857,7 +2866,7 @@ function pSolve(p,san,gaveUp){
 function pTry(mv){
   var p=P.list[P.i],san=ms(mv.san);
   if(p.accept.some(function(a){return ms(a)===san})){
-    P.game.move({from:mv.from,to:mv.to,promotion:"q"});P.last=mv;P.sel=null;P.hint=null;pSolve(p,mv.san,false);
+    P.game.move({from:mv.from,to:mv.to,promotion:mv.promotion||"q"});P.last=mv;P.sel=null;P.hint=null;pSolve(p,mv.san,false);
   }else{
     P.tries++;P.sel=null;pDraw();
     setP("Not quite. Try another move."+(P.tries>=2?" Tap Hint if you are stuck.":""),"no");
@@ -2868,7 +2877,7 @@ $("#pboard").addEventListener("click",function(e){
   var p=P.list[P.i],sq=s.dataset.sq,g=P.game,pc=g.get(sq);
   if(P.sel&&P.sel!==sq){
     var mv=g.moves({square:P.sel,verbose:true}).filter(function(m){return m.to===sq})[0];
-    if(mv){pTry(mv);return}
+    if(mv){promoPick(g,mv,pTry);return}
   }
   if(pc&&pc.color===p.turn){P.sel=(P.sel===sq?null:sq);P.hint=null}else P.sel=null;
   pDraw();
@@ -3100,6 +3109,18 @@ document.addEventListener("click",function(e){var s=store.get("ot_sub",null);if(
   else if(e.target.id==="cancelPlan"){s.cancelled=true;s.renew=false;store.set("ot_sub",s);drawMyPlan()}
   else if(e.target.id==="undoCancel"){s.cancelled=false;s.renew=true;store.set("ot_sub",s);drawMyPlan()}
 });
+
+/* ---------- pawn promotion picker ---------- */
+function promoPick(g,mv,cb){
+  if(!mv.promotion&&mv.flags.indexOf("p")<0){cb(mv);return}
+  var opts=g.moves({square:mv.from,verbose:true}).filter(function(m){return m.to===mv.to});
+  var box=$("#promo"),col=mv.color;
+  box.innerHTML='<div class="pbox"><b>Promote your pawn to:</b><div class="prow">'+["q","r","b","n"].map(function(k){return '<button data-pp="'+k+'" aria-label="'+{q:"Queen",r:"Rook",b:"Bishop",n:"Knight"}[k]+'"><span class="pc '+(col==="w"?"w":"k")+'">'+PG({type:k,color:col})+'</span><small>'+{q:"Queen",r:"Rook",b:"Bishop",n:"Knight"}[k]+'</small></button>'}).join("")+'</div><button class="linkbtn" data-pp="x">Cancel</button></div>';
+  box.hidden=false;
+  box.onclick=function(e){var b=e.target.closest("[data-pp]");if(!b&&e.target!==box)return;box.hidden=true;
+    var k=b?b.dataset.pp:"x";if(k==="x")return;
+    var m=opts.filter(function(o){return o.promotion===k})[0];if(m)cb(m)};
+}
 /* ---------- Start here (basics) ---------- */
 var BZ={ci:0,li:0,l:null,game:null,sel:null,stars:null,moves:0,fails:0,hint:null,last:null,done:false};
 function bProg(){return store.get("ot_basics",{})}
@@ -3113,7 +3134,8 @@ function basicsList(){
 }
 function bFirstOpen(){var p=bProg();for(var c=0;c<BASICS.length;c++)for(var l=0;l<BASICS[c].lessons.length;l++)if(!p[BASICS[c].lessons[l].id])return [c,l];return null}
 $("#bChapters").addEventListener("click",function(e){var b=e.target.closest("[data-bl]");if(!b)return;var a=b.dataset.bl.split(",");openLesson(+a[0],+a[1])});
-$("#bBack").addEventListener("click",basicsList);
+$("#bBack").addEventListener("click",function(){clearTimeout(BZ.t);basicsList()});
+$("#bReview").addEventListener("click",openReview);
 document.addEventListener("click",function(e){if(e.target.id==="bToOpen"){e.preventDefault();showTab("openings")}});
 /* lone-piece board for star lessons */
 function loneGame(piece,sq){
@@ -3138,29 +3160,67 @@ function bDraw(){
   $("#bboard").innerHTML=L.kind==="info"?boardHTML(new Chess(),{}):boardHTML(BZ.game,o);
 }
 function bMsg(h,k){var m=$("#bMsg");m.className="msg "+(k||"");m.innerHTML=h}
-function bNextBtn(){var nx=bFirstOpen();$("#bBtns").innerHTML=nx?'<button class="btn primary" id="bNextL">Next lesson →</button><button class="btn" id="bRetry">Try again</button>':'<button class="btn primary" id="bAllDone">All lessons done! Pick your first opening →</button>'}
-function openLesson(ci,li){
-  var c=BASICS[ci],L=c.lessons[li];BZ={ci:ci,li:li,l:L,game:null,sel:null,stars:null,moves:0,fails:0,hint:null,last:null,done:false};
-  $("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
-  $("#bCrumb").textContent=c.name+" · "+(li+1)+" of "+c.lessons.length;$("#bTitle").textContent=L.title;$("#bText").innerHTML=L.kind==="info"?L.text:esc(L.text);
-  $("#bTip").hidden=L.kind==="info";
-  if(L.kind==="stars"){BZ.game=loneGame(L.piece,L.from);BZ.stars=L.stars.slice();bMsg("Tap the piece, then a green dot. Stars left: <b>"+BZ.stars.length+"</b>");$("#bBtns").innerHTML='<button class="btn" id="bRetry">Start over</button>'}
-  else if(L.kind==="task"){BZ.game=new Chess(L.fen);bMsg("<b>"+esc(L.prompt)+"</b>");$("#bBtns").innerHTML='<button class="btn" id="bHintL">Hint</button><button class="btn" id="bRetry">Reset</button>'}
-  else{bMsg("Read this, then tap Got it.");$("#bBtns").innerHTML='<button class="btn primary" id="bGotIt">Got it →</button>'}
-  bDraw();
+function bDots(){if(!BZ.need)return "";var h='<span class="dots">';for(var k=0;k<BZ.need;k++)h+='<i class="'+(k<BZ.right?"on":"")+'"></i>';return h+'</span>'}
+function bHead(){$("#bCrumb").innerHTML=esc(BZ.crumb)+(BZ.need?' · '+BZ.right+' of '+BZ.need+' '+bDots():'')}
+function bNextBtn(){var nx=bFirstOpen();$("#bBtns").innerHTML=(BZ.review?'<button class="btn primary" id="bReviewAgain">Review again</button><button class="btn" id="bBackL">Back to lessons</button>':nx?'<button class="btn primary" id="bNextL">Next lesson →</button><button class="btn" id="bRetry">Practice again</button>':'<button class="btn primary" id="bAllDone">All lessons done! Pick your first opening →</button><button class="btn" id="bRetry">Practice again</button>')}
+function poolFor(L){
+  if(L.kind==="stars"){var r=(BASICS_SETS[L.set]||[]).slice();r.unshift({from:L.from,stars:L.stars});return r}
+  var base=[{fen:L.fen,accept:L.accept,prompt:L.prompt,done:L.done}];
+  var extra=shuffle((BASICS_SETS[L.set]||[]).filter(function(x){return x.fen!==L.fen}).map(function(x){return {fen:x.fen,accept:x.accept,prompt:L.gp||L.prompt,done:L.gd||L.done}}));
+  return base.concat(extra);
 }
-function bSolution(){var L=BZ.l,g=new Chess(L.fen),mv=g.moves({verbose:true});
-  if(L.accept[0]==="*mate")return mv.filter(function(m){var x=new Chess(L.fen);x.move(m.san);return x.in_checkmate()})[0];
-  if(L.accept[0]==="*legal")return mv[0];
-  return mv.filter(function(m){return L.accept.map(ms).indexOf(ms(m.san))>=0})[0]}
-function bOK(san,g){var L=BZ.l;if(L.accept[0]==="*legal")return true;if(L.accept[0]==="*mate")return g.in_checkmate();return L.accept.map(ms).indexOf(ms(san))>=0}
-function bFinish(){BZ.done=true;bMark(BZ.l.id);bNextBtn()}
+function openLesson(ci,li){
+  var c=BASICS[ci],L=c.lessons[li];
+  BZ={ci:ci,li:li,l:L,game:null,sel:null,stars:null,moves:0,fails:0,hint:null,last:null,done:false,review:false,right:0,need:L.need||(L.kind==="info"?0:1),queue:poolFor(L),cur:null,missed:false,crumb:c.name+" · lesson "+(li+1)+" of "+c.lessons.length};
+  $("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
+  $("#bTitle").textContent=L.title;$("#bText").innerHTML=L.kind==="info"?L.text:esc(L.text)+(BZ.need>1?'<div style="color:var(--mute);font-size:13px;margin-top:6px">Get <b>'+BZ.need+'</b> right to finish. Anything you miss comes back again.</div>':'');
+  $("#bTip").hidden=L.kind==="info";
+  if(L.kind==="info"){bHead();bMsg("Read this, then tap Got it.");$("#bBtns").innerHTML='<button class="btn primary" id="bGotIt">Got it →</button>';bDraw();return}
+  bNextItem();
+}
+function openReview(){
+  var p=bProg(),items=[];
+  BASICS.forEach(function(c){c.lessons.forEach(function(L){if(L.kind!=="task"||!p[L.id])return;poolFor(L).forEach(function(x){x.title=L.title;items.push(x)})})});
+  items=shuffle(items).slice(0,10);
+  if(!items.length){$("#bReviewNote").textContent="Finish a few board lessons first (like Check and checkmate), then come back to review.";return}
+  BZ={l:{kind:"task",title:"Mixed review"},review:true,right:0,need:items.length,queue:items,crumb:"Mixed review",sel:null,hint:null,last:null,fails:0,done:false};
+  $("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
+  $("#bTitle").textContent="Mixed review";$("#bText").innerHTML=esc("Positions from lessons you have finished, in random order. Doing a little every day is how the patterns stick.");$("#bTip").hidden=false;
+  bNextItem();
+}
+function bNextItem(){
+  var L=BZ.l;BZ.sel=null;BZ.hint=null;BZ.last=null;BZ.fails=0;BZ.missed=false;BZ.done=false;
+  if(!BZ.queue.length)BZ.queue=poolFor(L);
+  BZ.cur=BZ.queue.shift();
+  if(L.kind==="stars"){BZ.game=loneGame(L.piece,BZ.cur.from);BZ.stars=BZ.cur.stars.slice();BZ.moves=0;bMsg("Tap the piece, then a green dot. Stars left: <b>"+BZ.stars.length+"</b>");$("#bBtns").innerHTML='<button class="btn" id="bRedo">Start this round over</button>'}
+  else{BZ.game=new Chess(BZ.cur.fen);bMsg((BZ.review&&BZ.cur.title?'<small style="color:var(--mute)">'+esc(BZ.cur.title)+'</small><br>':'')+"<b>"+esc(BZ.cur.prompt||"")+"</b>");$("#bBtns").innerHTML='<button class="btn" id="bHintL">Hint</button><button class="btn" id="bRedo">Reset</button>'}
+  bHead();bDraw();
+}
+function bGotOne(text){
+  if(!BZ.missed)BZ.right++;else BZ.queue.push(BZ.cur);
+  BZ.done=true;bHead();
+  if(BZ.right>=BZ.need){
+    if(!BZ.review)bMark(BZ.l.id);
+    bMsg(text+(BZ.review?'<span class="why">Review done: '+BZ.right+' of '+BZ.need+' right first try.</span>':'<span class="why"><b>Lesson complete!</b></span>'),"ok");bNextBtn();return}
+  bMsg(text+(BZ.missed?'<span class="why">You needed a try or a hint, so this one will come back later.</span>':'<span class="why">'+BZ.right+' of '+BZ.need+' done.</span>'),"ok");
+  $("#bBtns").innerHTML='<button class="btn primary" id="bNextItem">Next →</button>';
+  clearTimeout(BZ.t);BZ.t=setTimeout(function(){if($("#bNextItem"))bNextItem()},BZ.missed?3000:1500);
+}
+function bSolution(){var c=BZ.cur,g=new Chess(c.fen),mv=g.moves({verbose:true});
+  if(c.accept[0]==="*mate")return mv.filter(function(m){var x=new Chess(c.fen);x.move(m.san);return x.in_checkmate()})[0];
+  if(c.accept[0]==="*legal")return mv[0];
+  return mv.filter(function(m){return c.accept.map(ms).indexOf(ms(m.san))>=0})[0]}
+function bOK(san,g){var c=BZ.cur;if(c.accept[0]==="*legal")return true;if(c.accept[0]==="*mate")return g.in_checkmate();return c.accept.map(ms).indexOf(ms(san))>=0}
 $("#bBtns").addEventListener("click",function(e){var id=e.target.id;
   if(id==="bRetry")openLesson(BZ.ci,BZ.li);
-  else if(id==="bGotIt"){bFinish();bMsg("Nice. On to the next one.","ok")}
+  else if(id==="bRedo"){if(BZ.cur)BZ.queue.unshift(BZ.cur);bNextItem()}
+  else if(id==="bNextItem"){clearTimeout(BZ.t);bNextItem()}
+  else if(id==="bGotIt"){bMark(BZ.l.id);bMsg("Nice. On to the next one.","ok");bNextBtn()}
   else if(id==="bNextL"){var nx=bFirstOpen();if(nx)openLesson(nx[0],nx[1])}
   else if(id==="bAllDone")showTab("openings");
-  else if(id==="bHintL"){var s=bSolution();if(s){BZ.hint=s.from;bDraw();bMsg("Hint: move the piece on <b>"+s.from+"</b>.")}}
+  else if(id==="bReviewAgain")openReview();
+  else if(id==="bBackL")basicsList();
+  else if(id==="bHintL"){var s=bSolution();if(s){BZ.hint=s.from;BZ.missed=true;bDraw();bMsg("Hint: move the piece on <b>"+s.from+"</b>.")}}
 });
 $("#bboard").addEventListener("click",function(e){
   var s=e.target.closest(".sq");if(!s||BZ.done||!BZ.game)return;var sq=s.dataset.sq,L=BZ.l,g=BZ.game;
@@ -3170,17 +3230,17 @@ $("#bboard").addEventListener("click",function(e){
       var i=BZ.stars.indexOf(sq);if(i>=0)BZ.stars.splice(i,1);
       if(g.type==="p"&&sq[1]==="8"){g.type="q"}
       bDraw();
-      if(!BZ.stars.length){bMsg("<b>All stars collected in "+BZ.moves+" moves!</b>"+(L.piece==="p"?" Your pawn reached the end and became a queen.":""),"ok");bFinish()}
+      if(!BZ.stars.length){BZ.missed=false;bGotOne("<b>Round complete in "+BZ.moves+" moves!</b>"+(L.piece==="p"?" Your pawn reached the end and became a queen.":""))}
       else bMsg("Stars left: <b>"+BZ.stars.length+"</b> · Moves: "+BZ.moves);
       return}
     BZ.sel=(sq===g.sq&&BZ.sel!==sq)?sq:null;bDraw();return}
   if(L.kind!=="task")return;
   var p=g.get(sq);
-  if(BZ.sel&&BZ.sel!==sq){var mv=g.moves({square:BZ.sel,verbose:true}).filter(function(m){return m.to===sq})[0];
-    if(mv){var m=g.move({from:mv.from,to:mv.to,promotion:"q"});BZ.sel=null;BZ.hint=null;
-      if(bOK(m.san,g)){BZ.last=m;bDraw();bMsg("<b>Correct: "+esc(m.san)+".</b> "+esc(L.done),"ok");bFinish()}
-      else{g.undo();BZ.fails++;bDraw();var sol=BZ.fails>=2?bSolution():null;if(sol)BZ.hint=sol.from,bDraw();bMsg("Not quite. "+esc(m.san)+" is legal but not what we are looking for. "+esc(L.prompt)+(sol?" Hint: use the piece on <b>"+sol.from+"</b>.":""),"no")}
-      return}}
+  if(BZ.sel&&BZ.sel!==sq){var mv0=g.moves({square:BZ.sel,verbose:true}).filter(function(m){return m.to===sq})[0];
+    if(mv0){promoPick(g,mv0,function(mv){var m=g.move({from:mv.from,to:mv.to,promotion:mv.promotion||"q"});BZ.sel=null;BZ.hint=null;
+      if(bOK(m.san,g)){BZ.last=m;bDraw();bGotOne("<b>Correct: "+esc(m.san)+".</b> "+esc(BZ.cur.done||""))}
+      else{g.undo();BZ.fails++;BZ.missed=true;bDraw();var sol=BZ.fails>=2?bSolution():null;if(sol){BZ.hint=sol.from;bDraw()}bMsg("Not quite. "+esc(m.san)+" is legal but not what we are looking for. "+esc(BZ.cur.prompt||"")+(sol?" Hint: use the piece on <b>"+sol.from+"</b>.":""),"no")}
+      });return}}
   if(p&&p.color===g.turn()){BZ.sel=(BZ.sel===sq?null:sq);bDraw()}else{BZ.sel=null;bDraw()}
 });
 function basicsHomeCard(){var c=bCount(),el=$("#startHereSub");if(!el)return;
@@ -3255,7 +3315,7 @@ if(!SETUP&&!location.search.match(/paid=1/)){if(!state.pro&&!store.get("ot_trial
 
 renderList();renderStarter();renderGoalGate();showTab("home");
 (function(){try{var q=new URLSearchParams(location.search);if(q.get("paid")==="1"){var pl=q.get("plan")==="year"?"year":"month";state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:pl,start:new Date().toISOString(),renew:true,cancelled:false,stripe:true});history.replaceState(null,"",location.pathname);try{localStorage.setItem("ot_trialseen","1")}catch(x){}setTimeout(function(){renderGoalGate();if(!SETUP)openSetup(true);else showTab("goal")},50)}}catch(e){}})();
-window.__ot={state:state,OPENINGS:OPENINGS,runLeaks:runLeaks,runGoal:runGoal,T:T,tryMove:tryMove,ms:ms};
+window.__ot={state:state,OPENINGS:OPENINGS,runLeaks:runLeaks,runGoal:runGoal,T:T,tryMove:tryMove,ms:ms,bz:function(){return BZ},bsol:function(){return bSolution()}};
 })();
 </script>
 </body>
