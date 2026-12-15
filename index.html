@@ -749,7 +749,7 @@ a{color:var(--text);text-decoration:underline}
     </div>
     <div class="paywall" id="paywall">
       <div class="pwcard">
-        <h2>Pro: Rating goal planner</h2><p style="color:var(--mute);font-size:14px;margin:2px 0 6px">Lessons, puzzles, practice and review stay free.</p>
+        <h2>Pro: Rating goal planner</h2><p style="color:var(--mute);font-size:14px;margin:2px 0 6px">Included with your Opening Trainer subscription.</p>
         <div class="plans" id="plans">
           <button class="plan on" data-plan="month"><b>Monthly</b><span class="amt">$4<span class="per">/month</span></span><small>billed every month</small><small class="tiny">&nbsp;</small></button>
           <button class="plan" data-plan="year"><span class="save">Save $13</span><b>Yearly</b><span class="amt">$35<span class="per">/year</span></span><small>billed once a year</small><small class="tiny">works out to about $2.92 a month</small></button>
@@ -4137,7 +4137,7 @@ function modalClose(box){box.hidden=true;if(!document.querySelector(".setup:not(
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
   var pr=$("#promo");if(pr&&!pr.hidden){var x=pr.querySelector("[data-pp=x]");if(x)x.click();return}
   var ac=$("#acct");if(ac&&!ac.hidden){modalClose(ac);return}
-  var s=$("#setup");if(s&&!s.hidden){var k=s.querySelector("#tiSkip,#setupX");if(k)k.click()}});
+  var s=$("#setup");if(s&&!s.hidden){var k=s.querySelector("#setupX");if(k)k.click()}});
 function firstPay(plan){var full=plan==="year"?35:4;return codeOK()?full*0.8:full}
 function money(n){return "$"+(n%1?n.toFixed(2):n)}
 function openSetup(first){
@@ -4183,9 +4183,9 @@ function openTrialIntro(){
   var box=$("#setup"),plan="month",codeOpen=false,codeErr="";TRIAL_SHOWN=true;
   function draw(){
     var fp=firstPay(plan),full=plan==="year"?35:4;
-    box.innerHTML='<div class="box sbox"><h2 id="trialH">Try Pro free for '+trialDays()+' days</h2>'
-    +'<p style="color:var(--mute);margin:4px 0 8px">Lessons, puzzles, opening practice and game review stay free. Pro adds:</p>'
-    +'<ul style="margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.6"><li>A rating goal with a week-by-week plan</li><li>Milestones and a realistic-timeline check</li><li>Opening picks matched to your level</li></ul>'
+    box.innerHTML='<div class="box sbox"><h2 id="trialH">Start your '+trialDays()+'-day free trial</h2>'
+    +'<p style="color:var(--mute);margin:4px 0 8px">Everything in Opening Trainer:</p>'
+    +'<ul style="margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.6"><li>Lessons for every level, from your first moves up</li><li>Rated puzzles and the ideas players at your rating miss most</li><li>Opening practice with a reason for every move</li><li>Review of your Lichess or Chess.com games, and drills on your own blunders</li><li>Your rating goal planner</li></ul>'
     +'<div class="plans"><button class="plan'+(plan==="month"?" on":"")+'" data-tp="month" aria-pressed="'+(plan==="month")+'"><b>Monthly</b><span class="amt">$4<span class="per">/month</span></span><small>billed every month</small><small class="tiny">&nbsp;</small></button>'
     +'<button class="plan'+(plan==="year"?" on":"")+'" data-tp="year" aria-pressed="'+(plan==="year")+'"><span class="save">Save $13</span><b>Yearly</b><span class="amt">$35<span class="per">/year</span></span><small>billed once a year</small><small class="tiny">about $2.92 a month</small></button></div>'
     +'<div class="notricks">'+ic("check")+'<span><b>'+(plan==="month"?"No tricks. Monthly means monthly.":"No tricks. One charge a year.")+'</b> Nothing is charged for '+trialDays()+' days, and you can cancel any time in under a minute.</span></div>'
@@ -4194,7 +4194,7 @@ function openTrialIntro(){
       :(codeOpen?'<div class="row" style="margin:0 0 6px"><input class="in" id="tiCode" placeholder="Creator code" aria-label="Creator code" aria-describedby="tiCodeMsg" autocapitalize="characters" style="flex:1"'+(codeErr?' aria-invalid="true"':'')+'><button class="btn" id="tiApply">Apply</button></div><p id="tiCodeMsg" aria-live="polite" style="font-size:13px;margin:0 0 10px;color:var(--bad)">'+esc(codeErr)+'</p>'
         :'<button class="linkbtn" id="tiCodeOpen" style="text-align:left;margin:0 0 4px;padding:8px 0">Have a creator code?</button>'))
     +'<button class="btn primary" id="tiStart" style="width:100%">Start '+trialDays()+'-day free trial</button>'
-    +'<button class="linkbtn" id="tiSkip">Continue with the free version</button></div>';
+    +'<button class="linkbtn" id="tiSignin">Already subscribed? Sign in</button></div>';
   }
   draw();modalOpen(box,"Free trial");
   box.ontouchstart=box.ontouchend=null;
@@ -4204,10 +4204,12 @@ function openTrialIntro(){
     if(e.target.id==="tiCodeOpen"){codeOpen=true;draw();var i=$("#tiCode");if(i)i.focus();return}
     if(e.target.id==="tiApply"){var v=($("#tiCode").value||"").trim().toUpperCase();if(CREATOR_CODES[v]){state.code=v;store.set("ot_code",v);codeErr="";if(typeof drawPlan==="function")drawPlan()}else if(v){codeErr="We don't recognise “"+v+"”. Check the spelling, or continue without a code."}draw();if(codeErr){var i2=$("#tiCode");if(i2){i2.value=v;i2.focus()}}return}
     if(e.target.id==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}if(goCheckout(plan,function(){var t=document.getElementById("tiStart");if(t)t.click()}))return;PLAN=plan;state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:plan,start:new Date().toISOString(),renew:true,cancelled:false,trial:trialDays()});renderGoalGate();obAfterTrial()}
-    else if(e.target.id==="tiSkip"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}obAfterTrial()}
+    else if(e.target.id==="tiSignin"){acctOpen("Welcome back",async function(){await proPull();if(state.pro){location.reload()}else{acctOpen("No subscription on this account",null,"Start your free trial below, or sign in with the email you subscribed with.")}},"Sign in with the email you subscribed with.")}
   };
   box.onkeydown=function(e){if(e.key==="Enter"&&e.target.id==="tiCode"){e.preventDefault();var a=$("#tiApply");if(a)a.click()}};
 }
+function lockApp(){var st=$("#setup");if(!st.hidden&&st.querySelector("#tiStart"))return;st.classList.add("ob-full");openTrialIntro()}
+function unlockApp(){var st=$("#setup");if(!st.hidden&&st.querySelector("#tiStart")){st.classList.remove("ob-full");modalClose(st)}}
 function obAfterTrial(){if(SETUP){$("#setup").classList.remove("ob-full");modalClose($("#setup"));var f=ONB_AFTER;ONB_AFTER=null;if(f)f()}else openSetup(true)}
 function applySetup(){
   applyStyle();var L=LEVELS[lvKey()];
@@ -4215,7 +4217,7 @@ function applySetup(){
 }
 $("#gearBtn").addEventListener("click",function(){openSetup(false)});
 applySetup();
-if(!SETUP&&!location.search.match(/paid=1/))setTimeout(openOnboard,0);
+if(!location.search.match(/paid=1/)){if(!SETUP)setTimeout(openOnboard,0);else if(!state.pro)setTimeout(lockApp,0)}
 
 renderList();renderStarter();renderGoalGate();showTab("home");
 (function(){try{var q=new URLSearchParams(location.search);if(q.get("paid")==="1"){var pl=q.get("plan")==="year"?"year":"month";state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:pl,start:new Date().toISOString(),renew:true,cancelled:false,stripe:true,trial:(q.get("code")||state.code)?14:7});history.replaceState(null,"",location.pathname);try{localStorage.setItem("ot_paidat",String(Date.now()))}catch(x){}[4000,12000,30000].forEach(function(t){setTimeout(proPull,t)});try{localStorage.setItem("ot_trialseen","1")}catch(x){}setTimeout(function(){renderGoalGate();if(!SETUP)openSetup(true);else showTab("goal")},50)}}catch(e){}})();
@@ -4268,6 +4270,7 @@ async function proPull(){if(!signedIn())return null;var s=sess();
     if(p.pro){state.pro=true;localStorage.setItem("ot_pro","true");localStorage.setItem("ot_sub",JSON.stringify({server:true,plan:p.plan||"month",until:p.pro_until,stripe:true}))}
     else if(!justPaid){state.pro=false;localStorage.removeItem("ot_pro");localStorage.removeItem("ot_sub")}
     if(was!==state.pro||p.pro){try{$("#goalOut").innerHTML="";renderGoalGate()}catch(e){}}
+    if(state.pro)unlockApp();else if(SETUP&&$("#onb").hidden)lockApp();
     acctPaint();return p}catch(e){return null}}
 
 /* account dialog */
@@ -4280,7 +4283,7 @@ function acctOpen(why,after,sub){ACCT.why=why||"";ACCT.sub=sub||"";ACCT.after=af
 function acctDraw(){var b=$("#acct"),s=sess(),h,msg='<p class="amsg'+(ACCT.err?' err':'')+'" role="status" aria-live="polite">'+esc(ACCT.msg)+'</p>';
   if(signedIn()){var last=+localStorage.getItem("ot_synced")||0;
     h='<h2>Your account</h2><p style="margin:0 0 6px;color:var(--mute)">Signed in as <b style="color:var(--text)">'+esc(s.email||"")+'</b></p>'
-     +'<div class="scroller"><div><small>Plan</small><b>'+(state.pro?"Pro":"Free")+'</b></div>'+(state.pro?'':'<button class="btn" data-acct="pro">See Pro</button>')+'</div>'
+     +'<div class="scroller"><div><small>Plan</small><b>'+(state.pro?"Subscribed":"No subscription")+'</b></div>'+(state.pro?'':'<button class="btn" data-acct="pro">Start free trial</button>')+'</div>'
      +'<div class="scroller"><div><small>Progress</small><b>'+(last?'Saved '+agoTxt(last):'Not saved yet')+'</b></div><button class="btn" data-acct="sync">Save now</button></div>'
      +msg+'<button class="btn" data-acct="out" style="width:100%;margin-top:12px">Sign out</button>'
      +'<button class="btn" data-acct="del" style="width:100%;margin-top:8px;color:var(--accent2)">'+(ACCT.del?'Tap again to delete everything':'Delete my account')+'</button>'
@@ -4303,7 +4306,7 @@ document.addEventListener("click",async function(e){
   var a=e.target.closest("[data-acct]");if(!a)return;var k=a.dataset.acct,box=$("#acct");
   if(k==="x"){modalClose(box);return}
   if(k==="back"){ACCT.step="email";ACCT.msg="";acctDraw();var ie=$("#acEmail");if(ie)ie.focus();return}
-  if(k==="pro"){modalClose(box);showTab("goal");return}
+  if(k==="pro"){modalClose(box);lockApp();return}
   if(k==="send"){var ei=$("#acEmail"),em=((ei&&ei.value)||ACCT.email).trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){acctMsg("Type a valid email address.",true);return}
     ACCT.email=em;a.disabled=true;acctMsg("Sending…");
@@ -4417,7 +4420,7 @@ function obFinish(){
   applySetup();renderStarter();renderList();try{if(T.game)renderBoard()}catch(x){}
   var step=obFirstStep();obClose();
   var go=function(){if(step.go==="home"){showTab("home");return}doStep(step.go)};
-  if(!state.pro&&!store.get("ot_trialseen",null)){ONB_AFTER=go;$("#setup").classList.add("ob-full");openTrialIntro()}else go();
+  if(!state.pro){ONB_AFTER=go;$("#setup").classList.add("ob-full");openTrialIntro()}else go();
 }
 document.addEventListener("click",async function(e){
   var b=e.target.closest("#onb [data-ob]");if(!b)return;var v=b.dataset.ob;
