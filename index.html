@@ -917,6 +917,11 @@ details.bch>summary{display:flex;align-items:center}details.bch>summary h3{flex:
 .gc-start{width:100%;margin:0 0 10px}
 @media (max-width:700px){#gReview.guide .gr-players,#gReview.guide #grSum,#gReview.guide #grGraph,#gReview.guide .gr-head>p,#gReview.guide .gr-nav,#gReview.guide .tip{display:none}#gReview.guide .side{margin-top:10px}}.gc-wait{color:var(--mute);font-size:14px;margin:0 0 10px}
 .msg.coach{font-size:15px;line-height:1.55}.gc-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.gc-btns .btn.primary{flex:1 1 auto}
+.pwq{background:none;border:0;padding:0;margin-left:4px;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.pwq:hover{color:var(--text)}
+#pwHelp{position:fixed;inset:0;z-index:120;background:rgba(5,7,11,.72);display:flex;align-items:center;justify-content:center;padding:16px}#pwHelp[hidden]{display:none}
+.pw-box{max-width:440px;width:100%;position:relative}.pw-box h2{font-size:20px;margin:0 0 8px;padding-right:32px}
+.pw-row{display:flex;justify-content:space-between;gap:6px;margin:12px 0 14px}.pw-pc{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:8px 4px}.pw-pc .pc{font-size:34px;line-height:1}.pw-pc b{font-size:18px}.pw-pc small{color:var(--mute);font-size:12px}
+.pw-scale{display:grid;gap:8px;margin:0 0 12px}.pw-scale div{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:baseline;font-size:15px}.pw-scale span{color:var(--mute)}
 .lg-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
 </style>
 <script>/*
@@ -3238,6 +3243,22 @@ function lineOutcome(fen,ms,me){var g0=cloneG(fen),g=cloneG(fen);if(!g0||!g)retu
   if(ch<=-1)return lost.length?"and you lose "+lst(lost)+(won.length?" and only win back "+lst(won):""):"and you end up "+(nm[-ch]||(-ch)+" points of material")+" down";
   if(ch>=1)return "and you come out "+(nm[ch]||ch+" points of material")+" ahead";
   return ""}
+
+/* "pawn's worth": the unit every explanation uses, explained once at sign-up and one tap away everywhere */
+var PWQ=' <button class="pwq" data-pw type="button">What\'s a "pawn\'s worth"?</button>';
+function pawnHelpHTML(){var row=[["p",1],["n",3],["b",3],["r",5],["q",9]].map(function(x){return '<span class="pw-pc"><span class="pc w t'+x[0]+'">'+PG({type:x[0],color:"w"})+'</span><b class="num">'+x[1]+'</b><small>'+cap1(PNAME[x[0]])+'</small></span>'}).join("");
+  return '<p>Chess players measure everything in pawns. It\'s the easiest way to say how big an advantage or a mistake is.</p>'
+   +'<div class="pw-row">'+row+'</div>'
+   +'<div class="pw-scale"><div><b class="num">+1.0</b><span>You\'re ahead by about one pawn. A small edge.</span></div>'
+   +'<div><b>Half a pawn</b><span>A small slip. Happens every game, not a disaster.</span></div>'
+   +'<div><b>3 pawns\' worth</b><span>Like losing a knight or bishop for nothing. A real mistake.</span></div>'
+   +'<div><b><span class="num">+5</span> or more</b><span>One side is clearly winning.</span></div></div>'
+   +'<p style="color:var(--mute);font-size:14px">A plus number is good for White, a minus number good for Black. Stockfish, the chess computer, works this out for every move.</p>'}
+function cap1(x){return x.charAt(0).toUpperCase()+x.slice(1)}
+function pawnHelp(){var d=document.getElementById("pwHelp");if(!d){d=document.createElement("div");d.id="pwHelp";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","What a pawn's worth means");document.body.appendChild(d)}
+  d.innerHTML='<div class="box pw-box"><button class="closex" data-pwx aria-label="Close">✕</button><h2>What\'s a "pawn\'s worth"?</h2>'+pawnHelpHTML()+'<button class="btn primary" data-pwx style="width:100%;margin-top:6px">Got it</button></div>';d.hidden=false;var b=d.querySelector(".btn.primary");if(b)b.focus()}
+document.addEventListener("click",function(e){if(e.target.closest("[data-pw]")){e.preventDefault();pawnHelp();return}if(e.target.closest("[data-pwx]")||e.target.id==="pwHelp"){var d=document.getElementById("pwHelp");if(d)d.hidden=true}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){var d=document.getElementById("pwHelp");if(d&&!d.hidden)d.hidden=true}});
 /* explanations finish after the engine answers; keep the finished text if the message is redrawn */
 var EXF={},HABIT_SHOWN=0,HABIT='<span class="exdeep"><b>Habit to build:</b> before every move, ask two things. What does their last move attack? Is the piece I\'m moving, and everything it was guarding, still safe?</span>';
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;var list=n.classList&&n.classList.contains("explain")?[n]:n.querySelectorAll?n.querySelectorAll(".explain"):[];list.forEach(function(x){if(EXF[x.id]&&x.innerHTML!==EXF[x.id])x.innerHTML=EXF[x.id]})})})}).observe(document.documentElement,{childList:true,subtree:true});
@@ -3277,7 +3298,7 @@ function explainWrong(fen,mv,o){
       var head='<b style="color:var(--text)">Why that move is a problem:</b> ';
       if(loss<60&&sev===0&&lines.length)el.innerHTML='<b style="color:var(--text)">Not a big mistake:</b> the computer says it doesn\'t lose anything right away. But '+lines[0].charAt(0).toLowerCase()+lines[0].slice(1);
       else if(loss<45)el.innerHTML='<b style="color:var(--text)">Good news:</b> the computer says your move is not a mistake. '+(o.opening?"It's just a different plan from the one this line teaches.":"It's a fine move, but it isn't the winning idea in this position.");
-      else if(!lines.length)el.innerHTML=head+(loss<150?"The computer says it gives away a little, about half a pawn's worth. A small slip, not a disaster.":"The computer says it gives away about "+Math.max(1,Math.round(loss/100))+" pawn"+(Math.round(loss/100)>1?"s":"")+"' worth. The problem is a few moves deep, so it's hard to see right away.");
+      else if(!lines.length)el.innerHTML=head+(loss<80?"The computer says it gives away a little, about half a pawn's worth. A small slip, not a disaster.":loss<150?"The computer says it gives away about a pawn's worth. Not a disaster, but it adds up.":"The computer says it gives away about "+Math.max(1,Math.round(loss/100))+" pawn"+(Math.round(loss/100)>1?"s":"")+"' worth. The problem is a few moves deep, so it's hard to see right away.")+PWQ;
       if(loss>=60){var deep="",rep=r[1][0]&&r[1][0].pv?pvToSan(after.fen(),r[1][0].pv,8):[];
         for(var kq=Math.min(4,rep.length);kq<=rep.length;kq++){var lq=rep[kq-1];if(!lq.captured&&!/[+#]/.test(lq.san)){rep=rep.slice(0,kq);break}}
         if(rawM<=-9000)deep+='<span class="exdeep"><b>This allows a forced checkmate.</b> '+sideWord(them).charAt(0).toUpperCase()+sideWord(them).slice(1)+' can mate you by force from here.</span>';
@@ -3588,7 +3609,7 @@ function grDraw(){
     if(!an.ev.length||an.ev[i]==null)now='<b>'+num+esc(m.san)+'</b>. Analyzing…';
     else{var loss=an.loss[i-1],b=an.best[i-1];
       now='<b>'+num+esc(m.san)+(GR_MARK[k]||"")+'</b> '+(mine?'You played this. ':'Your opponent played this. ')+'<b class="gr-k '+k+'">'+GR_LABEL[k]+'.</b>';
-      if(k!=="best"&&b)now+=' Best was <b>'+esc(b.san)+'</b>'+(loss>30?', about '+(Math.round(loss/10)/10).toFixed(1)+' pawns better':'')+'.';
+      if(k!=="best"&&b)now+=' Best was <b>'+esc(b.san)+'</b>'+(loss>30?', about '+(Math.round(loss/10)/10).toFixed(1)+' pawns better':'')+'.'+(loss>30?PWQ:'');
       var e=grEvalTxt(an.ev[i],i);now+='<span class="why">Evaluation now: <span class="num">'+e+'</span></span>';
       if(mine&&(k==="mistake"||k==="blunder"||k==="inacc")&&b){now+='<span class="why"><button class="btn" data-gr="best">'+(GR.showBest?"Back to the game":"Show the best move")+'</button> <button class="btn" data-gr="save">Save to my blunder drills</button></span>'}}}
   $("#grNow").innerHTML=now;$("#grNow").className="msg "+(an.cls&&i>0&&g.hist[i-1].color===g.col?({blunder:"no",mistake:"no",inacc:""}[an.cls[i-1]]||""):"");
@@ -3652,9 +3673,9 @@ function verdictHtml(j,played,best,extra,hide){
   var bb='<b>'+esc(best)+'</b>',pp=esc(played);
   var head={good:'<b>Good move.</b> '+pp+' is about as strong as the book move, but this line plays '+bb+'.',
     inacc:'<b>Inaccuracy.</b> '+pp+' is playable but gives away a little. Best here: '+bb+'.',
-    mistake:'<b>Mistake.</b> '+pp+' gives away about '+(Math.round(j.loss/50)/2)+' pawns\' worth. Best here: '+bb+'.',
+    mistake:'<b>Mistake.</b> '+pp+' gives away about '+(Math.round(j.loss/50)/2)+' pawns\' worth. Best here: '+bb+'.'+PWQ,
     blunder:'<b>Blunder.</b> '+pp+' loses a lot. Best here: '+bb+'.'}[j.cls];
-  if(hide&&j.cls!=="good")head=head.replace(/ Best here: .*$/," Try again.");
+  if(hide&&j.cls!=="good")head=head.replace(/ Best here: .*$/," Try again."+(j.cls==="mistake"?PWQ:""));
   return head+(j.cls==="good"?"":extra||"");
 }
 function bestBtn(which){return '<span class="why bestline"><button class="btn icbtn" data-best="'+which+'" aria-label="Show best move" title="Show best move">'+ic("best")+'</button><span>Show the best move, or try again.</span></span>'}
@@ -4924,7 +4945,7 @@ var OB,ONB_AFTER;
 var OB_GOALS={win:["Win more games","Train the mistakes that cost you games"],blunders:["Stop blundering","Find and fix the big mistakes in your own games"],openings:["Learn openings","Know what to play from move one"],zero:["Learn chess from zero","Start with how the pieces move"]};
 var OB_TIME=[[5,"5 min a day","Casual"],[10,"10 min a day","Regular"],[20,"20 min a day","Serious"],[30,"30+ min a day","Intense"]];
 var OB_STYLES=["classic","modern","wood","neon"];
-function obSteps(){var s=["hi","site"];if(OB.site&&OB.site!=="none")s.push("user");if(!OB.r)s.push("level");s.push("goal","time","pieces","plan");return s}
+function obSteps(){var s=["hi","site"];if(OB.site&&OB.site!=="none")s.push("user");if(!OB.r)s.push("level");s.push("goal","time","score","pieces","plan");return s}
 function openOnboard(){OB={i:0,site:null,user:"",R:null,r:null,lv:null,goal:null,mins:null,style:pieceStyle()||"classic",msg:"",busy:false};
   var box=$("#onb");box.hidden=false;var m=document.querySelector("main"),h=document.querySelector("header.top");if(m)m.inert=true;if(h)h.inert=true;
   box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Get started");obDraw()}
@@ -4962,6 +4983,9 @@ function obDraw(){
     body='<h1>What do you want most?</h1><p>We\'ll put this first in your plan.</p>'+Object.keys(OB_GOALS).map(function(g){return obOpt("goal:"+g,OB_GOALS[g][0],OB_GOALS[g][1],OB.goal===g)}).join("");
   }else if(k==="time"){
     body='<h1>How much time a day?</h1><p>Short and daily beats long and rare.</p>'+OB_TIME.map(function(t){return obOpt("time:"+t[0],t[1],t[2],OB.mins===t[0])}).join("");
+  }else if(k==="score"){
+    body='<h1>One thing to know: how we score moves.</h1>'+pawnHelpHTML();
+    cta='<button class="btn primary ob-go" data-ob="next">Makes sense</button>';
   }else if(k==="pieces"){
     var board=boardTheme();
     body='<h1>Pick your pieces.</h1><p>More styles and boards are in settings.</p><div class="ob-prev">'+prevHTML(OB.style,board)+'</div><div class="ob-styles">'
@@ -5224,7 +5248,7 @@ function facts(fen,san,n){try{return moveFacts(fen,san).slice(0,n||2)}catch(e){r
 function itSays(f){if(!f.length)return "";var a=/^(Develops|Adds|Attacks|Defends|Opens|Pins|Castles|Prepares|Gets|Takes|Trades|Grabs|Controls|Supports|Protects|Moves|Brings|Puts|Makes|Threatens|Wins|Stops|Blocks|Claims|Frees|Clears|Gives)/.test(f[0])?"It "+low(f[0]):f[0];return esc(a+(f[1]?" "+f[1]:""))}
 function their(g,i){var col=g.hist[i-1].color,q=cloneG(turnFen(g.fens[i],col));if(!q)return null;return threats(q).filter(function(x){return x.gain>=1})[0]}
 function keyIdx(g){var an=g.an,out=[];for(var j=0;j<g.hist.length;j++){var k=an.cls&&an.cls[j];if(k==="mistake"||k==="blunder")out.push(j+1)}return out}
-function evalSay(cp,i){var t=grEvalTxt(cp,i);return '<span class="why">Where things stand: <span class="num">'+t+'</span></span>'}
+function evalSay(cp,i){var t=grEvalTxt(cp,i);return '<span class="why">Where things stand: <span class="num">'+t+'</span>'+(i<=2?PWQ:'')+'</span>'}
 function intro(g){var an=g.an,cnt={inacc:0,mistake:0,blunder:0},oc=0;g.hist.forEach(function(m,j){var k=an.cls[j];if(m.color===g.col){if(cnt[k]!=null)cnt[k]++}else if(k==="mistake"||k==="blunder")oc++});
   var keys=keyIdx(g).length,acc=an.acc;
   var open=g.res==="W"?'Nice, you won this one.':g.res==="L"?'You lost this one, but honestly, losses are where the best lessons are.':'This one ended in a draw.';
@@ -5248,7 +5272,7 @@ function coach(g,i){var an=g.an;if(i===0)return intro(g);
   }else{
     if(mine){var ex="";try{ex=explainWrong(fb,m,{right:b?b.san:null,reveal:true,hist:g.hist.slice(0,i-1)})}catch(e){}
       t+=(k==="inacc"?'Hmm, this one\'s a little loose. Not terrible, but there was something cleaner. ':k==="mistake"?'Okay, this is where it got tricky. Let\'s slow down and look at why. ':'This is the moment to really learn from, so let me show you what went wrong. ')
-        +(b?'The move was <b>'+esc(b.san)+'</b>'+(loss>=60?', worth about '+(Math.round(loss/10)/10).toFixed(1)+' pawns more than what you played':'')+'.':'')+ex;
+        +(b?'The move was <b>'+esc(b.san)+'</b>'+(loss>=60?', worth about '+(Math.round(loss/10)/10).toFixed(1)+' pawns more than what you played':'')+'.'+(loss>=60?PWQ:''):'')+ex;
       if(b){var bf=facts(fb,b.san,2);if(bf.length)t+='<span class="exdeep"><b>Why '+esc(b.san)+' works:</b> '+itSays(bf)+'</span>'}}
     else{var rep=an.best[i],nx=g.hist[i];
       t+=(k==="blunder"?'Here\'s your chance! Your opponent just made a real mistake. ':k==="mistake"?'Your opponent slipped up here. ':'A small slip from your opponent. ');
