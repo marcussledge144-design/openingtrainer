@@ -64,6 +64,16 @@ Use this as context whenever writing lessons, explanations or training flows.
 - Play slow games and review them. Slow games build thinking habits; reviewing your own games finds your real mistakes (Heisman). The app sends players out to play only for this play-then-review loop, never to outside lessons.
 - Explain every wrong move in plain words, and ask the player to think before showing the answer.
 
+General learning science the app is built on (Dec 2026):
+- Practice testing and spaced practice are the two highest-utility techniques (Dunlosky et al. 2013); rereading and highlighting are low utility. The app tests, it doesn't lecture.
+- Successive relearning: learn to criterion, then relearn in spaced sessions (Rawson & Dunlosky). Finished lessons return in Today's 10 after 1, 3, 7, 21 and 60 days (at most 2 a day; a miss steps back two intervals; retired after passing at 60 days).
+- Pretesting / errorful generation: a guess before the answer improves retention even when wrong (Kornell, Hays & Bjork 2009). The star "show best move" button gives a hint first, and the first wrong move in a line is explained without naming the answer. Idea names stay hidden in mixed sets until solved.
+- Interleaving helps most when categories look alike (Brunmair & Richter 2019, g = 0.42), so tactics are mixed in Today's 10, mixed review and the level check, after each is first learned on its own.
+- Mastery learning (Kulik et al. 1990, about 0.5 SD): a level check of 10 mixed positions, 8 right on the first try, before moving up.
+- Worked examples help novices but slow experts (expertise reversal; Kalyuga et al. 2003): beginners watch a line first; from 1600 players guess each move first.
+- Self-explanation prompts (Bisra et al. 2018, 64 studies): after mixed puzzles, a quick "which idea won it?" choice.
+- Feedback is immediate and specific for novices: what the opponent does next, what it costs, and why the better move works.
+
 ## Product Principles
 
 - Train the person's actual weaknesses (their rating, their games, their mistakes), not a fixed generic curriculum.
