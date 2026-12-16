@@ -4756,6 +4756,7 @@ function acctDraw(){var b=$("#acct"),s=sess(),h,msg='<p class="amsg'+(ACCT.err?'
      +msg+'<button class="btn primary" data-acct="verify" style="width:100%;margin-top:10px">Sign in</button>'
      +'<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-acct="back" style="flex:1">Different email</button><button class="btn" data-acct="send" style="flex:1">New code</button></div>';
   }
+  h+='<p style="margin:14px 0 0;font-size:12px;text-align:center"><a href="https://marcussledge144-design.github.io/openingtrainer/privacy.html" target="_blank" rel="noopener" style="color:var(--mute)">Privacy policy</a></p>';
   b.innerHTML='<div class="box sbox"><button class="closex" data-acct="x" aria-label="Close">✕</button>'+h+'</div>'}
 document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var d=$("#acct");if(!d||d.hidden)return;var t=e.target;if(t&&t.id==="acEmail"){e.preventDefault();var b=d.querySelector('[data-acct=send]');if(b)b.click()}if(t&&t.id==="acCode"){e.preventDefault();var v=d.querySelector('[data-acct=verify]');if(v)v.click()}});
 document.addEventListener("click",async function(e){
