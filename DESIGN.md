@@ -25,6 +25,12 @@ typography:
     fontSize: "24px"
     fontWeight: 500
     letterSpacing: "-0.02em"
+  page-title:
+    fontFamily: "Barlow, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "26px"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.015em"
   headline:
     fontFamily: "Barlow, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "18px"
@@ -42,7 +48,6 @@ typography:
     fontWeight: 500
     lineHeight: 1.45
     letterSpacing: "0.005em"
-    fontFeature: "tnum"
   body-small:
     fontFamily: "Barlow, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "14px"
@@ -53,6 +58,7 @@ typography:
     fontSize: "15px"
     fontWeight: 500
     letterSpacing: "-0.02em"
+    fontFeature: "tnum"
   label:
     fontFamily: "Barlow, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "11px"
@@ -122,7 +128,7 @@ components:
 Name: ChessSplits
 Colors: primary: pb-gold #f2c94c; secondary: ahead-green #3ddc84; tertiary: behind-red #ff5c5c; neutral: ink-navy #0b0e14; neutral: panel-navy #121722; neutral: panel-raised #181e2b (+5 more in the sidecar)
 Fonts: JetBrains Mono (display, split-time, number); Barlow (headline, title, body, body-small, label)
-Type sizes: display 52px, split-time 24px, headline 18px, title 17px, body 16px, body-small 14px, number 15px, label 11px
+Type sizes: page-title 26px, display 52px, split-time 24px, headline 18px, title 17px, body 16px, body-small 14px, number 15px, label 11px
 Spacing: row-y 13px, row-x 14px, gap 12px, panel 16px
 Radius: tag 3px, chip 4px, r 6px
 North Star: "Speedrun Splits"
@@ -132,6 +138,9 @@ Rules:
 - The Board Is the Player's Rule. Board themes and piece styles are user-selectable and are not part of this palette; never theme the board from chrome tokens.
 - The Mono Means Number Rule. JetBrains Mono sets numbers and nothing else; words, even inside a split result or pill, return to Barlow.
 - The Two Weights Rule. Barlow ships only 500 and 700, mono only 500.
+- The Earned Bold Rule. Bold (700) is for headings, row titles and the one gold action; secondary buttons, tabs, segments and tags are 500.
+- One type scale: page title 26px, section heading 18px, body 16px, small 14px, label 11px uppercase. Prose digits are proportional; tabular figures only in mono numbers and tables.
+- US English spelling throughout.
 - The Hairline Not Shadow Rule. Separate surfaces with a 1px hairline (#222938) or a tonal step.
 Don't:
 - Don't add a light theme; the app is dark only.
