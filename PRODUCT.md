@@ -53,6 +53,17 @@ Name: "ChessSplits" (chosen Dec 2026; the repo is still named openingtrainer).
 - Stockfish WASM engine (GPLv3; license file and credit included in-app).
 - No testimonials, case studies, press, or real user data yet (pre-launch, test-mode Stripe).
 
+## Teaching Approach (research-backed)
+
+Use this as context whenever writing lessons, explanations or training flows.
+- Deliberate practice drives improvement. Serious study alone (focused, effortful, with feedback) is the strongest measured predictor of chess rating (Charness et al. 2005; Burgoyne et al. 2019 reanalysis). Formal instruction adds little on its own, so every lesson ends in the player doing, not reading.
+- Skill is pattern recognition built from many small "chunks" (de Groot; Chase & Simon 1973; Gobet & Simon). Teach one pattern at a time with many varied examples, then mix them.
+- Retrieval and spacing beat rereading (Carpenter, Pan & Butler 2022; Dunlosky et al. 2013). Show briefly, then make the player recall it, then bring it back days later. Mixed practice comes after each pattern is learned.
+- Small, ordered steps with prerequisites checked, as in the Steps Method (Brunia & van Wijgerden, official method of the Royal Dutch Chess Federation): rules, then material, then tactics, then planning.
+- Tactics and safety first for players under ~1500; openings stay light until then (Dan Heisman's coaching advice).
+- Play slow games and review them. Slow games build thinking habits; reviewing your own games finds your real mistakes (Heisman). The app sends players out to play only for this play-then-review loop, never to outside lessons.
+- Explain every wrong move in plain words, and ask the player to think before showing the answer.
+
 ## Product Principles
 
 - Train the person's actual weaknesses (their rating, their games, their mistakes), not a fixed generic curriculum.

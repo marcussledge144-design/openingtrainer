@@ -101,7 +101,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
     <div id="bChapters"></div>
     <div id="bPacks"></div>
     <p style="color:var(--mute);font-size:12px;margin:10px 0 0">Practice puzzles from the Lichess puzzle database (CC0). Game analysis by Stockfish (GPLv3, <a href="https://github.com/official-stockfish/Stockfish" target="_blank" rel="noopener">source</a>).</p>
-    <div class="bch" id="bNextWrap"><h2 class="sec-title" style="margin-top:0">Keep learning</h2><div id="bNextLinks" style="font-size:14px;line-height:1.9"></div></div>
+    <div class="bch" id="bNextWrap"><h2 class="sec-title" style="margin-top:0">Ready for openings?</h2><div id="bNextLinks" style="font-size:15px"></div></div>
   </div>
   <div id="bLesson" hidden>
     <button class="back" id="bBack">← All lessons</button>
@@ -4236,7 +4236,7 @@ function basicsList(){
     var open=nx0?nx0[0]===ci:ci===0;
     return '<details class="bch"'+(open?' open':'')+'><summary><h3><span>'+(ci+1)+'. '+esc(c.name)+'</span><small style="color:var(--mute)">'+d+'/'+c.lessons.length+'</small></h3></summary><div class="bls">'+c.lessons.map(function(l,li){var isNx=nx0&&nx0[0]===ci&&nx0[1]===li,pb=pbGet("L:"+l.id);return '<button class="'+(p[l.id]?"done":isNx?"next":"")+'" data-bl="'+ci+','+li+'"><span>'+(isNx?"<b>Next:</b> ":"")+esc(l.title)+'</span><span class="v">'+(p[l.id]?(pb?'<span class="pbx">PB</span> '+fmtT(pb):'<span class="donex">Done</span>'):isNx?'<span class="startx">Start</span>':(l.min?l.min+"–"+l.max:""))+'</span></button>'}).join("")+'</div></details>'}).join("");
   $("#bNextWrap").hidden=cur>2;
-  $("#bNextLinks").innerHTML=BASICS_NEXT.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>'}).join("<br>")+'<br><span style="color:var(--mute)">When the basics feel easy, try your first opening: </span><a href="#" id="bToOpen">London System or Italian Game</a>';
+  $("#bNextLinks").innerHTML='<p style="color:var(--mute);margin:0 0 10px">When the basics feel easy, learn your first opening. The London System and the Italian Game are good first picks.</p><button class="btn" id="bToOpen">See beginner openings</button>';
 }
 function bFirstOpen(){var p=bProg(),C=curCh();for(var c=0;c<C.length;c++)for(var l=0;l<C[c].lessons.length;l++)if(!p[C[c].lessons[l].id])return [c,l];return null}
 $("#bChapters").addEventListener("click",function(e){var b=e.target.closest("[data-bl]");if(!b)return;var a=b.dataset.bl.split(",");openLesson(+a[0],+a[1])});
