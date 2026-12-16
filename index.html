@@ -783,7 +783,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .gr-mv{background:transparent;border:0;color:var(--text);font:inherit;font-size:14px;text-align:left;padding:4px 6px;border-radius:4px;cursor:pointer;min-height:32px}
 .gr-mv:hover{background:var(--panel2)}.gr-mv.on{background:var(--panel2);outline:1px solid var(--text)}
 .gr-mv.inacc{color:var(--accent2)}.gr-mv.mistake,.gr-mv.blunder{color:var(--bad)}
-.gr-k.inacc{color:var(--accent2)}.gr-k.mistake,.gr-k.blunder{color:var(--bad)}.gr-k.best,.gr-k.good{color:var(--accent)}
+.gr-k.inacc{color:var(--bad)}.gr-k.mistake,.gr-k.blunder{color:var(--bad)}.gr-k.best,.gr-k.good{color:var(--accent)}
 .sq.best{box-shadow:inset 0 0 0 4px var(--accent)}
 
 /* fewer screens of scrolling */
@@ -915,6 +915,16 @@ details.bch>summary{display:flex;align-items:center}details.bch>summary h3{flex:
 .gr-pl b{font-size:16px}.gr-you{color:var(--mute);font-weight:500}.gr-elo{margin-left:auto;font-size:16px;color:var(--text)}.gr-perf{flex-basis:100%;color:var(--mute);font-size:13px}.gr-perf:empty{display:none}
 .gr-dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto}.gr-dot.w{background:#e8ebf1}.gr-dot.b{background:#0b0e14;box-shadow:0 0 0 1px #8d96a7}
 .gc-start{width:100%;margin:0 0 10px}
+.mvb{width:16px;height:16px;flex:0 0 auto;vertical-align:-3px}.mvb rect{stroke-width:1.5}
+.mvb.best{color:#0b0e14}.mvb.best rect{fill:var(--accent);stroke:var(--accent)}
+.mvb.good{color:var(--accent)}.mvb.good rect{fill:none;stroke:var(--accent)}
+.mvb.book{color:#c9ced8}.mvb.book rect{fill:none;stroke:#8d96a7}
+.mvb.inacc{color:var(--bad)}.mvb.inacc rect{fill:none;stroke:var(--bad)}
+.mvb.mistake{color:#fff}.mvb.mistake rect{fill:color-mix(in srgb,var(--bad) 62%,var(--panel2));stroke:color-mix(in srgb,var(--bad) 62%,var(--panel2))}
+.mvb.blunder{color:#fff}.mvb.blunder rect{fill:var(--bad);stroke:var(--bad)}
+.mvb.lg{width:20px;height:20px;vertical-align:-5px}
+.mvb.onboard{position:absolute;top:2px;right:2px;width:38%;height:38%;z-index:4;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.gr-mv{display:inline-flex;align-items:center;gap:5px}.gr-mv.inacc{color:var(--text)}
 #rboard{position:relative}.gr-arrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .btn.gr-best{display:inline-flex;align-items:center;gap:6px}.btn.gr-best .ic{width:20px;height:20px}.btn.gr-best.on{border-color:var(--text)}.gr-bestrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media (max-width:700px){#gReview.guide .gr-players,#gReview.guide #grSum,#gReview.guide #grGraph,#gReview.guide .gr-head>p,#gReview.guide .gr-nav,#gReview.guide .tip{display:none}#gReview.guide .side{margin-top:10px}}.gc-wait{color:var(--mute);font-size:14px;margin:0 0 10px}
@@ -3584,6 +3594,15 @@ function moveAcc(before,after){var d=Math.max(0,winPct(before)-winPct(after));re
 function grClass(loss,isBest){return isBest?"best":loss<=30?"good":loss<=90?"inacc":loss<=250?"mistake":"blunder"}
 var GR_LABEL={best:"Best move",good:"Good move",inacc:"Inaccuracy",mistake:"Mistake",blunder:"Blunder",book:"Book move"};
 var GR_MARK={best:"",good:"",inacc:"?!",mistake:"?",blunder:"??"};
+/* ChessSplits move badges: square timer-style tags (not chess.com's round icons). Green = good, red = bad, chalk = book. */
+var GR_BADGE={
+  best:'<path d="M8 3.2l1.35 2.75 3.05.45-2.2 2.15.52 3.03L8 10.15 5.28 11.6l.52-3.03-2.2-2.15 3.05-.45z" fill="currentColor"/>',
+  good:'<path d="M4.6 8.3l2.2 2.2 4.6-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  book:'<path d="M3.4 4.6c1.6-.5 3.2-.3 4.6.6 1.4-.9 3-1.1 4.6-.6v6.9c-1.6-.5-3.2-.3-4.6.6-1.4-.9-3-1.1-4.6-.6zM8 5.2v6.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>',
+  inacc:'<text x="8" y="11.3" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="500" font-size="8.4" fill="currentColor" letter-spacing="-.6">?!</text>',
+  mistake:'<text x="8" y="11.6" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="500" font-size="10" fill="currentColor">?</text>',
+  blunder:'<text x="8" y="11.3" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="500" font-size="8.4" fill="currentColor" letter-spacing="-.8">??</text>'};
+function grBadge(k,cls){if(!GR_BADGE[k])return "";return '<svg class="mvb '+k+(cls?' '+cls:'')+'" viewBox="0 0 16 16" role="img" aria-label="'+GR_LABEL[k]+'"><rect x=".75" y=".75" width="14.5" height="14.5" rx="3.5"/>'+GR_BADGE[k]+'</svg>'}
 function openGameReview(idx){
   var g=GR.games[idx];if(!g)return;GR.cur=g;GR.i=0;GR.showBest=false;
   var c=new Chess();c.load_pgn(g.pgn);var hist=c.history({verbose:true}),w=new Chess(),fens=[w.fen()];hist.forEach(function(m){w.move(m);fens.push(w.fen())});
@@ -3615,7 +3634,7 @@ function grDraw(){
   else{var m=g.hist[i-1],mine=m.color===g.col,num=Math.ceil(i/2)+(m.color==="w"?". ":"... "),k=an.cls&&an.cls[i-1];
     if(!an.ev.length||an.ev[i]==null)now='<b>'+num+esc(m.san)+'</b>. Analyzing…';
     else{var loss=an.loss[i-1],b=an.best[i-1];
-      now='<b>'+num+esc(m.san)+(GR_MARK[k]||"")+'</b> '+(mine?'You played this. ':'Your opponent played this. ')+'<b class="gr-k '+k+'">'+GR_LABEL[k]+'.</b>';
+      now='<b>'+num+esc(m.san)+'</b> '+grBadge(k,"lg")+' <b class="gr-k '+k+'">'+GR_LABEL[k]+'.</b> '+(mine?'You played this.':'Your opponent played this.');
       if(k!=="best"&&b)now+=' Best was <b>'+esc(b.san)+'</b>'+(loss>30?', about '+(Math.round(loss/10)/10).toFixed(1)+' pawns better':'')+'.'+(loss>30?PWQ:'');
       var e=grEvalTxt(an.ev[i],i);now+='<span class="why">Evaluation now: <span class="num">'+e+'</span></span>';
       if(b&&k!=="best"&&k!=="book"){now+='<span class="why gr-bestrow">'+grBestBtn()+(mine&&(k==="mistake"||k==="blunder"||k==="inacc")?' <button class="btn" data-gr="save">Save to my blunder drills</button>':'')+'</span>'}}}
@@ -3626,7 +3645,8 @@ function grDraw(){
   grGraph()}
 function grBestBtn(){return '<button class="btn gr-best'+(GR.showBest?' on':'')+'" data-gr="best" aria-pressed="'+GR.showBest+'">'+ic("best")+'<span>'+(GR.showBest?'Back to the game':'Show best move')+'</span></button>'}
 function grCell(j){var g=GR.cur,an=g.an,k=an.cls&&an.cls[j],mine=g.hist[j].color===g.col;
-  return '<button class="gr-mv'+(GR.i===j+1?' on':'')+(mine&&k&&GR_MARK[k]?' '+k:'')+'" data-gi="'+(j+1)+'">'+esc(g.hist[j].san)+(mine&&k?GR_MARK[k]:'')+'</button>'}
+  var show=k&&(k==="inacc"||k==="mistake"||k==="blunder"||(mine&&k==="best"));
+  return '<button class="gr-mv'+(GR.i===j+1?' on':'')+(mine&&k&&GR_MARK[k]?' '+k:'')+'" data-gi="'+(j+1)+'"><span>'+esc(g.hist[j].san)+'</span>'+(show?grBadge(k):'')+'</button>'}
 function grEvalTxt(cpStm,i){var g=GR.cur,cpW=(i%2===0?1:-1)*cpStm,me=g.col==="w"?cpW:-cpW;
   if(Math.abs(cpStm)>=1400)return me>0?"you are winning":"your opponent is winning";
   var v=me/100;return (v>0?"+":"")+v.toFixed(1)+(v>0.3?" (you are better)":v<-0.3?" (your opponent is better)":" (about equal)")}
@@ -5275,7 +5295,7 @@ function outro(g){var an=g.an,w=null;g.hist.forEach(function(m,j){if(m.color===g
   t+='<span class="why">Want to lock in what you learned? Tap <b>Save to my blunder drills</b> on any mistake and it\'ll keep coming back in your training until it sticks.</span>';return t}
 function coach(g,i){var an=g.an;if(i===0)return intro(g);
   var m=g.hist[i-1],mine=m.color===g.col,k=an.cls[i-1],loss=an.loss[i-1]||0,b=an.best[i-1],fb=g.fens[i-1],num=Math.ceil(i/2)+(m.color==="w"?". ":"... ");
-  var t='<b>'+num+esc(m.san)+(GR_MARK[k]||"")+'</b> <b class="gr-k '+k+'">'+GR_LABEL[k]+'</b>. ',f=facts(fb,m.san,2),says=itSays(f);
+  var t='<b>'+num+esc(m.san)+'</b> '+grBadge(k,"lg")+' <b class="gr-k '+k+'">'+GR_LABEL[k]+'</b>. ',f=facts(fb,m.san,2),says=itSays(f);
   if(k==="book")t+=pick(["Still in the opening playbook. ","Standard opening stuff, and that's a good thing. ","Textbook so far. "],i)+says;
   else if(k==="best"||k==="good"){
     if(mine)t+=(k==="best"?pick(["That's exactly what the engine wanted too. ","Great move, that's the top choice here. ","Spot on. "],i):pick(["Solid. ","Good move. ","Nice, that works well. "],i))+(says||"It keeps your position healthy.");
@@ -5298,11 +5318,12 @@ function ctrls(g){var i=GR.i,keys=keyIdx(g),nk=keys.filter(function(x){return x>
   return '<div class="gc-btns"><button class="btn" data-gc="prev" aria-label="Previous move">'+ic("back")+'</button>'+(hasB?grBestBtn():'')+'<button class="btn primary" data-gc="next"'+(i>=g.hist.length?' disabled':'')+'>Next</button>'+(nk?'<button class="btn" data-gc="key" data-to="'+nk+'">Next key moment</button>':'')+'<button class="btn" data-gc="end">End review</button></div>'}
 var ogr0=openGameReview;openGameReview=function(idx){GR.guide=false;var gr=$("#gReview");if(gr)gr.classList.remove("guide");ogr0(idx)};
 function replyMode(){var g=GR.cur,i=GR.i;if(!g||!GR.guide||i<1)return null;var m=g.hist[i-1],k=g.an.cls[i-1];if(m.color===g.col||!(k==="inacc"||k==="mistake"||k==="blunder"))return null;return g.an.best[i]||null}
+function boardBadge(){var g=GR.cur,i=GR.i,bd=$("#rboard");if(!g||!bd||i<1||GR.showBest)return;var k=g.an.cls&&g.an.cls[i-1];if(!k||k==="good")return;var sq=bd.querySelector('[data-sq="'+g.hist[i-1].to+'"]');if(sq&&!sq.querySelector(".mvb"))sq.insertAdjacentHTML("beforeend",grBadge(k,"onboard"))}
 function bestArrow(){var g=GR.cur,rp=replyMode(),b=g&&GR.showBest&&GR.i>0?(rp||g.an.best[GR.i-1]):null,bd=$("#rboard");
   if(b&&rp&&bd)bd.innerHTML=boardHTML(new Chess(g.fens[GR.i]),{flip:g.col==="b",best:[rp.from,rp.to]});if(!bd)return;var old=bd.querySelector(".gr-arrow");if(old)old.remove();if(!b)return;
   var flip=g.col==="b",xy=function(sq){var f=sq.charCodeAt(0)-97,r=+sq[1]-1;return flip?[7-f+.5,r+.5]:[f+.5,7-r+.5]},A=xy(b.from),B=xy(b.to),dx=B[0]-A[0],dy=B[1]-A[1],len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,ex=B[0]-ux*.32,ey=B[1]-uy*.32;
   bd.insertAdjacentHTML("beforeend",'<svg class="gr-arrow" viewBox="0 0 8 8" aria-hidden="true"><defs><marker id="grAh" markerWidth="3" markerHeight="3" refX="1.5" refY="1.5" orient="auto"><path d="M0 0L3 1.5L0 3z" fill="#5fd38d"/></marker></defs><line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+ex+'" y2="'+ey+'" stroke="#5fd38d" stroke-width=".2" stroke-linecap="round" marker-end="url(#grAh)" opacity=".9"/></svg>')}
-var grDraw0=grDraw;grDraw=function(){grDraw0();bestArrow();var g=GR.cur;if(!g||!GR.guide||!g.an||!g.an.done)return;var el=$("#grNow");if(!el)return;
+var grDraw0=grDraw;grDraw=function(){grDraw0();bestArrow();boardBadge();var g=GR.cur;if(!g||!GR.guide||!g.an||!g.an.done)return;var el=$("#grNow");if(!el)return;
   el.className="msg coach";el.innerHTML=coach(g,GR.i)+ctrls(g)};
 var grSummary0=grSummary;grSummary=function(){grSummary0();var g=GR.cur;if(!g||!g.an)return;var el=$("#grSum");if(!el)return;
   el.insertAdjacentHTML("afterbegin",g.an.done?(GR.guide?'':'<button class="btn primary gc-start" data-gc="start">Start review</button>'):'<p class="gc-wait">Stockfish is checking every move… the guided review starts when it\'s done.</p>')};
