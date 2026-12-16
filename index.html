@@ -907,6 +907,10 @@ details.bch>summary{display:flex;align-items:center}details.bch>summary h3{flex:
 .board{container-type:inline-size}
 .board .sq{font-size:calc(100cqw / 8 * 1.06)}
 .board .pc{line-height:1;translate:0 -4.5%}
+.board .pc.k{translate:3.5% -4.5%}.board .pc.tp{scale:.9;translate:0 -2.5%}.board .pc.k.tp{translate:3% -2.5%}
+.ps-modern .board .pc,.ps-modern .board .pc.tp{scale:1;translate:0 11%}.ps-modern .board .pc.k,.ps-modern .board .pc.k.tp{scale:1;translate:4% 11%}
+.ps-retro .board .pc,.ps-retro .board .pc.k,.ps-retro .board .pc.tp,.ps-retro .board .pc.k.tp{scale:1;translate:0 7%}
+.ps-letters .board .pc,.ps-letters .board .pc.k,.ps-letters .board .pc.tp,.ps-letters .board .pc.k.tp{scale:1;translate:0 0}
 .lg-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
 </style>
 <script>/*
@@ -3152,7 +3156,7 @@ function boardHTML(g,o){
     var cls="sq "+(((rr+ff)%2===0)?"l":"d")+(o.sel===name?" sel":"")+(o.hint===name?" hint":"")+((o.last&&(o.last.from===name||o.last.to===name))?" last":"")+(legalT[name]?" tgt"+(p?" cap":""):"")+(o.err&&o.err.indexOf(name)>=0?" err":"")+(o.best&&o.best.indexOf(name)>=0?" best":"");
     html+='<button class="'+cls+'" data-sq="'+name+'" aria-label="'+name+(p?", "+(p.color==="w"?"white ":"black ")+PNAME[p.type]:"")+(o.stars&&o.stars[name]?", star":"")+(o.sel===name?", selected":"")+'">'+
       (f===0?'<span class="coord r">'+(8-rr)+'</span>':'')+(r===7?'<span class="coord f">'+"abcdefgh"[ff]+'</span>':'')+
-      (o.stars&&o.stars[name]?'<span class="star">★</span>':'')+(p?'<span class="pc '+(p.color==="w"?"w":"k")+'">'+PG(p)+'</span>':'')+'</button>';
+      (o.stars&&o.stars[name]?'<span class="star">★</span>':'')+(p?'<span class="pc '+(p.color==="w"?"w":"k")+' t'+p.type+'">'+PG(p)+'</span>':'')+'</button>';
   }
   return html;
 }
@@ -4113,7 +4117,7 @@ function runLeaks(){
 }
 function miniBoard(fen,mv){
   var c=new Chess(fen),b=c.board(),h="",m=mv?c.moves({verbose:true}).filter(function(x){return ms(x.san)===ms(mv)})[0]:null;
-  for(var r=0;r<8;r++)for(var f=0;f<8;f++){var p=b[r][f],nm="abcdefgh"[f]+(8-r),hl=m&&(m.from===nm||m.to===nm);h+='<i class="'+(((r+f)%2===0)?"l":"d")+'"'+(hl?' style="box-shadow:inset 0 0 0 40px rgba(255,214,70,.45)"':'')+'>'+(p?'<span class="pc '+(p.color==="w"?"w":"k")+'">'+PG(p)+'</span>':'')+'</i>'}
+  for(var r=0;r<8;r++)for(var f=0;f<8;f++){var p=b[r][f],nm="abcdefgh"[f]+(8-r),hl=m&&(m.from===nm||m.to===nm);h+='<i class="'+(((r+f)%2===0)?"l":"d")+'"'+(hl?' style="box-shadow:inset 0 0 0 40px rgba(255,214,70,.45)"':'')+'>'+(p?'<span class="pc '+(p.color==="w"?"w":"k")+' t'+p.type+'">'+PG(p)+'</span>':'')+'</i>'}
   return '<div class="mini" role="img" aria-label="Position before '+esc(mv||"the move")+'">'+h+'</div>';
 }
 function leakRow(r,idx){
@@ -4663,7 +4667,7 @@ function lvKey(){return (SETUP&&SETUP.level)||"beginner"}
 var PSTYLES=[["classic","Classic"],["outline","Outline"],["modern","Modern"],["royal","Gold & silver"],["wood","Wood"],["neon","Neon"],["bold","Bold 3D"],["pastel","Pastel"],["ink","Ink"],["retro","Retro"],["letters","Letters"],["blind","Blindfold"]];
 var BTHEMES=[["brown","Brown"],["green","Green"],["blue","Blue"],["ice","Ice"],["purple","Purple"],["coral","Coral"],["walnut","Walnut"],["marble","Marble"],["night","Night"],["tournament","Tournament"],["sand","Sand"],["pink","Pink"],["gray","Gray"]];
 function prevHTML(st,bt){var ps=[{type:"k",color:"w"},{type:"n",color:"w"},{type:"q",color:"b"},{type:"p",color:"b"},{type:"p",color:"w"},{type:"b",color:"w"},{type:"r",color:"b"},{type:"n",color:"b"}];
-  return '<div class="prev ps-'+st+' bt-'+bt+'">'+ps.map(function(p,i){var r=Math.floor(i/4),f=i%4;return '<i class="'+((r+f)%2?"d":"l")+'"><span class="pc '+(p.color==="w"?"w":"k")+'">'+PG(p,st)+'</span></i>'}).join("")+'</div>'}
+  return '<div class="prev ps-'+st+' bt-'+bt+'">'+ps.map(function(p,i){var r=Math.floor(i/4),f=i%4;return '<i class="'+((r+f)%2?"d":"l")+'"><span class="pc '+(p.color==="w"?"w":"k")+' t'+p.type+'">'+PG(p,st)+'</span></i>'}).join("")+'</div>'}
 /* ---------- modal behavior: dialog role, background inert, focus in and back, Esc ---------- */
 var MODAL_PREV=null,TRIAL_SHOWN=false;
 function modalOpen(box,label){box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");if(label)box.setAttribute("aria-label",label);
