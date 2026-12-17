@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChessSplits</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0b0e14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChessSplits">
+<meta property="og:title" content="ChessSplits: anyone can learn chess">
+<meta property="og:description" content="Lessons, 2.6 million rated puzzles and a coach that walks you through your own games. $4 a month.">
+<meta property="og:image" content="https://marcussledge144-design.github.io/openingtrainer/og-image.png">
+<meta property="og:url" content="https://marcussledge144-design.github.io/openingtrainer/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marcussledge144-design.github.io/openingtrainer/og-image.png">
 <meta name="claude:search" content="ChessSplits, a chess trainer. Browse 37 hand-picked openings plus a full explorer of 3,800+ named variations, drill the book moves and random sidelines on an interactive board, paste your own games to find where you leave theory, and plan a rating goal with a paid Pro tier. Dark, board-game look; similar to Chessable or a Lichess opening study.">
 <style>
 :root{--bg:#14161a;--panel:#1d2026;--panel2:#252932;--line:#333845;--text:#e8eaf0;--mute:#9aa1b2;--accent:#6ee7a8;--accent2:#f5c451;--bad:#ff7a7a;--lt:#ead9b8;--dk:#a07c55}
@@ -118,7 +131,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 .opt .pv{font-size:28px;line-height:1.1;letter-spacing:2px}
 .gear{margin-left:8px;background:transparent;border:1px solid var(--line);border-radius:99px;color:var(--mute);font-size:14px;padding:2px 9px;cursor:pointer}
 </style>
-<header class="top"><button class="homebtn" id="homeBtn" hidden>← Home</button><div class="logo" id="logo">Chess<span>Splits</span></div><button class="pill" id="planPill" hidden>Free plan</button><button class="gear acct" id="acctBtn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button><button class="gear" id="gearBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+<header class="top"><button class="homebtn" id="homeBtn" hidden>← Home</button><div class="logo" id="logo"><svg class="logo-mark" viewBox="0 0 256 256" aria-hidden="true"><g transform="translate(0,8)"><path fill="currentColor" transform="translate(253,0) scale(-1,1)" d="M128 36A34 34 0 0 1 128 104Z M128 110H166A6 6 0 0 1 172 116V120A6 6 0 0 1 166 126H128Z M128 132H150C152 160 160 182 176 196H128Z M128 204H186A10 10 0 0 1 196 214V220A10 10 0 0 1 186 230H128Z"/><path fill="var(--accent)" transform="translate(3,-16)" d="M128 36A34 34 0 0 1 128 104Z M128 110H166A6 6 0 0 1 172 116V120A6 6 0 0 1 166 126H128Z M128 132H150C152 160 160 182 176 196H128Z M128 204H186A10 10 0 0 1 196 214V220A10 10 0 0 1 186 230H128Z"/></g></svg><span class="lw">Chess<span>Splits</span></span></div><button class="pill" id="planPill" hidden>Free plan</button><button class="gear acct" id="acctBtn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button><button class="gear" id="gearBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 <div class="setup" id="setup" hidden></div>
 <div class="setup" id="acct" hidden></div>
 <div class="onb" id="onb" hidden></div>
@@ -639,7 +652,7 @@ b,strong,h1,h2,h3{font-weight:700}
 h1{letter-spacing:-.01em}
 .num,.mono{font-family:var(--mono);font-weight:500;letter-spacing:-.02em}
 .top{background:var(--bg);border-bottom:1px solid var(--line)}
-.logo{font-weight:700;font-size:18px;letter-spacing:.01em}.logo span{color:var(--mute)}
+.logo{font-weight:700;font-size:18px;letter-spacing:.01em}.logo .lw{color:var(--text)}.logo .lw span{color:var(--accent)}.logo{display:inline-flex;align-items:center;gap:7px}.logo-mark{width:26px;height:26px;flex:none}
 .pill{border-radius:4px;font-family:var(--mono);font-size:12px;border-color:var(--line);color:var(--mute)}
 .pill.pro{background:none;color:var(--pb);border-color:var(--pb)}
 .homebtn,.gear{border-radius:var(--r);border-color:var(--line)}

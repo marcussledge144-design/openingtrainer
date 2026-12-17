@@ -160,3 +160,13 @@ Do:
 - Do honor prefers-reduced-motion by turning off animation and transitions.
 Components (18): Buttons, Pills, Inputs, Messages and verdicts, Signature: Run panel, Signature: Split list, First-run quiz, Signature: Split result, Primary Button, Go Button, Secondary Button, Segmented Control, Pill, Input, Run Panel, Split List, Split Result, Wrong-move Message
 Full: .impeccable/design-full.md (read a section when you need its detail)
+
+## Brand mark (Dec 2026)
+
+**Split Pawn.** A pawn split down the middle; the right half sits one step higher. Idea: every session moves you one step ahead of yesterday. Files live in `/brand`.
+
+- **Colours:** left half = text colour (`#e9ecf1` on dark, `#0b0e14` on light); raised half = accent green (`#6ee7a8` on dark, `#1f9d63` on light). One-colour black and white versions exist for single-colour use.
+- **Wordmark:** "Chess" in the text colour, "Splits" in accent green, Barlow Bold, tracking −12/1000, drawn as outlines in the lockup files.
+- **Clear space:** at least the width of the pawn's head on every side. **Minimum size:** 16 px for the symbol (favicon cut uses a dark tile); 96 px wide for the horizontal lockup.
+- **App icon and favicon:** dark tile `#0b0e14` with the two-tone pawn; never the transparent light version on white.
+- **Don't:** rejoin the halves, swap which half is raised, add gradients, shadows or outlines, or recolour the halves outside the palette.
