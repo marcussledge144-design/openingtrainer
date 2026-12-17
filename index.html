@@ -72,6 +72,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes pdelta{0%{transform:translateY(6px);opacity:0}25%{transform:translateY(-4px);opacity:1}100%{transform:translateY(0);opacity:1}}
 .pstreak{font-size:13px;color:var(--accent2)}
 @media (prefers-reduced-motion:reduce){.pdelta{animation:none}}
+
+.pthemes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.ptag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -4043,7 +4046,7 @@ function initPuzzles(){pickSet(P.set)}
 function pickSet(s){
   P.set=s;P.i=0;
   [].forEach.call($("#pSet").children,function(b){b.classList.toggle("on",b.dataset.s===s)});
-  var rd=s==="rated";$("#pRated").hidden=!rd;$("#pWrap").hidden=rd;if(rd){$("#pRated").innerHTML=pRatedPanel();loadRated().catch(function(){});return}
+  var rd=s==="rated";$("#pRated").hidden=!rd;$("#pWrap").hidden=rd;if(rd){$("#pRated").innerHTML=pRatedPanel();r2Prep(prate()).catch(function(){});return}
   if(s==="daily"){P.list=PUZ_DAILY.length?[PUZ_DAILY[dayNum()%PUZ_DAILY.length]]:[]}
   else{var un=PUZ_TRAPS.filter(function(p){return !P.done[p.id]}),dn=PUZ_TRAPS.filter(function(p){return P.done[p.id]});P.list=shuffle(un).concat(shuffle(dn))}
   loadPuz();
@@ -4589,7 +4592,7 @@ function puzUser(mv){
   if(BZ.ply>=c.moves.length){if(BZ.place){placeResult(true);return}if(BZ.rated&&BZ.unrated){BZ.done=true;bMsg("<b>Solved!</b> That was a practice try, so your rating stayed the same."+puzWhy(),"ok");$("#bBtns").innerHTML='<button class="btn primary" id="bNextItem">Next puzzle</button>';return}if(BZ.rated){puzRate(!BZ.missed);return}bGotOne("<b>Solved!</b>"+(c.moves.length>2?" That was "+Math.floor(c.moves.length/2)+" moves deep.":""));return}
   BZ.busy=true;bMsg("<b>Good move.</b> Keep going…");clearTimeout(BZ.ot);BZ.ot=setTimeout(function(){puzOpp();bMsg("<b>Your move again.</b>")},500);
 }
-function puzShowRest(){BZ.done=true;$("#bBtns").innerHTML=(BZ.rated?'<button class="btn" id="bRetryU">Try again</button>':'')+'<button class="btn" id="bShowSol">'+(BZ.rated?'Solution':'Show the solution')+'</button><button class="btn primary" id="bNextItem">Next puzzle</button>';if(BZ.rated&&!BZ.unrated){var m=$("#bMsg");if(m)m.insertAdjacentHTML("beforeend",'<span class="why" style="color:var(--mute)">Try again is practice only. It won\'t change your rating.</span>')}}
+function puzShowRest(){BZ.done=true;$("#bBtns").innerHTML=(BZ.rated?'<button class="btn" id="bRetryU">Try again</button>':'')+'<button class="btn" id="bShowSol">'+(BZ.rated?'Solution':'Show the solution')+'</button><button class="btn primary" id="bNextItem">Next puzzle</button>';if(BZ.rated&&!BZ.unrated){var m=$("#bMsg");if(m)m.insertAdjacentHTML("beforeend",thLine()+'<span class="why" style="color:var(--mute)">Try again is practice only. It won\'t change your rating.</span>')}}
 function puzPlaySolution(){var c=BZ.cur,g=BZ.game;(function step(){if(BZ.ply>=c.moves.length)return;var u=c.moves[BZ.ply];var m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});BZ.last=m;BZ.ply++;bDraw();setTimeout(step,700)})()}
 /* rated training: endless puzzles near your rating */
 function bandsFor(r){var b=Math.floor(r/100),o=[];for(var k=b-1;k<=b+1;k++)if(k>=3&&k<=30)o.push("puzzles/rated/"+k+".json");return o}
@@ -4597,16 +4600,49 @@ function loadRated(){return Promise.all(bandsFor(prate()).map(getJSON))}
 function pickRated(){var r=prate(),s=seenSet(),all=[];bandsFor(r).forEach(function(p){(LPC[p]||[]).forEach(function(x){all.push(x)})});
   var near=all.filter(function(x){return Math.abs(x[2]-r)<=100&&!s[x[3]]});if(near.length<5)near=all.filter(function(x){return !s[x[3]]});if(!near.length)near=all;
   var x=near[Math.floor(Math.random()*near.length)];return {puz:true,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3]}}
-function openRated(from){from=typeof from==="string"?from:"";$("#bBack").textContent=from==="puzzles"?"← Puzzles":"← All lessons";BZ0=Date.now();
+function openRated(from){from=typeof from==="string"?from:"";if(!r2Ready(prate())){bMsgList("Loading puzzles…");r2Prep(prate()).then(function(){bMsgList("");if(r2Ready(prate()))openRated(from);else openRated0(from)}).catch(function(){bMsgList("");openRated0(from)});return}BZ0=Date.now();
+  BZ={from:from,l:{kind:"task",title:"Rated puzzles"},rated:true,big:true,right:0,need:0,queue:[],crumb:"Rated puzzles",sel:null,hint:null,last:null,fails:0,done:false,streak:0};
+  $("#bBack").textContent=from==="puzzles"?"← Puzzles":"← All lessons";$("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
+  $("#bTitle").textContent="Rated puzzles";$("#bTip").hidden=false;ratedNext();
+}
+function openRated0(from){$("#bBack").textContent=from==="puzzles"?"← Puzzles":"← All lessons";BZ0=Date.now();
   if(!bandsFor(prate()).every(function(p){return LPC[p]})){bMsgList("Loading puzzles…");loadRated().then(function(){bMsgList("");openRated(from)}).catch(function(){bMsgList("Could not load the puzzle library.")});return}
   BZ={from:from,l:{kind:"task",title:"Rated puzzles"},rated:true,right:0,need:0,queue:[],crumb:"Rated puzzles",sel:null,hint:null,last:null,fails:0,done:false,streak:0};
   $("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
   $("#bTitle").textContent="Rated puzzles";$("#bTip").hidden=false;ratedNext();
 }
-function ratedNext(){clearTimeout(BZ.t);if(!bandsFor(prate()).every(function(p){return LPC[p]})){loadRated().then(ratedNext);return}BZ.cur=pickRated();BZ.fails=0;BZ.missed=false;BZ.done=false;BZ.sel=null;BZ.hint=null;BZ.last=null;LASTK.b="";
+function ratedNext(){clearTimeout(BZ.t);if(BZ.big){if(!r2Ready(prate())){r2Prep(prate()).then(ratedNext);return}BZ.cur=r2Pick(prate());if(!BZ.cur){BZ.big=false;ratedNext();return}}else{if(!bandsFor(prate()).every(function(p){return LPC[p]})){loadRated().then(ratedNext);return}BZ.cur=pickRated()}BZ.fails=0;BZ.missed=false;BZ.done=false;BZ.sel=null;BZ.hint=null;BZ.last=null;LASTK.b="";
   BZ.unrated=false;$("#bText").innerHTML="";$("#bCrumb").innerHTML=pRatedHead(null);
   $("#bBtns").innerHTML='<button class="btn" id="bSkipR">Skip</button>';puzStart()}
 /* ---------- rated puzzles v2: Glicko-2 rating, history, feedback (Puzzles tab entry point) ---------- */
+/* ---------- big puzzle bank (Lichess, CC0): puzzles/r2/<band>_<chunk>.json = [fen, uci moves, rating, id, [theme idx]] ---------- */
+var R2=null,R2C={};   // R2 = index; R2C[band] = chunks loaded
+function r2Index(){return R2?Promise.resolve(R2):getJSON("puzzles/r2/index.json").then(function(j){R2=j;return j})}
+function r2Bands(r){var b=Math.floor(r/100),o=[];for(var k=b-1;k<=b+1;k++)if(R2&&R2.bands[k])o.push(k);return o}
+function r2Load(b){var n=R2.bands[b],got=R2C[b]=R2C[b]||[];if(got.length>=n)return Promise.resolve();
+  var pos=store.get("ot_pchunk",{}),start=pos[b]!=null?pos[b]:Math.floor(Math.random()*n),k=(start+got.length)%n;
+  if(!got.length){pos[b]=start;store.set("ot_pchunk",pos)}
+  got.push(k);return getJSON("puzzles/r2/"+b+"_"+k+".json").catch(function(){got.pop()})}
+function r2Pool(b){return (R2C[b]||[]).reduce(function(a,k){return a.concat(LPC["puzzles/r2/"+b+"_"+k+".json"]||[])},[])}
+function r2Ready(r){return R2&&r2Bands(r).every(function(b){return R2C[b]&&R2C[b].every(function(k){return LPC["puzzles/r2/"+b+"_"+k+".json"]})&&R2C[b].length})}
+function r2Prep(r){return r2Index().then(function(){return Promise.all(r2Bands(r).map(function(b){return R2C[b]&&R2C[b].length?null:r2Load(b)}))})}
+function thStats(){return store.get("ot_pthm",{})}
+function thWeak(){var s=thStats();return Object.keys(s).filter(function(t){return s[t][0]>=5&&THEME_NAMES[t]}).map(function(t){return [t,1-s[t][1]/s[t][0],s[t][0]]}).sort(function(a,b){return a[1]-b[1]})}
+function r2Pick(r){var s=seenSet(),bands=r2Bands(r),all=[];bands.forEach(function(b){all=all.concat(r2Pool(b))});
+  var near=all.filter(function(x){return Math.abs(x[2]-r)<=100&&!s[x[3]]});
+  if(near.length<40)bands.forEach(function(b){r2Load(b)});   // quietly fetch the next chunk before we run dry
+  if(near.length<5)near=all.filter(function(x){return !s[x[3]]});if(!near.length)near=all;if(!near.length)return null;
+  // lean toward the themes you miss most (weight 1 to 3)
+  var st=thStats(),w=near.map(function(x){var m=1;(x[4]||[]).forEach(function(ti){var t=R2.themes[ti],v=st[t];if(v&&v[0]>=4){var miss=v[1]/v[0];m=Math.max(m,1+2*miss)}});return m}),tot=w.reduce(function(a,b){return a+b},0),u=Math.random()*tot,i=0;
+  for(;i<w.length-1;i++){u-=w[i];if(u<=0)break}var x=near[i];
+  return {puz:true,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3],themes:(x[4]||[]).map(function(ti){return R2.themes[ti]})}}
+function thRecord(win){var c=BZ.cur;if(!c||!c.themes)return;var s=thStats();c.themes.forEach(function(t){var v=s[t]||[0,0];v[0]++;if(!win)v[1]++;s[t]=v});store.set("ot_pthm",s)}
+function lessonFor(theme){var L=levels();for(var lv=0;lv<L.length;lv++)for(var ci=0;ci<L[lv].ch.length;ci++){var ls=L[lv].ch[ci].lessons;for(var li=0;li<ls.length;li++)if(ls[li].theme===theme)return {lv:lv+1,ci:ci,li:li,title:ls[li].title}}return null}
+function thLine(){var c=BZ.cur;if(!c||!c.themes)return "";var named=c.themes.filter(function(t){return THEME_NAMES[t]});if(!named.length)return "";
+  var ls=null;named.some(function(t){ls=lessonFor(t);return ls});
+  return '<span class="why pthemes">'+named.slice(0,3).map(function(t){return '<span class="ptag">'+esc(THEME_NAMES[t])+'</span>'}).join("")+(ls?' <button class="pwq" data-learn="'+ls.lv+','+ls.ci+','+ls.li+'" type="button">Learn: '+esc(ls.title)+'</button>':'')+'</span>'}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-learn]");if(!b)return;var a=b.dataset.learn.split(",").map(Number);clearTimeout(BZ.t);LVSEL=a[0];store.set("ot_lv",LVSEL);showTab("basics");openLesson(a[1],a[2])});
+
 function g2get(){var s=store.get("ot_pg",null);if(!s||!(s.r>0)){var n=store.get("ot_pn",0);s={r:prate(),rd:n>=20?90:n>0?200:300,v:0.06}}return s}
 function g2upd(s,oppR,score){var K=173.7178,mu=(s.r-1500)/K,phi=s.rd/K,sig=s.v,muj=(oppR-1500)/K,phj=60/K,tau=0.5;
   var g=1/Math.sqrt(1+3*phj*phj/(Math.PI*Math.PI)),E=1/(1+Math.exp(-g*(mu-muj))),v=1/(g*g*E*(1-E)),d=v*g*(score-E);
@@ -4631,7 +4667,8 @@ function pRatedPanel(){var s=g2get(),h=pHist(),seen=h.length,won=h.filter(functi
   return '<div class="prated"><div class="pr-top"><div><small class="pr-label">Puzzle rating</small><div class="pr-num num">'+Math.round(s.r)+(s.rd>110?'<small class="prov">provisional</small>':'')+'</div>'
    +(td.length?'<div class="pr-today '+(tdD>=0?"up":"dn")+'">'+(tdD>=0?"+":"")+tdD+' today</div>':'<div class="pr-today">No puzzles yet today</div>')+'</div>'
    +(h.length>1?'<div class="pr-spark">'+pSpark(h.slice(-30),160,48)+'</div>':'')+'</div>'
-   +'<p class="pr-sub">'+(seen?'Endless puzzles picked to match your level. Solve one and the next gets a little harder; miss one and it eases off.':'Endless puzzles picked to match your level. Your first 10 or so set your rating, so they move it fast.')+'</p>'
+   +'<p class="pr-sub">'+(seen?'Over 370,000 puzzles from real games, picked to match your level. Solve one and the next gets a little harder; miss one and it eases off.':'Over 370,000 puzzles from real games, picked to match your level. Your first 10 or so set your rating, so they move it fast.')+'</p>'
+   +(function(){var w=thWeak().filter(function(x){return x[1]<0.75}).slice(0,3);return w.length?'<p class="pr-sub" style="margin-top:0">You miss these most, so you\'ll see a few more of them: '+w.map(function(x){return '<span class="ptag">'+esc(THEME_NAMES[x[0]])+' '+Math.round(x[1]*100)+'%</span>'}).join(" ")+'</p>':''})()
    +(seen?'<div class="gr-stats"><span><small>Solved</small><b class="num">'+won+'</b></span><span><small>Tried</small><b class="num">'+seen+'</b></span><span><small>Best run</small><b class="num">'+best+'</b></span></div>':'')
    +pDots()+'<button class="btn primary" id="pStartRated" style="width:100%;margin-top:12px">'+(seen?'Continue rated puzzles':'Start rated puzzles')+'</button></div>'}
 document.addEventListener("click",function(e){if(e.target.closest("#pStartRated")){showTab("basics");openRated("puzzles")}
@@ -4639,9 +4676,9 @@ document.addEventListener("click",function(e){if(e.target.closest("#pStartRated"
 
 function puzRate(win){markSeen(BZ.cur&&BZ.cur.id);var s0=g2get(),r=s0.r,n=store.get("ot_pn",0),s1=g2upd(s0,BZ.cur.rating,win?1:0),nr=s1.r;
   store.set("ot_pg",s1);store.set("ot_prate",nr);store.set("ot_pn",n+1);store.set("ot_hr",Math.round(nr));
-  BZ.streak=win?BZ.streak+1:0;var d=Math.round(nr-r);var h=pHist();h.push([Date.now(),Math.round(nr),win?1:0,d]);if(h.length>300)h=h.slice(-300);store.set("ot_phist",h);
+  thRecord(win);BZ.streak=win?BZ.streak+1:0;var d=Math.round(nr-r);var h=pHist();h.push([Date.now(),Math.round(nr),win?1:0,d]);if(h.length>300)h=h.slice(-300);store.set("ot_phist",h);
   $("#bCrumb").innerHTML=pRatedHead(d);
-  if(win){BZ.done=true;bMsg('<b>'+vary(["Solved!","That's it!","Nice find!","Got it!"])+'</b>'+puzWhy(),"ok");$("#bBtns").innerHTML='<button class="btn primary" id="bNextItem">Next puzzle</button>';BZ.t=setTimeout(function(){if($("#bNextItem")&&BZ.rated)ratedNext()},2400)}
+  if(win){BZ.done=true;bMsg('<b>'+vary(["Solved!","That's it!","Nice find!","Got it!"])+'</b>'+puzWhy()+thLine(),"ok");$("#bBtns").innerHTML='<button class="btn primary" id="bNextItem">Next puzzle</button>';BZ.t=setTimeout(function(){if($("#bNextItem")&&BZ.rated)ratedNext()},2400)}
 }
 
 /* ---------- skill check: adaptive placement for players with no known rating ---------- */
