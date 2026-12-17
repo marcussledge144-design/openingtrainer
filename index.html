@@ -86,7 +86,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .conv{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.conv small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .btn.gr-play .ic{width:18px;height:18px}
+.why .btn.gr-play,.why .btn.gr-share,.why [data-practice]{color:var(--text)}
 #yBtns{flex-wrap:wrap}
+
+.btn.vbtn.on{border-color:var(--accent);color:var(--accent)}
+@media (max-width:480px){.btn.vbtn span{display:none}}
+.vrow{display:flex;gap:12px;flex-wrap:wrap}.vrow label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:140px}.vrow select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px}
 </style>
 </head>
 <body>
@@ -3197,7 +3202,7 @@ function goCheckout(plan,retry){var link=payLink(plan);if(!link)return false;
 function payLink(plan){return codeOK()?(plan==="year"?STRIPE.creatorYearly:STRIPE.creatorMonthly):(plan==="year"?STRIPE.yearly:STRIPE.monthly)}
 var $=function(s,r){return (r||document).querySelector(s)};
 /* icons: one stroke set */
-var ICO={share:'<path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',chev:'<path d="M9 6l6 6-6 6"/>',back:'<path d="M15 6l-6 6 6 6"/>',today:'<circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6M12 2v3"/>',learn:'<path d="M3 20h5v-5h5v-5h5V5h3"/>',practice:'<path d="M6 21V3M6 14c0-4 4-6 12-6M15 5l3 3-3 3"/>',puzzles:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',review:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',pro:'<path d="M12 3l2.6 6 6.4.3-5 4.3 1.6 6.4-5.6-3.4-5.6 3.4 1.6-6.4-5-4.3 6.4-.3z"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',best:'<path d="M12.00 0.80L12.91 3.15L15.42 3.29L13.47 4.88L14.12 7.31L12.00 5.95L9.88 7.31L10.53 4.88L8.58 3.29L11.09 3.15z" fill="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="11.4" r="2.7" fill="currentColor" stroke="none"/><path d="M9.4 14.6h5.2l1.6 5.4H7.8z" fill="currentColor" stroke="none"/><path d="M6.5 21.4h11" stroke-width="2"/>',pause:'<path d="M9 6v12M15 6v12"/>',first:'<path d="M6 6v12M17 6l-6 6 6 6"/>',last:'<path d="M18 6v12M7 6l6 6-6 6"/>',play:'<path d="M8 5.5v13l10.5-6.5z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',alert:'<path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.6v.1"/>',gauge:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/>'};function ic(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[n]||"")+'</svg>'}
+var ICO={speaker:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',speakeroff:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 10l4 4M20 10l-4 4"/>',share:'<path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',chev:'<path d="M9 6l6 6-6 6"/>',back:'<path d="M15 6l-6 6 6 6"/>',today:'<circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6M12 2v3"/>',learn:'<path d="M3 20h5v-5h5v-5h5V5h3"/>',practice:'<path d="M6 21V3M6 14c0-4 4-6 12-6M15 5l3 3-3 3"/>',puzzles:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',review:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',pro:'<path d="M12 3l2.6 6 6.4.3-5 4.3 1.6 6.4-5.6-3.4-5.6 3.4 1.6-6.4-5-4.3 6.4-.3z"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',best:'<path d="M12.00 0.80L12.91 3.15L15.42 3.29L13.47 4.88L14.12 7.31L12.00 5.95L9.88 7.31L10.53 4.88L8.58 3.29L11.09 3.15z" fill="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="11.4" r="2.7" fill="currentColor" stroke="none"/><path d="M9.4 14.6h5.2l1.6 5.4H7.8z" fill="currentColor" stroke="none"/><path d="M6.5 21.4h11" stroke-width="2"/>',pause:'<path d="M9 6v12M15 6v12"/>',first:'<path d="M6 6v12M17 6l-6 6 6 6"/>',last:'<path d="M18 6v12M7 6l6 6-6 6"/>',play:'<path d="M8 5.5v13l10.5-6.5z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',alert:'<path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.6v.1"/>',gauge:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/>'};function ic(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[n]||"")+'</svg>'}
 var NIL_HTML='<span aria-hidden="true">–</span><span class="sr-only">none yet</span>';
 var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(k==="ot_hr"&&v>0){try{var h=JSON.parse(localStorage.getItem("ot_rhist")||"[]"),day=Math.floor(Date.now()/864e5);if(h.length&&h[h.length-1][0]===day)h[h.length-1][1]=Math.round(v);else h.push([day,Math.round(v)]);if(h.length>400)h=h.slice(-400);localStorage.setItem("ot_rhist",JSON.stringify(h))}catch(e){}}}};
 var state={pro:!!store.get("ot_pro",false),code:store.get("ot_code",""),prog:store.get("ot_prog",{})};
@@ -3930,6 +3935,29 @@ function convRender(){var el=$("#convCard");if(!el)return;var L=convList(),due=c
   var tried=L.reduce(function(a,x){return a+x.tries},0),won=L.reduce(function(a,x){return a+x.ok},0);
   el.innerHTML='<div class="panel conv"><div><b>Convert it</b><small>'+open.length+' winning position'+(open.length>1?'s':'')+' from games you didn\'t win.'+(tried?' Converted '+won+' of '+tried+' tries.':'')+'</small></div><button class="btn primary" data-conv type="button"'+(due.length?'':' disabled')+'>'+(due.length?'Practice ('+due.length+' due)':'Next one due later')+'</button></div>'}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-conv]");if(!b)return;var d=convDue();if(d.length)convOpen(d[0])});
+
+/* ---------- coach voice: the phone's own text-to-speech reads the guided review ---------- */
+var VOX={ok:typeof window!=="undefined"&&"speechSynthesis" in window,last:""};
+function voiceOn(){return VOX.ok&&!!(SETUP&&SETUP.voice)}
+function voList(){if(!VOX.ok)return [];return speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang)})}
+function voPick(){var vs=voList(),want=SETUP&&SETUP.vname;if(want){var w=vs.filter(function(v){return v.name===want})[0];if(w)return w}
+  return vs.filter(function(v){return /natural|neural|enhanced|premium/i.test(v.name)})[0]||vs.filter(function(v){return /samantha|google us english|aria|jenny/i.test(v.name)})[0]||vs.filter(function(v){return v.lang==="en-US"})[0]||vs[0]||null}
+var PCW={K:"king",Q:"queen",R:"rook",B:"bishop",N:"knight"};
+function sayMove(s){if(/^O-O-O/.test(s))return "castles queenside"+(s.indexOf("#")>=0?", checkmate":s.indexOf("+")>=0?", check":"");if(/^O-O/.test(s))return "castles"+(s.indexOf("#")>=0?", checkmate":s.indexOf("+")>=0?", check":"");
+  var m=s.match(/^([KQRBN])?([a-h])?([1-8])?(x)?([a-h][1-8])(=([QRBN]))?([+#])?$/);if(!m)return s;
+  var out=(m[1]?PCW[m[1]]:(m[4]&&m[2]?m[2]+" pawn":"pawn"));if(m[1]&&(m[2]||m[3]))out+=" from "+(m[2]||"")+(m[3]||"");
+  out+=m[4]?" takes "+m[5]:" to "+m[5];if(m[7])out+=", promotes to a "+PCW[m[7]];if(m[8]==="#")out+=", checkmate";else if(m[8]==="+")out+=", check";return out}
+function spokenText(el){var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll("button,.gc-btns,svg,.rt-note"),function(x){x.remove()});[].forEach.call(c.querySelectorAll("span,div,p,br"),function(x){x.insertAdjacentText("afterend"," ")});
+  var t=c.textContent.replace(/([.!?:])(?=[A-Z])/g,"$1 ").replace(/\s+/g," ");
+  t=t.replace(/[+-]?\d+\.\d\s*\(([^)]*)\)/g,"$1");
+  t=t.replace(/\b(\d+)\.\.\.\s*/g,"move $1 for Black, ").replace(/\b(\d+)\.\s(?=[KQRBNOa-h])/g,"move $1, ");
+  t=t.replace(/\b(O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?|[a-h]x[a-h][1-8](?:=[QRBN])?[+#]?|[a-h][1-8](?:=[QRBN])?[+#])(?=[\s,.!?;:)]|$)/g,function(x){return sayMove(x)});
+  t=t.replace(/\?!|\?\?|!!/g,"").replace(/[–—]/g," to ");return t.trim()}
+function speak(t){if(!VOX.ok||!t)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t),v=voPick();if(v){u.voice=v;u.lang=v.lang}u.rate=(SETUP&&SETUP.vrate)||1;speechSynthesis.speak(u)}catch(e){}}
+function voStop(){if(VOX.ok)try{speechSynthesis.cancel()}catch(e){}}
+if(VOX.ok){try{speechSynthesis.onvoiceschanged=function(){}}catch(e){}document.addEventListener("visibilitychange",function(){if(document.hidden)voStop()})}
+function voToggle(){if(!SETUP)SETUP={};SETUP.voice=!SETUP.voice;try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(e){}if(!SETUP.voice)voStop();VOX.last=""}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-voice]");if(!b)return;voToggle();grDraw()});
 
 var BR_V=["Brilliant! You gave up material on purpose, and it works. That's real chess vision. ","Wow, a brilliant move. You offered material and the engine agrees it was the right call. ","Brilliant! Most players would never even consider this. You sacrificed, and it holds up. "];
 var GREAT_V=["Great move! This was the only good move here. Everything else was clearly worse, and you found it. ","Great find. Only one move held everything together, and you played it. ","That's a great move: the only one that keeps you on track here. "];
@@ -5109,7 +5137,7 @@ document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
 function firstPay(plan){var full=plan==="year"?35:4;return codeOK()?full*0.8:full}
 function money(n){return "$"+(n%1?n.toFixed(2):n)}
 function openSetup(first){
-  var sel={style:pieceStyle(),board:boardTheme(),level:lvKey(),sound:!(SETUP&&SETUP.sound===false),retry:!(SETUP&&SETUP.retry===false),evbar:!(SETUP&&SETUP.evbar===false)},box=$("#setup");
+  var sel={style:pieceStyle(),board:boardTheme(),level:lvKey(),sound:!(SETUP&&SETUP.sound===false),retry:!(SETUP&&SETUP.retry===false),evbar:!(SETUP&&SETUP.evbar===false),voice:!!(SETUP&&SETUP.voice),vname:(SETUP&&SETUP.vname)||'',vrate:(SETUP&&SETUP.vrate)||1},box=$("#setup");
   function idx(list,v){for(var i=0;i<list.length;i++)if(list[i][0]===v)return i;return 0}
   function draw(){
     var pi=idx(PSTYLES,sel.style),bi=idx(BTHEMES,sel.board);
@@ -5122,12 +5150,16 @@ function openSetup(first){
     +'<div class="scroller"><button class="arw" data-sb="-1" aria-label="Previous board">'+ic("back")+'</button><div><small>Board</small><b>'+BTHEMES[bi][1]+'</b><span class="cnt">'+(bi+1)+' / '+BTHEMES.length+'</span></div><button class="arw" data-sb="1" aria-label="Next board">'+ic("chev")+'</button></div>'
     +(sel.style==="blind"?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">Blindfold hides the pieces. It is a hard training mode.</p>':'')
     +'<div class="scroller"><div><small>Sounds</small><b>'+(sel.sound===false?"Off":"On")+'</b></div><button class="btn" id="sndT" style="min-width:96px">'+(sel.sound===false?"Turn on":"Turn off")+'</button></div>'
+    +(VOX.ok?'<div class="scroller"><div><small>Coach voice</small><b>'+(sel.voice?"On":"Off")+'</b></div><button class="btn" id="voT" style="min-width:96px">'+(sel.voice?"Turn off":"Turn on")+'</button></div>'
+      +(sel.voice?'<div class="scroller vrow"><label><small>Voice</small><select id="vSel">'+voList().map(function(v){var on=(sel.vname||(voPick()||{}).name)===v.name;return '<option'+(on?' selected':'')+'>'+esc(v.name)+'</option>'}).join("")+'</select></label><label><small>Speed <span id="vRateL">'+sel.vrate+'×</span></small><input id="vRate" type="range" min="0.8" max="1.3" step="0.05" value="'+sel.vrate+'"></label></div>':''):'')
     +'<div class="scroller"><div><small>Game review: eval bar</small><b>'+(sel.evbar===false?"Off":"On")+'</b></div><button class="btn" id="ebT" style="min-width:96px">'+(sel.evbar===false?"Turn on":"Turn off")+'</button></div>'
     +'<div class="scroller"><div><small>Game review: let me try first</small><b>'+(sel.retry===false?"Off":"On")+'</b></div><button class="btn" id="rtT" style="min-width:96px">'+(sel.retry===false?"Turn on":"Turn off")+'</button></div>'
     +'<button class="btn primary" id="setupDone" style="width:100%;margin-top:14px">'+(first?"Start":"Save")+'</button></div>';
   }
   function step(list,key,d){var i=idx(list,sel[key]);i=(i+d+list.length)%list.length;sel[key]=list[i][0];draw()}
   draw();modalOpen(box,first?"Set up your board":"Settings");
+  box.oninput=function(e){if(e.target.id==="vRate"){sel.vrate=+e.target.value;var l=$("#vRateL");if(l)l.textContent=sel.vrate+"×"}};
+  box.onchange=function(e){if(e.target.id==="vSel"){sel.vname=e.target.value;var o=SETUP;SETUP=Object.assign({},SETUP||{},{vname:sel.vname,vrate:sel.vrate});speak("This is how I sound.");SETUP=o}if(e.target.id==="vRate"){var o2=SETUP;SETUP=Object.assign({},SETUP||{},{vname:sel.vname,vrate:sel.vrate});speak("This is my speed.");SETUP=o2}};
   var sx=null;
   box.ontouchstart=function(e){if(e.target.closest(".bigprev"))sx=e.touches[0].clientX};
   box.ontouchend=function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)step(PSTYLES,"style",dx<0?1:-1)};
@@ -5139,10 +5171,11 @@ function openSetup(first){
     else if(b){sel.level=b.dataset.lv;draw()}
     else if(e.target.id==="rtT"){sel.retry=!sel.retry;draw()}
     else if(e.target.id==="ebT"){sel.evbar=!sel.evbar;draw()}
+    else if(e.target.id==="voT"){sel.voice=!sel.voice;draw();if(sel.voice){var o=SETUP;SETUP=Object.assign({},SETUP||{},{voice:true,vname:sel.vname,vrate:sel.vrate});speak("Hi! I will read your game reviews out loud.");SETUP=o}}
     else if(e.target.id==="sndT"){sel.sound=!sel.sound;draw();if(sel.sound){var o=SETUP;SETUP={sound:true};sfx("move");SETUP=o}}
     else if(e.target.id==="setupX"){modalClose(box)}
     else if(e.target.id==="setupDone"){
-      SETUP={style:sel.style,board:sel.board,level:sel.level,sound:sel.sound,retry:sel.retry,evbar:sel.evbar};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}
+      SETUP={style:sel.style,board:sel.board,level:sel.level,sound:sel.sound,retry:sel.retry,evbar:sel.evbar,voice:sel.voice,vname:sel.vname,vrate:sel.vrate};if(!sel.voice)voStop();try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}
       modalClose(box);if(!$("#tab-home").hidden)showTab("home");applySetup();renderStarter();renderList();
       try{if(T.game)renderBoard();if(X.game)xRender();if(P.game)pDraw()}catch(x){}
       if(first&&sel.place){showTab("basics");setTimeout(openPlacement,50)}
@@ -5701,7 +5734,7 @@ var grSummary0=grSummary;grSummary=function(){grSummary0();var g=GR.cur;if(!g||!
   el.insertAdjacentHTML("afterbegin",g.an.done?(GR.guide?'':'<button class="btn primary gc-start" data-gc="start">Start review</button>'):'<p class="gc-wait">Stockfish is checking every move… the guided review starts when it\'s done.</p>')};
 document.addEventListener("click",function(e){var b=e.target.closest("[data-gc]");if(!b||!GR.cur)return;var g=GR.cur,a=b.dataset.gc;
   if(a==="start"){GR.guide=true;$("#gReview").classList.add("guide");GR.i=0;GR.showBest=false;grSummary();grDraw();try{$("#grNow").scrollIntoView({block:"nearest"})}catch(x){}return}
-  if(a==="end"){GR.guide=false;$("#gReview").classList.remove("guide");grSummary();grDraw();return}
+  if(a==="end"){voStop();GR.guide=false;$("#gReview").classList.remove("guide");grSummary();grDraw();return}
   if(a==="jump")return;
   var to=a==="next"?GR.i+1:a==="prev"?GR.i-1:+b.dataset.to;if(a==="key"&&to>GR.i+1){grPlayTo(to);return}if(a==="next"&&GR.i===0&&g.an.bookEnd>1){grPlayTo(g.an.bookEnd);return}grStop();grGo(to)});
 /* "Next key moment": play the moves in between quickly instead of teleporting */
@@ -5768,7 +5801,10 @@ async function rtTry(a,mv){var x=a.x,r=a.r,g=a.g,i=GR.i;
   try{msgSound("no")}catch(e){}
   if(r.tries>=2){rtReveal(a,fb);return}
   r.msg=fb;r.err=[mv.from,mv.to];rtDraw(a);clearTimeout(rtTry.t);rtTry.t=setTimeout(function(){if(r.st==="ask"&&GR.cur===g&&GR.i===i){r.err=null;rtDraw(a)}},700)}
-var grDraw1=grDraw;grDraw=function(){grDraw1();try{grBarDraw()}catch(e){}
+var grDraw1=grDraw;grDraw=function(){grDraw1();
+  setTimeout(function(){var el=$("#grNow"),g=GR.cur;if(!el||!g)return;
+    if(GR.guide&&VOX.ok){var row=el.querySelector(".gc-btns");if(row&&!row.querySelector("[data-voice]"))row.insertAdjacentHTML("beforeend",'<button class="btn lblbtn vbtn'+(voiceOn()?' on':'')+'" data-voice type="button" aria-pressed="'+voiceOn()+'" aria-label="Coach voice '+(voiceOn()?'on':'off')+'">'+ic(voiceOn()?"speaker":"speakeroff")+'<span>Voice</span></button>')}
+    if(GR.guide&&voiceOn()&&!GR.anim){var t=spokenText(el),key=GR.i+"|"+t;if(key!==VOX.last){VOX.last=key;speak(t)}}else if(GR.anim)voStop()},0);try{grBarDraw()}catch(e){}
   (function(){var g=GR.cur,el=$("#grNow");if(!g||!el||!g.an||!g.an.done||rtActive()||el.querySelector("[data-play]"))return;var ch=new Chess(g.fens[GR.i]);if(ch.game_over())return;el.insertAdjacentHTML("beforeend",'<span class="why"><button class="btn lblbtn gr-play" data-play type="button">'+ic("play")+'<span>Play from here</span></button></span>')})();
   (function(){var g=GR.cur;if(!g||!g.an||!g.an.bookDone)return;var an=g.an,i=GR.i,o=$("#grOpen");if(o&&an.opening){var nm=i>0&&i<=an.bookEnd&&an.names[i-1]?an.names[i-1]:an.opening;o.textContent=" · "+nm}
     var el=$("#grNow");if(!el||GR.guide||i<1)return;if(an.cls[i-1]==="book"&&an.names[i-1]&&!el.querySelector(".bk-name"))el.insertAdjacentHTML("beforeend",'<span class="why bk-name">'+esc(an.names[i-1])+'</span>');
