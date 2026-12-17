@@ -3786,7 +3786,7 @@ function grSummary(){var g=GR.cur,an=g.an,acc=[],cnt={inacc:0,mistake:0,blunder:
   $("#grSum").innerHTML='<div class="gr-stats"><span><small>Accuracy</small><b class="num">'+(an.acc==null?"–":an.acc+"%")+'</b></span><span><small>Inaccuracies</small><b class="num">'+cnt.inacc+'</b></span><span><small>Mistakes</small><b class="num">'+cnt.mistake+'</b></span><span><small>Blunders</small><b class="num">'+cnt.blunder+'</b></span></div>'
     +(function(){var c={brilliant:0,great:0,miss:0};g.hist.forEach(function(m,j){var t=an.tag&&an.tag[j];if(m.color===g.col&&c[t]!=null)c[t]++});var h=['brilliant','great','miss'].filter(function(k){return c[k]}).map(function(k){return '<span class="gr-chip">'+grBadge(k)+'<b class="num">'+c[k]+'</b> '+(k==="brilliant"?"Brilliant":k==="great"?"Great":"Miss"+(c[k]>1?"es":""))+'</span>'}).join("");return h?'<div class="gr-chips">'+h+'</div>':''})()
     +(worst&&an.loss[worst-1]>90?'<button class="btn" data-gi="'+worst+'" style="margin-top:8px">Jump to your biggest mistake (move '+Math.ceil(worst/2)+')</button>':'')}
-function grGo(i){var g=GR.cur;if(!g)return;GR.i=Math.max(0,Math.min(g.fens.length-1,i));GR.showBest=false;try{moveSound("r",GR.i>0?g.hist[GR.i-1]:null)}catch(e){}grDraw()}
+function grGo(i){var g=GR.cur;if(!g)return;if(GR.anim){clearTimeout(GR.anim.t);GR.anim=null}GR.i=Math.max(0,Math.min(g.fens.length-1,i));GR.showBest=false;try{moveSound("r",GR.i>0?g.hist[GR.i-1]:null)}catch(e){}grDraw()}
 document.addEventListener("click",function(e){
   var r=e.target.closest("[data-rg]");if(r){openGameReview(+r.dataset.rg);return}
   var gi=e.target.closest("#gReview [data-gi]");if(gi){grGo(+gi.dataset.gi);return}
@@ -5448,7 +5448,17 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-gc]"
   if(a==="start"){GR.guide=true;$("#gReview").classList.add("guide");GR.i=0;GR.showBest=false;grSummary();grDraw();try{$("#grNow").scrollIntoView({block:"nearest"})}catch(x){}return}
   if(a==="end"){GR.guide=false;$("#gReview").classList.remove("guide");grSummary();grDraw();return}
   if(a==="jump")return;
-  var to=a==="next"?GR.i+1:a==="prev"?GR.i-1:+b.dataset.to;grGo(to)});
+  var to=a==="next"?GR.i+1:a==="prev"?GR.i-1:+b.dataset.to;if(a==="key"&&to>GR.i+1){grPlayTo(to);return}grStop();grGo(to)});
+/* "Next key moment": play the moves in between quickly instead of teleporting */
+function grStop(){if(GR.anim){clearTimeout(GR.anim.t);GR.anim=null}}
+function grPlayTo(to){var g=GR.cur;if(!g)return;if(GR.anim){grGo(GR.anim.to);return}
+  var n=to-GR.i,ms=Math.max(110,Math.min(320,1600/n));GR.anim={to:to};GR.showBest=false;
+  var el=$("#grNow");if(el){var bs=el.querySelectorAll("button");bs.forEach(function(x){if(x.dataset.gc!=="key")x.disabled=true});var k=el.querySelector('[data-gc="key"]');if(k)k.textContent="Skip ahead"}
+  (function step(){if(!GR.anim||GR.cur!==g)return;GR.i++;var bd=$("#rboard");
+    if(bd){bd.classList.remove("rt");bd.innerHTML=boardHTML(new Chess(g.fens[GR.i]),{flip:g.col==="b",last:g.hist[GR.i-1]})}
+    try{moveSound("r",g.hist[GR.i-1])}catch(e){}try{grBarDraw()}catch(e){}
+    var on=$("#grMoves .on");if(on)on.classList.remove("on");var c=$('#grMoves [data-gi="'+GR.i+'"]');if(c)c.classList.add("on");
+    if(GR.i>=to){grGo(to);return}GR.anim.t=setTimeout(step,ms)})()}
 /* ---------- Retry: at key moments, let the player find the better move before the coach shows it (pretesting) ---------- */
 function rtOn(){return !(SETUP&&SETUP.retry===false)}
 function rtMulti(fen){try{return new Chess(fen).moves().length>1}catch(e){return false}}
