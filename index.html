@@ -5546,10 +5546,15 @@ function rtReveal(a,fail){var r=a.r,x=a.x,g=a.g;r.st="shown";r.fail=fail||"";rtS
 async function rtTry(a,mv){var x=a.x,r=a.r,g=a.g,i=GR.i;
   if(mv.san===x.ans.san){r.sel=null;rtWin(a);return}
   r.busy=true;r.sel=null;r.msg="";r.err=null;rtDraw(a);
-  var j=null,line=[];try{j=await judgeMove(x.fen,mv)}catch(e){}
-  if(j&&j.loss>90){try{var c=new Chess(x.fen);c.move(mv.san);if(!c.game_over()){var e=await engEval(c.fen(),10,1);line=pvToSan(c.fen(),e&&e[0]&&e[0].pv,3)}}catch(e2){}}
+  // judge against the review's own score for this position, so the verdict matches what the review said
+  var j=null,line=[],fi=g.fens.indexOf(x.fen),before=fi>=0&&g.an.ev[fi]!=null?g.an.ev[fi]:null;
+  try{var c=new Chess(x.fen);c.move(mv.san);var after;
+    if(c.in_checkmate())after=1500;else if(c.game_over())after=0;else{var e=await engEval(c.fen(),10,1);after=e&&e[0]?-clampCp(e[0].cp):0;line=pvToSan(c.fen(),e&&e[0]&&e[0].pv,3)}
+    if(before==null){var b0=await engEval(x.fen,10,1);before=b0&&b0[0]?clampCp(b0[0].cp):0}
+    j={loss:Math.max(0,before-after)}}catch(e2){}
+  if(j&&mv.san===x.played)j.loss=Math.max(j.loss,91);   // the move from the game is never the answer
   if(GR.cur!==g||GR.i!==i||r.st!=="ask")return;r.busy=false;
-  if(j&&j.loss<=30){rtWin(a);return}
+  if(j&&j.loss<=30){r.alt=mv.san;rtWin(a);return}
   r.tries++;
   var fb;if(!j)fb='<b>'+esc(mv.san)+'</b> isn\'t it. Have another look.';
   else if(j.loss<=90){fb=vary(['<b>'+esc(mv.san)+'</b> is a good thought, but there\'s something stronger.','Not bad! <b>'+esc(mv.san)+'</b> is decent, but there\'s a sharper move.','Close. <b>'+esc(mv.san)+'</b> works, but something better is here.']);r.kind="near"}
@@ -5562,7 +5567,7 @@ var grDraw1=grDraw;grDraw=function(){grDraw1();try{grBarDraw()}catch(e){}
   (function(){var g=GR.cur,el=$("#grNow");if(!g||GR.guide||!el||GR.i<1)return;var j=GR.i-1;if(grK(g,j)==="brilliant"&&g.hist[j].color===g.col&&!el.querySelector("[data-share]"))el.insertAdjacentHTML("beforeend",'<span class="why"><button class="btn gr-share" data-share="'+j+'" type="button">'+ic("share")+'<span>Share this move</span></button></span>')})();var bd=$("#rboard"),box=$("#gReview");if(bd)bd.classList.remove("rt");if(box)box.classList.remove("rt-on");
   var a=rtActive();if(a){rtDraw(a);return}
   var g=GR.cur,el=$("#grNow");if(!g||!GR.guide||!el||!g.rtRes)return;var r=g.rtRes[GR.i],x=g.rtSet&&g.rtSet[GR.i];if(!r||!x)return;
-  var b='';if(r.st==="won")b='<div class="rt-res ok">'+ic("best")+'<span><b>'+(r.tries?'Got it on the second try!':'That\'s it!')+'</b> '+esc(x.ans.san)+' is the move. Here\'s why it works.</span></div>';
+  var b='';if(r.st==="won"){var alt=r.alt&&r.alt!==x.ans.san;b='<div class="rt-res ok">'+ic("best")+'<span><b>'+(r.tries===1?'Got it on your second try!':'That\'s it!')+'</b> '+(alt?'Your move, '+esc(r.alt)+', works about as well. The engine\'s top choice was '+esc(x.ans.san)+', so here\'s why that one works.':esc(x.ans.san)+' is the move. Here\'s why it works.')+'</span></div>'}
   else if(r.st==="shown")b='<div class="rt-res">'+(r.fail?'<span>'+r.fail+' Here\'s the move: <b>'+esc(x.ans.san)+'</b>.</span>':'<span>Here\'s the move: <b>'+esc(x.ans.san)+'</b>. Let\'s see why.</span>')+'</div>';
   if(b)el.insertAdjacentHTML("afterbegin",b)};
 document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("#rboard .sq");if(!s)return;var a=rtActive();if(!a||a.r.busy)return;
