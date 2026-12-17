@@ -83,6 +83,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hab-note{border-left:3px solid var(--accent2);padding-left:10px}
 
 .book-left{border-left:3px solid #8d96a7;padding-left:10px}
+
+.conv{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.conv small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.btn.gr-play .ic{width:18px;height:18px}
+#yBtns{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -403,8 +407,18 @@ textarea{min-height:130px;font-family:ui-monospace,Menlo,Consolas,monospace;font
 .mini i{font-style:normal;font-size:10px;display:flex;align-items:center;justify-content:center;line-height:1}
 .mini .l{background:var(--lt)}.mini .d{background:var(--dk)}
 </style>
+<section id="tab-play" hidden>
+  <button class="back" id="yBack">← Back to review</button>
+  <h1 class="pg-title" id="yTitle">Play from here</h1>
+  <div class="seg" id="yStr" style="margin:8px 0 12px;display:inline-flex"><button data-str="gentle">Gentle</button><button data-str="matched">Matched to me</button><button data-str="full">Full strength</button></div>
+  <div class="tr-wrap">
+    <div><div class="board" id="yboard" aria-label="Chess board"></div><p class="tip">Drag a piece, or tap it and then a dot.</p></div>
+    <div class="side"><div class="msg" id="yMsg" role="status" aria-live="polite"></div><div class="btns" id="yBtns"></div></div>
+  </div>
+</section>
 <section id="tab-leaks" hidden>
 <div id="leakMain">
+  <div id="convCard"></div>
   <div class="revbar" id="revBar" hidden></div>
   <div class="panel" id="revSetup">
     <h2>Review your games</h2>
@@ -808,7 +822,7 @@ a{color:var(--text);text-decoration:underline}
 @keyframes obIn{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 
 /* dragging pieces */
-#board,#xboard,#pboard,#bboard{touch-action:none;-webkit-user-select:none;user-select:none}
+#board,#xboard,#pboard,#bboard,#yboard{touch-action:none;-webkit-user-select:none;user-select:none}
 #board .sq .pc,#xboard .sq .pc,#pboard .sq .pc,#bboard .sq .pc{cursor:grab}
 body.dragging,body.dragging *{cursor:grabbing!important}
 .drag-ghost{position:fixed;left:0;top:0;z-index:90;pointer-events:none;display:flex;align-items:center;justify-content:center;line-height:1;will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
@@ -3197,7 +3211,7 @@ function movesText(arr,upto){var out="";for(var i=0;i<arr.length;i++){if(i%2===0
 
 /* ---------- tabs ---------- */
 function showTab(t){
-  ["home","basics","openings","puzzles","explorer","leaks","goal"].forEach(function(n){$("#tab-"+n).hidden=(n!==t)});
+  ["home","basics","openings","puzzles","explorer","leaks","goal","play"].forEach(function(n){var el=$("#tab-"+n);if(el)el.hidden=(n!==t)});if(t==="leaks")try{convRender()}catch(e){}
   $("#trainer").classList.remove("on");
   $("#homeBtn").hidden=(t==="home");
   if(t==="openings"){renderStarter();renderList()}
@@ -3752,7 +3766,7 @@ async function grAnalyse(g){
     if(i>0){var m=g.hist[i-1],loss=Math.max(0,an.ev[i-1]+an.ev[i]),isBest=an.best[i-1]&&an.best[i-1].san===m.san;an.loss[i-1]=isBest?0:loss;an.cls[i-1]=i<=6&&loss<=60?(isBest?"best":"good"):grClass(loss,isBest)}
     $("#grSum").innerHTML='<div class="prog"><i style="width:'+Math.round(100*(i+1)/g.fens.length)+'%"></i></div><small>Stockfish is checking move '+Math.max(1,Math.ceil(i/2))+' of '+Math.ceil(g.hist.length/2)+'…</small>';
     if(i===GR.i||i===GR.i+1||i%6===0)grDraw()}
-  if(!an.tagDone){await grExtras(g,my);if(GR.cur!==g||my!==GR.job)return}try{habitsFor(g)}catch(e){}an.done=true;grSummary();grDraw();
+  if(!an.tagDone){await grExtras(g,my);if(GR.cur!==g||my!==GR.job)return}try{habitsFor(g)}catch(e){}try{convScan(g)}catch(e){}an.done=true;grSummary();grDraw();
   var rl=$("#leakOut .gr-list");if(rl){var k=GR.games.indexOf(g);var btn=rl.querySelector('[data-rg="'+k+'"] .gr-side small:last-child');if(btn)btn.textContent=an.acc+"%"}}
 /* ---------- Brilliant / Great / Miss: rare grades on top of the base classes (ChessSplits' own badge set) ---------- */
 var PV1={p:1,n:3,b:3,r:5,q:9,k:0};
@@ -3843,6 +3857,79 @@ function bookLeftText(g){var an=g.an,j=an.leftJ;if(j==null)return "";var m=g.his
   var who=mine?'You left the opening playbook here with <b>'+esc(m.san)+'</b>.':'Your opponent left the opening playbook here with <b>'+esc(m.san)+'</b>.';
   var verdict=mine?(ok?' That\'s fine: it\'s still a good move, just not a well-known one.':bad?' And it cost you, so it\'s worth learning the normal moves here.':' It\'s a little loose, but nothing serious.'):(bad?' And it cost them. This is your chance.':ok?' It\'s a perfectly good move, just less common.':'');
   return '<span class="exdeep book-left">'+who+usual+verdict+'</span>'}
+
+/* ---------- Play from here: finish any position against the computer ---------- */
+var PL=null;
+function plMatched(){var r=store.get("ot_hr",null)||(GR.cur&&parseInt(GR.cur.myElo,10))||800;return r<600?{d:2,mpv:4,mg:250,bl:.15}:r<1000?{d:4,mpv:4,mg:150,bl:.08}:r<1400?{d:6,mpv:3,mg:80,bl:.04}:r<1800?{d:8,mpv:3,mg:40,bl:.02}:{d:10,mpv:2,mg:15,bl:0}}
+function plCfg(){return PL.str==="gentle"?{d:2,mpv:4,mg:300,bl:.2}:PL.str==="full"?{d:12,mpv:1,mg:0,bl:0}:plMatched()}
+function playOpen(fen,o){o=o||{};var g=new Chess(fen);
+  PL={fen0:fen,g:g,col:o.col||g.turn(),str:o.str||store.get("ot_plstr","matched"),pre:o.pre||[],white:o.white,black:o.black,goal:o.goal||null,conv:o.conv||null,sel:null,last:null,best:null,busy:false,over:false,tb:0,hold:0,peak:0,from:o.from||"leaks",flip:null};
+  PL.flip=PL.col==="b";showTab("play");try{window.scrollTo(0,0)}catch(e){}
+  $("#yTitle").textContent=PL.conv?"Convert it":"Play from here";$("#yBack").textContent=PL.from==="leaks"?"← Back to review":"← Back";
+  plDraw();plMsg(PL.goal?'<b>'+esc(PL.goal)+'</b>':'You play <b>'+(PL.col==="w"?"White":"Black")+'</b> from here against the computer. Take your time.');
+  if(g.turn()!==PL.col)plEngine()}
+function plDraw(){var g=PL.g,bd=$("#yboard");moveSound("y",PL.last);bd.innerHTML=boardHTML(g,{flip:PL.flip,sel:PL.sel,last:PL.last,best:PL.best});
+  [].forEach.call($("#yStr").children,function(b){b.classList.toggle("on",b.dataset.str===PL.str)});
+  var mine=g.turn()===PL.col&&!PL.over;
+  $("#yBtns").innerHTML=PL.over?'<button class="btn" data-pl="again">Try again from the same spot</button><button class="btn primary" data-pl="review">Review this game</button>'
+    :'<button class="btn lblbtn" data-pl="hint"'+(mine&&!PL.busy?'':' disabled')+'>'+ic("best")+'<span>Hint</span></button><button class="btn" data-pl="undo"'+(plCanUndo()?'':' disabled')+'>Take back</button><button class="btn" data-pl="flip" aria-label="Flip board">Flip</button><button class="btn" data-pl="resign">Resign</button>'}
+function plCanUndo(){if(PL.over||PL.busy||PL.g.turn()!==PL.col)return false;var made=PL.g.history().length;if(made<2&&PL.fen0.split(" ")[1]===PL.col)return made>=2;return made>=1&&(PL.str==="gentle"||PL.tb<1)}
+function plMsg(h,k){var m=$("#yMsg");m.className="msg "+(k||"");m.innerHTML=h}
+function plEnd(){var g=PL.g;if(!g.game_over())return false;PL.over=true;var txt,k="";
+  if(g.in_checkmate()){var won=g.turn()!==PL.col;txt=won?vary(["Checkmate! You won.","Checkmate. Nicely finished!","That's checkmate. Well played."]):"Checkmate. The computer got you this time.";k=won?"ok":"no";if(won)try{sfx("good")}catch(e){}}
+  else if(g.in_stalemate())txt="Stalemate. It's a draw: the side to move has no legal moves but isn't in check.";
+  else if(g.in_threefold_repetition())txt="Draw by repetition: the same position came up three times.";
+  else if(g.insufficient_material())txt="Draw: neither side has enough pieces left to checkmate.";else txt="Draw by the 50-move rule.";
+  if(PL.conv)convResult(g.in_checkmate()&&g.turn()!==PL.col);
+  plMsg('<b>'+txt+'</b>',k);plDraw();return true}
+async function plEngine(){var g=PL.g;if(PL.over)return;PL.busy=true;plDraw();var t0=Date.now(),cfg=plCfg(),r=null;
+  try{r=await engEval(g.fen(),cfg.d,cfg.mpv)}catch(e){}
+  if(!PL||PL.g!==g||PL.over)return;
+  var ms=g.moves({verbose:true}),pick=null;
+  if(r&&r.length){var bestcp=r[0].cp;if(PL.conv||PL.goal){var me=-clampCp(bestcp);PL.hold=me>=500?PL.hold+1:0}
+    if(cfg.bl&&Math.random()<cfg.bl)pick=ms[Math.floor(Math.random()*ms.length)];
+    else{var ok=r.filter(function(x){return bestcp-x.cp<=cfg.mg});var x=ok[Math.floor(Math.random()*ok.length)]||r[0];pick=ms.filter(function(m){return m.from+m.to+(m.promotion||"")===x.move})[0]}}
+  if(!pick)pick=ms[Math.floor(Math.random()*ms.length)];
+  var wait=Math.max(0,400+Math.random()*500-(Date.now()-t0));await new Promise(function(res){setTimeout(res,wait)});
+  if(!PL||PL.g!==g||PL.over)return;g.move(pick);PL.last=pick;PL.best=null;PL.busy=false;
+  if(plEnd())return;
+  if(PL.conv&&PL.hold>=10){PL.over=true;convResult(true);plMsg('<b>Converted!</b> You kept a winning position for 10 moves against full strength. That\'s exactly the skill.',"ok");plDraw();return}
+  plDraw();plMsg(g.in_check()?'<b>Check!</b> Your move.':'Your move.')}
+document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("#yboard .sq");if(!s||!PL||PL.over||PL.busy)return;var g=PL.g;if(g.turn()!==PL.col)return;
+  var sq=s.dataset.sq,p=g.get(sq);
+  if(PL.sel&&PL.sel!==sq){var m=g.move({from:PL.sel,to:sq,promotion:"q"});if(m){PL.sel=null;PL.last=m;PL.best=null;plDraw();if(!plEnd()){plMsg("Thinking…");plEngine()}return}}
+  PL.sel=(p&&p.color===g.turn()&&PL.sel!==sq)?sq:null;plDraw()});
+document.addEventListener("click",async function(e){var b=e.target.closest&&e.target.closest("[data-pl],[data-str],#yBack,[data-play]");if(!b)return;
+  if(b.matches("[data-play]")){var g=GR.cur;if(!g)return;var i=GR.i;playOpen(g.fens[i],{col:g.col,pre:g.hist.slice(0,i).map(function(m){return m.san}),white:g.col==="w"?(g.me||"You"):g.opp,black:g.col==="b"?(g.me||"You"):g.opp});return}
+  if(!PL)return;
+  if(b.id==="yBack"){PL.over=true;showTab(PL.from==="leaks"?"leaks":"home");return}
+  if(b.dataset.str){PL.str=b.dataset.str;store.set("ot_plstr",PL.str);plDraw();return}
+  var a=b.dataset.pl,g=PL.g;
+  if(a==="flip"){PL.flip=!PL.flip;plDraw()}
+  else if(a==="resign"){PL.over=true;if(PL.conv)convResult(false);plMsg("<b>You resigned.</b> Want another go from the same spot?");plDraw()}
+  else if(a==="undo"){if(!plCanUndo())return;g.undo();if(g.turn()!==PL.col)g.undo();PL.tb++;PL.last=null;PL.best=null;PL.sel=null;plDraw();plMsg("Taken back. Your move.")}
+  else if(a==="hint"){PL.busy=true;plDraw();var r=null;try{r=await engEval(g.fen(),10,1)}catch(x){}PL.busy=false;var m=r&&r[0]?g.moves({verbose:true}).filter(function(x){return x.from+x.to+(x.promotion||"")===r[0].move})[0]:null;if(m){PL.best=[m.from,m.to];plMsg("The engine likes <b>"+esc(m.san)+"</b> here.")}plDraw()}
+  else if(a==="again"){var o={col:PL.col,str:PL.str,pre:PL.pre,white:PL.white,black:PL.black,goal:PL.goal,conv:PL.conv,from:PL.from};playOpen(PL.fen0,o)}
+  else if(a==="review"){var c=new Chess(),ok=true;PL.pre.forEach(function(s){if(ok&&!c.move(s))ok=false});var full=ok?c:new Chess(PL.fen0);
+        PL.g.history().forEach(function(s){full.move(s)});var res=PL.g.in_checkmate()?(PL.g.turn()==="w"?"0-1":"1-0"):PL.g.in_draw()||PL.g.in_stalemate()?"1/2-1/2":(PL.col==="w"?"0-1":"1-0");
+    var me=GR.cur&&GR.cur.me||"You",hdr='[Event "Play from here"]\n[Site "ChessSplits"]\n[Date "'+new Date().toISOString().slice(0,10).replace(/-/g,".")+'"]\n[White "'+(PL.col==="w"?me:"Computer")+'"]\n[Black "'+(PL.col==="b"?me:"Computer")+'"]\n[Result "'+res+'"]\n'+(ok?'':'[SetUp "1"]\n[FEN "'+PL.fen0+'"]\n');
+    var pgn=hdr+"\n"+full.pgn({max_width:0}).replace(/^\[.*\]\s*$/gm,"").trim()+" "+res+"\n";var gs=grParse(pgn,me.toLowerCase());if(!gs||!gs.length)return;GR.games.unshift(gs[0]);showTab("leaks");openGameReview(0)}});
+/* ---------- Convert it: wins that got away, replayed against full strength ---------- */
+function convList(){return store.get("ot_conv",[])}
+function convScan(g){if(g.an.convDone)return;g.an.convDone=true;if(g.res==="W"||g.opp==="Computer")return;var an=g.an;
+  for(var j=8;j<g.fens.length-1;j++){if(new Chess(g.fens[j]).turn()!==g.col)continue;var ev=an.ev[j];if(ev==null||ev<300||ev>=1400)continue;
+    var L=convList(),id=gameKey(g)+"#"+j;if(L.some(function(x){return x.id===id}))return;
+    L.push({id:id,fen:g.fens[j],col:g.col,adv:Math.round(ev/10)/10,opp:g.opp||"",date:g.date||"",box:0,due:0,tries:0,ok:0});if(L.length>60)L=L.slice(-60);store.set("ot_conv",L);return}}
+function convDue(){var now=Date.now();return convList().filter(function(x){return !x.done&&(x.due||0)<=now})}
+function convOpen(x){var mat={p:1,n:3,b:3,r:5,q:9},g=new Chess(x.fen),me=0,them=0;g.board().forEach(function(r){r.forEach(function(p){if(!p||p.type==="k")return;if(p.color===x.col)me+=mat[p.type];else them+=mat[p.type]})});var d=me-them;
+  var goal=d>=5?"You're up a rook's worth. Bring it home.":d>=3?"You're up a piece. Bring it home.":"You were winning here (+"+x.adv+"). Bring it home.";
+  playOpen(x.fen,{col:x.col,str:"full",goal:goal,conv:x.id,from:"leaks"})}
+function convResult(ok){if(!PL||PL.convScored)return;PL.convScored=true;var L=convList(),x=L.filter(function(y){return y.id===PL.conv})[0];if(!x)return;x.tries++;if(ok)x.ok++;
+  var iv=[1,3,7,21,60];x.box=ok?Math.min(iv.length,(x.box||0)+1):0;if(x.box>=iv.length)x.done=true;else x.due=Date.now()+iv[x.box]*864e5;store.set("ot_conv",L)}
+function convRender(){var el=$("#convCard");if(!el)return;var L=convList(),due=convDue(),open=L.filter(function(x){return !x.done});if(!open.length){el.innerHTML="";return}
+  var tried=L.reduce(function(a,x){return a+x.tries},0),won=L.reduce(function(a,x){return a+x.ok},0);
+  el.innerHTML='<div class="panel conv"><div><b>Convert it</b><small>'+open.length+' winning position'+(open.length>1?'s':'')+' from games you didn\'t win.'+(tried?' Converted '+won+' of '+tried+' tries.':'')+'</small></div><button class="btn primary" data-conv type="button"'+(due.length?'':' disabled')+'>'+(due.length?'Practice ('+due.length+' due)':'Next one due later')+'</button></div>'}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-conv]");if(!b)return;var d=convDue();if(d.length)convOpen(d[0])});
 
 var BR_V=["Brilliant! You gave up material on purpose, and it works. That's real chess vision. ","Wow, a brilliant move. You offered material and the engine agrees it was the right call. ","Brilliant! Most players would never even consider this. You sacrificed, and it holds up. "];
 var GREAT_V=["Great move! This was the only good move here. Everything else was clearly worse, and you found it. ","Great find. Only one move held everything together, and you played it. ","That's a great move: the only one that keeps you on track here. "];
@@ -5365,7 +5452,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.
 /* ---------- drag and drop on every board (tap-to-move keeps working) ---------- */
 // Works by replaying the board's own taps: press = tap the piece, release on another square = tap that square.
 (function(){
-  var D=null,SWALLOW=0,SWSQ=null,BOARDS="#board,#xboard,#pboard,#bboard,#rboard.rt";
+  var D=null,SWALLOW=0,SWSQ=null,BOARDS="#board,#xboard,#pboard,#bboard,#rboard.rt,#yboard";
   function sqAt(board,x,y){var el=document.elementFromPoint(x,y);var s=el&&el.closest&&el.closest(".sq");return s&&board.contains(s)?s:null}
   function tap(board,sq){var s=board.querySelector('.sq[data-sq="'+sq+'"]');if(s)s.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))}
   function endGhost(){if(!D)return;if(D.ghost)D.ghost.remove();var src=D.board.querySelector('.sq[data-sq="'+D.from+'"] .pc');if(src)src.style.opacity="";
@@ -5682,6 +5769,7 @@ async function rtTry(a,mv){var x=a.x,r=a.r,g=a.g,i=GR.i;
   if(r.tries>=2){rtReveal(a,fb);return}
   r.msg=fb;r.err=[mv.from,mv.to];rtDraw(a);clearTimeout(rtTry.t);rtTry.t=setTimeout(function(){if(r.st==="ask"&&GR.cur===g&&GR.i===i){r.err=null;rtDraw(a)}},700)}
 var grDraw1=grDraw;grDraw=function(){grDraw1();try{grBarDraw()}catch(e){}
+  (function(){var g=GR.cur,el=$("#grNow");if(!g||!el||!g.an||!g.an.done||rtActive()||el.querySelector("[data-play]"))return;var ch=new Chess(g.fens[GR.i]);if(ch.game_over())return;el.insertAdjacentHTML("beforeend",'<span class="why"><button class="btn lblbtn gr-play" data-play type="button">'+ic("play")+'<span>Play from here</span></button></span>')})();
   (function(){var g=GR.cur;if(!g||!g.an||!g.an.bookDone)return;var an=g.an,i=GR.i,o=$("#grOpen");if(o&&an.opening){var nm=i>0&&i<=an.bookEnd&&an.names[i-1]?an.names[i-1]:an.opening;o.textContent=" · "+nm}
     var el=$("#grNow");if(!el||GR.guide||i<1)return;if(an.cls[i-1]==="book"&&an.names[i-1]&&!el.querySelector(".bk-name"))el.insertAdjacentHTML("beforeend",'<span class="why bk-name">'+esc(an.names[i-1])+'</span>');
     if(an.leftJ!=null&&i-1===an.leftJ&&!el.querySelector(".book-left"))el.insertAdjacentHTML("beforeend",bookLeftText(g))})();
