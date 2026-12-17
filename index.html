@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#0b0e14">
+<meta name="theme-color" content="#eef1ee">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ChessSplits">
 <meta property="og:title" content="ChessSplits: anyone can learn chess">
@@ -3194,7 +3194,9 @@ var PIECES={p:"♟︎",n:"♞",b:"♝",r:"♜",q:"♛",k:"♚"},PIECES_O={p:"♙
 var SETUP=(function(){try{return JSON.parse(localStorage.getItem("ot_setup")||"null")}catch(e){return null}})();
 function pieceStyle(){return (SETUP&&SETUP.style)||"classic"}
 function PG(p,st){var s=st||pieceStyle();if(s==="letters"||s==="retro")return p.type==="p"?"P":p.type.toUpperCase();if(s==="outline"||s==="ink")return p.color==="w"?PIECES_O[p.type]:PIECES[p.type];return PIECES[p.type]}
-function boardTheme(){return (SETUP&&SETUP.board)||"brown"}
+function applyTheme(t){try{document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#121619":"#eef1ee")}catch(e){}}
+try{applyTheme((JSON.parse(localStorage.getItem("ot_setup")||"{}")||{}).theme)}catch(e){}
+function boardTheme(){return (SETUP&&SETUP.board)||"sage"}
 function applyStyle(){document.body.className=document.body.className.replace(/\b(ps|bt)-\w+/g,"").trim()+" ps-"+pieceStyle()+" bt-"+boardTheme()}
 /* ===== STRIPE SETUP: paste your Payment Link and customer portal URLs here ===== */
 var STRIPE={
@@ -5097,12 +5099,25 @@ function pillRender(){var h=store.get("ot_rhist",[])||[],r=curRating(),best=r||0
   el.innerHTML=best?'PB <span class="num">'+Math.round(best)+'</span>':'No rating';el.setAttribute("aria-label",best?"Best rating "+Math.round(best)+". Open goal planner":"No rating yet. Open goal planner");el.classList.toggle("pro",!!best)}
 function curRating(){return store.get("ot_hr",null)||store.get("ot_prate",null)||null}
 function goalRating(r){var g=store.get("ot_goal",null);if(g&&g>r)return g;return Math.ceil((r+1)/100)*100+100}
+
+/* Home: the climb. Your rating on a ladder from where you started to your goal */
+function climbHTML(r,g,h,dlt){var start=h.length?Math.min(h[0][1],r):r,lo=Math.min(start,r)-40,hi=g,H=420,span=Math.max(1,hi-lo);
+  function y(v){return 14+(hi-v)/span*(H-28)}
+  var L=levels(),marks=[[700,2],[1100,3],[1600,4],[2100,5]],rungs=[[g,"Your goal",(g-r)+" points to go","goal"]];
+  marks.forEach(function(m){if(m[0]>lo+20&&m[0]<hi-20&&Math.abs(m[0]-start)>25&&L[m[1]-1]){var nm=(L[m[1]-1].name.split("·")[1]||"").trim();rungs.push([m[0],"Level "+m[1]+" starts",nm,r>=m[0]?"done":""])}});
+  if(start<r-20){var wk=h.length?Math.max(1,Math.round((Math.floor(Date.now()/864e5)-h[0][0])/7)):0;rungs.push([start,"Started here",wk?wk+" week"+(wk>1?"s":"")+" ago":"","done"])}
+  rungs=rungs.filter(function(x){return Math.abs(y(x[0])-y(r))>44||x[3]==="goal"});
+  var rh=rungs.map(function(x){return '<div class="rung '+x[3]+'" style="top:'+y(x[0]).toFixed(0)+'px"><span class="r">'+x[0]+'</span><span class="dot"></span><span class="t">'+esc(x[1])+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</span></div>'}).join("");
+  var fill=Math.max(4,Math.min(100,(r-lo)/span*100));
+  var mk=(document.querySelector(".logo-mark")||{}).outerHTML||"";
+  return '<div class="climb-h"><h1>'+r+(dlt>0?', and climbing':'')+'</h1><p>'+(g-r>0?(g-r)+' points to your goal of '+g+'.':'You reached your goal. Set a new one in the planner.')+(dlt!==null&&dlt!==0?' '+(dlt>0?'+':'')+dlt+' in the last 30 days.':'')+'</p></div>'
+    +'<div class="climb" style="height:'+H+'px"><div class="rail"><i style="height:'+fill.toFixed(0)+'%"></i></div>'+rh
+    +'<div class="you" style="top:'+y(r).toFixed(0)+'px"><div class="pw">'+mk.replace('class="logo-mark"','class="logo-mark" style="width:30px;height:30px"')+'</div><div><b>'+r+'</b><small>You, today</small></div></div></div>'}
 function homeRender(){pillRender();
   var r=curRating(),h=store.get("ot_rhist",[]),el=$("#runPanel");if(!el)return;
   if(r){var g=goalRating(r),day=Math.floor(Date.now()/864e5),base=null;for(var i=0;i<h.length;i++){if(h[i][0]>=day-30){base=h[i][1];break}}
     var dlt=base!==null&&h.length>1?Math.round(r)-base:null,start=Math.max(0,g-400),pct=Math.max(2,Math.min(100,Math.round(100*(r-start)/(g-start))));
-    el.innerHTML='<div class="k">Rating · goal <span class="num">'+g+'</span></div><div class="rt"><span class="num">'+Math.round(r)+'</span><span class="of">/ '+g+'</span></div>'
-      +'<div class="d">'+(dlt===null?"Your run starts now. Rated puzzles and imported games update it.":'<span class="num '+(dlt>0?"up":dlt<0?"down":"")+'">'+(dlt>0?"+":"")+dlt+'</span> in the last 30 days · <span class="num">'+(g-Math.round(r))+'</span> to go')+'</div><div class="track" aria-hidden="true"><i style="width:'+pct+'%"></i></div>'}
+    el.innerHTML=climbHTML(Math.round(r),g,h,dlt)}
   else el.innerHTML='<div class="k">Level '+curLv()+'</div><div class="rt"><span class="rt-empty">No rating yet</span></div><div class="d">Take the 2-minute skill check or import your games to start your run.</div>';
   /* the one main action */
   var go=$("#goBtn"),learnFirst=(lvKey()==="beginner"&&!bCount()[0])||dailyDoneToday();
@@ -5133,7 +5148,7 @@ function lastDelta(area){var l=(store.get("ot_last",{})||{})[area];if(!l)return 
 var LEVELS={beginner:{n:"Beginner",d:"Just learning the moves",r:700,starters:["london","italian","caroclassical","scandi","scotch","petrov","qgdblack","qg"],f:"Beginner"},intermediate:{n:"Intermediate",d:"I play online · 800–1599",r:1200,starters:["italian","scotch","qg","qgdblack","petrov","caroclassical","london","scandi"],f:""},advanced:{n:"Advanced",d:"Club player · 1600+",r:1800,starters:["qg","qgdblack","petrov","italian","scotch","caroclassical","london","scandi"],f:""}};
 function lvKey(){return (SETUP&&SETUP.level)||"beginner"}
 var PSTYLES=[["classic","Classic"],["outline","Outline"],["modern","Modern"],["royal","Gold & silver"],["wood","Wood"],["neon","Neon"],["bold","Bold 3D"],["pastel","Pastel"],["ink","Ink"],["retro","Retro"],["letters","Letters"],["blind","Blindfold"]];
-var BTHEMES=[["brown","Brown"],["green","Green"],["blue","Blue"],["ice","Ice"],["purple","Purple"],["coral","Coral"],["walnut","Walnut"],["marble","Marble"],["night","Night"],["tournament","Tournament"],["sand","Sand"],["pink","Pink"],["gray","Gray"]];
+var BTHEMES=[["sage","Sage"],["brown","Brown"],["green","Green"],["blue","Blue"],["ice","Ice"],["purple","Purple"],["coral","Coral"],["walnut","Walnut"],["marble","Marble"],["night","Night"],["tournament","Tournament"],["sand","Sand"],["pink","Pink"],["gray","Gray"]];
 function prevHTML(st,bt){var ps=[{type:"k",color:"w"},{type:"n",color:"w"},{type:"q",color:"b"},{type:"p",color:"b"},{type:"p",color:"w"},{type:"b",color:"w"},{type:"r",color:"b"},{type:"n",color:"b"}];
   return '<div class="prev ps-'+st+' bt-'+bt+'">'+ps.map(function(p,i){var r=Math.floor(i/4),f=i%4;return '<i class="'+((r+f)%2?"d":"l")+'"><span class="pc '+(p.color==="w"?"w":"k")+' t'+p.type+'">'+PG(p,st)+'</span></i>'}).join("")+'</div>'}
 /* ---------- modal behavior: dialog role, background inert, focus in and back, Esc ---------- */
@@ -5150,7 +5165,7 @@ document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
 function firstPay(plan){var full=plan==="year"?35:4;return codeOK()?full*0.8:full}
 function money(n){return "$"+(n%1?n.toFixed(2):n)}
 function openSetup(first){
-  var sel={style:pieceStyle(),board:boardTheme(),level:lvKey(),sound:!(SETUP&&SETUP.sound===false),retry:!(SETUP&&SETUP.retry===false),evbar:!(SETUP&&SETUP.evbar===false),voice:!!(SETUP&&SETUP.voice),vname:(SETUP&&SETUP.vname)||'',vrate:(SETUP&&SETUP.vrate)||1},box=$("#setup");
+  var sel={style:pieceStyle(),board:boardTheme(),level:lvKey(),sound:!(SETUP&&SETUP.sound===false),retry:!(SETUP&&SETUP.retry===false),evbar:!(SETUP&&SETUP.evbar===false),theme:(SETUP&&SETUP.theme)||'light',voice:!!(SETUP&&SETUP.voice),vname:(SETUP&&SETUP.vname)||'',vrate:(SETUP&&SETUP.vrate)||1},box=$("#setup");
   function idx(list,v){for(var i=0;i<list.length;i++)if(list[i][0]===v)return i;return 0}
   function draw(){
     var pi=idx(PSTYLES,sel.style),bi=idx(BTHEMES,sel.board);
@@ -5163,7 +5178,8 @@ function openSetup(first){
     +'<div class="scroller"><button class="arw" data-sb="-1" aria-label="Previous board">'+ic("back")+'</button><div><small>Board</small><b>'+BTHEMES[bi][1]+'</b><span class="cnt">'+(bi+1)+' / '+BTHEMES.length+'</span></div><button class="arw" data-sb="1" aria-label="Next board">'+ic("chev")+'</button></div>'
     +(sel.style==="blind"?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">Blindfold hides the pieces. It is a hard training mode.</p>':'')
     +'<div class="scroller"><div><small>Sounds</small><b>'+(sel.sound===false?"Off":"On")+'</b></div><button class="btn" id="sndT" style="min-width:96px">'+(sel.sound===false?"Turn on":"Turn off")+'</button></div>'
-    +(VOX.ok?'<div class="scroller"><div><small>Coach voice</small><b>'+(sel.voice?"On":"Off")+'</b></div><button class="btn" id="voT" style="min-width:96px">'+(sel.voice?"Turn off":"Turn on")+'</button></div>'
+    +'<div class="scroller"><div><small>Appearance</small><b>'+(sel.theme==="dark"?"Dark":"Light")+'</b></div><button class="btn" id="thT" style="min-width:96px">'+(sel.theme==="dark"?"Use light":"Use dark")+'</button></div>'
+      +(VOX.ok?'<div class="scroller"><div><small>Coach voice</small><b>'+(sel.voice?"On":"Off")+'</b></div><button class="btn" id="voT" style="min-width:96px">'+(sel.voice?"Turn off":"Turn on")+'</button></div>'
       +(sel.voice?'<div class="scroller vrow"><label><small>Voice</small><select id="vSel">'+voList().map(function(v){var on=(sel.vname||(voPick()||{}).name)===v.name;return '<option'+(on?' selected':'')+'>'+esc(v.name)+'</option>'}).join("")+'</select></label><label><small>Speed <span id="vRateL">'+sel.vrate+'×</span></small><input id="vRate" type="range" min="0.8" max="1.3" step="0.05" value="'+sel.vrate+'"></label></div>':''):'')
     +'<div class="scroller"><div><small>Game review: eval bar</small><b>'+(sel.evbar===false?"Off":"On")+'</b></div><button class="btn" id="ebT" style="min-width:96px">'+(sel.evbar===false?"Turn on":"Turn off")+'</button></div>'
     +'<div class="scroller"><div><small>Game review: let me try first</small><b>'+(sel.retry===false?"Off":"On")+'</b></div><button class="btn" id="rtT" style="min-width:96px">'+(sel.retry===false?"Turn on":"Turn off")+'</button></div>'
@@ -5184,11 +5200,12 @@ function openSetup(first){
     else if(b){sel.level=b.dataset.lv;draw()}
     else if(e.target.id==="rtT"){sel.retry=!sel.retry;draw()}
     else if(e.target.id==="ebT"){sel.evbar=!sel.evbar;draw()}
+    else if(e.target.id==="thT"){sel.theme=sel.theme==="dark"?"light":"dark";applyTheme(sel.theme);draw()}
     else if(e.target.id==="voT"){sel.voice=!sel.voice;draw();if(sel.voice){var o=SETUP;SETUP=Object.assign({},SETUP||{},{voice:true,vname:sel.vname,vrate:sel.vrate});speak("Hi! I will read your game reviews out loud.");SETUP=o}}
     else if(e.target.id==="sndT"){sel.sound=!sel.sound;draw();if(sel.sound){var o=SETUP;SETUP={sound:true};sfx("move");SETUP=o}}
     else if(e.target.id==="setupX"){modalClose(box)}
     else if(e.target.id==="setupDone"){
-      SETUP={style:sel.style,board:sel.board,level:sel.level,sound:sel.sound,retry:sel.retry,evbar:sel.evbar,voice:sel.voice,vname:sel.vname,vrate:sel.vrate};if(!sel.voice)voStop();try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}
+      SETUP={style:sel.style,board:sel.board,level:sel.level,sound:sel.sound,retry:sel.retry,evbar:sel.evbar,theme:sel.theme,voice:sel.voice,vname:sel.vname,vrate:sel.vrate};if(!sel.voice)voStop();try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}
       modalClose(box);if(!$("#tab-home").hidden)showTab("home");applySetup();renderStarter();renderList();
       try{if(T.game)renderBoard();if(X.game)xRender();if(P.game)pDraw()}catch(x){}
       if(first&&sel.place){showTab("basics");setTimeout(openPlacement,50)}
@@ -5402,7 +5419,7 @@ function obDraw(){
   var bar='<div class="ob-top">'+(OB.i>0?'<button class="ob-back" data-ob="back" aria-label="Back">'+ic("back")+'</button>':'<span class="ob-back"></span>')
     +'<div class="ob-bar" role="progressbar" aria-valuemin="1" aria-valuemax="'+n+'" aria-valuenow="'+(OB.i+1)+'" aria-label="Step '+(OB.i+1)+' of '+n+'">'+steps.map(function(_,j){return '<i class="'+(j<OB.i?'done':j===OB.i?'now':'')+'"></i>'}).join("")+'</div></div>';
   if(k==="hi"){
-    body='<div class="ob-hero"><div class="logo">Chess<span>Splits</span></div><h1>Anyone can learn chess.</h1><p>Answer a few quick questions and we\'ll build your training plan. It takes about a minute.</p></div>';
+    body='<div class="ob-hero"><div class="logo">'+((document.querySelector(".logo-mark")||{}).outerHTML||"")+'<span class="lw">Chess<span>Splits</span></span></div><h1>Anyone can learn chess.</h1><p>Answer a few quick questions and we\'ll build your training plan. It takes about a minute.</p></div>';
     cta='<button class="btn primary ob-go" data-ob="next">Get started</button><button class="ob-link" data-ob="signin">I already have an account</button>';
   }else if(k==="site"){
     body='<h1>Do you play online?</h1><p>Connect your account and we\'ll read your real rating. Just your username, no password.</p>'
@@ -5845,5 +5862,66 @@ var intro1=intro;intro=function(g){var t=intro1(g);if(g.an.bookEnd>1)t+='<span c
 })();
 })();
 </script>
+<style id="climb">
+/* ===== WORLD: The climb (Dec 2026). Light, Rubik, ink actions, green = progress. Dark kept behind data-theme="dark". ===== */
+@font-face{font-family:"Rubik";font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Rubik";font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Rubik";font-weight:600;font-display:swap;src:url(fonts/rubik-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Rubik";font-weight:700;font-display:swap;src:url(fonts/rubik-latin-700-normal.woff2) format("woff2")}
+:root,html{--bg:#eef1ee;--panel:#ffffff;--panel2:#f4f6f4;--line:#dde3df;--text:#101418;--mute:#5e6a66;--accent:#1f9d63;--accent2:#a36b00;--bad:#c0392b;--pb:#101418;--on-pb:#ffffff;--on-accent:#ffffff;--on-gold:#ffffff;--ink:#101418;--r:16px;--rs:12px;--shadow:0 6px 24px rgba(13,42,26,.08);color-scheme:light}
+@media (prefers-color-scheme:light){:root,html{--bg:#eef1ee;--panel:#ffffff;--panel2:#f4f6f4;--line:#dde3df;--text:#101418;--mute:#5e6a66;--accent:#1f9d63;--accent2:#a36b00;--bad:#c0392b;--on-accent:#fff;--on-gold:#fff;color-scheme:light}}
+html[data-theme="dark"]{--bg:#121619;--panel:#1b2024;--panel2:#22282d;--line:#2c343a;--text:#eef1ee;--mute:#9aa7a1;--accent:#6ee7a8;--accent2:#f5c451;--bad:#ff7a7a;--pb:#eef1ee;--on-pb:#101418;--on-accent:#07130c;--on-gold:#15110a;--ink:#eef1ee;--shadow:0 6px 24px rgba(0,0,0,.35);color-scheme:dark}
+body{font:400 16px/1.45 "Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;background:var(--bg);color:var(--text)}
+b,strong,h1,h2,h3{font-weight:600}
+.num,.mono{font-family:"Rubik",system-ui,sans-serif;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+.pg-title{font:600 28px/1.15 "Rubik";letter-spacing:-.4px}
+.top{background:var(--bg);border-bottom:0}
+.logo{font:600 19px/1 "Rubik";letter-spacing:-.2px}
+/* surfaces */
+.panel,.side,.msg,.tile,.course,.card,.prated,.gr-habits,.conv,.sbox,.box{border-radius:var(--r)}
+.panel,.card,.prated,.gr-habits,.course,.tile,.side,.sbox,.box{background:var(--panel);border-color:var(--line)}
+.side{box-shadow:var(--shadow)}
+.msg{background:var(--panel2);border-radius:var(--rs)}
+/* buttons */
+.btn{border-radius:14px;font-weight:500;min-height:46px;background:var(--panel);border:1.5px solid var(--line)}
+.btn.primary{background:var(--pb);border-color:var(--pb);color:var(--on-pb);font-weight:500}
+.btn:disabled,.btn[disabled]{opacity:.45}
+.seg{border-radius:14px;background:var(--panel2);padding:3px;border:0}.seg button{border-radius:11px}.seg button.on{background:var(--panel);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+/* board */
+.board{border-radius:14px;overflow:hidden}
+.bt-sage{--lt:#f0ede4;--dk:#86a38f}
+/* home: the climb */
+#tab-home .homeL,#tab-home .run{background:none;border:0;padding:0;box-shadow:none}
+.climb-h{padding:6px 2px 0}.climb-h h1{font:600 28px/1.15 "Rubik";letter-spacing:-.5px;margin:0}.climb-h p{color:var(--mute);margin:6px 0 0;font-size:15.5px}
+.climb{position:relative;margin:16px 0 4px}
+.climb .rail{position:absolute;left:56px;top:8px;bottom:8px;width:6px;border-radius:3px;background:var(--line)}.climb .rail i{position:absolute;left:0;right:0;bottom:0;border-radius:3px;background:var(--accent)}
+.climb .rung{position:absolute;left:0;right:0;display:flex;align-items:center;gap:16px;transform:translateY(-50%)}
+.climb .rung .r{width:44px;text-align:right;font:500 13px "Rubik";color:var(--mute);font-variant-numeric:tabular-nums}
+.climb .rung .dot{width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--line);margin-left:-1px;flex:none}
+.climb .rung.done .dot{background:var(--accent);border-color:var(--accent)}.climb .rung.goal .dot{border-color:var(--text)}.climb .rung.goal .r{color:var(--text);font-weight:600}
+.climb .rung .t{font:500 15px/1.25 "Rubik"}.climb .rung .t small{display:block;font:400 13px "Rubik";color:var(--mute)}
+.climb .you{position:absolute;left:70px;right:0;display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);border:1px solid var(--line);transform:translateY(-50%)}
+.ob-hero .logo{display:inline-flex;align-items:center;gap:8px}.ob-hero .logo-mark{width:30px;height:30px}
+.climb .you .pw{width:44px;height:44px;border-radius:14px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex:none;color:var(--bg)}
+.climb .you b{font:600 22px/1 "Rubik"}.climb .you small{display:block;font:400 13px/1.3 "Rubik";color:var(--mute);margin-top:3px}
+#goBtn{width:100%;min-height:58px;border-radius:18px;font-size:18px;margin-top:10px}
+/* home rows as soft cards */
+#homeSplits{background:none;border:0;display:flex;flex-direction:column;gap:8px;margin-top:14px}
+#homeSplits .shead{display:none}
+#homeSplits .srow{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px;min-height:64px}
+#homeSplits .srow.cur{border-color:var(--text);box-shadow:var(--shadow)}
+#homeSplits .srow .dt{display:none}
+#homeSplits .srow b{font-weight:500;font-size:16px}#homeSplits .srow small{font-size:13px}
+/* review: coach as a sheet */
+#grNow.msg{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px}
+#gReview.guide #grNow{border-radius:26px 26px 22px 22px}
+.gr-evbar{background:#3a3f44}.gr-evbar i{background:#fff}
+.rt-res.ok{background:#dff5ea}.hab.rep b,.hab-rep{color:var(--accent2)!important}
+/* chips and tags */
+.ptag,.gr-chip{background:var(--panel2);border-color:transparent;color:var(--text)}
+.gr-stats small{text-transform:none!important;letter-spacing:0!important;font-weight:400!important;font-size:12.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:480px){.pg-title{font-size:26px}.gr-stats small{font-size:12px!important}.gr-stats b{font-size:22px}}
+</style>
+
 </body>
 </html>

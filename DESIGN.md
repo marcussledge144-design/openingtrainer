@@ -170,3 +170,9 @@ Full: .impeccable/design-full.md (read a section when you need its detail)
 - **Clear space:** at least the width of the pawn's head on every side. **Minimum size:** 16 px for the symbol (favicon cut uses a dark tile); 96 px wide for the horizontal lockup.
 - **App icon and favicon:** dark tile `#0b0e14` with the two-tone pawn; never the transparent light version on white.
 - **Don't:** rejoin the halves, swap which half is raised, add gradients, shadows or outlines, or recolour the halves outside the palette.
+
+## World: The climb (Dec 2026, approved: "i like the climb")
+
+Light by default (dark is a Settings option). Rubik for everything, numbers in tabular figures. Surfaces: background `#eef1ee`, cards `#fff` with a `#dde3df` hairline and a soft green-tinted shadow, radius 16–22. Main actions are ink (`#101418`) buttons; green `#1f9d63` means progress only (the climb rail, done rungs, "+" deltas). Default board: Sage (`#f0ede4` / `#86a38f`).
+
+Home is the climb: your rating on a vertical ladder from where you started to your goal, level milestones as rungs, then one ink "Continue" button and the activity cards. Review keeps the board full width with the coach in a raised sheet below it.
