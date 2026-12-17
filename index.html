@@ -12,6 +12,23 @@
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* retry in guided review */
+#rboard.rt{touch-action:none;-webkit-user-select:none;user-select:none}
+#rboard.rt .sq .pc{cursor:grab}
+#gReview.rt-on .gr-graph,#gReview.rt-on #revBar{visibility:hidden}
+#gReview.rt-on .gr-list,#gReview.rt-on .gr-moves{display:none}
+.rt-q{margin-bottom:6px}
+.rt-fb{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:color-mix(in oklab,var(--line) 45%,transparent);font-size:14px}
+.rt-fb.bad{background:rgba(232,93,93,.12)}
+.rt-fb.near{background:rgba(240,190,70,.12)}
+.rt-note{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+.rt-res{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;margin-bottom:10px;border-radius:8px;background:color-mix(in oklab,var(--line) 45%,transparent);font-size:14px}
+.rt-res.ok{background:rgba(95,211,141,.14)}
+.rt-res.ok svg{color:#5fd38d;flex:none;width:18px;height:18px;margin-top:1px}
+#rboard.rt-win .sq.best{animation:rtwin .6s ease-out 2}
+@keyframes rtwin{0%,100%{box-shadow:inset 0 0 0 0 rgba(95,211,141,0)}50%{box-shadow:inset 0 0 0 5px rgba(95,211,141,.85)}}
+@media (prefers-reduced-motion:reduce){#rboard.rt-win .sq.best{animation:none}}
 </style>
 </head>
 <body>
@@ -4754,7 +4771,7 @@ document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
 function firstPay(plan){var full=plan==="year"?35:4;return codeOK()?full*0.8:full}
 function money(n){return "$"+(n%1?n.toFixed(2):n)}
 function openSetup(first){
-  var sel={style:pieceStyle(),board:boardTheme(),level:lvKey(),sound:!(SETUP&&SETUP.sound===false)},box=$("#setup");
+  var sel={style:pieceStyle(),board:boardTheme(),level:lvKey(),sound:!(SETUP&&SETUP.sound===false),retry:!(SETUP&&SETUP.retry===false)},box=$("#setup");
   function idx(list,v){for(var i=0;i<list.length;i++)if(list[i][0]===v)return i;return 0}
   function draw(){
     var pi=idx(PSTYLES,sel.style),bi=idx(BTHEMES,sel.board);
@@ -4767,6 +4784,7 @@ function openSetup(first){
     +'<div class="scroller"><button class="arw" data-sb="-1" aria-label="Previous board">'+ic("back")+'</button><div><small>Board</small><b>'+BTHEMES[bi][1]+'</b><span class="cnt">'+(bi+1)+' / '+BTHEMES.length+'</span></div><button class="arw" data-sb="1" aria-label="Next board">'+ic("chev")+'</button></div>'
     +(sel.style==="blind"?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">Blindfold hides the pieces. It is a hard training mode.</p>':'')
     +'<div class="scroller"><div><small>Sounds</small><b>'+(sel.sound===false?"Off":"On")+'</b></div><button class="btn" id="sndT" style="min-width:96px">'+(sel.sound===false?"Turn on":"Turn off")+'</button></div>'
+    +'<div class="scroller"><div><small>Game review: let me try first</small><b>'+(sel.retry===false?"Off":"On")+'</b></div><button class="btn" id="rtT" style="min-width:96px">'+(sel.retry===false?"Turn on":"Turn off")+'</button></div>'
     +'<button class="btn primary" id="setupDone" style="width:100%;margin-top:14px">'+(first?"Start":"Save")+'</button></div>';
   }
   function step(list,key,d){var i=idx(list,sel[key]);i=(i+d+list.length)%list.length;sel[key]=list[i][0];draw()}
@@ -4780,10 +4798,11 @@ function openSetup(first){
     else if(q)step(BTHEMES,"board",+q.dataset.sb);
     else if(e.target.id==="placeChk"){sel.place=e.target.checked;return}
     else if(b){sel.level=b.dataset.lv;draw()}
+    else if(e.target.id==="rtT"){sel.retry=!sel.retry;draw()}
     else if(e.target.id==="sndT"){sel.sound=!sel.sound;draw();if(sel.sound){var o=SETUP;SETUP={sound:true};sfx("move");SETUP=o}}
     else if(e.target.id==="setupX"){modalClose(box)}
     else if(e.target.id==="setupDone"){
-      SETUP={style:sel.style,board:sel.board,level:sel.level,sound:sel.sound};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}
+      SETUP={style:sel.style,board:sel.board,level:sel.level,sound:sel.sound,retry:sel.retry};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}
       modalClose(box);if(!$("#tab-home").hidden)showTab("home");applySetup();renderStarter();renderList();
       try{if(T.game)renderBoard();if(X.game)xRender();if(P.game)pDraw()}catch(x){}
       if(first&&sel.place){showTab("basics");setTimeout(openPlacement,50)}
@@ -5093,7 +5112,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.
 /* ---------- drag and drop on every board (tap-to-move keeps working) ---------- */
 // Works by replaying the board's own taps: press = tap the piece, release on another square = tap that square.
 (function(){
-  var D=null,SWALLOW=0,SWSQ=null,BOARDS="#board,#xboard,#pboard,#bboard";
+  var D=null,SWALLOW=0,SWSQ=null,BOARDS="#board,#xboard,#pboard,#bboard,#rboard.rt";
   function sqAt(board,x,y){var el=document.elementFromPoint(x,y);var s=el&&el.closest&&el.closest(".sq");return s&&board.contains(s)?s:null}
   function tap(board,sq){var s=board.querySelector('.sq[data-sq="'+sq+'"]');if(s)s.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))}
   function endGhost(){if(!D)return;if(D.ghost)D.ghost.remove();var src=D.board.querySelector('.sq[data-sq="'+D.from+'"] .pc');if(src)src.style.opacity="";
@@ -5341,6 +5360,75 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-gc]"
   if(a==="end"){GR.guide=false;$("#gReview").classList.remove("guide");grSummary();grDraw();return}
   if(a==="jump")return;
   var to=a==="next"?GR.i+1:a==="prev"?GR.i-1:+b.dataset.to;grGo(to)});
+/* ---------- Retry: at key moments, let the player find the better move before the coach shows it (pretesting) ---------- */
+function rtOn(){return !(SETUP&&SETUP.retry===false)}
+function rtMulti(fen){try{return new Chess(fen).moves().length>1}catch(e){return false}}
+function rtRecap(prev,ans){return !!(prev&&prev.captured&&ans&&ans.to===prev.to)}
+function rtSet(g){if(g.rtSet)return g.rtSet;var an=g.an,c=[];
+  for(var j=0;j<g.hist.length;j++){var m=g.hist[j],k=an.cls[j];
+    if(m.color===g.col){var b=an.best[j];if((k==="inacc"||k==="mistake"||k==="blunder")&&b&&b.san!==m.san&&rtMulti(g.fens[j])&&!rtRecap(g.hist[j-1],b))c.push({i:j+1,fen:g.fens[j],ans:b,played:m.san,loss:an.loss[j]||0,mine:true,mv:Math.ceil((j+1)/2)})}
+    else if((k==="mistake"||k==="blunder")&&j+1<g.hist.length){var r=an.best[j+1];if(r&&g.hist[j+1].san!==r.san&&(an.loss[j+1]||0)>60&&rtMulti(g.fens[j+1])&&!rtRecap(m,r))c.push({i:j+1,fen:g.fens[j+1],ans:r,played:g.hist[j+1].san,loss:an.loss[j+1],mine:false,mv:Math.ceil((j+2)/2)})}}
+  var opp={};c.forEach(function(x){if(!x.mine)opp[x.i]=1});c=c.filter(function(x){return !(x.mine&&opp[x.i-1])});
+  c.sort(function(a,b){return b.loss-a.loss});var o={};c.slice(0,6).forEach(function(x){o[x.i]=x});return g.rtSet=o}
+function rtActive(){var g=GR.cur;if(!g||!GR.guide||!rtOn()||!g.an||!g.an.done||GR.showBest)return null;var x=rtSet(g)[GR.i];if(!x)return null;
+  var R=g.rtRes=g.rtRes||{},r=R[GR.i];if(r&&r.st!=="ask")return null;if(!r)r=R[GR.i]={st:"ask",tries:0,sel:null,hint:0,msg:"",kind:""};return {g:g,x:x,r:r}}
+function rtHint2(x){var s=x.ans.san;if(s.indexOf("#")>=0)return "There's a checkmate in one here.";if(s.indexOf("+")>=0)return "Look for a check.";
+  if(s.indexOf("x")>=0){try{var c=new Chess(x.fen);c.move(s);var def=c.moves({verbose:true}).some(function(m){return m.to===x.ans.to});return def?"Look for a capture.":"One of their pieces isn't defended. Look for a capture."}catch(e){return "Look for a capture."}}
+  if(s.indexOf("=")>=0)return "A pawn is ready to promote.";return "It's a quiet move that creates a threat. Look for what it attacks."}
+function rtDraw(a){var g=a.g,x=a.x,r=a.r,bd=$("#rboard"),box=$("#gReview"),el=$("#grNow");if(!bd||!el)return;
+  bd.classList.add("rt");box.classList.add("rt-on");
+  var last=x.mine?g.hist[x.i-2]:g.hist[x.i-1];
+  bd.innerHTML=boardHTML(new Chess(x.fen),{flip:g.col==="b",sel:r.sel,hint:r.hint>=1?x.ans.from:null,err:r.err||null,last:r.err?null:last});
+  var who=x.mine?'':'<b>'+Math.ceil(x.i/2)+(g.hist[x.i-1].color==="w"?". ":"... ")+esc(g.hist[x.i-1].san)+'</b> '+grBadge(g.an.cls[x.i-1],"lg")+' ';
+  var q=x.mine?(r.q||(r.q=vary(['You played <b>'+esc(x.played)+'</b> here, but there was something better. Can you find it?','Let\'s pause here. Something stronger than <b>'+esc(x.played)+'</b> was on the board. Your turn.','Rewind! There was a better move than <b>'+esc(x.played)+'</b>. See if you can spot it.']))):
+    (r.q||(r.q=vary(['Your opponent just slipped up. Can you find the move that punishes it?','This was a gift from your opponent. How would you take advantage?','Your opponent made a mistake here. Find the move that makes them pay.'])));
+  var h='<div class="rt-q">'+who+q+'</div>';
+  if(r.msg)h+='<div class="rt-fb '+(r.kind||"")+'">'+r.msg+'</div>';
+  if(r.hint===1)h+='<div class="rt-fb hint">Hint: move the highlighted piece.</div>';else if(r.hint>=2)h+='<div class="rt-fb hint">Hint: move the highlighted piece. '+rtHint2(x)+'</div>';
+  h+='<span class="rt-note">'+(r.busy?'Checking your move…':r.tries?'Last try. Drag or tap a piece.':'Drag or tap a piece to try.')+'</span>';
+  h+='<div class="gc-btns"><button class="btn" data-gc="prev" aria-label="Previous move">'+ic("back")+'</button><button class="btn" data-rt="hint"'+(r.hint>=2||r.busy?' disabled':'')+'>'+(r.hint?'Another hint':'Hint')+'</button><button class="btn" data-rt="show"'+(r.busy?' disabled':'')+'>Show me</button><button class="btn" data-rt="skip"'+(r.busy?' disabled':'')+'>Skip</button></div>';
+  el.className="msg coach rt-ask";el.innerHTML=h}
+function rtStats(k){var s=store.get("ot_retry",{tried:0,first:0,second:0});s.tried++;if(k)s[k]++;store.set("ot_retry",s)}
+function rtWin(a){var r=a.r;r.st="won";r.msg="";rtStats(r.tries?"second":"first");GR.showBest=true;try{msgSound("ok")}catch(e){}grDraw();
+  var bd=$("#rboard");if(bd){bd.classList.add("rt-win");setTimeout(function(){bd.classList.remove("rt-win")},1300)}}
+function rtReveal(a,fail){var r=a.r,x=a.x,g=a.g;r.st="shown";r.fail=fail||"";rtStats(null);
+  try{saveBlunders([{id:x.fen+"|"+x.played,fen:x.fen,played:x.played,accept:[x.ans.san],loss:Math.round(x.loss),opp:g.opp,date:g.date,move:x.mv}])}catch(e){}
+  GR.showBest=true;grDraw()}
+async function rtTry(a,mv){var x=a.x,r=a.r,g=a.g,i=GR.i;
+  if(mv.san===x.ans.san){r.sel=null;rtWin(a);return}
+  r.busy=true;r.sel=null;r.msg="";r.err=null;rtDraw(a);
+  var j=null,line=[];try{j=await judgeMove(x.fen,mv)}catch(e){}
+  if(j&&j.loss>90){try{var c=new Chess(x.fen);c.move(mv.san);if(!c.game_over()){var e=await engEval(c.fen(),10,1);line=pvToSan(c.fen(),e&&e[0]&&e[0].pv,3)}}catch(e2){}}
+  if(GR.cur!==g||GR.i!==i||r.st!=="ask")return;r.busy=false;
+  if(j&&j.loss<=30){rtWin(a);return}
+  r.tries++;
+  var fb;if(!j)fb='<b>'+esc(mv.san)+'</b> isn\'t it. Have another look.';
+  else if(j.loss<=90){fb=vary(['<b>'+esc(mv.san)+'</b> is a good thought, but there\'s something stronger.','Not bad! <b>'+esc(mv.san)+'</b> is decent, but there\'s a sharper move.','Close. <b>'+esc(mv.san)+'</b> works, but something better is here.']);r.kind="near"}
+  else{var out="";try{var c2=new Chess(x.fen);var mm=c2.move(mv.san);out=lineOutcome(x.fen,[mm].concat(line),g.col)}catch(e3){}
+    fb='<b>'+esc(mv.san)+'</b> doesn\'t work'+(line[0]?': they answer <b>'+esc(line[0].san)+'</b>'+(out?', '+esc(out):''):'')+'.';r.kind="bad"}
+  try{msgSound("no")}catch(e){}
+  if(r.tries>=2){rtReveal(a,fb);return}
+  r.msg=fb;r.err=[mv.from,mv.to];rtDraw(a);clearTimeout(rtTry.t);rtTry.t=setTimeout(function(){if(r.st==="ask"&&GR.cur===g&&GR.i===i){r.err=null;rtDraw(a)}},700)}
+var grDraw1=grDraw;grDraw=function(){grDraw1();var bd=$("#rboard"),box=$("#gReview");if(bd)bd.classList.remove("rt");if(box)box.classList.remove("rt-on");
+  var a=rtActive();if(a){rtDraw(a);return}
+  var g=GR.cur,el=$("#grNow");if(!g||!GR.guide||!el||!g.rtRes)return;var r=g.rtRes[GR.i],x=g.rtSet&&g.rtSet[GR.i];if(!r||!x)return;
+  var b='';if(r.st==="won")b='<div class="rt-res ok">'+ic("best")+'<span><b>'+(r.tries?'Got it on the second try!':'That\'s it!')+'</b> '+esc(x.ans.san)+' is the move. Here\'s why it works.</span></div>';
+  else if(r.st==="shown")b='<div class="rt-res">'+(r.fail?'<span>'+r.fail+' Here\'s the move: <b>'+esc(x.ans.san)+'</b>.</span>':'<span>Here\'s the move: <b>'+esc(x.ans.san)+'</b>. Let\'s see why.</span>')+'</div>';
+  if(b)el.insertAdjacentHTML("afterbegin",b)};
+document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("#rboard .sq");if(!s)return;var a=rtActive();if(!a||a.r.busy)return;
+  var r=a.r,ch=new Chess(a.x.fen),sq=s.dataset.sq,p=ch.get(sq);
+  if(r.sel&&r.sel!==sq){var mv=ch.move({from:r.sel,to:sq,promotion:"q"});if(mv){rtTry(a,mv);return}}
+  r.sel=(p&&p.color===ch.turn()&&r.sel!==sq)?sq:null;r.err=null;rtDraw(a)});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rt]");if(!b)return;var a=rtActive();if(!a)return;var v=b.dataset.rt;
+  if(v==="hint"){a.r.hint=Math.min(2,a.r.hint+1);rtDraw(a)}
+  else if(v==="show")rtReveal(a,"");
+  else if(v==="skip"){a.r.st="skip";grDraw()}});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-gc="start"]');if(b&&GR.cur){GR.cur.rtRes={};grDraw()}});
+var outro1=outro;outro=function(g){var t=outro1(g),R=g.rtRes||{},n=0,f=0;Object.keys(R).forEach(function(k){if(R[k].st==="won"){n++;f++}else if(R[k].st==="shown")n++});
+  if(!n)return t;var line='<span class="why rt-score"><b>You found '+f+' of '+n+'</b> on your own.'+(f===n?' That\'s every one. Great eye.':f?' The ones you missed are saved to your blunder drills, so they\'ll come back until they stick.':' They\'re saved to your blunder drills, so you\'ll get another go at each one.')+'</span>';
+  return t.indexOf('<span class="why">Want to lock in')>=0?t.replace('<span class="why">Want to lock in',line+'<span class="why">Want to lock in'):t+line};
+var intro1=intro;intro=function(g){var t=intro1(g);if(rtOn()&&Object.keys(rtSet(g)).length)t+='<span class="why">At the big moments I\'ll pause and let you try to find the better move first. Trying before you\'re told is what makes it stick.</span>';return t};
+
 })();
 })();
 </script>
