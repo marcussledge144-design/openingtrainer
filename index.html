@@ -81,6 +81,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hab small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .hab.rep b{color:var(--accent2)}.hab-rep{color:var(--accent2)!important}
 .hab-note{border-left:3px solid var(--accent2);padding-left:10px}
+
+.book-left{border-left:3px solid #8d96a7;padding-left:10px}
 </style>
 </head>
 <body>
@@ -3686,7 +3688,7 @@ function openGameReview(idx){
     +'<div class="tr-wrap"><div><div class="gr-bwrap"><div class="gr-evbar" id="grBar" role="img" aria-label="Evaluation"><i></i><span></span></div><div class="board" id="rboard" aria-label="Game board"></div></div>'
     +'<div class="gr-nav"><button class="btn" data-gr="first" aria-label="Start">'+ic("first")+'</button><button class="btn" data-gr="prev" aria-label="Previous move">'+ic("back")+'</button><button class="btn" data-gr="next" aria-label="Next move">'+ic("chev")+'</button><button class="btn" data-gr="last" aria-label="End">'+ic("last")+'</button></div>'
     +'<p class="tip">Use the arrow keys or the buttons to step through the game.</p></div>'
-    +'<div class="side"><div class="gr-head"><div class="gr-players">'+grPlayer(g.col==="w"?"b":"w",g.opp,g.oppElo,"opp")+grPlayer(g.col,g.me||"You",g.myElo,"me")+'</div><p style="margin:0">'+(g.res==="W"?"You won":g.res==="L"?"You lost":"Draw")+' with '+(g.col==="w"?"White":"Black")+(g.opening?' · '+esc(g.opening):'')+(g.date?' · '+esc(grDate(g.date)):'')+'</p>'
+    +'<div class="side"><div class="gr-head"><div class="gr-players">'+grPlayer(g.col==="w"?"b":"w",g.opp,g.oppElo,"opp")+grPlayer(g.col,g.me||"You",g.myElo,"me")+'</div><p style="margin:0">'+(g.res==="W"?"You won":g.res==="L"?"You lost":"Draw")+' with '+(g.col==="w"?"White":"Black")+'<span id="grOpen">'+(g.opening?' · '+esc(g.opening):'')+'</span>'+(g.date?' · '+esc(grDate(g.date)):'')+'</p>'
     +'<div id="grSum" class="gr-sum"></div><div id="grGraph" class="gr-graph"></div><div id="grNow" class="msg" role="status" aria-live="polite"></div><div id="grMoves" class="gr-moves"></div></div></div></div>';
   grDraw();grAnalyse(g)}
 function grPlayer(col,name,elo,who){var e=elo&&elo!=="?"?esc(elo):"unrated";
@@ -3694,7 +3696,7 @@ function grPlayer(col,name,elo,who){var e=elo&&elo!=="?"?esc(elo):"unrated";
 /* "played like" game rating. Fallback when ratings are missing. Calibrated Dec 2026 on 1,737 player-games from about 900 rated Lichess games,
    analyzed with this app's own Stockfish build at the same depth (10). Blend of a regression estimate and an
    inverted rating->quality curve (30/70) so the spread looks like real ratings. Typical miss: about 270 points. */
-function grPerf(g,col){var an=g.an,L=[];g.hist.forEach(function(m,j){if(m.color!==col||an.loss==null||an.loss[j]==null)return;L.push(Math.max(0,an.loss[j]))});L=L.slice(4);if(L.length<12)return null;
+function grPerf(g,col){var an=g.an,L=[];g.hist.forEach(function(m,j){if(m.color!==col||an.loss==null||an.loss[j]==null||(an.cls&&an.cls[j]==="book"))return;L.push(Math.max(0,an.loss[j]))});if(!an.bookDone)L=L.slice(4);if(L.length<12)return null;
   var acpl=L.reduce(function(a,x){return a+Math.min(300,x)},0)/L.length,bl=L.filter(function(x){return x>250}).length/L.length,lg=Math.log(acpl+5);
   // anchor: the opponent's rating in this game (same rating system as the game), then adjust by how this side played
   // compared with what is normal at that level. Calibrated on 1,737 player-games: typical miss about 135 points.
@@ -3702,7 +3704,7 @@ function grPerf(g,col){var an=g.an,L=[];g.hist.forEach(function(m,j){if(m.color!
   // game rating, chess.com style: start at the opponent's rating, then reward or penalize this side's accuracy
   // against what's normal at that level (expected accuracy from 1,737 real player-games: 75.1 + 0.0068 x rating).
   // About 55 points per accuracy point, capped at +/-800, tuned so a 91% game between ~300 players lands near 1,100.
-  if(oppR>0){var A=[];g.hist.forEach(function(m,j){if(m.color!==col||an.ev[j+1]==null)return;A.push(moveAcc(an.ev[j],-an.ev[j+1]))});A=A.slice(4);
+  if(oppR>0){var A=[];g.hist.forEach(function(m,j){if(m.color!==col||an.ev[j+1]==null||an.cls[j]==="book")return;A.push(moveAcc(an.ev[j],-an.ev[j+1]))});if(!an.bookDone)A=A.slice(4);if(!A.length)return null;
     var acc=A.reduce(function(x,y){return x+y},0)/A.length,exp=75.1+0.0068*oppR,adj=Math.max(-800,Math.min(800,55*(acc-exp)));
     return Math.max(100,Math.min(3000,Math.round((oppR+adj)/25)*25))}
   var reg=3419.5-417.09*lg-769.27*bl,inv=Math.max(100,Math.min(3000,(lg+1.2*bl-5.81118)/-0.00100512));
@@ -3728,7 +3730,7 @@ function grDraw(){
   grGraph()}
 function grBestBtn(){return '<button class="btn gr-best'+(GR.showBest?' on':'')+'" data-gr="best" aria-pressed="'+GR.showBest+'">'+ic("best")+'<span>'+(GR.showBest?'Back to the game':'Show best move')+'</span></button>'}
 function grCell(j){var g=GR.cur,an=g.an,k=grK(g,j),mine=g.hist[j].color===g.col;
-  var show=k&&(k==="inacc"||k==="mistake"||k==="blunder"||k==="brilliant"||k==="great"||k==="miss"||(mine&&k==="best"));
+  var show=k&&(k==="book"||k==="inacc"||k==="mistake"||k==="blunder"||k==="brilliant"||k==="great"||k==="miss"||(mine&&k==="best"));
   return '<button class="gr-mv'+(GR.i===j+1?' on':'')+(mine&&k&&GR_MARK[k]?' '+k:'')+'" data-gi="'+(j+1)+'"><span>'+esc(g.hist[j].san)+'</span>'+(show?grBadge(k):'')+'</button>'}
 function grEvalTxt(cpStm,i){var g=GR.cur,cpW=(i%2===0?1:-1)*cpStm,me=g.col==="w"?cpW:-cpW;
   if(Math.abs(cpStm)>=1400)return me>0?"you are winning":"your opponent is winning";
@@ -3760,7 +3762,7 @@ function sacSize(fen,m){try{var c=new Chess(fen);var mv=c.move(m.san);if(!mv||c.
   for(var r=0;r<8;r++)for(var f=0;f<8;f++){var p=b[r][f];if(!p||p.color!==me||p.type==="k")continue;var sq="abcdefgh"[f]+(8-r);var v=seeOn(c,sq);if(v>worst)worst=v}
   return worst-(PV1[mv.captured]||0)}catch(e){return 0}}
 function grK(g,j){var an=g.an;return (an.tag&&an.tag[j])||(an.cls&&an.cls[j])}
-async function grExtras(g,my){var an=g.an;an.tag=[];var todo=[];
+async function grExtras(g,my){var an=g.an;try{await bookLoad();bookMark(g)}catch(e){}an.tag=[];var todo=[];
   for(var j=0;j<g.hist.length;j++){var m=g.hist[j],k=an.cls[j];if(k==null||an.ev[j+1]==null)continue;var mine=m.color===g.col;
     var prev=g.hist[j-1],recap=!!(prev&&prev.captured&&m.captured&&m.to===prev.to),before=an.ev[j],after=-an.ev[j+1];
     if(mine&&j>0&&(an.cls[j-1]==="mistake"||an.cls[j-1]==="blunder")&&(k==="mistake"||k==="blunder")&&(an.loss[j]||0)>=150&&before>=150){an.tag[j]="miss";continue}
@@ -3819,6 +3821,29 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 function habitNote(g,j){var hs=g.an.habits||[],x=hs.filter(function(y){return y.j===j})[0];if(!x||!x.h)return "";var n=habitCounts().c[x.h]||1;
   return n>=2?'<span class="exdeep hab-note"><b>This keeps happening.</b> You '+HABIT[x.h].short+' in '+n+' of your recent games. It\'s saved to your blunder drills so you can practice spotting it. '+HABIT[x.h].tip+'</span>':''}
 
+/* ---------- book moves: positions from the opening database (3,865 named lines) ---------- */
+var BOOK=null,BOOKP=null;
+function bkKey(fen){return fen.split(" ").slice(0,3).join(" ")}
+function bookLoad(){if(BOOK)return Promise.resolve(BOOK);if(BOOKP)return BOOKP;
+  BOOKP=getJSON("openings-db.json").then(function(d){var pos={},nm={};
+    d.forEach(function(x){var c=new Chess(),ms=x[2].split(" ");for(var i=0;i<ms.length;i++){var k0=bkKey(c.fen()),m=c.move(ms[i]);if(!m)break;var k=bkKey(c.fen());
+      var p0=pos[k0]=pos[k0]||{};p0[m.san]=(p0[m.san]||0)+1;if(!pos[k])pos[k]={};
+      if(i===ms.length-1){if(!nm[k]||x[1].length<nm[k].length)nm[k]=x[1]}}});
+    BOOK={pos:pos,name:nm};return BOOK}).catch(function(e){BOOKP=null;throw e});return BOOKP}
+function bookMark(g){var an=g.an;if(an.bookDone||!BOOK)return;an.bookEnd=0;an.names=[];var name=null;
+  for(var j=0;j<g.hist.length;j++){var k=bkKey(g.fens[j+1]);if(!BOOK.pos[k])break;an.cls[j]="book";an.loss[j]=0;if(BOOK.name[k])name=BOOK.name[k];an.names[j]=name;an.bookEnd=j+1}
+  an.opening=name;an.leftJ=an.bookEnd<g.hist.length?an.bookEnd:null;
+  if(an.leftJ!=null){var p0=BOOK.pos[bkKey(g.fens[an.leftJ])]||{};an.usual=Object.keys(p0).sort(function(a,b){return p0[b]-p0[a]}).slice(0,2)}
+  an.bookDone=true}
+function practiceFor(g){var an=g.an,n=an.bookEnd||0;if(n<4)return null;var sans=g.hist.slice(0,n).map(function(m){return m.san}).join(" "),best=null,bl=0;
+  OPENINGS.forEach(function(o){o.lines.forEach(function(l){var lm=l.m.split(" "),k=0;while(k<lm.length&&k<n&&lm[k]===g.hist[k].san)k++;if(k>=4&&k>bl){bl=k;best=o}})});return best}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-practice]");if(!b)return;try{openTrainer(b.dataset.practice)}catch(x){}});
+function bookLeftText(g){var an=g.an,j=an.leftJ;if(j==null)return "";var m=g.hist[j],mine=m.color===g.col,k=an.cls[j],bad=k==="mistake"||k==="blunder",ok=k==="best"||k==="good"||k==="great"||k==="brilliant";
+  var usual=an.usual&&an.usual.length?' The usual move'+(an.usual.length>1?'s here are <b>'+esc(an.usual[0])+'</b> and <b>'+esc(an.usual[1])+'</b>':' here is <b>'+esc(an.usual[0])+'</b>')+'.':'';
+  var who=mine?'You left the opening playbook here with <b>'+esc(m.san)+'</b>.':'Your opponent left the opening playbook here with <b>'+esc(m.san)+'</b>.';
+  var verdict=mine?(ok?' That\'s fine: it\'s still a good move, just not a well-known one.':bad?' And it cost you, so it\'s worth learning the normal moves here.':' It\'s a little loose, but nothing serious.'):(bad?' And it cost them. This is your chance.':ok?' It\'s a perfectly good move, just less common.':'');
+  return '<span class="exdeep book-left">'+who+usual+verdict+'</span>'}
+
 var BR_V=["Brilliant! You gave up material on purpose, and it works. That's real chess vision. ","Wow, a brilliant move. You offered material and the engine agrees it was the right call. ","Brilliant! Most players would never even consider this. You sacrificed, and it holds up. "];
 var GREAT_V=["Great move! This was the only good move here. Everything else was clearly worse, and you found it. ","Great find. Only one move held everything together, and you played it. ","That's a great move: the only one that keeps you on track here. "];
 var MISS_V=["Missed chance! Your opponent had just slipped, and this move lets them off the hook. ","So close to cashing in. They made a mistake right before this, but this move lets the chance go. ","Your opponent handed you an opening here, and this move doesn't take it. "];
@@ -3853,7 +3878,7 @@ function grBarDraw(){var g=GR.cur,bar=$("#grBar"),box=$("#gReview");if(!g||!bar)
   bar.setAttribute("aria-label","Evaluation: "+(lab.textContent?(wUp?"White ":"Black ")+lab.textContent:"equal"))}
 
 function grSummary(){var g=GR.cur,an=g.an,acc=[],cnt={inacc:0,mistake:0,blunder:0},worst=null;
-  g.hist.forEach(function(m,j){if(m.color!==g.col||an.ev[j+1]==null)return;var b=an.ev[j],a=-an.ev[j+1];acc.push(moveAcc(b,a));if(cnt[an.cls[j]]!=null&&!(an.tag&&an.tag[j]==="miss"))cnt[an.cls[j]]++;if(!worst||an.loss[j]>an.loss[worst-1])worst=j+1});
+  g.hist.forEach(function(m,j){if(m.color!==g.col||an.ev[j+1]==null||an.cls[j]==="book")return;var b=an.ev[j],a=-an.ev[j+1];acc.push(moveAcc(b,a));if(cnt[an.cls[j]]!=null&&!(an.tag&&an.tag[j]==="miss"))cnt[an.cls[j]]++;if(!worst||an.loss[j]>an.loss[worst-1])worst=j+1});
   an.acc=acc.length?Math.round(acc.reduce(function(x,y){return x+y},0)/acc.length):null;
   [["me",g.col],["opp",g.col==="w"?"b":"w"]].forEach(function(x){var el=document.getElementById("grPerf_"+x[0]);if(!el)return;var r=grPerf(g,x[1]);el.innerHTML=r?'Game rating <span class="num">'+r+'</span> <button class="pwq" data-grh type="button">How is this worked out?</button>':''});
   $("#grSum").innerHTML='<div class="gr-stats"><span><small>Accuracy</small><b class="num">'+(an.acc==null?"–":an.acc+"%")+'</b></span><span><small>Inaccuracies</small><b class="num">'+cnt.inacc+'</b></span><span><small>Mistakes</small><b class="num">'+cnt.mistake+'</b></span><span><small>Blunders</small><b class="num">'+cnt.blunder+'</b></span></div>'
@@ -5552,7 +5577,8 @@ function outro(g){var an=g.an,w=null;g.hist.forEach(function(m,j){if(m.color===g
 function coach(g,i){var an=g.an;if(i===0)return intro(g);
   var m=g.hist[i-1],mine=m.color===g.col,k=an.cls[i-1],loss=an.loss[i-1]||0,b=an.best[i-1],fb=g.fens[i-1],num=Math.ceil(i/2)+(m.color==="w"?". ":"... ");
   var dk=grK(g,i-1),t='<b>'+num+esc(m.san)+'</b> '+grBadge(dk,"lg")+' <b class="gr-k '+dk+'">'+GR_LABEL[dk]+'</b>. ',f=facts(fb,m.san,2),says=itSays(f);
-  if(k==="book")t+=pick(["Still in the opening playbook. ","Standard opening stuff, and that's a good thing. ","Textbook so far. "],i)+says;
+  if(k==="book"){var pr=practiceFor(g);if(an.bookEnd>1&&i===an.bookEnd)t='<b>Moves 1–'+Math.ceil(i/2)+'</b> '+grBadge("book","lg")+' <b class="gr-k book">Book moves</b>. The first '+Math.ceil(i/2)+' moves were all standard'+(an.opening?' <b>'+esc(an.opening)+'</b>':'')+' theory, the moves strong players have tested for years. Nothing to fix here.'+(pr?'<span class="why"><button class="btn" data-practice="'+esc(pr.id)+'" type="button">Practice the '+esc(pr.name)+'</button></span>':'');
+    else t+=pick(["Still in the opening playbook. ","Standard opening stuff, and that's a good thing. ","Textbook so far. "],i)+(an.names&&an.names[i-1]&&an.names[i-1]!==an.names[i-2]?'This is the <b>'+esc(an.names[i-1])+'</b>. ':'')+says}
   else if(dk==="brilliant"||dk==="great"){t+=(mine?vary(dk==="brilliant"?BR_V:GREAT_V):(dk==="brilliant"?'Brilliant move by your opponent. They gave up material on purpose, and it works. Worth remembering. ':'Your opponent found the only good move here. '))+(says||"");
     if(mine&&dk==="brilliant")t+='<span class="why"><button class="btn gr-share" data-share="'+(i-1)+'" type="button">'+ic("share")+'<span>Share this move</span></button></span>'}
   else if(k==="best"||k==="good"){
@@ -5568,6 +5594,7 @@ function coach(g,i){var an=g.an;if(i===0)return intro(g);
       if(rep){var rf=facts(g.fens[i],rep.san,1);var r0=rf.length?rf[0].replace(/\.\s*$/,""):"";t+='The best reply was <b>'+esc(rep.san)+'</b>'+'.'+(r0?(/^[A-Z][a-z]+s\b/.test(r0)?' It '+esc(low(r0)):' '+esc(r0))+'.':'');
         if(nx)t+=nx.san===rep.san?'<span class="exdeep"><b>And you found it.</b> That\'s exactly how games are won: notice when they slip, then punish it.</span>':'<span class="exdeep">You went with '+esc(nx.san)+' instead. Totally understandable, it\'s easy to miss. Next time they make a move like this, run through <b>checks, captures and threats</b> before anything else.</span>'}}
   }
+  if(an.leftJ!=null&&i-1===an.leftJ)t+=bookLeftText(g);
   t+=evalSay(an.ev[i],i);
   if(i===g.hist.length)t+='<span class="why">'+outro(g)+'</span>';
   return t}
@@ -5589,7 +5616,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-gc]"
   if(a==="start"){GR.guide=true;$("#gReview").classList.add("guide");GR.i=0;GR.showBest=false;grSummary();grDraw();try{$("#grNow").scrollIntoView({block:"nearest"})}catch(x){}return}
   if(a==="end"){GR.guide=false;$("#gReview").classList.remove("guide");grSummary();grDraw();return}
   if(a==="jump")return;
-  var to=a==="next"?GR.i+1:a==="prev"?GR.i-1:+b.dataset.to;if(a==="key"&&to>GR.i+1){grPlayTo(to);return}grStop();grGo(to)});
+  var to=a==="next"?GR.i+1:a==="prev"?GR.i-1:+b.dataset.to;if(a==="key"&&to>GR.i+1){grPlayTo(to);return}if(a==="next"&&GR.i===0&&g.an.bookEnd>1){grPlayTo(g.an.bookEnd);return}grStop();grGo(to)});
 /* "Next key moment": play the moves in between quickly instead of teleporting */
 function grStop(){if(GR.anim){clearTimeout(GR.anim.t);GR.anim=null}}
 function grPlayTo(to){var g=GR.cur;if(!g)return;if(GR.anim){grGo(GR.anim.to);return}
@@ -5655,6 +5682,9 @@ async function rtTry(a,mv){var x=a.x,r=a.r,g=a.g,i=GR.i;
   if(r.tries>=2){rtReveal(a,fb);return}
   r.msg=fb;r.err=[mv.from,mv.to];rtDraw(a);clearTimeout(rtTry.t);rtTry.t=setTimeout(function(){if(r.st==="ask"&&GR.cur===g&&GR.i===i){r.err=null;rtDraw(a)}},700)}
 var grDraw1=grDraw;grDraw=function(){grDraw1();try{grBarDraw()}catch(e){}
+  (function(){var g=GR.cur;if(!g||!g.an||!g.an.bookDone)return;var an=g.an,i=GR.i,o=$("#grOpen");if(o&&an.opening){var nm=i>0&&i<=an.bookEnd&&an.names[i-1]?an.names[i-1]:an.opening;o.textContent=" · "+nm}
+    var el=$("#grNow");if(!el||GR.guide||i<1)return;if(an.cls[i-1]==="book"&&an.names[i-1]&&!el.querySelector(".bk-name"))el.insertAdjacentHTML("beforeend",'<span class="why bk-name">'+esc(an.names[i-1])+'</span>');
+    if(an.leftJ!=null&&i-1===an.leftJ&&!el.querySelector(".book-left"))el.insertAdjacentHTML("beforeend",bookLeftText(g))})();
   (function(){var g=GR.cur,el=$("#grNow");if(!g||GR.guide||!el||GR.i<1)return;var j=GR.i-1;if(grK(g,j)==="brilliant"&&g.hist[j].color===g.col&&!el.querySelector("[data-share]"))el.insertAdjacentHTML("beforeend",'<span class="why"><button class="btn gr-share" data-share="'+j+'" type="button">'+ic("share")+'<span>Share this move</span></button></span>')})();var bd=$("#rboard"),box=$("#gReview");if(bd)bd.classList.remove("rt");if(box)box.classList.remove("rt-on");
   var a=rtActive();if(a){rtDraw(a);return}
   var g=GR.cur,el=$("#grNow");if(!g||!GR.guide||!el||!g.rtRes)return;var r=g.rtRes[GR.i],x=g.rtSet&&g.rtSet[GR.i];if(!r||!x)return;
@@ -5673,7 +5703,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 var outro1=outro;outro=function(g){var t=outro1(g),R=g.rtRes||{},n=0,f=0;Object.keys(R).forEach(function(k){if(R[k].st==="won"){n++;f++}else if(R[k].st==="shown")n++});
   if(!n)return t;var line='<span class="why rt-score"><b>You found '+f+' of '+n+'</b> on your own.'+(f===n?' That\'s every one. Great eye.':f?' The ones you missed are saved to your blunder drills, so they\'ll come back until they stick.':' They\'re saved to your blunder drills, so you\'ll get another go at each one.')+'</span>';
   return t.indexOf('<span class="why">Want to lock in')>=0?t.replace('<span class="why">Want to lock in',line+'<span class="why">Want to lock in'):t+line};
-var intro1=intro;intro=function(g){var t=intro1(g);if(rtOn()&&Object.keys(rtSet(g)).length)t+='<span class="why">At the big moments I\'ll pause and let you try to find the better move first. Trying before you\'re told is what makes it stick.</span>';return t};
+var intro1=intro;intro=function(g){var t=intro1(g);if(g.an.bookEnd>1)t+='<span class="why">We\'ll zip through the first '+Math.ceil(g.an.bookEnd/2)+' moves, since they\'re standard'+(g.an.opening?' '+esc(g.an.opening):' opening')+' theory.</span>';if(rtOn()&&Object.keys(rtSet(g)).length)t+='<span class="why">At the big moments I\'ll pause and let you try to find the better move first. Trying before you\'re told is what makes it stick.</span>';return t};
 
 })();
 })();
