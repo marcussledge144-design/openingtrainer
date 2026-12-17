@@ -75,6 +75,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .pthemes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
 .ptag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+
+.gr-habits{margin-top:10px;border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:8px}
+.hab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:14px}
+.hab small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.hab.rep b{color:var(--accent2)}.hab-rep{color:var(--accent2)!important}
+.hab-note{border-left:3px solid var(--accent2);padding-left:10px}
 </style>
 </head>
 <body>
@@ -3744,7 +3750,7 @@ async function grAnalyse(g){
     if(i>0){var m=g.hist[i-1],loss=Math.max(0,an.ev[i-1]+an.ev[i]),isBest=an.best[i-1]&&an.best[i-1].san===m.san;an.loss[i-1]=isBest?0:loss;an.cls[i-1]=i<=6&&loss<=60?(isBest?"best":"good"):grClass(loss,isBest)}
     $("#grSum").innerHTML='<div class="prog"><i style="width:'+Math.round(100*(i+1)/g.fens.length)+'%"></i></div><small>Stockfish is checking move '+Math.max(1,Math.ceil(i/2))+' of '+Math.ceil(g.hist.length/2)+'…</small>';
     if(i===GR.i||i===GR.i+1||i%6===0)grDraw()}
-  if(!an.tagDone){await grExtras(g,my);if(GR.cur!==g||my!==GR.job)return}an.done=true;grSummary();grDraw();
+  if(!an.tagDone){await grExtras(g,my);if(GR.cur!==g||my!==GR.job)return}try{habitsFor(g)}catch(e){}an.done=true;grSummary();grDraw();
   var rl=$("#leakOut .gr-list");if(rl){var k=GR.games.indexOf(g);var btn=rl.querySelector('[data-rg="'+k+'"] .gr-side small:last-child');if(btn)btn.textContent=an.acc+"%"}}
 /* ---------- Brilliant / Great / Miss: rare grades on top of the base classes (ChessSplits' own badge set) ---------- */
 var PV1={p:1,n:3,b:3,r:5,q:9,k:0};
@@ -3766,6 +3772,53 @@ async function grExtras(g,my){var an=g.an;an.tag=[];var todo=[];
     var r=null;try{r=await engEval(g.fens[jj],10,2)}catch(e){}
     if(r&&r[1]&&clampCp(r[0].cp)-clampCp(r[1].cp)>=150)an.tag[jj]="great"}
   an.tagDone=true}
+/* ---------- habits: name the kind of mistake, spot the ones that repeat game after game, save them to drills ---------- */
+var HABIT={
+  hung:{name:"Leaving a piece hanging",short:"left a piece hanging",theme:"hangingPiece",tip:"Before every move, check: can they take something of mine for free?"},
+  free:{name:"Missing a free piece",short:"missed a free piece",theme:"hangingPiece",tip:"Each turn, look at what your opponent just left undefended."},
+  fork:{name:"Walking into forks",short:"walked into a fork",theme:"fork",tip:"Watch for knights and queens that can hit two of your pieces at once."},
+  mate:{name:"Missing checkmate",short:"missed a checkmate",theme:"mateIn2",tip:"When their king is boxed in, look at every check first."},
+  allowmate:{name:"Missing a mate threat",short:"missed their mate threat",theme:"backRankMate",tip:"After every opponent move, ask: what are they threatening?"},
+  punish:{name:"Not punishing mistakes",short:"let a mistake go unpunished",theme:"hangingPiece",tip:"When they slip, run through checks, captures and threats before anything else."}};
+function habitOf(g,j){var an=g.an,m=g.hist[j],b=an.best[j],fb=g.fens[j],t=an.tag&&an.tag[j];
+  try{if(an.raw&&an.raw[j]>=9000&&b&&b.san!==m.san)return "mate";
+    if(an.raw&&an.raw[j+1]>=9000)return "allowmate";
+    var after=new Chess(g.fens[j+1]),rep=an.best[j+1];
+    if(rep){var rm=after.moves({verbose:true}).filter(function(x){return x.from===rep.from&&x.to===rep.to})[0];
+      if(rm&&rm.captured&&rm.color!==g.col&&seeOn(after,rm.to)>=2)return "hung";
+      if(rm&&!rm.captured){var t2=new Chess(g.fens[j+1]);t2.move(rm);var q=cloneG(turnFen(t2.fen(),rm.color)),hits=0;if(t2.in_check())hits++;
+        if(q)q.moves({square:rm.to,verbose:true}).forEach(function(x){if(x.captured&&(PV1[x.captured]||0)>=3)hits++});if(hits>=2)return "fork"}}
+    if(t==="miss")return "punish";
+    if(b){var c=new Chess(fb),bm=c.move(b.san);if(bm&&bm.captured&&(PV1[bm.captured]||0)-seeOn(c,bm.to)>=2)return "free"}}catch(e){}
+  return null}
+function gameKey(g){return (g.when||"")+"|"+(g.opp||"")}
+function habitsFor(g){if(g.an.habits)return g.an.habits;var out=[];
+  g.hist.forEach(function(m,j){if(m.color!==g.col)return;var k=g.an.cls[j];if(k!=="mistake"&&k!=="blunder")return;var h=habitOf(g,j);var b=g.an.best[j];
+    out.push({j:j,h:h,fen:g.fens[j],played:m.san,best:b?b.san:null,loss:Math.round(g.an.loss[j]||0),move:Math.ceil((j+1)/2)})});
+  g.an.habits=out;
+  var log=store.get("ot_habits",{}),key=gameKey(g);log[key]={t:Date.now(),h:out.filter(function(x){return x.h}).map(function(x){return [x.h,x.fen,x.played,x.best,x.loss,x.move]}),opp:g.opp||"",date:g.date||""};
+  var ks=Object.keys(log).sort(function(a,b){return log[a].t-log[b].t});while(ks.length>30){delete log[ks.shift()]}store.set("ot_habits",log);
+  habitAutoSave();return out}
+// how many of your last 10 reviewed games had each habit
+function habitCounts(){var log=store.get("ot_habits",{}),ks=Object.keys(log).sort(function(a,b){return log[b].t-log[a].t}).slice(0,10),c={};
+  ks.forEach(function(k){var seen={};log[k].h.forEach(function(x){if(!seen[x[0]]){seen[x[0]]=1;c[x[0]]=(c[x[0]]||0)+1}})});return {c:c,n:ks.length}}
+// anything that happened in 2+ reviewed games goes to the blunder drills automatically
+function habitAutoSave(){var hc=habitCounts(),log=store.get("ot_habits",{}),list=[];
+  Object.keys(log).forEach(function(k){log[k].h.forEach(function(x){if((hc.c[x[0]]||0)>=2&&x[3])list.push({id:x[1]+"|"+x[2],fen:x[1],played:x[2],accept:[x[3]],loss:x[4],opp:log[k].opp,date:log[k].date,move:x[5],habit:x[0]})})});
+  if(list.length)saveBlunders(list);return list.length}
+function habitsCard(g){var hs=habitsFor(g),mine=hs.length;if(!mine)return "";var hc=habitCounts(),by={};hs.forEach(function(x){if(x.h)by[x.h]=(by[x.h]||0)+1});
+  var rows=Object.keys(by).sort(function(a,b){return (hc.c[b]||0)-(hc.c[a]||0)}).map(function(h){var n=hc.c[h]||1,rep=n>=2,ls=lessonFor(HABIT[h].theme);
+    return '<div class="hab'+(rep?' rep':'')+'"><div><b>'+HABIT[h].name+'</b> <span class="num">×'+by[h]+'</span>'+(rep?'<small class="hab-rep">In '+n+' of your last '+hc.n+' reviewed games. Saved to your drills.</small>':'<small>'+HABIT[h].tip+'</small>')+'</div>'
+      +(ls?'<button class="pwq" data-learn="'+ls.lv+','+ls.ci+','+ls.li+'" type="button">Learn: '+esc(ls.title)+'</button>':'')+'</div>'}).join("");
+  var saved=blunders(),have={};saved.forEach(function(b){have[b.id]=1});var left=hs.filter(function(x){return x.best&&!have[x.fen+"|"+x.played]}).length;
+  return '<div class="gr-habits"><small class="pr-label">Your mistakes this game</small>'+(rows||'<p class="pr-sub" style="margin:4px 0">No repeat patterns yet. Review a few more games and I\'ll spot the ones that keep happening.</p>')
+    +'<button class="btn" data-hsave type="button"'+(left?'':' disabled')+'>'+(left?'Save all '+left+' to my blunder drills':'All saved to your blunder drills')+'</button></div>'}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-hsave]");if(!b||!GR.cur)return;var g=GR.cur;
+  saveBlunders(habitsFor(g).filter(function(x){return x.best}).map(function(x){return {id:x.fen+"|"+x.played,fen:x.fen,played:x.played,accept:[x.best],loss:x.loss,opp:g.opp,date:g.date,move:x.move,habit:x.h}}));
+  b.textContent="Saved. They'll come back in your training until they stick.";b.disabled=true});
+function habitNote(g,j){var hs=g.an.habits||[],x=hs.filter(function(y){return y.j===j})[0];if(!x||!x.h)return "";var n=habitCounts().c[x.h]||1;
+  return n>=2?'<span class="exdeep hab-note"><b>This keeps happening.</b> You '+HABIT[x.h].short+' in '+n+' of your recent games. It\'s saved to your blunder drills so you can practice spotting it. '+HABIT[x.h].tip+'</span>':''}
+
 var BR_V=["Brilliant! You gave up material on purpose, and it works. That's real chess vision. ","Wow, a brilliant move. You offered material and the engine agrees it was the right call. ","Brilliant! Most players would never even consider this. You sacrificed, and it holds up. "];
 var GREAT_V=["Great move! This was the only good move here. Everything else was clearly worse, and you found it. ","Great find. Only one move held everything together, and you played it. ","That's a great move: the only one that keeps you on track here. "];
 var MISS_V=["Missed chance! Your opponent had just slipped, and this move lets them off the hook. ","So close to cashing in. They made a mistake right before this, but this move lets the chance go. ","Your opponent handed you an opening here, and this move doesn't take it. "];
@@ -3805,6 +3858,7 @@ function grSummary(){var g=GR.cur,an=g.an,acc=[],cnt={inacc:0,mistake:0,blunder:
   [["me",g.col],["opp",g.col==="w"?"b":"w"]].forEach(function(x){var el=document.getElementById("grPerf_"+x[0]);if(!el)return;var r=grPerf(g,x[1]);el.innerHTML=r?'Game rating <span class="num">'+r+'</span> <button class="pwq" data-grh type="button">How is this worked out?</button>':''});
   $("#grSum").innerHTML='<div class="gr-stats"><span><small>Accuracy</small><b class="num">'+(an.acc==null?"–":an.acc+"%")+'</b></span><span><small>Inaccuracies</small><b class="num">'+cnt.inacc+'</b></span><span><small>Mistakes</small><b class="num">'+cnt.mistake+'</b></span><span><small>Blunders</small><b class="num">'+cnt.blunder+'</b></span></div>'
     +(function(){var c={brilliant:0,great:0,miss:0};g.hist.forEach(function(m,j){var t=an.tag&&an.tag[j];if(m.color===g.col&&c[t]!=null)c[t]++});var h=['brilliant','great','miss'].filter(function(k){return c[k]}).map(function(k){return '<span class="gr-chip">'+grBadge(k)+'<b class="num">'+c[k]+'</b> '+(k==="brilliant"?"Brilliant":k==="great"?"Great":"Miss"+(c[k]>1?"es":""))+'</span>'}).join("");return h?'<div class="gr-chips">'+h+'</div>':''})()
+    +(an.done&&an.tagDone?(function(){try{return habitsCard(g)}catch(e){return ''}})():'')
     +(worst&&an.loss[worst-1]>90?'<button class="btn" data-gi="'+worst+'" style="margin-top:8px">Jump to your biggest mistake (move '+Math.ceil(worst/2)+')</button>':'')}
 function grGo(i){var g=GR.cur;if(!g)return;if(GR.anim){clearTimeout(GR.anim.t);GR.anim=null}GR.i=Math.max(0,Math.min(g.fens.length-1,i));GR.showBest=false;try{moveSound("r",GR.i>0?g.hist[GR.i-1]:null)}catch(e){}grDraw()}
 document.addEventListener("click",function(e){
@@ -4667,7 +4721,7 @@ function pRatedPanel(){var s=g2get(),h=pHist(),seen=h.length,won=h.filter(functi
   return '<div class="prated"><div class="pr-top"><div><small class="pr-label">Puzzle rating</small><div class="pr-num num">'+Math.round(s.r)+(s.rd>110?'<small class="prov">provisional</small>':'')+'</div>'
    +(td.length?'<div class="pr-today '+(tdD>=0?"up":"dn")+'">'+(tdD>=0?"+":"")+tdD+' today</div>':'<div class="pr-today">No puzzles yet today</div>')+'</div>'
    +(h.length>1?'<div class="pr-spark">'+pSpark(h.slice(-30),160,48)+'</div>':'')+'</div>'
-   +'<p class="pr-sub">'+(seen?'Over 370,000 puzzles from real games, picked to match your level. Solve one and the next gets a little harder; miss one and it eases off.':'Over 370,000 puzzles from real games, picked to match your level. Your first 10 or so set your rating, so they move it fast.')+'</p>'
+   +'<p class="pr-sub">'+(seen?'Over 2.6 million puzzles from real games, picked to match your level. Solve one and the next gets a little harder; miss one and it eases off.':'Over 2.6 million puzzles from real games, picked to match your level. Your first 10 or so set your rating, so they move it fast.')+'</p>'
    +(function(){var w=thWeak().filter(function(x){return x[1]<0.75}).slice(0,3);return w.length?'<p class="pr-sub" style="margin-top:0">You miss these most, so you\'ll see a few more of them: '+w.map(function(x){return '<span class="ptag">'+esc(THEME_NAMES[x[0]])+' '+Math.round(x[1]*100)+'%</span>'}).join(" ")+'</p>':''})()
    +(seen?'<div class="gr-stats"><span><small>Solved</small><b class="num">'+won+'</b></span><span><small>Tried</small><b class="num">'+seen+'</b></span><span><small>Best run</small><b class="num">'+best+'</b></span></div>':'')
    +pDots()+'<button class="btn primary" id="pStartRated" style="width:100%;margin-top:12px">'+(seen?'Continue rated puzzles':'Start rated puzzles')+'</button></div>'}
@@ -5507,7 +5561,7 @@ function coach(g,i){var an=g.an;if(i===0)return intro(g);
   }else{
     if(mine){var ex="";try{ex=explainWrong(fb,m,{right:b?b.san:null,reveal:true,hist:g.hist.slice(0,i-1)})}catch(e){}
       t+=(dk==="miss"?vary(MISS_V):k==="inacc"?vary(['Hmm, this one\'s a little loose. Not terrible, but there was something cleaner. ','Close! Just not the most accurate choice. ','Small slip here. Easy to miss, but worth knowing. ']):k==="mistake"?vary(['Okay, this is where it got tricky. Let\'s slow down and look at why. ','This one cost you something. Let\'s see what. ','Here\'s a moment worth pausing on. ']):vary(['This is the moment to really learn from, so let me show you what went wrong. ','Ouch. This is the move that changed the game. Let\'s break it down. ','Here\'s where it slipped away. Everyone does this, and it\'s the fastest way to get better. ','Okay, big one. Let\'s look at what this move missed. ']))
-        +(b?'The move was <b>'+esc(b.san)+'</b>'+(loss>=60?', worth about '+(Math.round(loss/10)/10).toFixed(1)+' pawns more than what you played':'')+'.'+(loss>=60?PWQ:''):'')+ex;
+        +habitNote(g,i-1)+(b?'The move was <b>'+esc(b.san)+'</b>'+(loss>=60?', worth about '+(Math.round(loss/10)/10).toFixed(1)+' pawns more than what you played':'')+'.'+(loss>=60?PWQ:''):'')+ex;
       if(b){var bf=facts(fb,b.san,2);if(bf.length)t+='<span class="exdeep"><b>Why '+esc(b.san)+' works:</b> '+itSays(bf)+'</span>'}}
     else{var rep=an.best[i],nx=g.hist[i];
       t+=(k==="blunder"?'Here\'s your chance! Your opponent just made a real mistake. ':k==="mistake"?'Your opponent slipped up here. ':'A small slip from your opponent. ');
