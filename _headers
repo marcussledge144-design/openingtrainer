@@ -1,0 +1,59 @@
+# Cloudflare Pages headers for ChessSplits.
+# Format: https://developers.cloudflare.com/pages/configuration/headers/
+# GitHub Pages ignores this file, so it is safe to have in the repo before the move.
+#
+# Cloudflare applies EVERY rule whose path matches, and joins repeated headers with a comma.
+# So each Cache-Control below is set by exactly one path rule; don't add an overlapping one.
+
+# ---- Security headers on every page and file ----
+# No Content-Security-Policy yet: the app is one big inline <script>, runs Stockfish as
+# WebAssembly in a Worker, and talks to Supabase, Lichess, Stripe and Chess.com. A CSP that
+# is both safe and useful needs script hashes from the build step. Add it later in
+# Report-Only mode first. (Also noted in docs/prompts/PROMPT-14-LOG.md, finding 13.)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+
+# ---- The app page: always check for a new version ----
+# A deploy must reach members right away. The browser keeps a copy but asks
+# "has it changed?" on every visit (a tiny request when it hasn't).
+/
+  Cache-Control: no-cache, must-revalidate
+/index.html
+  Cache-Control: no-cache, must-revalidate
+/privacy.html
+  Cache-Control: no-cache, must-revalidate
+/privacy
+  Cache-Control: no-cache, must-revalidate
+
+# ---- Fonts and chess engine: cache for a year ----
+# Git history shows these files were only ever added, never changed in place, and their
+# names carry the version (rubik-latin-400-normal, stockfish-19-lite-single).
+# RULE: if you ever change one, give it a NEW file name and update src/template.html.
+# Otherwise members keep the old copy for up to a year.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/engine/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# ---- Puzzles and opening data: 1 day, then refresh in the background ----
+# NOT immutable: these files HAVE been rewritten in place under the same name
+# (commit 7e2662f rewrote puzzles/r2/*.json and puzzles/r2/index.json; commit 4ec2cf0
+# changed a puzzles/packs file; openings-db.json changed once), and the app fetches them
+# with no ?v= cache-buster. A 1-day cache plus a 7-day stale-while-revalidate window means
+# repeat visits load instantly from cache, and an updated file reaches everyone within
+# about a day of their next visit.
+/puzzles/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/openings-db.json
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# ---- Keep the spare *.pages.dev address out of Google ----
+# Cloudflare also serves the site at <project>.pages.dev. Only the real domain should be indexed.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
