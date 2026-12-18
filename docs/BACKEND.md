@@ -22,7 +22,8 @@ Nothing secret is in this repo. Secrets live only in the Supabase and Stripe das
 - Creator codes: `CREATOR_CODES` in the page (demo `CHESS10`). Each code must also exist as a Stripe promotion code (20% off first payment). Creator payouts (30/35/40%) are not automated yet.
 - After checkout the app sets `ot_paidat` and polls `proPull` at 4s, 12s and 30s until the webhook has set `pro`.
 
-## Known security gaps (for Prompt 14 Phase 3)
-- `ot_pro` in localStorage can be set by hand to unlock Pro on that device until the next sign-in check. Pro content is all client-side, so this can't be fully closed without server-checked content; decide how much it matters.
-- Creator codes are listed in the page source.
-- Check webhook idempotency and RLS policies when reviewing.
+## Security notes (updated Prompt 14 Phase 3, Dec 18, 2026)
+- Pro only counts on a signed-in device; `?paid=1` is ignored unless signed in. A signed-in device is re-checked against `profiles.pro` on load (2-minute grace right after paying). A user editing the page's JavaScript can still unlock Pro locally; closing that needs server-checked content.
+- Creator codes are still listed in the page source (move server-side before payouts).
+- Webhook re-reads the subscription from Stripe on `customer.subscription.*`, so out-of-order events can't undo a cancel.
+- Full findings table: `docs/prompts/PROMPT-14-LOG.md`, Phase 3.

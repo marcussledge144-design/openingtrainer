@@ -44,9 +44,17 @@ Deno.serve(async (req) => {
         if (error) throw error;
       }
     } else if (event.type.startsWith("customer.subscription.")) {
-      const sub = event.data.object as Stripe.Subscription;
+      // Stripe doesn't promise event order, so read the subscription's current state instead of
+      // trusting this (possibly older) event's copy. Otherwise a late "updated" could undo a cancel.
+      const evSub = event.data.object as Stripe.Subscription;
+      let sub = evSub;
+      try {
+        sub = await stripe.subscriptions.retrieve(evSub.id);
+      } catch (e) {
+        if ((e as any)?.code !== "resource_missing") throw e; // Stripe hiccup: 500 so Stripe retries
+      }
       const f = subFields(sub);
-      if (event.type === "customer.subscription.deleted") f.pro = false;
+      if (event.type === "customer.subscription.deleted" || sub.status === "canceled") f.pro = false;
       const { error } = await db.from("profiles").update(f).eq("stripe_customer", f.stripe_customer);
       if (error) throw error;
     }

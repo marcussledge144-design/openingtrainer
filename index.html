@@ -3221,7 +3221,7 @@ var CREATOR_CODES={"CHESS10":{text:"14-day free trial + 20% off your first payme
 function codeOK(){return !!(state.code&&CREATOR_CODES[state.code])}
 function trialDays(){return codeOK()?14:7}
 // Stripe checkout needs an account, so the payment is tied to it. Returns true if it took over.
-function goCheckout(plan,retry){var link=payLink(plan);if(!link)return false;
+function goCheckout(plan,retry){var link=payLink(plan);if(!link){acctOpen("Checkout isn't available right now",null,"Please try again in a few minutes.");return true}
   if(!signedIn()){acctOpen("Create your account first",retry,"Pro is tied to your account, so it works on every device and you can manage it anytime.");return true}
   var qs=[],ss=sess();if(state.code)qs.push("prefilled_promo_code="+encodeURIComponent(state.code));qs.push("client_reference_id="+encodeURIComponent(ss.uid));if(ss.email)qs.push("prefilled_email="+encodeURIComponent(ss.email));
   location.href=link+(link.indexOf("?")<0?"?":"&")+qs.join("&");return true}
@@ -3231,9 +3231,12 @@ var $=function(s,r){return (r||document).querySelector(s)};
 var ICO={lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',speaker:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',speakeroff:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 10l4 4M20 10l-4 4"/>',share:'<path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',chev:'<path d="M9 6l6 6-6 6"/>',back:'<path d="M15 6l-6 6 6 6"/>',today:'<circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6M12 2v3"/>',learn:'<path d="M3 20h5v-5h5v-5h5V5h3"/>',practice:'<path d="M6 21V3M6 14c0-4 4-6 12-6M15 5l3 3-3 3"/>',puzzles:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',review:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',pro:'<path d="M12 3l2.6 6 6.4.3-5 4.3 1.6 6.4-5.6-3.4-5.6 3.4 1.6-6.4-5-4.3 6.4-.3z"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',best:'<path d="M12.00 0.80L12.91 3.15L15.42 3.29L13.47 4.88L14.12 7.31L12.00 5.95L9.88 7.31L10.53 4.88L8.58 3.29L11.09 3.15z" fill="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="11.4" r="2.7" fill="currentColor" stroke="none"/><path d="M9.4 14.6h5.2l1.6 5.4H7.8z" fill="currentColor" stroke="none"/><path d="M6.5 21.4h11" stroke-width="2"/>',pause:'<path d="M9 6v12M15 6v12"/>',first:'<path d="M6 6v12M17 6l-6 6 6 6"/>',last:'<path d="M18 6v12M7 6l6 6-6 6"/>',play:'<path d="M8 5.5v13l10.5-6.5z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',alert:'<path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.6v.1"/>',gauge:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/>'};function ic(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[n]||"")+'</svg>'}
 var NIL_HTML='<span aria-hidden="true">–</span><span class="sr-only">none yet</span>';
 var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(k==="ot_hr"&&v>0){try{var h=JSON.parse(localStorage.getItem("ot_rhist")||"[]"),day=Math.floor(Date.now()/864e5);if(h.length&&h[h.length-1][0]===day)h[h.length-1][1]=Math.round(v);else h.push([day,Math.round(v)]);if(h.length>400)h=h.slice(-400);localStorage.setItem("ot_rhist",JSON.stringify(h))}catch(e){}}}};
-var state={pro:!!store.get("ot_pro",false),code:store.get("ot_code",""),prog:store.get("ot_prog",{})};
+// Pro only counts on a signed-in device: checkout always needs an account, and proPull re-checks it with the server.
+// window.__OT_TEST is set only by tests/mktest2.py so the test page can seed Pro without signing in.
+function proDeviceOK(){return signedIn()||!!window.__OT_TEST}
+var state={pro:!!store.get("ot_pro",false)&&proDeviceOK(),code:store.get("ot_code",""),prog:store.get("ot_prog",{})};
 
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fkey(fen){return fen.split(" ").slice(0,3).join(" ")}
 function ms(m){return m.replace(/[+#]/g,"")}
 function castle(s){return String(s).replace(/0-0(-0)?/g,function(m){return m.replace(/0/g,"O")})}
@@ -4391,7 +4394,7 @@ async function cnImport(){
       if(!r.ok)throw new Error("status "+r.status);
       pgn=await r.text();
     }else{
-      var a=await ccFetch("player/"+u.toLowerCase()+"/games/archives");
+      var a=await ccFetch("player/"+encodeURIComponent(u.toLowerCase())+"/games/archives");
       if(a.status===404){msg.textContent="No Chess.com user named "+u+". Check the spelling.";return}
       if(!a.ok)throw new Error("status "+a.status);
       var list=(await a.json()).archives||[],pick=list.slice(-3).reverse();
@@ -4420,9 +4423,9 @@ async function cnRatings(site,u){
     var j=await r.json(),pf=j.perfs||{};
     TC_ORDER.forEach(function(k){var x=pf[k];if(x&&x.rating&&x.games>0)out.r[k]={r:Math.round(x.rating),n:x.games,prov:!!x.prov}});
   }else{
-    var a=await ccFetch("player/"+u.toLowerCase()+"/stats");if(a.status===404)return null;if(!a.ok)throw new Error("status "+a.status);
+    var a=await ccFetch("player/"+encodeURIComponent(u.toLowerCase())+"/stats");if(a.status===404)return null;if(!a.ok)throw new Error("status "+a.status);
     var c=await a.json();
-    TC_ORDER.forEach(function(k){var x=c["chess_"+k];if(x&&x.last&&x.last.rating){var rc=x.record||{};out.r[k]={r:x.last.rating,n:(rc.win||0)+(rc.loss||0)+(rc.draw||0)}}});
+    TC_ORDER.forEach(function(k){var x=c["chess_"+k];if(x&&x.last&&x.last.rating){var rc=x.record||{};out.r[k]={r:Math.round(+x.last.rating)||0,n:(+rc.win||0)+(+rc.loss||0)+(+rc.draw||0)}}});
   }
   return out;
 }
@@ -4576,8 +4579,7 @@ function previewGoal(){ // locked preview: sample numbers seeded from the player
   $("#goalOut").innerHTML='<div class="panel"><h2>Your training plan</h2><div class="verdict">Realistic: about 17 rating points per month needed.</div><table><tr><th>Week</th><th>Target</th><th>Focus</th></tr><tr><td>1–4</td><td>'+(r+70)+'</td><td>Tactics + 2 openings</td></tr><tr><td>5–8</td><td>'+(r+140)+'</td><td>Endgames + review</td></tr></table></div>';
 }
 $("#startTrial").addEventListener("click",function(){
-  if(goCheckout(PLAN,function(){$("#startTrial").click()}))return;
-  state.pro=true;store.set("ot_pro",true);var d=new Date();store.set("ot_sub",{plan:PLAN,start:d.toISOString(),renew:true,cancelled:false,trial:trialDays()});$("#goalOut").innerHTML="";renderGoalGate()});
+  goCheckout(PLAN,function(){$("#startTrial").click()})});
 $("#codeOpen").addEventListener("click",function(){$("#codeBox").hidden=false;$("#codeOpen").hidden=true;$("#creatorCode").focus()});
 $("#creatorCode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("#applyCode").click()}});
 $("#applyCode").addEventListener("click",function(){
@@ -4742,18 +4744,26 @@ function bDraw(){
   if(L.kind==="stars"){var st={};BZ.stars.forEach(function(s){st[s]=1});o.stars=st}
   $("#bboard").innerHTML=L.kind==="info"?boardHTML(new Chess(),{}):boardHTML(BZ.game,o);
 }
-function bMsg(h,k){msgSound(k);var m=$("#bMsg");m.className="msg "+(k||"");m.innerHTML=h;msgIntoView(m)}
+function bMsg(h,k){
+  // rated puzzles: the rating line lives in the crumb, not the message
+  if(BZ&&BZ.rated&&typeof h==="string")h=h.replace(/<small[^>]*>Puzzle rated \d+<\/small><br>/,"");
+  msgSound(k);var m=$("#bMsg");m.className="msg "+(k||"");m.innerHTML=h;msgIntoView(m);
+  if(BZ&&BZ.rated&&BZ.cur&&!BZ.done){var c=$("#bCrumb");if(c&&c.querySelector(".rc")&&!/This puzzle/.test(c.textContent))c.innerHTML=pRatedHead(null)}}
 function bDots(){if(!BZ.need)return "";var h='<span class="dots">';for(var k=0;k<BZ.need;k++)h+='<i class="'+(k<BZ.right?"on":"")+'"></i>';return h+'</span>'}
-function bHead(){var pk=BZ.daily?"daily":BZ.l&&BZ.l.id?"L:"+BZ.l.id:null,pb=pk?pbGet(pk):null;$("#bCrumb").innerHTML='<span class="crumb">'+esc(BZ.crumb+(BZ.cur&&BZ.cur.title&&BZ.cur.puz?" · "+BZ.cur.title:""))+'</span>'+(BZ.need?'<span class="prow2">'+bDots()+'<span class="num">'+BZ.right+'/'+BZ.need+'</span>'+''+'</span>':'')}
+function bHead(){var pk=BZ.daily?"daily":BZ.l&&BZ.l.id?"L:"+BZ.l.id:null,pb=pk?pbGet(pk):null;$("#bCrumb").innerHTML='<span class="crumb">'+esc(BZ.crumb+(BZ.cur&&BZ.cur.title&&BZ.cur.puz?" · "+BZ.cur.title:""))+'</span>'+(BZ.need?'<span class="prow2">'+bDots()+'<span class="num">'+BZ.right+'/'+BZ.need+'</span>'+''+'</span>':'');
+  var Le=$("#bLesson");if(Le)Le.classList.toggle("rated",!!(BZ&&BZ.rated));
+  if(BZ&&BZ.l&&BZ.l.timed&&!BZ.t0&&!BZ.review)BZ.t0=Date.now()}
 function bNextBtn(){var nx=bFirstOpen();$("#bMsg").classList.add("done");$("#bBtns").innerHTML=(BZ.review?(BZ.daily?'<button class="btn primary" id="bReviewAgain">Back to home</button>':'<button class="btn primary" id="bReviewAgain">Review again</button><button class="btn" id="bBackL">Back to lessons</button>'):nx?'<button class="btn primary" id="bNextL">Next lesson</button><button class="btn" id="bRetry">Practice again</button>':'<button class="btn primary" id="bAllDone">All lessons done! Pick your first opening</button><button class="btn" id="bRetry">Practice again</button>')}
-function poolFor(L){
+// the Learn v1 pools (theme puzzles, stars, set positions); poolFor adds the Prompt 13 kinds on top
+function poolForBase(L){
   if(L.theme){var arr=LPC[lessonPath(L.id)]||[],s=seenSet(),fresh=[],old=[];arr.forEach(function(x){(s[x[3]]?old:fresh).push(x)});return shuffle(fresh).concat(shuffle(old)).map(function(x){return {puz:true,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3],prompt:"Find the best move."}})}
   if(L.kind==="stars"){var r=(BASICS_SETS[L.set]||[]).slice();r.unshift({from:L.from,stars:L.stars});return r}
   var base=[{fen:L.fen,accept:L.accept,prompt:L.prompt,done:L.done}];
   var extra=shuffle((BASICS_SETS[L.set]||[]).filter(function(x){return x.fen!==L.fen}).map(function(x){return {fen:x.fen,accept:x.accept,prompt:L.gp||L.prompt,done:L.gd||L.done}}));
   return base.concat(extra);
 }
-function openLesson(ci,li){
+// the lesson screen itself; openLesson adds level crumbs and extra-puzzle loading
+function openLessonBase(ci,li){
   $("#bBack").textContent="← All lessons";BZ0=Date.now();
   var c=curCh()[ci],L=c.lessons[li];
   if(L.theme&&!LPC[lessonPath(L.id)]){bMsgList("Loading puzzles…");getJSON(lessonPath(L.id)).then(function(){bMsgList("");openLesson(ci,li)}).catch(function(){bMsgList("Could not load the puzzle library. Check your connection and try again.")});return}
@@ -4929,6 +4939,7 @@ function placeNext(){
   });
 }
 function placeResult(win){
+  if(BZ.diag){diagResult(win);return}
   BZ.hist.push([BZ.cur.rating,win?1:0]);if(win)BZ.wins++;BZ.qn++;
   BZ.pr+=win?BZ.step:-BZ.step;BZ.step=Math.max(75,Math.round(BZ.step*0.65));BZ.done=true;
   bMsg(win?"<b>Solved!</b>":"No problem. Next one.",win?"ok":"");
@@ -4977,7 +4988,9 @@ var BOX_DAYS=[0,1,3,7,14,30];
 function blunders(){return store.get("ot_blunders",[])||[]}
 function saveBlunders(list){var old=blunders(),map={};old.forEach(function(b){map[b.id]=b});list.forEach(function(b){if(!map[b.id]){b.box=0;b.due=0;map[b.id]=b}});var all=Object.keys(map).map(function(k){return map[k]});if(all.length>300)all=all.slice(-300);store.set("ot_blunders",all);return all}
 function dueBlunders(){var now=Date.now();return blunders().filter(function(b){return (b.due||0)<=now})}
-function blunderResult(id,ok){var all=blunders();all.forEach(function(b){if(b.id===id){b.box=ok?Math.min(5,(b.box||0)+1):0;b.due=Date.now()+BOX_DAYS[b.box]*864e5}});store.set("ot_blunders",all)}
+function blunderResult(id,ok){var all=blunders(),hit=null;all.forEach(function(b){if(b.id===id){if(!hit)hit=b;b.box=ok?Math.min(5,(b.box||0)+1):0;b.due=Date.now()+BOX_DAYS[b.box]*864e5}});store.set("ot_blunders",all);
+  // log habit results for the weekly habit card
+  if(hit&&hit.habit){var log=store.get("ot_bres",[])||[];log.push([Date.now(),hit.habit,ok?1:0]);store.set("ot_bres",log.slice(-300))}}
 function openBlunders(){$("#bBack").textContent="← All lessons";BZ0=Date.now();
   var list=dueBlunders();if(!list.length)list=blunders().slice();if(!list.length){$("#bReviewNote").innerHTML='No saved blunders yet. Import your games in Review and tap <b>Find my blunders</b>. <button class="btn" data-go2="leaks" style="margin-top:6px">Go to Review</button>';var bn=$("#bReviewNote");if(bn)bn.scrollIntoView({block:"nearest"});return}
   list=shuffle(list).slice(0,10);
@@ -5038,6 +5051,8 @@ function openPack(id){$("#bBack").textContent="← All lessons";BZ0=Date.now();v
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-pack]");if(b)openPack(b.dataset.pack)});
 function bNextItem(){
+  // Learn mini-games (squares, checks, hunt, drill, quiz) run their own loop
+  if(BZ&&BZ.l&&CK[BZ.l.kind]&&!BZ.review&&!BZ.check){if(!BZ.queue.length)BZ.queue=poolFor(BZ.l);BZ.cur=BZ.queue.shift();if(!BZ.cur){bMsg("Nothing to practice here yet.");return}ckStart();return}
   var L=BZ.l;BZ.sel=null;BZ.hint=null;BZ.last=null;BZ.fails=0;BZ.missed=false;BZ.done=false;BZ.flip=false;BZ.busy=false;
   if(!BZ.queue.length)BZ.queue=poolFor(L);
   if(!BZ.queue.length){bMsg("No puzzles for this lesson yet.");return}
@@ -5259,14 +5274,13 @@ function openTrialIntro(){
     if(p){plan=p.dataset.tp;draw();var f=box.querySelector('[data-tp="'+plan+'"]');if(f)f.focus();return}
     if(e.target.id==="tiCodeOpen"){codeOpen=true;draw();var i=$("#tiCode");if(i)i.focus();return}
     if(e.target.id==="tiApply"){var v=($("#tiCode").value||"").trim().toUpperCase();if(CREATOR_CODES[v]){state.code=v;store.set("ot_code",v);codeErr="";if(typeof drawPlan==="function")drawPlan()}else if(v){codeErr="We don't recognize “"+v+"”. Check the spelling, or continue without a code."}draw();if(codeErr){var i2=$("#tiCode");if(i2){i2.value=v;i2.focus()}}return}
-    if(e.target.id==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}if(goCheckout(plan,function(){var t=document.getElementById("tiStart");if(t)t.click()}))return;PLAN=plan;state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:plan,start:new Date().toISOString(),renew:true,cancelled:false,trial:trialDays()});renderGoalGate();obAfterTrial()}
+    if(e.target.id==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}goCheckout(plan,function(){var t=document.getElementById("tiStart");if(t)t.click()})}
     else if(e.target.id==="tiSignin"){acctOpen("Welcome back",async function(){await proPull();if(state.pro){location.reload()}else{acctOpen("No subscription on this account",null,"Start your free trial below, or sign in with the email you subscribed with.")}},"Sign in with the email you subscribed with.")}
   };
   box.onkeydown=function(e){if(e.key==="Enter"&&e.target.id==="tiCode"){e.preventDefault();var a=$("#tiApply");if(a)a.click()}};
 }
 function lockApp(){var st=$("#setup");if(!st.hidden&&st.querySelector("#tiStart"))return;st.classList.add("ob-full");openTrialIntro()}
 function unlockApp(){var st=$("#setup");if(!st.hidden&&st.querySelector("#tiStart")){st.classList.remove("ob-full");modalClose(st)}}
-function obAfterTrial(){if(SETUP){$("#setup").classList.remove("ob-full");modalClose($("#setup"));var f=ONB_AFTER;ONB_AFTER=null;if(f)f()}else openSetup(true)}
 function applySetup(){
   applyStyle();var L=LEVELS[lvKey()];
   if($("#gCur")&&!state.goalTouched)$("#gCur").value=hiddenR()||L.r;
@@ -5276,7 +5290,8 @@ applySetup();
 if(!location.search.match(/paid=1/)){if(!SETUP)setTimeout(openOnboard,0);else if(!state.pro)setTimeout(lockApp,0)}
 
 renderList();renderStarter();renderGoalGate();showTab("home");
-(function(){try{var q=new URLSearchParams(location.search);if(q.get("paid")==="1"){var pl=q.get("plan")==="year"?"year":"month";state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:pl,start:new Date().toISOString(),renew:true,cancelled:false,stripe:true,trial:(q.get("code")||state.code)?14:7});history.replaceState(null,"",location.pathname);try{localStorage.setItem("ot_paidat",String(Date.now()))}catch(x){}[4000,12000,30000].forEach(function(t){setTimeout(proPull,t)});try{localStorage.setItem("ot_trialseen","1")}catch(x){}setTimeout(function(){renderGoalGate();if(!SETUP)openSetup(true);else showTab("goal")},50)}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search);if(q.get("paid")==="1"&&!signedIn()){history.replaceState(null,"",location.pathname);setTimeout(function(){acctOpen("Sign in to finish setting up Pro",null,"Use the email you paid with. Your subscription is tied to that account.")},50)}
+  else if(q.get("paid")==="1"){var pl=q.get("plan")==="year"?"year":"month";state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:pl,start:new Date().toISOString(),renew:true,cancelled:false,stripe:true,trial:(q.get("code")||state.code)?14:7});history.replaceState(null,"",location.pathname);try{localStorage.setItem("ot_paidat",String(Date.now()))}catch(x){}[4000,12000,30000].forEach(function(t){setTimeout(proPull,t)});try{localStorage.setItem("ot_trialseen","1")}catch(x){}setTimeout(function(){renderGoalGate();if(!SETUP)openSetup(true);else showTab("goal")},50)}}catch(e){}})();
 window.__ot={state:state,OPENINGS:OPENINGS,runLeaks:runLeaks,runGoal:runGoal,T:T,tryMove:tryMove,ms:ms,bz:function(){return BZ},bsol:function(){return bSolution()},sfx:sfx,moveSound:moveSound};
 /* ---------- accounts (Supabase): email-code sign-in, synced progress, Pro from Stripe ---------- */
 var SB={url:"https://yjrdzbxigktpqspdiqzm.supabase.co",key:"sb_publishable_OOX4TCVROZly0qi_sbNRBw_3Tw9RG-I"};
@@ -5739,14 +5754,19 @@ function intro(g){var an=g.an,cnt={inacc:0,mistake:0,blunder:0},oc=0;g.hist.forE
   var open=g.res==="W"?'Nice, you won this one.':g.res==="L"?'You lost this one, but honestly, losses are where the best lessons are.':'This one ended in a draw.';
   var how=acc==null?'':acc>=85?'Overall you played really well':acc>=70?'Overall it was a decent game':'It was a bumpy game';
   var slips=cnt.blunder+cnt.mistake;
-  return '<b>Alright, let\'s walk through this one together.</b> You had '+(g.col==="w"?"White":"Black")+' against '+esc(g.opp)+(g.opening?' in the '+esc(g.opening):'')+'. '+open
+  var t='<b>Alright, let\'s walk through this one together.</b> You had '+(g.col==="w"?"White":"Black")+' against '+esc(g.opp)+(g.opening?' in the '+esc(g.opening):'')+'. '+open
    +(how?'<span class="why">'+how+' (<span class="num">'+acc+'%</span> accuracy)'+(slips?', but there '+(slips===1?'was one moment':'were <span class="num">'+slips+'</span> moments')+' where things could have gone a lot better for you.':'.')+(oc?' Your opponent slipped up <span class="num">'+oc+'</span> time'+(oc===1?'':'s')+' too, so we\'ll look at whether you caught it.':'')+'</span>':'')
-   +'<span class="why">I\'ll talk you through every move. Tap <b>Next</b> to go one at a time'+(keys?', or <b>Next key moment</b> to skip straight to the '+(keys===1?'big moment':'<span class="num">'+keys+'</span> big moments'):'')+'.</span>'}
+   +'<span class="why">I\'ll talk you through every move. Tap <b>Next</b> to go one at a time'+(keys?', or <b>Next key moment</b> to skip straight to the '+(keys===1?'big moment':'<span class="num">'+keys+'</span> big moments'):'')+'.</span>';
+  if(g.an.bookEnd>1)t+='<span class="why">We\'ll zip through the first '+Math.ceil(g.an.bookEnd/2)+' moves, since they\'re standard'+(g.an.opening?' '+esc(g.an.opening):' opening')+' theory.</span>';if(rtOn()&&Object.keys(rtSet(g)).length)t+='<span class="why">At the big moments I\'ll pause and let you try to find the better move first. Trying before you\'re told is what makes it stick.</span>';return t}
 function outro(g){var an=g.an,w=null;g.hist.forEach(function(m,j){if(m.color===g.col&&an.loss[j]!=null&&(w==null||an.loss[j]>an.loss[w]))w=j});
   var r=grPerf(g,g.col),t='<b>And that\'s the game!</b>'+(r?' In this one you played like someone rated about <span class="num">'+r+'</span>.':'');
   if(w!=null&&an.loss[w]>90){var m=g.hist[w],b=an.best[w];t+='<span class="why">If you take one thing away, make it move '+Math.ceil((w+1)/2)+'. You played '+esc(m.san)+(b?', and '+esc(b.san)+' was the move':'')+'. <button class="btn" data-gi="'+(w+1)+'" data-gc="jump">Take another look</button></span>'}
   else t+='<span class="why">No huge mistakes from you in this one. That\'s how you climb.</span>';
-  t+='<span class="why">Want to lock in what you learned? Tap <b>Save to my blunder drills</b> on any mistake and it\'ll keep coming back in your training until it sticks.</span>';return t}
+  t+='<span class="why">Want to lock in what you learned? Tap <b>Save to my blunder drills</b> on any mistake and it\'ll keep coming back in your training until it sticks.</span>';
+  // how many key moments they found themselves (retry mode)
+  var R=g.rtRes||{},n=0,f=0;Object.keys(R).forEach(function(k){if(R[k].st==="won"){n++;f++}else if(R[k].st==="shown")n++});
+  if(!n)return t;var line='<span class="why rt-score"><b>You found '+f+' of '+n+'</b> on your own.'+(f===n?' That\'s every one. Great eye.':f?' The ones you missed are saved to your blunder drills, so they\'ll come back until they stick.':' They\'re saved to your blunder drills, so you\'ll get another go at each one.')+'</span>';
+  return t.indexOf('<span class="why">Want to lock in')>=0?t.replace('<span class="why">Want to lock in',line+'<span class="why">Want to lock in'):t+line}
 function coach(g,i){var an=g.an;if(i===0)return intro(g);
   var m=g.hist[i-1],mine=m.color===g.col,k=an.cls[i-1],loss=an.loss[i-1]||0,b=an.best[i-1],fb=g.fens[i-1],num=Math.ceil(i/2)+(m.color==="w"?". ":"... ");
   var dk=grK(g,i-1),t='<b>'+num+esc(m.san)+'</b> '+grBadge(dk,"lg")+' <b class="gr-k '+dk+'">'+GR_LABEL[dk]+'</b>. ',f=facts(fb,m.san,2),says=itSays(f);
@@ -5783,8 +5803,9 @@ function bestArrow(){var g=GR.cur,rp=replyMode(),b=g&&GR.showBest&&GR.i>0?(rp||g
   if(b&&rp&&bd)bd.innerHTML=boardHTML(new Chess(g.fens[GR.i]),{flip:g.col==="b",best:[rp.from,rp.to]});if(!bd)return;var old=bd.querySelector(".gr-arrow");if(old)old.remove();if(!b)return;
   var flip=g.col==="b",xy=function(sq){var f=sq.charCodeAt(0)-97,r=+sq[1]-1;return flip?[7-f+.5,r+.5]:[f+.5,7-r+.5]},A=xy(b.from),B=xy(b.to),dx=B[0]-A[0],dy=B[1]-A[1],len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,ex=B[0]-ux*.32,ey=B[1]-uy*.32;
   bd.insertAdjacentHTML("beforeend",'<svg class="gr-arrow" viewBox="0 0 8 8" aria-hidden="true"><defs><marker id="grAh" markerWidth="3" markerHeight="3" refX="1.5" refY="1.5" orient="auto"><path d="M0 0L3 1.5L0 3z" fill="#5fd38d"/></marker></defs><line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+ex+'" y2="'+ey+'" stroke="#5fd38d" stroke-width=".2" stroke-linecap="round" marker-end="url(#grAh)" opacity=".9"/></svg>')}
-var grDraw0=grDraw;grDraw=function(){grDraw0();bestArrow();boardBadge();var g=GR.cur;if(!g||!GR.guide||!g.an||!g.an.done)return;var el=$("#grNow");if(!el)return;
-  el.className="msg coach";el.innerHTML=coach(g,GR.i)+ctrls(g)};
+// guided review: best-move arrow, move badge, and the coach panel
+function grCoachPanel(){bestArrow();boardBadge();var g=GR.cur;if(!g||!GR.guide||!g.an||!g.an.done)return;var el=$("#grNow");if(!el)return;
+  el.className="msg coach";el.innerHTML=coach(g,GR.i)+ctrls(g)}
 var grSummary0=grSummary;grSummary=function(){grSummary0();var g=GR.cur;if(!g||!g.an)return;var el=$("#grSum");if(!el)return;
   el.insertAdjacentHTML("afterbegin",g.an.done?(GR.guide?'':'<button class="btn primary gc-start" data-gc="start">Start review</button>'):'<p class="gc-wait">The engine is checking every move… the guided review starts when it\'s done.</p>')};
 document.addEventListener("click",function(e){var b=e.target.closest("[data-gc]");if(!b||!GR.cur)return;var g=GR.cur,a=b.dataset.gc;
@@ -5856,7 +5877,7 @@ async function rtTry(a,mv){var x=a.x,r=a.r,g=a.g,i=GR.i;
   try{msgSound("no")}catch(e){}
   if(r.tries>=2){rtReveal(a,fb);return}
   r.msg=fb;r.err=[mv.from,mv.to];rtDraw(a);clearTimeout(rtTry.t);rtTry.t=setTimeout(function(){if(r.st==="ask"&&GR.cur===g&&GR.i===i){r.err=null;rtDraw(a)}},700)}
-var grDraw1=grDraw;grDraw=function(){grDraw1();
+var grDrawPrev=grDraw;grDraw=function(){grDrawPrev();grCoachPanel();
   setTimeout(function(){var el=$("#grNow"),g=GR.cur;if(!el||!g)return;
     if(GR.guide&&VOX.ok){var row=el.querySelector(".gc-sub")||el.querySelector(".gc-btns");if(row&&!row.querySelector("[data-voice]"))row.insertAdjacentHTML("beforeend",'<button class="btn lblbtn vbtn'+(voiceOn()?' on':'')+'" data-voice type="button" aria-pressed="'+voiceOn()+'" aria-label="Coach voice '+(voiceOn()?'on':'off')+'">'+ic(voiceOn()?"speaker":"speakeroff")+'<span>Voice</span></button>')}
     if(GR.guide&&voiceOn()&&!GR.anim){var t=spokenText(el),key=GR.i+"|"+t;if(key!==VOX.last){VOX.last=key;speak(t)}}else if(GR.anim)voStop()},0);try{grBarDraw()}catch(e){}
@@ -5879,10 +5900,6 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   else if(v==="show")rtReveal(a,"");
   else if(v==="skip"){a.r.st="skip";grDraw()}});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-gc="start"]');if(b&&GR.cur){GR.cur.rtRes={};grDraw()}});
-var outro1=outro;outro=function(g){var t=outro1(g),R=g.rtRes||{},n=0,f=0;Object.keys(R).forEach(function(k){if(R[k].st==="won"){n++;f++}else if(R[k].st==="shown")n++});
-  if(!n)return t;var line='<span class="why rt-score"><b>You found '+f+' of '+n+'</b> on your own.'+(f===n?' That\'s every one. Great eye.':f?' The ones you missed are saved to your blunder drills, so they\'ll come back until they stick.':' They\'re saved to your blunder drills, so you\'ll get another go at each one.')+'</span>';
-  return t.indexOf('<span class="why">Want to lock in')>=0?t.replace('<span class="why">Want to lock in',line+'<span class="why">Want to lock in'):t+line};
-var intro1=intro;intro=function(g){var t=intro1(g);if(g.an.bookEnd>1)t+='<span class="why">We\'ll zip through the first '+Math.ceil(g.an.bookEnd/2)+' moves, since they\'re standard'+(g.an.opening?' '+esc(g.an.opening):' opening')+' theory.</span>';if(rtOn()&&Object.keys(rtSet(g)).length)t+='<span class="why">At the big moments I\'ll pause and let you try to find the better move first. Trying before you\'re told is what makes it stick.</span>';return t};
 
 })();
 /* ===================== Prompt 11: skills test, mistakes by rating, weekly plan, foolproof ladder ===================== */
@@ -5895,7 +5912,7 @@ var DIAG_AREAS=[
   {k:"calc",name:"Calculation",sh:"Calculation",th:null},
   {k:"end",name:"Endgames",sh:"Endgames",th:["pawnEndgame","rookEndgame","queenEndgame","knightEndgame","bishopEndgame"]},
   {k:"open",name:"Openings and development",sh:"Openings",th:null}];
-var DIAG_N=3,DIAG_STEP=150,DIAG_PATH="puzzles/diag.json",MB_PATH="puzzles/r2/missed-by-band.json",TYP_PATH="puzzles/typical-shape.json";
+var DIAG_N=3,DIAG_STEP=150,DIAG_PATH="puzzles/diag.json",TYP_PATH="puzzles/typical-shape.json";
 function typFor(r){var T=LPC[TYP_PATH];if(!T||!T.bands)return null;var ks=Object.keys(T.bands).map(Number).sort(function(a,b){return a-b});if(!ks.length)return null;var b=clampN(Math.floor(r/100),ks[0],ks[ks.length-1]);return T.bands[b]||null}
 var THEME_AREA={hangingPiece:"free",fork:"fork",pin:"pin",skewer:"pin",mateIn1:"mate",mateIn2:"mate",backRankMate:"mate",defensiveMove:"def",pawnEndgame:"end",rookEndgame:"end",quietMove:"calc",sacrifice:"calc",attackingF2F7:"open"};
 var HABIT_AREA={hung:"def",allowmate:"def",fork:"fork",free:"free",punish:"free",mate:"mate"};
@@ -5914,7 +5931,6 @@ function dayMins(){return +store.get("ot_mins",0)||10}
 
 /* ---- data: most-missed themes per 100-point band ---- */
 var MB={"puzzles":5108870,"bands":{"3":[["mateIn1",0.5898],["mateIn2",0.2811],["backRankMate",0.198],["hangingPiece",0.0717],["rookEndgame",0.0605],["fork",0.0353]],"4":[["mateIn1",0.5409],["mateIn2",0.2482],["backRankMate",0.1489],["fork",0.0783],["hangingPiece",0.0631],["rookEndgame",0.057]],"5":[["mateIn1",0.4827],["mateIn2",0.2219],["fork",0.1255],["backRankMate",0.1077],["rookEndgame",0.0552],["hangingPiece",0.0541]],"6":[["mateIn1",0.4068],["mateIn2",0.2202],["fork",0.1546],["backRankMate",0.0772],["rookEndgame",0.0549],["hangingPiece",0.0447]],"7":[["mateIn1",0.3341],["mateIn2",0.2217],["fork",0.1667],["backRankMate",0.0591],["rookEndgame",0.0534],["discoveredAttack",0.0418]],"8":[["mateIn1",0.2708],["mateIn2",0.2151],["fork",0.1702],["rookEndgame",0.0529],["discoveredAttack",0.051],["backRankMate",0.0474]],"9":[["mateIn1",0.218],["mateIn2",0.2056],["fork",0.168],["discoveredAttack",0.0577],["rookEndgame",0.0528],["sacrifice",0.0483]],"10":[["mateIn2",0.1927],["mateIn1",0.1751],["fork",0.1628],["discoveredAttack",0.0617],["sacrifice",0.0556],["pin",0.0553]],"11":[["mateIn2",0.1759],["fork",0.1562],["mateIn1",0.1374],["sacrifice",0.0657],["discoveredAttack",0.0638],["pin",0.0635]],"12":[["mateIn2",0.1543],["fork",0.1495],["mateIn1",0.1072],["sacrifice",0.0761],["pin",0.0698],["discoveredAttack",0.0642]],"13":[["fork",0.1437],["mateIn2",0.1316],["sacrifice",0.0861],["mateIn1",0.0802],["pin",0.0747],["discoveredAttack",0.0635]],"14":[["fork",0.1373],["mateIn2",0.1116],["sacrifice",0.0937],["pin",0.0778],["advancedPawn",0.066],["discoveredAttack",0.0622]],"15":[["fork",0.1317],["sacrifice",0.0996],["mateIn2",0.095],["pin",0.0793],["advancedPawn",0.0685],["discoveredAttack",0.0607]],"16":[["fork",0.1256],["sacrifice",0.1039],["mateIn2",0.0806],["pin",0.08],["advancedPawn",0.0714],["defensiveMove",0.0658]],"17":[["fork",0.1191],["sacrifice",0.1067],["pin",0.0803],["defensiveMove",0.0787],["advancedPawn",0.0747],["mateIn2",0.0661]],"18":[["fork",0.1124],["sacrifice",0.1087],["defensiveMove",0.0929],["pin",0.0804],["advancedPawn",0.0785],["quietMove",0.0586]],"19":[["sacrifice",0.1097],["defensiveMove",0.1092],["fork",0.1049],["advancedPawn",0.0828],["pin",0.0801],["quietMove",0.07]],"20":[["defensiveMove",0.1241],["sacrifice",0.1099],["fork",0.0993],["advancedPawn",0.0865],["quietMove",0.0827],["pin",0.0805]],"21":[["defensiveMove",0.1387],["sacrifice",0.1107],["quietMove",0.0961],["fork",0.0942],["advancedPawn",0.0897],["pin",0.0811]],"22":[["defensiveMove",0.1538],["sacrifice",0.1115],["quietMove",0.1109],["advancedPawn",0.0933],["fork",0.0895],["pin",0.0817]],"23":[["defensiveMove",0.1697],["quietMove",0.1287],["sacrifice",0.1121],["advancedPawn",0.097],["pawnEndgame",0.0862],["fork",0.0853]],"24":[["defensiveMove",0.188],["quietMove",0.1522],["sacrifice",0.1129],["advancedPawn",0.102],["pawnEndgame",0.0935],["pin",0.0828]],"25":[["defensiveMove",0.2034],["quietMove",0.1732],["sacrifice",0.114],["advancedPawn",0.1062],["pawnEndgame",0.0985],["pin",0.0834]],"26":[["defensiveMove",0.2187],["quietMove",0.193],["sacrifice",0.1154],["advancedPawn",0.1101],["pawnEndgame",0.1029],["pin",0.0835]],"27":[["defensiveMove",0.2321],["quietMove",0.2116],["sacrifice",0.1159],["advancedPawn",0.1142],["pawnEndgame",0.1058],["pin",0.0834]],"28":[["defensiveMove",0.2445],["quietMove",0.2312],["advancedPawn",0.118],["sacrifice",0.116],["pawnEndgame",0.1094],["pin",0.083]]}};   /* inlined (3 KB) so the ladder never re-renders after load */
-function mbLoad(){if(MB)return Promise.resolve(MB);return getJSON(MB_PATH).then(function(j){MB=j;return j})}
 function mbBand(v){return clampN(Math.floor((v-1)/100),3,28)}
 function mbTop(v,n){if(!MB)return [];var b=MB.bands[mbBand(v)]||[];return b.filter(function(x){return THEME_NAMES[x[0]]}).slice(0,n||3)}
 /* MB is inlined above, nothing to wait for */
@@ -5958,7 +5974,6 @@ function diagResult(win){var c=BZ.cur,st=BZ.areas[c.area];st.h.push([c.rating,wi
   bMsg(win?"<b>Solved.</b>":"Not this one. On to the next.",win?"ok":"");
   $("#bBtns").innerHTML='<button class="btn primary" id="bDiagNext" type="button">'+(BZ.qn>=BZ.order.length?"See my results":"Next")+'</button>';
   clearTimeout(BZ.t);if(BZ.qn<BZ.order.length)BZ.t=setTimeout(function(){if($("#bDiagNext"))diagNext()},win?1000:900)}
-var placeResult0=placeResult;placeResult=function(win){if(BZ.diag){diagResult(win);return}placeResult0(win)};
 function diagFinish(){var base=BZ.base,a={};
   DIAG_AREAS.forEach(function(x){var st=BZ.areas[x.k];a[x.k]=st.h.length?diagPerf(st.h,base):base});
   var had=curRating(),vals=DIAG_AREAS.map(function(x){return a[x.k]}),mean=Math.round(vals.reduce(function(p,q){return p+q},0)/vals.length);
@@ -5993,7 +6008,8 @@ function radarSVG(cur,prev,overall,typ){var W=380,H=300,cx=190,cy=150,R=100,n=DI
     var q=pt(i,1.2),anc=Math.abs(q[0]-cx)<8?"middle":q[0]>cx?"start":"end";s+='<text x="'+q[0].toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" text-anchor="'+anc+'">'+esc(x.sh)+'</text>'});
   return s+'</svg>'}
 function skillRows(d,prev){var ov=d.overall;return DIAG_AREAS.map(function(x){var sv=d.s&&d.s[x.k];return {a:x,v:d.a[x.k],d:d.a[x.k]-ov,lab:diagLabel(d.a[x.k],ov),pv:prev?prev.a[x.k]:null,sv:sv?sv[0]:null,n:sv?sv[1]:0}}).sort(function(p,q){return p.d-q.d})}
-function openSkills(from){var d=diagLast();if(!d){openDiag(from);return}if(!LPC[TYP_PATH]){getJSON(TYP_PATH).then(function(){openSkills(from)},function(){LPC[TYP_PATH]={bands:{}};openSkills(from)});return}var prev=diagPrev(),rows=skillRows(d,prev),ge=gameEvidence(),el=$("#skillsBody");
+// the skills results screen; openSkills adds the recommended Learn starting point
+function openSkillsBase(from){var d=diagLast();if(!d){openDiag(from);return}if(!LPC[TYP_PATH]){getJSON(TYP_PATH).then(function(){openSkills(from)},function(){LPC[TYP_PATH]={bands:{}};openSkills(from)});return}var prev=diagPrev(),rows=skillRows(d,prev),ge=gameEvidence(),el=$("#skillsBody");
   showTab("skills");$("#skBack").hidden=from==="home";$("#skBack").textContent="← Learn";$("#skBack").dataset.to=from==="home"?"home":"basics";
   var words=function(r){var d=r.d,got=r.sv;return (d>=100?"Above your level":d>-100?"Around your level":d>-250?"A bit below your level":"Well below your level")+(got!==null?". You solved "+got+" of "+r.n+".":".")};
   var head='<h1>Your skill profile</h1><p class="sk-sub">'+(d.set?'Your starting rating: <b>'+d.overall+'</b>. ':'Measured against your rating of <b>'+d.overall+'</b>. ')+'You solved '+d.solved+' of '+d.n+'.'+(prev?' The dashed shape is your last test.':'')+'</p>';
@@ -6037,12 +6053,11 @@ function openArea(k,from){var a=areaOf(k),r=curRating()||prate();if(!a)return;
 openBlunders=(function(orig){return function(){var hc=habitCounts().c,sh0=shuffle;
   shuffle=function(arr){shuffle=sh0;var a=sh0(arr);return a.sort(function(x,y){var rx=x.habit&&(hc[x.habit]||0)>=2?1:0,ry=y.habit&&(hc[y.habit]||0)>=2?1:0;return ry-rx})};
   try{orig.apply(this,arguments)}finally{shuffle=sh0}}})(openBlunders);
-var blunderResult1=blunderResult;blunderResult=function(id,ok){var b=blunders().filter(function(x){return x.id===id})[0];blunderResult1(id,ok);
-  if(b&&b.habit){var log=store.get("ot_bres",[])||[];log.push([Date.now(),b.habit,ok?1:0]);store.set("ot_bres",log.slice(-300))}};
 function habitWeek(){var wk=Date.now()-7*864e5,o={};(store.get("ot_bres",[])||[]).forEach(function(x){if(x[0]<wk)return;var v=o[x[1]]=o[x[1]]||[0,0];v[1]++;if(x[2])v[0]++});return o}
-var bGotOne2=bGotOne;bGotOne=function(text){bGotOne2(text);
+// after a blunder set: this week's habit scores (Prompt 11)
+function blunderWeekNote(){
   if(BZ&&BZ.blunder&&BZ.doneAll&&!BZ.bsum){BZ.bsum=1;var w=habitWeek(),ks=Object.keys(w).filter(function(k){return HABIT[k]});if(!ks.length)return;
-    var m=$("#bMsg");if(m)m.insertAdjacentHTML("beforeend",'<span class="why hab-week">'+ks.map(function(k){return '<b>'+esc(HABIT[k].name)+':</b> '+w[k][0]+' of '+w[k][1]+' right this week'}).join("<br>")+'</span>')}};
+    var m=$("#bMsg");if(m)m.insertAdjacentHTML("beforeend",'<span class="why hab-week">'+ks.map(function(k){return '<b>'+esc(HABIT[k].name)+':</b> '+w[k][0]+' of '+w[k][1]+' right this week'}).join("<br>")+'</span>')}}
 $("#bBack").addEventListener("click",function(e){if(BZ&&BZ.home){e.stopImmediatePropagation();clearTimeout(BZ.t);showTab("home")}},true);
 
 /* ---- recommended weekly mix by rating, shifted toward your weakest areas ---- */
@@ -6141,12 +6156,14 @@ function skillsCardHTML(){var d=diagLast();
   if(!d)return '<button class="skcard" type="button" data-diag="home"><span class="gl">'+ic("puzzles")+'</span><span><b>Find your strengths</b><small>24 positions, 8 skills, about 8 minutes</small></span>'+ic("chev")+'</button>';
   var w=skillRows(d,null).slice(0,2).map(function(r){return r.a.sh}).join(" and ");
   return '<button class="skcard" type="button" data-skills="home"><span class="gl">'+ic("puzzles")+'</span><span><b>Your skill profile</b><small>'+(diagDue()?'Time to retake the test':'Work on: '+esc(w))+'</small></span>'+ic("chev")+'</button>'}
-var homeRender1=homeRender;homeRender=function(){homeRender1.apply(this,arguments);
+// Home extras (Prompt 11): invite or hide the Go button, then the skills card and weekly plan
+function homePlanCards(){
   var r=curRating(),el=$("#runPanel"),go=$("#goBtn");if(!el||!go)return;
   if(!r){el.innerHTML=inviteHTML();go.hidden=false;go.classList.remove("primary")}else{go.hidden=true;go.classList.add("primary");var rm=el.querySelector(".rg-main");if(rm)rm.textContent=go.textContent}
   var hl=document.querySelector("#tab-home .homeL");if(!hl)return;
   var ex=$("#weekPlan");if(ex)ex.remove();var sk=$("#skHome");if(sk)sk.remove();
-  hl.insertAdjacentHTML("beforeend",r?'<div id="skHome">'+skillsCardHTML()+'</div>'+planCardHTML():'')};
+  hl.insertAdjacentHTML("beforeend",r?'<div id="skHome">'+skillsCardHTML()+'</div>'+planCardHTML():'')}
+var homeRender11=homeRender;homeRender=function(){homeRender11.apply(this,arguments);homePlanCards()};
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-goproxy],[data-blnow],[data-thm],[data-area],[data-diag],[data-skills],[data-place2],[data-newgoal],#skRetest,#skBack,#bDiagSkip,#bDiagNext");if(!t)return;
   if(t.dataset.goproxy){var g=$("#goBtn");if(g)g.click();return}
   if(t.dataset.blnow){openBlunders();if(BZ&&BZ.blunder){BZ.home=true;$("#bBack").textContent="← Home"}return}
@@ -6186,7 +6203,6 @@ function bPlayable(){if(!BZ||!BZ.game||BZ.diag||BZ.check||BZ.place)return false;
   try{var c=new Chess(BZ.game.fen());if(c.game_over())return false;var k=c.board().reduce(function(n,row){return n+row.filter(function(x){return x&&x.type==="k"}).length},0);return k===2}catch(e){return false}}
 function bPlayRender(){var el=$("#bPlay");if(!el)return;if(!bPlayable()){el.innerHTML="";return}
   if(!el.querySelector("[data-bplay]"))el.innerHTML='<button class="btn lblbtn gr-play" data-bplay type="button">'+ic("play")+'<span>Play from here</span></button>'}
-var bDraw2=bDraw;bDraw=function(){bDraw2.apply(this,arguments);try{bPlayRender()}catch(e){}};
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bplay]");if(!b||!bPlayable())return;
   clearTimeout(BZ.t);clearTimeout(BZ.ot);var fen=BZ.game.fen(),col=BZ.cur&&BZ.cur.puz&&BZ.userColor?BZ.userColor:BZ.game.turn();
   BZ.paused=true;playOpen(fen,{col:col,from:"drill"})});
@@ -6216,9 +6232,6 @@ pRatedHead=function(delta){var s=g2get(),prov=s.rd>110,td=pToday();
   return '<span class="rc"><small>Puzzle rating</small><b class="num">'+Math.round(s.r)+'</b>'+(prov?'<small class="prov">provisional</small>':'')
    +(delta!=null?'<span class="pdelta '+(delta>=0?"up":"dn")+'">'+(delta>=0?"+":"")+delta+'</span>':'')
    +'<span class="rc-today">'+(td?(td>0?'+':'')+td+' today':'No change today')+(BZ&&BZ.cur&&BZ.cur.rating?' · This puzzle: <span class="num">'+BZ.cur.rating+'</span>':'')+'</span></span>'};
-var bMsg3=bMsg;bMsg=function(h,k){if(BZ&&BZ.rated&&typeof h==="string")h=h.replace(/<small[^>]*>Puzzle rated \d+<\/small><br>/,"");bMsg3(h,k);
-  if(BZ&&BZ.rated&&BZ.cur&&!BZ.done){var c=$("#bCrumb");if(c&&c.querySelector(".rc")&&!/This puzzle/.test(c.textContent))c.innerHTML=pRatedHead(null)}};
-var bHead2=bHead;bHead=function(){bHead2.apply(this,arguments);var L=$("#bLesson");if(L)L.classList.toggle("rated",!!(BZ&&BZ.rated))};
 
 /* review headline: one line, above the board */
 function grHeadline(g){var an=g.an;if(!an||!an.done)return 'Analyzing your game…';var mine=0;
@@ -6285,21 +6298,21 @@ function genStars(p){if(p==="p"){var f=Math.floor(Math.random()*8);return {from:
 function knightDist(a,b){var Q=[[a,0]],seen={};seen[a]=1;while(Q.length){var c=Q.shift();if(c[0]===b)return c[1];var f="abcdefgh".indexOf(c[0][0]),r=+c[0][1]-1;
   pieceSteps("n",f,r).forEach(function(x){var n=sqName(x[0],x[1]);if(!seen[n]){seen[n]=1;Q.push([n,c[1]+1])}})}return 9}
 function genRoute(lo,hi){for(var k=0;k<200;k++){var a=sqName(Math.floor(Math.random()*8),Math.floor(Math.random()*8)),b=sqName(Math.floor(Math.random()*8),Math.floor(Math.random()*8)),d=knightDist(a,b);if(d>=lo&&d<=hi)return {from:a,stars:[b],par:d}}return {from:"b1",stars:["c3"],par:1}}
-var poolFor13=poolFor;poolFor=function(L){
+function poolFor(L){
   if(L.kind==="squares"){var out=[];for(var i=0;i<L.need+4;i++)out.push({sq:sqName(Math.floor(Math.random()*8),Math.floor(Math.random()*8))});return out}
   if(L.kind==="stars"&&L.id.indexOf("g_route")===0){var o=[];for(var j=0;j<L.need+4;j++)o.push(genRoute(L.lo||2,L.hi||3));return o}
   if(L.gset)return shuffle((GAMES[L.gset]||[]).map(function(x){return {fen:x[0],accept:x[1],prompt:"Save the piece that's under attack.",done:"It's safe now."}}));
   if(CK[L.kind])return shuffle((GAMES[L.set]||[]).map(function(x){return {fen:x[0],data:x[1]}}));
-  if(L.wasInfo){return L.extra&&LPC[lessonPath(L.extra)]?poolFor13({id:L.extra,theme:"x"}):[]}
-  var p=poolFor13(L);
+  if(L.wasInfo){return L.extra&&LPC[lessonPath(L.extra)]?poolForBase({id:L.extra,theme:"x"}):[]}
+  var p=poolForBase(L);
   if(L.kind==="stars"&&L.piece){while(p.length<(L.need||8)+2)p.push(genStars(L.piece))}
-  if(L.extra&&LPC[lessonPath(L.extra)]){var ex=poolFor13({id:L.extra,theme:"x"});p=p.concat(ex.slice(0,Math.max(0,(L.need||8)+6-p.length)))}
-  return p};
+  if(L.extra&&LPC[lessonPath(L.extra)]){var ex=poolForBase({id:L.extra,theme:"x"});p=p.concat(ex.slice(0,Math.max(0,(L.need||8)+6-p.length)))}
+  return p}
 /* lessons now live on 20 levels: open by level, fix the crumb, track stars */
-var openLesson13=openLesson;openLesson=function(ci,li){var L=curCh()[ci]&&curCh()[ci].lessons[li];if(!L)return;
+function openLesson(ci,li){var L=curCh()[ci]&&curCh()[ci].lessons[li];if(!L)return;
   if(L.extra&&!LPC[lessonPath(L.extra)]){showTab("basics");bMsgList("Loading puzzles…");getJSON(lessonPath(L.extra)).then(function(){bMsgList("");openLesson(ci,li)}).catch(function(){bMsgList("");LPC[lessonPath(L.extra)]=[];openLesson(ci,li)});return}
-  openLesson13(ci,li);
-  if(BZ&&BZ.l===L||BZ&&BZ.l&&BZ.l.id===L.id){BZ.crumb=lvName()+" · lesson "+(li+1)+" of "+curCh()[ci].lessons.length;BZ.mc=0;BZ.t0=null;try{bHead()}catch(e){}}};
+  openLessonBase(ci,li);
+  if(BZ&&BZ.l===L||BZ&&BZ.l&&BZ.l.id===L.id){BZ.crumb=lvName()+" · lesson "+(li+1)+" of "+curCh()[ci].lessons.length;BZ.mc=0;BZ.t0=null;try{bHead()}catch(e){}}}
 function openNode(lv,li){LVSEL=lv;store.set("ot_lv",lv);showTab("basics");openLesson(0,li)}
 
 /* ---- the mini-games ---- */
@@ -6316,8 +6329,8 @@ function ckStart(){var L=BZ.l,c=BZ.cur;BZ.sel=null;BZ.hint=null;BZ.last=null;BZ.
     if(L.kind==="drill")bMsg('<b>Checkmate the king.</b> You play White. Try to do it in '+L.par+' moves or fewer.');
     if(L.kind==="quiz"){var tm=BZ.game.turn()==="b"?"Black to move":"White to move";bMsg('<b>Can the black king catch the pawn?</b> '+tm+'.')}}
   ckButtons();bHead();ckDraw()}
-var bNextItem13=bNextItem;bNextItem=function(){if(BZ&&BZ.l&&CK[BZ.l.kind]&&!BZ.review&&!BZ.check){if(!BZ.queue.length)BZ.queue=poolFor(BZ.l);BZ.cur=BZ.queue.shift();if(!BZ.cur){bMsg("Nothing to practice here yet.");return}ckStart();return}bNextItem13()};
-var bDraw13=bDraw;bDraw=function(){if(BZ&&BZ.l&&CK[BZ.l.kind]&&!BZ.review&&!BZ.check){ckDraw();return}bDraw13.apply(this,arguments)};
+// bDraw extras: mini-games draw their own board; everything else gets the Play from here button
+var bDrawPrev=bDraw;bDraw=function(){if(BZ&&BZ.l&&CK[BZ.l.kind]&&!BZ.review&&!BZ.check){ckDraw();return}bDrawPrev.apply(this,arguments);try{bPlayRender()}catch(e){}};
 function ckWrong(sq,msg){BZ.missed=true;BZ.fails++;BZ.err=[sq];ckDraw();setTimeout(function(){BZ.err=null;if(BZ.l&&CK[BZ.l.kind])ckDraw()},700);bMsg(msg,"no")}
 function ckWin(text){BZ.done=true;BZ.sel=null;ckDraw();bGotOne(text)}
 function ckTap(sq){var L=BZ.l,c=BZ.cur,g=BZ.game;if(BZ.done||BZ.busy)return;
@@ -6354,13 +6367,12 @@ document.addEventListener("click",function(e){var q=e.target.closest&&e.target.c
   else if(L.kind==="drill"){bMsg(BZ.l.set==="kq"?'Use the queen to shrink the king\'s box, a knight\'s move away from it. Don\'t get too close, or it\'s stalemate.':'Put your rook on a line between the two kings to cut the enemy king off, then bring your king closer.')}});
 setInterval(function(){if(BZ&&BZ.l&&BZ.l.timed&&BZ.t0&&!BZ.doneAll&&!$("#bLesson").hidden){var el=$("#bCrumb .ck-clock");var left=Math.max(0,BZ.l.timed-Math.round((Date.now()-BZ.t0)/1000));if(el)el.textContent=left+"s";else{var c=$("#bCrumb");if(c)c.insertAdjacentHTML("beforeend",'<span class="ck-clock num" aria-hidden="true">'+left+'s</span>')}}},500);
 /* timed lessons start the clock with the first item */
-var bHead13=bHead;bHead=function(){bHead13.apply(this,arguments);if(BZ&&BZ.l&&BZ.l.timed&&!BZ.t0&&!BZ.review)BZ.t0=Date.now()};
 
 /* knight routes: more moves than needed costs the star */
-var bGotOne13=bGotOne;bGotOne=function(text){
+var bGotOnePrev=bGotOne;bGotOne=function(text){
   if(BZ&&BZ.l&&BZ.l.kind==="stars"&&BZ.cur&&BZ.cur.par&&BZ.moves>BZ.cur.par){BZ.missed=true;text+=' <span class="why">The shortest route was '+BZ.cur.par+' moves. This one comes back.</span>'}
   if(BZ&&!BZ.review&&!BZ.check&&BZ.missed)BZ.mc=(BZ.mc||0)+1;
-  var wasDone=BZ&&BZ.doneAll;bGotOne13(text);
+  var wasDone=BZ&&BZ.doneAll;bGotOnePrev(text);blunderWeekNote();
   if(BZ&&BZ.doneAll&&!wasDone&&!BZ.review&&!BZ.check&&BZ.l&&BZ.l.id&&levels().some(function(Lv){return Lv.ch[0].lessons.some(function(l){return l.id===BZ.l.id})})){
     var mc=BZ.mc||0,n=mc===0?3:mc<=2?2:1;if(BZ.l.timed&&BZ.t0&&(Date.now()-BZ.t0)>BZ.l.timed*1000)n=Math.min(n,2);if(BZ.slow)n=Math.min(n,2);
     starsSave(BZ.l.id,n);var m=$("#bMsg");if(m)m.insertAdjacentHTML("afterbegin",'<span class="ls-stars">'+starHTML(n)+'<span>'+(n===3?'Perfect: no mistakes, no hints.':n===2?'Nice. A clean run gets all three stars.':'Done. Replay it any time for more stars.')+'</span></span>')}};
@@ -6438,10 +6450,12 @@ var basicsList13=basicsList;basicsList=function(){basicsList13();
 basicsHomeCard=function(){var el=$("#startHereSub");if(!el)return;var cur=curLv(),Lv=levels()[cur-1],p=bProg(),n=0,d=0;Lv.ch[0].lessons.forEach(function(l){n++;if(p[l.id])d++});
   var nx=bFirstOpen();el.textContent=Lv.name+(nx?" · next: "+curCh()[nx[0]].lessons[nx[1]].title:" · every lesson done");$("#learnV").innerHTML='<span class="num">'+d+'/'+n+'</span>';$("#learnV").className="v"};
 /* Home: tier name next to your rating */
-var homeRender13=homeRender;homeRender=function(){homeRender13.apply(this,arguments);var me=document.querySelector(".rg-me small");if(me&&!me.querySelector(".tier-nm"))me.insertAdjacentHTML("afterbegin",'<span class="tier-nm">'+esc(lvName())+'</span> · ')};
+// Home extras (Prompt 13): tier name next to your rating
+function homeTierName(){var me=document.querySelector(".rg-me small");if(me&&!me.querySelector(".tier-nm"))me.insertAdjacentHTML("afterbegin",'<span class="tier-nm">'+esc(lvName())+'</span> · ')}
+var homeRender13=homeRender;homeRender=function(){homeRender13.apply(this,arguments);homeTierName()};
 /* skills test: recommend a starting tier */
-var openSkills13=openSkills;openSkills=function(from){openSkills13(from);var d=diagLast(),el=$("#skillsBody");if(!d||!el||el.querySelector(".sk-start"))return;var lv=lvFromR(d.overall),Lv=levels()[lv-1];
-  var list=el.querySelector(".sk-list");if(list)list.insertAdjacentHTML("beforebegin",'<div class="sk-start"><p>Recommended starting point in Learn: <b>'+esc(Lv.name)+'</b> ('+esc(Lv.topic)+').</p><button class="btn" type="button" data-node="'+lv+',0">Start at '+esc(Lv.name)+'</button></div>')};
+function openSkills(from){openSkillsBase(from);var d=diagLast(),el=$("#skillsBody");if(!d||!el||el.querySelector(".sk-start"))return;var lv=lvFromR(d.overall),Lv=levels()[lv-1];
+  var list=el.querySelector(".sk-list");if(list)list.insertAdjacentHTML("beforebegin",'<div class="sk-start"><p>Recommended starting point in Learn: <b>'+esc(Lv.name)+'</b> ('+esc(Lv.topic)+').</p><button class="btn" type="button" data-node="'+lv+',0">Start at '+esc(Lv.name)+'</button></div>')}
 
 })();
 </script>

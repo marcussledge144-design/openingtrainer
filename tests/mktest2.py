@@ -3,6 +3,10 @@ Run after src/build.py:  python3 tests/mktest2.py   then serve the repo root and
 import os
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));IDX=os.path.join(R,'index.html');TEST=os.path.join(R,'test.html')
 s=open(IDX,encoding='utf-8').read()
+# tests seed Pro in localStorage without signing in; the app only allows that when this flag is set before it starts
+MAIN='<script>\n(function(){\n"use strict";'
+assert s.count(MAIN)==1, 'main script start not found'
+s=s.replace(MAIN,'<script>window.__OT_TEST=1;</script>\n'+MAIN)
 hook='window.__t={showTab:showTab,openTrainer:openTrainer,T:function(){return T},openTrialIntro:openTrialIntro,acctOpen:acctOpen,openOnboard:openOnboard,lockApp:lockApp,unlockApp:unlockApp,ex:explainWrong,eng:engEval,levels:levels,bProg:bProg,openDaily:function(){openDaily()},BZ:function(){return BZ},C:function(){return C},got:function(t){bGotOne(t)},grParse:grParse,GR:function(){return GR},ogr:function(i){openGameReview(i)},badge:grBadge};\n'
 i=s.rindex('})();\n</script>')
 open(TEST,'w',encoding='utf-8').write(s[:i]+hook+s[i:])

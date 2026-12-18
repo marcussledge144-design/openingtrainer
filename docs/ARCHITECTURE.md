@@ -32,7 +32,7 @@ Later features change earlier behaviour by wrapping functions, e.g.
 ```js
 var bGotOne13=bGotOne; bGotOne=function(t){ ...extra...; bGotOne13(t) };
 ```
-`homeRender`, `bGotOne`, `bMsg`, `bNextItem`, `bDraw`, `poolFor`, `openLesson`, `basicsList`, `openSkills`, `bHead` are wrapped several times over (Prompt 11, 12, 13). Order matters: the last wrapper added runs first. Prompt 14 Phase 2 plans to flatten these. Until then, add new behaviour the same way and name the saved original after the prompt (`xxx14`).
+Prompt 14 Phase 2 (Dec 18) flattened most of these. `bMsg`, `bHead`, `placeResult`, `bNextItem`, `blunderResult`, `intro` and `outro` are now single functions. `poolFor`, `openLesson` and `openSkills` call an explicit `xxxBase` (the older version). `bDraw`, `bGotOne` and `grDraw` have one wrapper each (`xxxPrev`) that calls named steps in order (`blunderWeekNote`, `grCoachPanel`). `homeRender` keeps its wrappers (the Prompt 11 one must run before Home's first paint at load), but their bodies are now the named steps `homePlanCards` and `homeTierName`. What is still wrapped, and why, is in `PONYTAIL-DEBT.md`. For new behaviour, prefer adding to the function itself; if a nested-block wrapper is in the way, wrap once and name the saved original `xxxPrev`.
 
 ## Screens (tab ids)
 
@@ -73,3 +73,19 @@ Other flows:
 
 ## Build output
 `index.html` ~780 KB (all code + inlined data). Puzzles and the engine load on demand.
+
+## Code map (Prompt 14, Phase 1, Dec 18, 2026)
+
+Checked against the source: every function named in this file still exists in `src/template.html`.
+
+**Wrapper chains** before Phase 2 (`var xN=x; x=function(){...}`): `bGotOne` x4, `homeRender` x3, `openGameReview`/`grSummary`/`grDraw`/`basicsList`/`bHead`/`bDraw` x2, nine others x1. After Phase 2: 14 layers removed; what is left crosses nested blocks and is listed in `PONYTAIL-DEBT.md`.
+
+**What talks to the outside world** (all from the browser; no third-party `<script>` tags are loaded):
+- `yjrdzbxigktpqspdiqzm.supabase.co`: auth, `profiles`, `progress`, and the `chesscom` / `delete-account` functions.
+- `lichess.org` (public game export API), `api.chess.com` via the `chesscom` proxy.
+- `buy.stripe.com` Payment Links and `billing.stripe.com` customer portal (links only, no Stripe.js).
+- Same-origin fetches: `puzzles/*.json`, `openings-db.json`, `engine/` (Stockfish worker), `fonts/`.
+
+**Where data lives:** progress in `localStorage` (`ot_*`, see DATA.md), mirrored to `progress.data` when signed in. Pro status: `profiles.pro` (server, set only by the Stripe webhook) copied into `ot_pro` (device). Payment: Stripe Payment Link carrying `client_reference_id` = Supabase user id → `stripe-webhook` → `profiles`.
+
+**Odd file:** `supabase/functions/null/index.ts` holds only the text `null`. It looks like a copy mistake, not a deployed function. Check the Supabase dashboard before deleting it.
