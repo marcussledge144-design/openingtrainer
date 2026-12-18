@@ -439,6 +439,12 @@ textarea{min-height:130px;font-family:ui-monospace,Menlo,Consolas,monospace;font
     <div class="side"><div class="msg" id="yMsg" role="status" aria-live="polite"></div><div class="btns" id="yBtns"></div></div>
   </div>
 </section>
+<section id="tab-endg" hidden>
+  <button class="back" data-go2="basics" type="button">← Learn</button>
+  <h1 class="pg-title">Endgame practice</h1>
+  <p id="endgSub" style="color:var(--mute);margin:0 0 10px;font-size:15px"></p>
+  <ul class="eg-list" id="endgRows"></ul>
+</section>
 <section id="tab-leaks" hidden>
 <div id="leakMain">
   <div id="convCard"></div>
@@ -1791,15 +1797,15 @@ var PL=null;
 function plMatched(){var r=store.get("ot_hr",null)||(GR.cur&&parseInt(GR.cur.myElo,10))||800;return r<600?{d:2,mpv:4,mg:250,bl:.15}:r<1000?{d:4,mpv:4,mg:150,bl:.08}:r<1400?{d:6,mpv:3,mg:80,bl:.04}:r<1800?{d:8,mpv:3,mg:40,bl:.02}:{d:10,mpv:2,mg:15,bl:0}}
 function plCfg(){return PL.str==="gentle"?{d:2,mpv:4,mg:300,bl:.2}:PL.str==="full"?{d:12,mpv:1,mg:0,bl:0}:plMatched()}
 function playOpen(fen,o){o=o||{};var g=new Chess(fen);
-  PL={fen0:fen,g:g,col:o.col||g.turn(),str:o.str||store.get("ot_plstr","matched"),pre:o.pre||[],white:o.white,black:o.black,goal:o.goal||null,conv:o.conv||null,sel:null,last:null,best:null,busy:false,over:false,tb:0,hold:0,peak:0,from:o.from||"leaks",flip:null};
+  PL={fen0:fen,g:g,col:o.col||g.turn(),str:o.str||store.get("ot_plstr","matched"),pre:o.pre||[],white:o.white,black:o.black,goal:o.goal||null,conv:o.conv||null,endg:o.endg||null,lose:0,okm:0,sel:null,last:null,best:null,busy:false,over:false,tb:0,hold:0,peak:0,from:o.from||"leaks",flip:null};
   PL.flip=PL.col==="b";showTab("play");try{window.scrollTo(0,0)}catch(e){}
-  $("#yTitle").textContent=PL.conv?"Convert it":"Play from here";$("#yBack").textContent=PL.from==="leaks"?"← Back to review":PL.from==="drill"?"← Back to training":"← Back";
+  $("#yTitle").textContent=PL.endg?"Play it out":PL.conv?"Convert it":"Play from here";$("#yBack").textContent=PL.from==="leaks"?"← Back to review":PL.from==="endg"?"← Endgame practice":PL.from==="drill"?(PL.endg?"← Back to lesson":"← Back to training"):"← Back";
   plDraw();plMsg(PL.goal?'<b>'+esc(PL.goal)+'</b>':'You play <b>'+(PL.col==="w"?"White":"Black")+'</b> from here against the computer. Take your time.');
   if(g.turn()!==PL.col)plEngine()}
 function plDraw(){var g=PL.g,bd=$("#yboard");moveSound("y",PL.last);bd.innerHTML=boardHTML(g,{flip:PL.flip,sel:PL.sel,last:PL.last,best:PL.best});
   [].forEach.call($("#yStr").children,function(b){b.classList.toggle("on",b.dataset.str===PL.str)});
   var mine=g.turn()===PL.col&&!PL.over;
-  $("#yBtns").innerHTML=PL.over?'<button class="btn" data-pl="again">Try again from the same spot</button><button class="btn primary" data-pl="review">Review this game</button>'
+  $("#yBtns").innerHTML=PL.over?'<button class="btn" data-pl="again">Try again from the same spot</button>'+(PL.endg?'<button class="btn" data-pl="endgback">'+(PL.from==="endg"?"Back to practice":"Back to lesson")+'</button>':'')+'<button class="btn primary" data-pl="review">Review this game</button>'
     :'<button class="btn lblbtn" data-pl="hint"'+(mine&&!PL.busy?'':' disabled')+'>'+ic("best")+'<span>Hint</span></button><button class="btn" data-pl="undo"'+(plCanUndo()?'':' disabled')+'>Take back</button><button class="btn" data-pl="flip" aria-label="Flip board">Flip</button><button class="btn" data-pl="resign">Resign</button>'}
 function plCanUndo(){if(PL.over||PL.busy||PL.g.turn()!==PL.col)return false;var made=PL.g.history().length;if(made<2&&PL.fen0.split(" ")[1]===PL.col)return made>=2;return made>=1&&(PL.str==="gentle"||PL.tb<1)}
 function plMsg(h,k){var m=$("#yMsg");m.className="msg "+(k||"");m.innerHTML=h}
@@ -1809,12 +1815,13 @@ function plEnd(){var g=PL.g;if(!g.game_over())return false;PL.over=true;var txt,
   else if(g.in_threefold_repetition())txt="Draw by repetition: the same position came up three times.";
   else if(g.insufficient_material())txt="Draw: neither side has enough pieces left to checkmate.";else txt="Draw by the 50-move rule.";
   if(PL.conv)convResult(g.in_checkmate()&&g.turn()!==PL.col);
-  plMsg('<b>'+txt+'</b>',k);plDraw();return true}
+  var er=PL.endg?endgFinish(g.in_checkmate()?(g.turn()!==PL.col?"win":"loss"):"hold"):"";
+  plMsg('<b>'+txt+'</b>'+er,k);plDraw();return true}
 async function plEngine(){var g=PL.g;if(PL.over)return;PL.busy=true;plDraw();var t0=Date.now(),cfg=plCfg(),r=null;
   try{r=await engEval(g.fen(),cfg.d,cfg.mpv)}catch(e){}
   if(!PL||PL.g!==g||PL.over)return;
   var ms=g.moves({verbose:true}),pick=null;
-  if(r&&r.length){var bestcp=r[0].cp;if(PL.conv||PL.goal){var me=-clampCp(bestcp);PL.hold=me>=500?PL.hold+1:0}
+  if(r&&r.length){var bestcp=r[0].cp;if(PL.conv||PL.goal){var me=-clampCp(bestcp);PL.hold=me>=500?PL.hold+1:0;if(PL.endg){PL.lose=me<=-500?PL.lose+1:0;PL.okm=me>=-100?PL.okm+1:0}}
     if(cfg.bl&&Math.random()<cfg.bl)pick=ms[Math.floor(Math.random()*ms.length)];
     else{var ok=r.filter(function(x){return bestcp-x.cp<=cfg.mg});var x=ok[Math.floor(Math.random()*ok.length)]||r[0];pick=ms.filter(function(m){return m.from+m.to+(m.promotion||"")===x.move})[0]}}
   if(!pick)pick=ms[Math.floor(Math.random()*ms.length)];
@@ -1822,6 +1829,7 @@ async function plEngine(){var g=PL.g;if(PL.over)return;PL.busy=true;plDraw();var
   if(!PL||PL.g!==g||PL.over)return;g.move(pick);PL.last=pick;PL.best=null;PL.busy=false;
   if(plEnd())return;
   if(PL.conv&&PL.hold>=10){PL.over=true;convResult(true);plMsg('<b>Converted!</b> You kept a winning position for 10 moves against full strength. That\'s exactly the skill.',"ok");plDraw();return}
+  if(PL.endg&&endgEvalEnd())return;
   plDraw();plMsg(g.in_check()?'<b>Check!</b> Your move.':'Your move.')}
 document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("#yboard .sq");if(!s||!PL||PL.over||PL.busy)return;var g=PL.g;if(g.turn()!==PL.col)return;
   var sq=s.dataset.sq,p=g.get(sq);
@@ -1830,14 +1838,15 @@ document.addEventListener("click",function(e){var s=e.target.closest&&e.target.c
 document.addEventListener("click",async function(e){var b=e.target.closest&&e.target.closest("[data-pl],[data-str],#yBack,[data-play]");if(!b)return;
   if(b.matches("[data-play]")){var g=GR.cur;if(!g)return;var i=GR.i;playOpen(g.fens[i],{col:g.col,pre:g.hist.slice(0,i).map(function(m){return m.san}),white:g.col==="w"?(g.me||"You"):g.opp,black:g.col==="b"?(g.me||"You"):g.opp});return}
   if(!PL)return;
-  if(b.id==="yBack"){PL.over=true;showTab(PL.from==="leaks"?"leaks":"home");return}
+  if(b.id==="yBack"){PL.over=true;if(PL.from==="endg")endgOpenList();else showTab(PL.from==="leaks"?"leaks":"home");return}
   if(b.dataset.str){PL.str=b.dataset.str;store.set("ot_plstr",PL.str);plDraw();return}
   var a=b.dataset.pl,g=PL.g;
   if(a==="flip"){PL.flip=!PL.flip;plDraw()}
-  else if(a==="resign"){PL.over=true;if(PL.conv)convResult(false);plMsg("<b>You resigned.</b> Want another go from the same spot?");plDraw()}
+  else if(a==="resign"){PL.over=true;if(PL.conv)convResult(false);plMsg("<b>You resigned.</b> Want another go from the same spot?"+(PL.endg?endgFinish("loss"):""));plDraw()}
+  else if(a==="endgback"){$("#yBack").click()}
   else if(a==="undo"){if(!plCanUndo())return;g.undo();if(g.turn()!==PL.col)g.undo();PL.tb++;PL.last=null;PL.best=null;PL.sel=null;plDraw();plMsg("Taken back. Your move.")}
   else if(a==="hint"){PL.busy=true;plDraw();var r=null;try{r=await engEval(g.fen(),10,1)}catch(x){}PL.busy=false;var m=r&&r[0]?g.moves({verbose:true}).filter(function(x){return x.from+x.to+(x.promotion||"")===r[0].move})[0]:null;if(m){PL.best=[m.from,m.to];plMsg("The engine likes <b>"+esc(m.san)+"</b> here.")}plDraw()}
-  else if(a==="again"){var o={col:PL.col,str:PL.str,pre:PL.pre,white:PL.white,black:PL.black,goal:PL.goal,conv:PL.conv,from:PL.from};playOpen(PL.fen0,o)}
+  else if(a==="again"){var o={col:PL.col,str:PL.str,pre:PL.pre,white:PL.white,black:PL.black,goal:PL.goal,conv:PL.conv,from:PL.from,endg:PL.endg&&{kind:PL.endg.kind,ctx:PL.endg.ctx,id:PL.endg.id,name:PL.endg.name,note:PL.endg.note}};playOpen(PL.fen0,o);if(PL.endg&&PL.endg.note)plMsg("<b>"+esc(PL.goal)+"</b><span class=\"why\">"+esc(PL.endg.note)+"</span>")}
   else if(a==="review"){var c=new Chess(),ok=PL.pre.length>0;PL.pre.forEach(function(s){if(ok&&!c.move(s))ok=false});
         if(ok&&c.fen().split(" ").slice(0,4).join(" ")!==PL.fen0.split(" ").slice(0,4).join(" "))ok=false;   // the moves before must really lead to the start position
         if(!ok&&PL.fen0.split(" ").slice(0,4).join(" ")===new Chess().fen().split(" ").slice(0,4).join(" "))ok=true,c=new Chess();
@@ -4102,7 +4111,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   BZ.paused=true;playOpen(fen,{col:col,from:"drill"})});
 /* back from play returns to the same drill, same position */
 $("#yBack").addEventListener("click",function(e){if(!PL||PL.from!=="drill")return;e.stopImmediatePropagation();PL.over=true;
-  showTab("basics");$("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(x){}bDraw()},true);
+  showTab("basics");$("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(x){}bDraw();try{endgReturn()}catch(x){}},true);
 
 /* the review panel is redrawn from several places; make sure Play from here is always there */
 function grPlayEnsure(){var g=GR.cur,el=$("#grNow");if(!g||!el||$("#tab-leaks").hidden)return;var ex=el.querySelector("[data-play]");if(ex&&ex.dataset.i===String(GR.i))return;var ch;try{ch=new Chess(g.fens[GR.i])}catch(e){return}var over=ch.game_over();
@@ -4351,6 +4360,70 @@ var homeRender13=homeRender;homeRender=function(){homeRender13.apply(this,argume
 function openSkills(from){openSkillsBase(from);var d=diagLast(),el=$("#skillsBody");if(!d||!el||el.querySelector(".sk-start"))return;var lv=lvFromR(d.overall),Lv=levels()[lv-1];
   var list=el.querySelector(".sk-list");if(list)list.insertAdjacentHTML("beforebegin",'<div class="sk-start"><p>Recommended starting point in Learn: <b>'+esc(Lv.name)+'</b> ('+esc(Lv.topic)+').</p><button class="btn" type="button" data-node="'+lv+',0">Start at '+esc(Lv.name)+'</button></div>')}
 
+/* ---------- Prompt 16: play endgames out against the engine ----------
+   "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
+   PL.endg = {kind:"win"|"hold", ctx:"lesson"|"practice", id?, name?, note?}. Results: win / hold / loss.
+   Test hooks (only when window.__OT_TEST; merged into window.__p even though mktest2.py assigns it later):
+     __p.endgList()            opens the practice list, returns [{id,name,tier,goal,best}]
+     __p.endgOpen(id)          starts that position (true if found)
+     __p.endgForce(res)        ends the current play-out as "win" | "hold" | "loss" (records, shows the coach line)
+     __p.endgState()           {endg:PL.endg, over, goal, hold, lose, okm} or null
+     __p.playItOutAvailable()  true when the Play it out button is on screen in the lesson */
+var ENDG_THEMES={rookEndgame:1,pawnEndgame:1,bishopEndgame:1,knightEndgame:1,queenEndgame:1,queenRookEndgame:1,endgame:1,zugzwang:1};
+var ENDG_RANK={loss:1,hold:2,win:3},ENDG_WORD={win:"Won",hold:"Held",loss:"Lost"};
+function endgSet(){try{return (typeof GAMES!=="undefined"&&GAMES.endg)||[]}catch(e){return[]}}
+function endgSaved(){return store.get("ot_endg",{})||{}}
+function endgGoalOf(id){var x=endgSet().filter(function(p){return p.id===id})[0];return x&&x.goal==="hold"?"hold":"win"}
+function endgOK(id,best){return best==="win"||(best==="hold"&&endgGoalOf(id)==="hold")}
+function endgDone(){var sv=endgSaved();return Object.keys(sv).filter(function(k){return endgOK(k,sv[k].best)}).length}
+function endgGoalText(k){return k==="hold"?"Hold the draw: reach a draw, or keep the balance for 40 moves.":"Win it: checkmate, or keep a big edge for 10 moves."}
+function endgFinish(res){var E=PL&&PL.endg;if(!E||E.done)return "";E.done=true;E.res=res;
+  var mv=Math.ceil(PL.g.history().length/2);
+  if(E.id){var all=endgSaved(),o=all[E.id];if(!o||ENDG_RANK[res]>ENDG_RANK[o.best]||(res==="win"&&o.best==="win"&&mv<o.moves)){all[E.id]={best:res,moves:mv};store.set("ot_endg",all)}}
+  if(E.ctx==="lesson"&&BZ)BZ.endgRes=res;
+  var line=res==="win"?"Well played. That is how you convert it.":res==="hold"?(E.kind==="hold"?"Drawn, and that is exactly what this position is worth. Well held.":"A draw this time. Try again and look for the win."):"Not this time. The best way to learn an ending is to replay it, so try again.";
+  return '<span class="why">'+line+'</span>'}
+function endgEnd(res){PL.over=true;var t=res==="win"?"<b>Converted!</b> You kept a winning edge for 10 moves against full strength.":res==="hold"?"<b>Held!</b> You kept the balance for 40 moves.":"<b>This one has slipped away.</b> The engine has a decisive edge.";
+  plMsg(t+endgFinish(res),res==="loss"?"no":"ok");plDraw()}
+function endgEvalEnd(){var res=PL.hold>=10?"win":PL.lose>=6?"loss":PL.okm>=40?"hold":null;if(!res)return false;endgEnd(res);return true}
+async function endgGoalFor(fen,col){var r=null;try{r=await engEval(fen,8,1)}catch(e){}
+  if(!r||!r.length)return "win";var cp=clampCp(r[0].cp);if(new Chess(fen).turn()!==col)cp=-cp;return Math.abs(cp)<=50?"hold":"win"}
+/* lesson: offer Play it out after a solved endgame puzzle */
+function endgIsLesson(){return !!(BZ&&BZ.l&&BZ.cur&&BZ.cur.puz&&!BZ.review&&!BZ.check&&!BZ.camp&&!BZ.rated&&!BZ.place&&!BZ.blunder&&!BZ.daily&&!BZ.diag&&(ENDG_THEMES[BZ.l.id]||ENDG_THEMES[BZ.l.theme]))}
+function endgOffer(){if(!endgIsLesson()||!bPlayable()||!$("#bBtns")||$("#bPlayOut"))return;clearTimeout(BZ.t);
+  $("#bBtns").insertAdjacentHTML("beforeend",'<button class="btn" id="bPlayOut" type="button">'+ic("play")+' Play it out</button>')}
+var bGotOneEndg=bGotOne;bGotOne=function(text){bGotOneEndg(text);try{endgOffer()}catch(e){}};
+document.addEventListener("click",async function(e){var b=e.target.closest&&e.target.closest("#bPlayOut");if(!b||b.disabled||!bPlayable())return;
+  b.disabled=true;clearTimeout(BZ.t);clearTimeout(BZ.ot);var fen=BZ.game.fen(),col=BZ.userColor||(BZ.game.turn()==="w"?"b":"w"),k=await endgGoalFor(fen,col);
+  if(!BZ||BZ.game.fen()!==fen){return}BZ.paused=true;BZ.endgRes=null;
+  playOpen(fen,{col:col,str:"full",from:"drill",goal:endgGoalText(k),endg:{kind:k,ctx:"lesson"}})});
+function endgReturn(){if(!BZ||!BZ.endgRes)return;var m=$("#bMsg");if(m){var o=m.querySelector(".endg-res");if(o)o.remove();m.insertAdjacentHTML("beforeend",'<span class="why endg-res">Played it out: '+({win:"won",hold:"held the draw",loss:"lost this time"}[BZ.endgRes]||"")+'. Extra practice: it does not change your lesson progress.</span>')}BZ.paused=false;BZ.endgRes=null}
+/* practice list */
+function endgBadge(id){var o=endgSaved()[id];if(o&&o.best==="hold"&&endgGoalOf(id)==="win")return '<span class="eg-b drawn">Drawn</span>';return o?'<span class="eg-b '+o.best+'">'+ENDG_WORD[o.best]+'</span>':'<span class="eg-b none">New</span>'}
+function endgRows(){var T=typeof TIERS!=="undefined"?TIERS:[];return endgSet().slice().sort(function(a,b){return (a.tier||0)-(b.tier||0)}).map(function(x){
+  return '<li><button class="eg-row" type="button" data-endg="'+esc(x.id)+'"><span class="eg-n"><b>'+esc(x.name)+'</b><small>'+esc((T[x.tier]&&T[x.tier].name)||"")+' · '+(x.goal==="hold"?"Hold the draw":"Win it")+'</small></span>'+endgBadge(x.id)+'</button></li>'}).join("")}
+function endgRender(){var el=$("#endgRows");if(!el)return;var n=endgSet().length,d=endgDone();
+  $("#endgSub").textContent=n+" classic positions to play out against the engine at full strength. "+(d?d+" won or held so far.":"Win them, or hold the draw.");el.innerHTML=endgRows()}
+function endgOpenList(){endgRender();showTab("endg")}
+function endgStart(id){var x=endgSet().filter(function(p){return p.id===id})[0];if(!x)return false;var g=new Chess(x.fen);
+  playOpen(x.fen,{col:g.turn(),str:"full",from:"endg",goal:x.name+". "+endgGoalText(x.goal==="hold"?"hold":"win"),endg:{kind:x.goal==="hold"?"hold":"win",ctx:"practice",id:x.id,name:x.name,note:x.note||""}});
+  if(x.note)plMsg("<b>"+esc(PL.goal)+"</b><span class=\"why\">"+esc(x.note)+"</span>");return true}
+document.addEventListener("click",function(e){var r=e.target.closest&&e.target.closest("[data-endg]");if(r){endgStart(r.dataset.endg);return}
+  if(e.target.closest&&e.target.closest("#bEndg,#endgHome"))endgOpenList()});
+var showTabEndg=showTab;showTab=function(t){showTabEndg(t);var el=$("#tab-endg");if(el)el.hidden=(t!=="endg");if(t==="endg"){$("#homeBtn").hidden=false;try{window.scrollTo(0,0)}catch(x){}}};
+var basicsListEndg=basicsList;basicsList=function(){basicsListEndg();var n=endgSet().length,b=$("#bEndg"),rv=$("#bReview");
+  if(!n||!rv){if(b)b.remove();return}
+  if(!b){b=document.createElement("button");b.id="bEndg";b.type="button";b.className="btn";b.style.margin="8px 0 2px";rv.parentNode.insertBefore(b,rv.nextSibling)}
+  b.innerHTML="<b>Endgame practice</b><small>"+n+" classic endings to play out against the engine</small>"};
+function endgHomeOK(){return (store.get("ot_hr",null)||store.get("ot_prate",null)||0)>=1000}
+var homeRenderEndg=homeRender;homeRender=function(){homeRenderEndg.apply(this,arguments);var n=endgSet().length,h=$("#endgHome"),box=$("#homeSplits"),pro=box&&box.querySelector('[data-go="goal"]');
+  if(!n||!endgHomeOK()||!pro){if(h)h.remove();return}
+  if(!h){h=document.createElement("button");h.id="endgHome";h.type="button";h.className="srow";pro.parentNode.insertBefore(h,pro)}
+  var d=endgDone();
+  h.innerHTML='<span class="gl">'+ic("play")+'</span><span><b>Endgame practice</b><small>Play classic endings out against the engine</small></span><span class="v"><span class="num">'+d+'/'+n+'</span></span>'};
+if(window.__OT_TEST){var __pv=null,__eh={endgList:function(){endgOpenList();return endgSet().map(function(x){var o=endgSaved()[x.id];return {id:x.id,name:x.name,tier:x.tier,goal:x.goal,best:o?o.best:null}})},endgOpen:endgStart,
+  endgForce:function(r){if(PL&&PL.endg&&!PL.over)endgEnd(r)},endgState:function(){return PL?{endg:PL.endg,over:PL.over,goal:PL.goal,hold:PL.hold,lose:PL.lose,okm:PL.okm}:null},playItOutAvailable:function(){return !!$("#bPlayOut")}};
+  Object.defineProperty(window,"__p",{configurable:true,get:function(){return __pv},set:function(v){__pv=Object.assign(v||{},__eh)}});window.__p=window.__p||{}}
 })();
 </script>
 <style id="climb">
@@ -4695,6 +4768,15 @@ body:has(#tab-basics:not([hidden]) #bLesson:not([hidden])) #homeBtn{display:none
 .tierup .tb-ring{width:64px;height:64px}.tierup .tb-ring svg{width:38px;height:38px}
 @media (prefers-reduced-motion:no-preference){.tierup .tbadge{animation:tbIn 520ms var(--ease-out,ease) both}@keyframes tbIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}}
 .sk-start{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px;background:var(--panel)}.sk-start p{margin:0 0 10px;font:400 14.5px/1.45 "Rubik"}.sk-start .btn{width:100%}
+/* Prompt 16: endgame practice list */
+.eg-list{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.eg-list li+li{border-top:1px solid var(--line)}
+.eg-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:13px 14px;min-height:56px;color:var(--text);font:inherit;cursor:pointer}
+.eg-row:active{background:var(--panel2)}
+.eg-n{flex:1}.eg-n b{display:block;font-size:16px}.eg-n small{display:block;color:var(--mute);font-size:13px;margin-top:1px}
+.eg-b{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mute);white-space:nowrap}
+.eg-b.win{border-color:var(--accent);color:var(--accent)}.eg-b.drawn{color:var(--mute)}.eg-b.hold{border-color:var(--accent);color:var(--text)}
+#bPlayOut{display:inline-flex;align-items:center;gap:6px}
 </style>
 
 </body>

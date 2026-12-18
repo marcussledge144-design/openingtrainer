@@ -187,6 +187,47 @@ def f_learn(r):
     if not r.visible("#bList"): r.bug("major", "learn", "Back from a finished lesson did not return to the lesson list")
 
 
+def f_endgame(r):
+    """Prompt 16: Play it out after an endgame puzzle, Back to lesson, and the Endgame practice list"""
+    r.setst(STATES["mid"]); r.ev("__t.showTab('basics')"); r.pg.wait_for_timeout(400)
+    ok = r.ev("""(()=>{const ls=__p.levels();for(let v=0;v<ls.length;v++)for(let c=0;c<ls[v].ch.length;c++)for(let l=0;l<ls[v].ch[c].lessons.length;l++){
+        if(ls[v].ch[c].lessons[l].id==='t_pawn1'){const b=document.createElement('button');b.dataset.learn=(v+1)+','+c+','+l;document.body.appendChild(b);b.click();b.remove();return true}}return false})()""")
+    if not ok: r.bug("major", "endgame", "could not find the pawn endgame lesson t_pawn1"); return
+    for _ in range(40):
+        if r.ev("!!(__p.BZ().cur&&__p.BZ().cur.puz&&__p.BZ().game)"): break
+        r.pg.wait_for_timeout(250)
+    if r.visible("#lintro"): r.pg.click("#lintro [data-li=go]"); r.pg.wait_for_timeout(800)
+    if not r.ev("!!(__p.BZ().l&&__p.BZ().l.id==='t_pawn1'&&__p.BZ().cur&&__p.BZ().cur.puz)"): r.bug("major", "endgame", "endgame lesson did not load a puzzle"); return
+    right0 = r.ev("__p.BZ().right")
+    r.ev("(()=>{const B=__p.BZ();B.missed=false;__t.got('<b>Right.</b>')})()"); r.pg.wait_for_timeout(400)
+    if not r.ev("__p.playItOutAvailable()"): r.bug("major", "endgame", "no Play it out button after a solved endgame puzzle"); return
+    r.audit("endgame", "lesson-solved")
+    r.pg.click("#bPlayOut")
+    for _ in range(40):
+        if r.ev("!!(__p.endgState()&&__p.endgState().endg)"): break
+        r.pg.wait_for_timeout(250)
+    if not r.visible("#tab-play"): r.bug("major", "endgame", "Play it out did not open the play screen"); return
+    r.audit("endgame", "play-it-out")
+    r.ev("__p.endgForce('win')"); r.pg.wait_for_timeout(300)
+    if not r.visible("[data-pl=endgback]"): r.bug("major", "endgame", "no Back to lesson button after the play-out ended"); return
+    r.pg.click("[data-pl=endgback]"); r.pg.wait_for_timeout(500)
+    if not r.visible("#bLesson"): r.bug("major", "endgame", "Back to lesson did not return to the lesson")
+    elif not r.ev("__p.BZ().l.id==='t_pawn1'&&__p.BZ().right===%d" % (right0 + 1)): r.bug("major", "endgame", "lesson state changed after playing it out")
+    elif "Played it out" not in r.ev("document.querySelector('#bMsg').innerText"): r.bug("minor", "endgame", "lesson message does not show the play-out result")
+    # practice list
+    lst = r.ev("__p.endgList()")
+    if not lst or len(lst) < 20: r.bug("major", "endgame", "Endgame practice list has %s positions" % (len(lst) if lst else 0)); return
+    r.pg.wait_for_timeout(300); r.audit("endgame", "practice-list")
+    hold = [x for x in lst if x["goal"] == "hold"][0]
+    r.ev("__p.endgOpen('%s')" % hold["id"]); r.pg.wait_for_timeout(500)
+    if not r.visible("#tab-play"): r.bug("major", "endgame", "a practice position did not open"); return
+    r.ev("__p.endgForce('hold')"); r.pg.wait_for_timeout(300)
+    r.pg.click("#yBack"); r.pg.wait_for_timeout(400)
+    if not r.visible("#tab-endg"): r.bug("major", "endgame", "Back from a practice position did not return to the list")
+    best = r.ev("(__t.store?null:null)||JSON.parse(localStorage.getItem('ot_endg')||'{}')['%s']" % hold["id"])
+    if not best or best.get("best") != "hold": r.bug("major", "endgame", "practice result was not saved: %s" % best)
+
+
 def f_drills(r):
     r.setst(STATES["mid"], {"ot_blunders": BLUNDERS})
     def started(sel_js, flow, label, wait=3000):
@@ -348,6 +389,7 @@ def run_config(args):
         r.flow("onboarding_skip", f_onboarding(r, False))
         r.flow("home", lambda: f_home_states(r))
         r.flow("learn", lambda: f_learn(r))
+        r.flow("endgame", lambda: f_endgame(r))
         r.flow("drills", lambda: f_drills(r))
         r.flow("skills", lambda: f_skills(r))
         r.flow("blunders", lambda: f_blunders(r))
