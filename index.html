@@ -920,6 +920,7 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
 .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:14px 0 0}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 </style>
+<section id="tab-skills" hidden><div class="skwrap"><button class="btn" id="skBack" type="button" data-to="home">← Home</button><div id="skillsBody"></div></div></section>
 <section id="tab-goal" hidden>
   <div class="myplan" id="myPlan" hidden></div>
   <div class="lock">
@@ -3231,7 +3232,7 @@ function movesText(arr,upto){var out="";for(var i=0;i<arr.length;i++){if(i%2===0
 
 /* ---------- tabs ---------- */
 function showTab(t){
-  ["home","basics","openings","puzzles","explorer","leaks","goal","play"].forEach(function(n){var el=$("#tab-"+n);if(el)el.hidden=(n!==t)});if(t==="leaks")try{convRender()}catch(e){}
+  ["home","basics","openings","puzzles","explorer","leaks","goal","play","skills"].forEach(function(n){var el=$("#tab-"+n);if(el)el.hidden=(n!==t)});if(t==="leaks")try{convRender()}catch(e){}
   $("#trainer").classList.remove("on");
   $("#homeBtn").hidden=(t==="home");
   if(t==="openings"){renderStarter();renderList()}
@@ -5678,7 +5679,8 @@ var homeRender0=homeRender;homeRender=function(){homeRender0.apply(this,argument
   var pr=document.querySelector('#homeSplits [data-go="openings"]'),rv=document.querySelector('#homeSplits [data-go="leaks"]');
   if(pr&&rv){if(lowRated())rv.parentNode.insertBefore(pr,rv.nextSibling);else{var pz=document.querySelector('#homeSplits [data-go="puzzles"]');if(pz)pz.parentNode.insertBefore(pr,pz)}}
   var ps=$("#pracSub");if(ps&&lowRated()&&/No opening started/.test(ps.textContent))ps.textContent="One opening per color is plenty for now";
-  var on=$("#openNote");if(on){on.hidden=!lowRated();on.innerHTML='<b>Tactics first.</b> Below about 1200, most games are won and lost on tactics, not openings. Learn one opening for each color, just the first few moves, and spend most of your time on Today\'s 10 and puzzles.'}};
+  var on=$("#openNote");if(on){on.hidden=!lowRated();on.innerHTML='<b>Tactics first.</b> Below about 1200, most games are won and lost on tactics, not openings. Learn one opening for each color, just the first few moves, and spend most of your time on Today\'s 10 and puzzles.<span class="note-acts"><button class="btn primary sm" type="button" data-tact="daily">Start Today\'s 10</button><button class="btn sm" type="button" data-tact="rated">Rated puzzles</button></span>'}};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-tact]");if(!b)return;if(b.dataset.tact==="daily")openDaily();else{showTab("basics");openRated("puzzles")}});
 try{homeRender()}catch(e){}
 })();
 
@@ -5869,9 +5871,301 @@ var outro1=outro;outro=function(g){var t=outro1(g),R=g.rtRes||{},n=0,f=0;Object.
 var intro1=intro;intro=function(g){var t=intro1(g);if(g.an.bookEnd>1)t+='<span class="why">We\'ll zip through the first '+Math.ceil(g.an.bookEnd/2)+' moves, since they\'re standard'+(g.an.opening?' '+esc(g.an.opening):' opening')+' theory.</span>';if(rtOn()&&Object.keys(rtSet(g)).length)t+='<span class="why">At the big moments I\'ll pause and let you try to find the better move first. Trying before you\'re told is what makes it stick.</span>';return t};
 
 })();
+/* ===================== Prompt 11: skills test, mistakes by rating, weekly plan, foolproof ladder ===================== */
+var DIAG_AREAS=[
+  {k:"free",name:"Spotting free pieces",sh:"Free pieces",th:["hangingPiece"]},
+  {k:"fork",name:"Forks and double attacks",sh:"Forks",th:["fork"]},
+  {k:"pin",name:"Pins and skewers",sh:"Pins",th:["pin","skewer"]},
+  {k:"mate",name:"Checkmate patterns",sh:"Mates",th:["mateIn1","mateIn2","backRankMate"]},
+  {k:"def",name:"Defense and seeing threats",sh:"Defense",th:["defensiveMove"]},
+  {k:"calc",name:"Calculation",sh:"Calculation",th:null},
+  {k:"end",name:"Endgames",sh:"Endgames",th:["pawnEndgame","rookEndgame","queenEndgame","knightEndgame","bishopEndgame"]},
+  {k:"open",name:"Openings and development",sh:"Openings",th:null}];
+var DIAG_N=3,DIAG_STEP=150,DIAG_PATH="puzzles/diag.json",MB_PATH="puzzles/r2/missed-by-band.json";
+var THEME_AREA={hangingPiece:"free",fork:"fork",pin:"pin",skewer:"pin",mateIn1:"mate",mateIn2:"mate",backRankMate:"mate",defensiveMove:"def",pawnEndgame:"end",rookEndgame:"end",quietMove:"calc",sacrifice:"calc",attackingF2F7:"open"};
+var HABIT_AREA={hung:"def",allowmate:"def",fork:"fork",free:"free",punish:"free",mate:"mate"};
+function areaOf(k){for(var i=0;i<DIAG_AREAS.length;i++)if(DIAG_AREAS[i].k===k)return DIAG_AREAS[i];return null}
+function clampN(v,a,b){return Math.max(a,Math.min(b,v))}
+function plural(n,w){return n+" "+w+(n===1?"":"s")}
+
+/* ---- one rating everywhere: any change to your rating also moves the puzzle rating it is shown as ---- */
+(function(){var s0=store.set;store.set=function(k,v){s0.call(store,k,v);
+  if(k==="ot_hr"&&v>0){var pg=store.get("ot_pg",null);if(pg&&Math.abs(pg.r-v)>=1){pg.r=v;pg.rd=Math.max(pg.rd||90,120);s0.call(store,"ot_pg",pg)}}}})();
+mistakeBand=function(){var r=curRating()||prate();return Math.max(4,Math.min(28,Math.floor(r/100)))};
+/* daily minutes used to live in ot_daily, which is also the Today's 10 streak; keep them apart */
+(function(){var d=store.get("ot_daily",null);if(typeof d==="number"){store.set("ot_mins",d);store.set("ot_daily",{last:null,streak:0})}})();
+dailyState=function(){var d=store.get("ot_daily",null);return d&&typeof d==="object"?d:{last:null,streak:0}};
+function dayMins(){return +store.get("ot_mins",0)||10}
+
+/* ---- data: most-missed themes per 100-point band ---- */
+var MB=null;
+function mbLoad(){if(MB)return Promise.resolve(MB);return getJSON(MB_PATH).then(function(j){MB=j;return j})}
+function mbBand(v){return clampN(Math.floor((v-1)/100),3,28)}
+function mbTop(v,n){if(!MB)return [];var b=MB.bands[mbBand(v)]||[];return b.filter(function(x){return THEME_NAMES[x[0]]}).slice(0,n||3)}
+mbLoad().then(function(){try{if(!$("#tab-home").hidden)homeRender()}catch(e){}}).catch(function(){});
+
+/* ---- the skills test ---- */
+function diagAll(){return store.get("ot_diag",{hist:[]})||{hist:[]}}
+function diagLast(){var h=diagAll().hist;return h.length?h[h.length-1]:null}
+function diagPrev(){var h=diagAll().hist;return h.length>1?h[h.length-2]:null}
+function diagDue(){var d=diagLast();if(!d)return false;return Date.now()-d.t>=28*864e5||store.get("ot_pn",0)-(d.pn||0)>=150}
+function diagBase(){return Math.round(curRating()||prate())}
+function diagPerf(h,base){var lo=200,hi=3000;for(var it=0;it<40;it++){var mid=(lo+hi)/2,exp=2/(1+Math.pow(10,(base-mid)/400)),got=1;
+    h.forEach(function(x){exp+=1/(1+Math.pow(10,(x[0]-mid)/400));got+=x[1]});
+    if(exp>got)hi=mid;else lo=mid}
+  return Math.round(clampN((lo+hi)/2,base-400,base+400))}
+function diagLabel(v,overall){var d=v-overall;return d>=100?"Strong":d<=-100?"Needs work":"OK"}
+function openDiag(from){
+  var base=diagBase();showTab("basics");bMsgList("Loading the skills test…");
+  getJSON(DIAG_PATH).then(function(){bMsgList("");
+    var order=[];for(var round=0;round<DIAG_N;round++)order=order.concat(shuffle(DIAG_AREAS.map(function(a){return a.k})));
+    var areas={};DIAG_AREAS.forEach(function(a){areas[a.k]={r:base,h:[]}});
+    BZ={l:{kind:"task",title:"Find your strengths"},place:true,diag:true,home:from==="home",base:base,areas:areas,order:order,qn:0,used:{},right:0,need:0,queue:[],crumb:"Find your strengths",sel:null,hint:null,last:null,fails:0,done:false};
+    $("#bBack").textContent=from==="home"?"← Home":"← All lessons";
+    $("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
+    $("#bTitle").textContent="Find your strengths";
+    $("#bText").innerHTML=esc("24 positions across 8 skills, about 8 minutes. They get harder when you solve one and easier when you don't. No timer, and your rating doesn't change.");$("#bTip").hidden=false;
+    diagNext();
+  }).catch(function(){bMsgList("Could not load the skills test. Check your connection.")});
+}
+function diagPick(k,r){var D=LPC[DIAG_PATH][k]||{},b=clampN(Math.floor(r/100),3,28);
+  for(var d=0;d<26;d++){var cand=[b+d,b-d];for(var c=0;c<2;c++){var arr=(D[cand[c]]||[]).filter(function(x){return !BZ.used[x[3]]});if(arr.length){var x=arr[Math.floor(Math.random()*arr.length)];BZ.used[x[3]]=1;return {puz:true,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3],area:k}}}}
+  return null}
+function diagNext(){
+  if(BZ.qn>=BZ.order.length){diagFinish();return}
+  var k=BZ.order[BZ.qn],st=BZ.areas[k],c=diagPick(k,clampN(st.r,300,2850));
+  if(!c){BZ.qn++;diagNext();return}
+  BZ.cur=c;BZ.fails=0;BZ.missed=false;BZ.done=false;BZ.sel=null;BZ.hint=null;BZ.last=null;LASTK.b="";
+  $("#bCrumb").textContent="Skills test · "+(BZ.qn+1)+" of "+BZ.order.length+" · "+areaOf(k).name;
+  $("#bBtns").innerHTML='<button class="btn" id="bDiagSkip" type="button">Skip</button>';puzStart();
+}
+function diagResult(win){var c=BZ.cur,st=BZ.areas[c.area];st.h.push([c.rating,win?1:0]);st.r+=win?DIAG_STEP:-DIAG_STEP;BZ.qn++;BZ.done=true;
+  bMsg(win?"<b>Solved.</b>":"Not this one. On to the next.",win?"ok":"");
+  $("#bBtns").innerHTML='<button class="btn primary" id="bDiagNext" type="button">'+(BZ.qn>=BZ.order.length?"See my results":"Next")+'</button>';
+  clearTimeout(BZ.t);if(BZ.qn<BZ.order.length)BZ.t=setTimeout(function(){if($("#bDiagNext"))diagNext()},win?1000:900)}
+var placeResult0=placeResult;placeResult=function(win){if(BZ.diag){diagResult(win);return}placeResult0(win)};
+function diagFinish(){var base=BZ.base,a={};
+  DIAG_AREAS.forEach(function(x){var st=BZ.areas[x.k];a[x.k]=st.h.length?diagPerf(st.h,base):base});
+  var had=curRating(),vals=DIAG_AREAS.map(function(x){return a[x.k]}),mean=Math.round(vals.reduce(function(p,q){return p+q},0)/vals.length);
+  if(!had){applyRating(mean);store.set("ot_placed",1)}
+  var overall=Math.round(curRating()||mean),all=diagAll();
+  var sv={};DIAG_AREAS.forEach(function(x){var hh=BZ.areas[x.k].h;sv[x.k]=[hh.filter(function(q){return q[1]}).length,hh.length]});
+  all.hist.push({t:Date.now(),pn:store.get("ot_pn",0),overall:overall,a:a,s:sv,solved:DIAG_AREAS.reduce(function(s,x){return s+BZ.areas[x.k].h.filter(function(h){return h[1]}).length},0),n:BZ.order.length,set:!had});
+  if(all.hist.length>12)all.hist=all.hist.slice(-12);store.set("ot_diag",all);
+  BZ.done=true;BZ.doneAll=true;openSkills(BZ.home?"home":"basics");
+}
+
+/* ---- evidence from your own reviewed games ---- */
+function gameEvidence(){var log=store.get("ot_habits",{}),ks=Object.keys(log).sort(function(x,y){return log[y].t-log[x].t}).slice(0,10),n=ks.length,ev={};if(!n)return {n:0,ev:ev};
+  var hc=habitCounts().c;Object.keys(hc).forEach(function(h){var k=HABIT_AREA[h];if(!k||hc[h]<1)return;(ev[k]=ev[k]||[]).push(HABIT[h].name+", "+hc[h]+" of your last "+n+" games")});
+  var ph={open:0,end:0};ks.forEach(function(k){var seen={};log[k].h.forEach(function(x){var mv=x[5]||0,pcs=(x[1].split(" ")[0].match(/[qrbnQRBN]/g)||[]).length;var p=mv&&mv<=10?"open":pcs<=4?"end":null;if(p&&!seen[p]){seen[p]=1;ph[p]++}})});
+  if(ph.open)(ev.open=ev.open||[]).push("A big mistake in the first 10 moves in "+ph.open+" of your last "+n+" games");
+  if(ph.end)(ev.end=ev.end||[]).push("A big mistake in the endgame in "+ph.end+" of your last "+n+" games");
+  return {n:n,ev:ev}}
+
+/* ---- results: radar + weakest-first list ---- */
+function radarSVG(cur,prev,overall){var W=380,H=300,cx=190,cy=150,R=100,n=DIAG_AREAS.length;
+  function f(v){return clampN(0.55+(v-overall)/800,0.2,1)}
+  function pt(i,fr){var an=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(an)*R*fr,cy+Math.sin(an)*R*fr]}
+  function poly(rec){return DIAG_AREAS.map(function(x,i){var p=pt(i,f(rec[x.k]));return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")}
+  var s='<svg class="radar" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Skill profile chart. The same scores are listed below.">';
+  [0.33,0.55,0.78,1].forEach(function(fr){s+='<polygon class="'+(fr===0.55?"lvl":"grid")+'" points="'+DIAG_AREAS.map(function(_,i){var p=pt(i,fr);return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")+'"/>'});
+  DIAG_AREAS.forEach(function(_,i){var p=pt(i,1);s+='<line class="grid" x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'"/>'});
+  if(prev)s+='<polygon class="prev" points="'+poly(prev)+'"/>';
+  s+='<polygon class="you" points="'+poly(cur)+'"/>';
+  DIAG_AREAS.forEach(function(x,i){var p=pt(i,f(cur[x.k]));s+='<circle class="you" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5"/>';
+    var q=pt(i,1.2),anc=Math.abs(q[0]-cx)<8?"middle":q[0]>cx?"start":"end";s+='<text x="'+q[0].toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" text-anchor="'+anc+'">'+esc(x.sh)+'</text>'});
+  return s+'</svg>'}
+function skillRows(d,prev){var ov=d.overall;return DIAG_AREAS.map(function(x){var sv=d.s&&d.s[x.k];return {a:x,v:d.a[x.k],d:d.a[x.k]-ov,lab:diagLabel(d.a[x.k],ov),pv:prev?prev.a[x.k]:null,sv:sv?sv[0]:null,n:sv?sv[1]:0}}).sort(function(p,q){return p.d-q.d})}
+function openSkills(from){var d=diagLast();if(!d){openDiag(from);return}var prev=diagPrev(),rows=skillRows(d,prev),ge=gameEvidence(),el=$("#skillsBody");
+  showTab("skills");$("#skBack").hidden=from==="home";$("#skBack").textContent="← Learn";$("#skBack").dataset.to=from==="home"?"home":"basics";
+  var words=function(r){var d=r.d,got=r.sv;return (d>=100?"Above your level":d>-100?"Around your level":d>-250?"A bit below your level":"Well below your level")+(got!==null?". You solved "+got+" of "+r.n+".":".")};
+  var head='<h1>Your skill profile</h1><p class="sk-sub">'+(d.set?'Your starting rating: <b>'+d.overall+'</b>. ':'Measured against your rating of <b>'+d.overall+'</b>. ')+'You solved '+d.solved+' of '+d.n+'.'+(prev?' The dashed shape is your last test.':'')+'</p>';
+  var legend='<div class="sk-leg"><span><i class="lg you"></i>You</span><span><i class="lg lvl"></i>Your level ('+d.overall+')</span>'+(prev?'<span><i class="lg prev"></i>Last test</span>':'')+'</div>';
+  var list='<ol class="sk-list">'+rows.map(function(r,i){var dv=r.pv!==null?r.v-r.pv:null,evs=(ge.ev[r.a.k]||[]);
+    return '<li class="sk-row '+r.lab.replace(" ","").toLowerCase()+'"><div class="sk-top"><b>'+esc(r.a.name)+'</b><span class="sk-tag">'+(r.lab==="Strong"?ic("check"):"")+esc(r.lab)+'</span></div>'
+      +'<p>'+esc(words(r))+(dv?' <span class="sk-dv '+(dv>0?"up":"dn")+'">'+(dv>0?"+":"")+dv+' since last test</span>':'')+'</p>'
+      +(evs.length?'<p class="sk-ev">In your games: '+evs.map(esc).join(". ")+'.</p>':'')
+      +(i<3&&r.lab!=="Strong"?'<button class="btn'+(i===0?" primary":"")+' sk-go" type="button" data-area="'+r.a.k+'">Start training: '+esc(r.a.sh)+'</button>':'')+'</li>'}).join("")+'</ol>';
+  var foot='<div class="sk-foot"><p>'+(diagDue()?'It\'s been a while. Take the test again to see what changed.':'Take it again in about 4 weeks, or after 150 puzzles, to see what changed.')+'</p><button class="btn" type="button" id="skRetest">'+(diagDue()?'Retake the test':'Retake anyway')+'</button></div>';
+  el.innerHTML=head+radarSVG(d.a,prev?prev.a:null,d.overall)+legend+list+foot;
+  try{var h1=el.querySelector("h1");h1.tabIndex=-1;h1.focus({preventScroll:true})}catch(e){}
+}
+
+/* ---- themed practice sets (unrated) ---- */
+function startSet(items,title,intro,from){if(!items.length){bMsgList("No puzzles found for this one yet.");return}
+  BZ={l:{kind:"task",title:title},review:true,home:from==="home",right:0,need:Math.min(10,items.length),queue:items,crumb:"Practice set",sel:null,hint:null,last:null,fails:0,done:false};
+  showTab("basics");$("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
+  $("#bBack").textContent=from==="home"?"← Home":"← All lessons";BZ0=Date.now();
+  $("#bTitle").textContent=title;$("#bText").innerHTML=intro;$("#bTip").hidden=false;bNextItem()}
+function openThemed(themes,r,title,from){r=Math.round(r||curRating()||prate());showTab("basics");bMsgList("Loading puzzles…");
+  r2Index().then(function(){var tix=themes.map(function(t){return R2.themes.indexOf(t)}).filter(function(i){return i>=0}),b=clampN(Math.floor(r/100),3,29),bands=[b,b-1,b+1].filter(function(x){return R2.bands[x]}),tries=0;
+    function pool(unseen){var s=seenSet(),o=[];bands.forEach(function(x){r2Pool(x).forEach(function(p){if((!unseen||!s[p[3]])&&Math.abs(p[2]-r)<=200&&(p[4]||[]).some(function(i){return tix.indexOf(i)>=0}))o.push(p)})});return o}
+    function go(){var got=pool(true);if(got.length<10&&tries<6&&bands.length){var bb=bands[tries%bands.length];tries++;r2Load(bb).then(go,go);return}
+      if(got.length<10)got=pool(false);bMsgList("");
+      var items=shuffle(got).slice(0,10).map(function(x){return {puz:true,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3],title:title,themes:(x[4]||[]).map(function(ti){return R2.themes[ti]})}});
+      startSet(items,title,esc("10 puzzles on "+title.toLowerCase()+", picked near "+r+". Practice only, so your rating doesn't change."),from)}
+    go()}).catch(function(){bMsgList("Could not load puzzles. Check your connection.")})}
+function openArea(k,from){var a=areaOf(k),r=curRating()||prate();if(!a)return;
+  if(a.th){openThemed(a.th,r,a.sh,from);return}
+  showTab("basics");bMsgList("Loading puzzles…");
+  getJSON(DIAG_PATH).then(function(){bMsgList("");var D=LPC[DIAG_PATH][k]||{},b=clampN(Math.floor(r/100),3,28),s=seenSet(),got=[];
+    [b,b-1,b+1,b+2,b-2].forEach(function(x){(D[x]||[]).forEach(function(p){if(!s[p[3]])got.push(p)})});
+    var items=shuffle(got).slice(0,10).map(function(x){return {puz:true,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3],title:a.sh}});
+    startSet(items,a.sh,esc(k==="calc"?"10 longer puzzles where you have to see several moves ahead. Take your time. Practice only, so your rating doesn't change.":"10 puzzles from the first moves of real games. Practice only, so your rating doesn't change."),from)
+  }).catch(function(){bMsgList("Could not load puzzles. Check your connection.")})}
+
+/* ---- blunder drills: repeat habits first, then a weekly score per habit ---- */
+openBlunders=(function(orig){return function(){var hc=habitCounts().c,sh0=shuffle;
+  shuffle=function(arr){shuffle=sh0;var a=sh0(arr);return a.sort(function(x,y){var rx=x.habit&&(hc[x.habit]||0)>=2?1:0,ry=y.habit&&(hc[y.habit]||0)>=2?1:0;return ry-rx})};
+  try{orig.apply(this,arguments)}finally{shuffle=sh0}}})(openBlunders);
+var blunderResult1=blunderResult;blunderResult=function(id,ok){var b=blunders().filter(function(x){return x.id===id})[0];blunderResult1(id,ok);
+  if(b&&b.habit){var log=store.get("ot_bres",[])||[];log.push([Date.now(),b.habit,ok?1:0]);store.set("ot_bres",log.slice(-300))}};
+function habitWeek(){var wk=Date.now()-7*864e5,o={};(store.get("ot_bres",[])||[]).forEach(function(x){if(x[0]<wk)return;var v=o[x[1]]=o[x[1]]||[0,0];v[1]++;if(x[2])v[0]++});return o}
+var bGotOne2=bGotOne;bGotOne=function(text){bGotOne2(text);
+  if(BZ&&BZ.blunder&&BZ.doneAll&&!BZ.bsum){BZ.bsum=1;var w=habitWeek(),ks=Object.keys(w).filter(function(k){return HABIT[k]});if(!ks.length)return;
+    var m=$("#bMsg");if(m)m.insertAdjacentHTML("beforeend",'<span class="why hab-week">'+ks.map(function(k){return '<b>'+esc(HABIT[k].name)+':</b> '+w[k][0]+' of '+w[k][1]+' right this week'}).join("<br>")+'</span>')}};
+$("#bBack").addEventListener("click",function(e){if(BZ&&BZ.home){e.stopImmediatePropagation();clearTimeout(BZ.t);showTab("home")}},true);
+
+/* ---- recommended weekly mix by rating, shifted toward your weakest areas ---- */
+var PLAN_CATS={lessons:"Lessons",puzzles:"Puzzles",calc:"Calculation",end:"Endgames",open:"Openings",games:"Slow games and review",blunders:"Your blunders"};
+function planBand(r){return r<800?0:r<1200?1:r<1600?2:3}
+function planMix(r){r=r||curRating()||prate();var b=planBand(r);
+  var m=[{lessons:40,puzzles:40,games:20},{lessons:20,puzzles:50,games:20,blunders:10},{lessons:10,puzzles:40,end:20,games:30},{calc:30,end:20,open:20,games:30}][b];
+  var focus={lessons:b===0?"How the pieces move and checkmates":b===1?"Tactics lessons":"Next lesson",puzzles:b===0?"Free pieces and mate in 1":b===1?"Forks, pins and back-rank mates":"Combinations and calculation",games:b===3?"Then review every game deeply":"15 minutes or longer, then review it",end:"Pawn and rook endgames",calc:"Longer puzzles",open:b===2?"One opening for each color":"Your openings",blunders:"Mistakes from your own games"};
+  var d=diagLast(),boosted=[];
+  var named={};
+  if(d){skillRows(d,null).slice(0,3).forEach(function(row){if(row.lab==="Strong")return;var k=row.a.k,cat=m[k]!==undefined?k:k==="open"?(m.lessons!==undefined?"lessons":"open"):(m.puzzles!==undefined?"puzzles":"calc");
+    if(m[cat]===undefined)return;if(boosted.indexOf(cat)<0){m[cat]*=1.5;boosted.push(cat)}(named[cat]=named[cat]||[]).push(row.a.sh)});
+    Object.keys(named).forEach(function(c){focus[c]="Focus: "+named[c].join(", ")})}
+  var tot=0,k;for(k in m)tot+=m[k];var out=[];for(k in m)out.push({k:k,name:PLAN_CATS[k],pct:Math.round(m[k]/tot*100),focus:focus[k],boost:boosted.indexOf(k)>=0});
+  return {band:["Under 800","800 to 1200","1200 to 1600","1600 and up"][b],items:out,weak:boosted.length>0}}
+function planToday(){var M=dayMins(),mix=planMix(),dow=new Date().getDay(),out=[];
+  mix.items.forEach(function(it){var mins=M*it.pct/100;
+    if(it.k==="games"){var perWeek=Math.max(1,Math.round(M*7*it.pct/100/25)),days=[[3],[1,4],[1,3,5],[1,3,5,6],[1,2,3,5,6]][Math.min(4,perWeek-1)];if(days.indexOf(dow)<0)return;out.push({k:it.k,t:"Play a slow game, then review it",s:"15 minutes or longer",m:25});return}
+    if(it.k==="blunders"&&!blunders().length)return;
+    var t={lessons:"Next lesson",puzzles:"Puzzles",calc:"Calculation puzzles",end:"Endgame puzzles",open:"Practice your openings",blunders:"Train your blunders"}[it.k];
+    out.push({k:it.k,t:t,s:it.focus,m:Math.max(3,Math.round(mins))})});
+  return out}
+function planDone(){var p=store.get("ot_plan",{})||{};return p[today()]||{}}
+function planCheck(k,on){var t=today(),cur=Object.assign({},planDone()),p={};if(on)cur[k]=1;else delete cur[k];p[t]=cur;store.set("ot_plan",p)}
+function planGo(k){var d=diagLast(),weak=d?skillRows(d,null)[0].a.k:null;
+  if(k==="lessons"){var nx=bFirstOpen();showTab("basics");if(nx)openLesson(nx[0],nx[1]);return}
+  if(k==="puzzles"){if(weak&&["free","fork","pin","mate","def"].indexOf(weak)>=0){openArea(weak,"home");return}showTab("basics");openRated("puzzles");return}
+  if(k==="calc"||k==="end"){openArea(k,"home");return}
+  if(k==="open"){showTab("openings");return}
+  if(k==="blunders"){openBlunders();if(BZ&&BZ.blunder)BZ.home=true;return}
+  if(k==="games"){showTab("leaks");return}}
+function planCardHTML(){var mix=planMix(),items=planToday(),done=planDone(),M=dayMins(),nd=items.filter(function(x){return done[x.k]}).length;
+  var cols=["var(--ink)","color-mix(in srgb,var(--ink) 62%,var(--panel))","color-mix(in srgb,var(--ink) 38%,var(--panel))","color-mix(in srgb,var(--ink) 20%,var(--panel))","color-mix(in srgb,var(--ink) 10%,var(--panel))"];
+  var bar='<div class="wp-bar" aria-hidden="true">'+mix.items.map(function(it,i){return '<i style="width:'+it.pct+'%;background:'+cols[i%cols.length]+'"></i>'}).join("")+'</div>';
+  var leg='<ul class="wp-leg">'+mix.items.map(function(it,i){return '<li><i style="background:'+cols[i%cols.length]+'" aria-hidden="true"></i>'+esc(it.name)+' <span class="num">'+it.pct+'%</span>'+(it.boost?' <span class="wp-boost">extra</span>':'')+'</li>'}).join("")+'</ul>';
+  var td='<ul class="wp-today">'+items.map(function(it){var on=!!done[it.k];return '<li class="'+(on?"on":"")+'"><label class="wp-ck"><input type="checkbox" data-plan="'+it.k+'"'+(on?" checked":"")+'><span class="sr-only">Mark done: '+esc(it.t)+'</span></label><button class="wp-go" type="button" data-plango="'+it.k+'"><b>'+esc(it.t)+'</b><small>'+esc(it.s||"")+' · '+it.m+' min</small></button></li>'}).join("")+'</ul>';
+  return '<div class="wp" id="weekPlan"><div class="wp-h"><h2>This week\'s plan</h2><span>'+M+' min a day</span></div>'
+    +'<p class="wp-why">Set for '+esc(mix.band.toLowerCase())+(mix.weak?', with extra time on your weakest areas from the skills test':'')+'.</p>'+bar+leg
+    +'<div class="wp-th"><h3>Today</h3><span class="num">'+nd+' of '+items.length+' done</span></div>'+td+'</div>'}
+document.addEventListener("change",function(e){var c=e.target.closest&&e.target.closest("[data-plan]");if(!c)return;planCheck(c.dataset.plan,c.checked);var w=$("#weekPlan");if(w)w.outerHTML=planCardHTML()});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-plango]");if(b){planCheck(b.dataset.plango,true);planGo(b.dataset.plango)}});
+
+/* ---- the ladder ---- */
+function rungTop(v){return mbTop(v,2)}
+function chipAttrs(t,tr){return 'type="button" data-thm="'+t+'" data-tr="'+tr+'" aria-label="Practice set: '+esc(THEME_NAMES[t])+', 10 puzzles"'}
+/* the rung right above you: full chips. Every other rung: one compact line of links */
+function chipsHTML(v,dim,t){t=t||rungTop(v);if(!t.length)return "";var b=mbBand(v);
+  return '<div class="rg-miss"><small>Practice what players at '+b*100+'–'+(b*100+100)+' miss most</small><span class="rg-chips">'+t.map(function(x){return '<button class="chip" '+chipAttrs(x[0],b*100+50)+'>'+esc(THEME_NAMES[x[0]])+'</button>'}).join("")+'</span></div>'}
+function linksHTML(v){var t=rungTop(v);if(!t.length)return "";var b=mbBand(v);
+  return '<small class="rg-links">Most missed at '+b*100+'–'+(b*100+100)+': '+t.map(function(x,i){return '<span class="nw"><button class="lnk" '+chipAttrs(x[0],b*100+50)+'>'+esc(THEME_NAMES[x[0]])+'</button>'+(i<t.length-1?',':'')+'</span>'}).join(" ")+'</small>'}
+function rungNeed(v){var k=null;rungTop(v).some(function(x){k=THEME_AREA[x[0]]||null;return k});var a=k&&areaOf(k);if(!a)return "";var d=diagLast(),now=d?diagLabel(d.a[a.k],d.overall):null;
+  return 'Players who get to '+v+' are usually good at '+a.sh.toLowerCase()+(now?' (yours: '+now.toLowerCase()+')':'')+'.'}
+function etaText(r,g,h){if(h.length<2)return null;var last=h[h.length-1],first=h[0];if(last[0]-first[0]<14)return null;
+  var ago=null;for(var i=h.length-1;i>=0;i--){if(h[i][0]<=last[0]-14){ago=h[i];break}}if(!ago||r<=ago[1])return null;for(var j=0;j<h.length;j++)if(h[j][0]>=last[0]-7&&h[j][1]>r+15)return null;
+  var span=Math.max(14,last[0]-first[0]),rate=(r-first[1])/(span/7);if(!(rate>0))return null;var w=Math.max(1,Math.ceil((g-r)/rate));
+  if(w>26)return "far";return w>8?"about "+plural(Math.round(w/4.345),"month")+" at this pace":"about "+plural(w,"week")+" at this pace"}
+function personalChips(){var out=[],d=diagLast(),hc=habitCounts();
+  Object.keys(hc.c).filter(function(k){return hc.c[k]>=2&&HABIT[k]}).sort(function(a,b){return hc.c[b]-hc.c[a]}).slice(0,2).forEach(function(k){out.push('<button class="chip me" '+chipAttrs(HABIT[k].theme,"")+'>'+esc(HABIT[k].name)+'</button>')});
+  if(d)skillRows(d,null).filter(function(r){return r.lab==="Needs work"}).slice(0,2).forEach(function(r){out.push('<button type="button" class="chip me" data-area="'+r.a.k+'" aria-label="Practice set: '+esc(r.a.sh)+', 10 puzzles">'+esc(r.a.sh)+'</button>')});
+  return out}
+climbHTML=function(r,g,h,dlt){
+  var start=h.length?Math.min(h[0][1],r):r,one=h.length<2,sg=store.get("ot_goal",null),reached=sg&&r>=sg,cands=[];
+  if(reached)g=Math.ceil((r+1)/100)*100+100;
+  var eta=etaText(r,g,h);
+  cands.push({v:g,t:reached?"Next goal":"Your goal",s:(g-r)+" points to go · "+(eta==="far"?"a long climb. A closer goal keeps the next step in view":eta||"keep training to see your pace"),c:"goal"});
+  if(!one){var nxt=Math.ceil((r+1)/100)*100;if(nxt<g)cands.push({v:nxt,t:"Next stop",s:(nxt-r)+" points away",c:"next"});
+    if(start<r-40){var wk=Math.max(1,Math.round((Math.floor(Date.now()/864e5)-h[0][0])/7));cands.push({v:start,t:"Started here",s:plural(wk,"week")+" ago",c:"done"})}
+    var L=levels();[[700,2],[1100,3],[1600,4],[2100,5]].forEach(function(m){if(m[0]>start&&m[0]<g&&L[m[1]-1])cands.push({v:m[0],t:"Level "+m[1]+" starts",s:(L[m[1]-1].name.split("·")[1]||"").trim(),c:r>=m[0]?"done":""})});
+    for(var v=nxt+100;v<g;v+=100)cands.push({v:v,t:"Milestone",s:"",c:""});
+    for(var u=Math.floor((r-1)/100)*100;u>start;u-=100)cands.push({v:u,t:"Passed",s:"",c:"done"})}
+  var picked=[];cands.forEach(function(x){if(picked.length>=6)return;if(Math.abs(x.v-r)<15&&x.c!=="goal")return;if(picked.some(function(p){return Math.abs(p.v-x.v)<50}))return;picked.push(x)});
+  picked.sort(function(a,b){return b.v-a.v});
+  var nextV=null;picked.forEach(function(x){if(x.v>r)nextV=x.v});
+  var due=dueBlunders().length,today0=(function(){var t=dkey(new Date()),n=(store.get("ot_phist",[])||[]).filter(function(x){return dkey(new Date(x[0]))===t}).reduce(function(a,x){return a+(x[3]||0)},0);return n?' · <span class="up">'+(n>0?'+':'')+n+' from puzzles</span>':''})();
+  var go=$("#goBtn"),pc=personalChips(),rep=Object.keys(habitCounts().c).some(function(k){return habitCounts().c[k]>=2});
+  var you='<li class="rg you" aria-current="step"><span class="rg-r num"></span><span class="rg-dot me" aria-hidden="true"></span><div class="rg-card"><span class="sr-only">You are here.</span><div class="rg-me"><b class="num">'+r+'</b><small>You, today'+today0+'</small></div>'
+    +(pc.length?'<div class="rg-miss"><small>Your top mistakes</small><span class="rg-chips">'+pc.join("")+'</span></div>':'')
+    +(due?'<button type="button" class="rg-bl" data-blnow="1">'+ic("review")+'<span><b>Your blunders: '+due+' due</b><small>'+(rep?"Repeat habits first":"From your own games")+'</small></span>'+ic("chev")+'</button>':'')
+    +'<button type="button" class="btn '+(reached?"":"primary ")+'rg-main" data-goproxy="1">'+esc(go?go.textContent:"Start")+'</button></div></li>';
+  var items=[],placed=false;
+  picked.forEach(function(x){if(!placed&&x.v<r){items.push(you);placed=true}
+    var done=x.c==="done",full=x.v===nextV,nd=full?rungNeed(x.v):"";
+    items.push('<li class="rg '+x.c+(full?" full":"")+'"><span class="rg-r num">'+x.v+'</span><span class="rg-dot" aria-hidden="true">'+(done?ic("check"):"")+'</span><div class="rg-b"><b>'+esc(x.t)+'</b><span class="sr-only">'+(done?", passed.":", not reached yet.")+'</span>'+(x.s?'<small>'+esc(x.s)+'</small>':'')
+      +(nd?'<small class="rg-need">'+esc(nd)+'</small>':'')+(full?chipsHTML(x.v):linksHTML(x.v))+'</div></li>')});
+  if(!placed)items.push(you);
+  var best=r;h.forEach(function(x){if(x[0]>=Math.floor(Date.now()/864e5)-30&&x[1]>best)best=x[1]});
+  var dipped=!reached&&best-r>=40,head;
+  if(reached)head='<div class="climb-h win"><h1>You made it to '+sg+'.</h1><p>That goal is done. Next up: '+g+'.</p><div class="cl-acts"><button class="btn primary" type="button" data-newgoal="'+g+'">Set '+g+' as my goal</button><button class="btn" type="button" data-go2="goal">Pick another goal</button></div></div>';
+  else if(dipped)head='<div class="climb-h"><h1>'+r+'</h1><p>'+(g-r)+' points to your goal of '+g+'.</p><div class="cl-dip">You\'re '+(best-r)+' below your best this month ('+best+')'+(dlt>0?', still +'+dlt+' over 30 days':'')+'. Ratings move in waves. This week: '+(due?'clear your '+plural(due,'due blunder')+', ':'')+'do Today\'s 10 each day, and play slower games.</div></div>';
+  else head='<div class="climb-h"><h1>'+r+(dlt>0?', and climbing':'')+'</h1><p>'+(g-r)+' points to your goal of '+g+'.'+(dlt?' '+(dlt>0?'+':'')+dlt+' in the last 30 days.':'')+'</p></div>';
+  return head+'<ol class="climb2" aria-label="Your climb, from your goal down to where you started">'+items.join("")+'</ol>'};
+function inviteHTML(){return '<div class="climb-h"><h1>Your climb starts here.</h1><p>Take the skills test to get your starting rating and see exactly what to work on first.</p></div>'
+  +'<ol class="climb2 ghost" aria-label="Your climb">'+[["?","Your goal","Set after the test"],["","Your strengths","8 skills, measured"],["","Your starting point","24 positions, about 8 minutes"]].map(function(x,i){return '<li class="rg'+(i===2?" next":"")+'"><span class="rg-r num">'+x[0]+'</span><span class="rg-dot" aria-hidden="true"></span><div class="rg-b"><b>'+x[1]+'</b><small>'+x[2]+'</small></div></li>'}).join("")+'</ol>'
+  +'<div class="cl-acts"><button class="btn primary" type="button" data-diag="home">Find your strengths</button><button class="btn" type="button" data-place2="1">Quick 2-minute level check</button></div>'}
+function skillsCardHTML(){var d=diagLast();
+  if(!d)return '<button class="skcard" type="button" data-diag="home"><span class="gl">'+ic("puzzles")+'</span><span><b>Find your strengths</b><small>24 positions, 8 skills, about 8 minutes</small></span>'+ic("chev")+'</button>';
+  var w=skillRows(d,null).slice(0,2).map(function(r){return r.a.sh}).join(" and ");
+  return '<button class="skcard" type="button" data-skills="home"><span class="gl">'+ic("puzzles")+'</span><span><b>Your skill profile</b><small>'+(diagDue()?'Time to retake the test':'Work on: '+esc(w))+'</small></span>'+ic("chev")+'</button>'}
+var homeRender1=homeRender;homeRender=function(){homeRender1.apply(this,arguments);
+  var r=curRating(),el=$("#runPanel"),go=$("#goBtn");if(!el||!go)return;
+  if(!r){el.innerHTML=inviteHTML();go.hidden=false;go.classList.remove("primary")}else{go.hidden=true;go.classList.add("primary");var rm=el.querySelector(".rg-main");if(rm)rm.textContent=go.textContent}
+  var hl=document.querySelector("#tab-home .homeL");if(!hl)return;
+  var ex=$("#weekPlan");if(ex)ex.remove();var sk=$("#skHome");if(sk)sk.remove();
+  hl.insertAdjacentHTML("beforeend",r?'<div id="skHome">'+skillsCardHTML()+'</div>'+planCardHTML():'')};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-goproxy],[data-blnow],[data-thm],[data-area],[data-diag],[data-skills],[data-place2],[data-newgoal],#skRetest,#skBack,#bDiagSkip,#bDiagNext");if(!t)return;
+  if(t.dataset.goproxy){var g=$("#goBtn");if(g)g.click();return}
+  if(t.dataset.blnow){openBlunders();if(BZ&&BZ.blunder)BZ.home=true;return}
+  if(t.dataset.thm){var tr=+t.dataset.tr||curRating()||prate();openThemed([t.dataset.thm],tr,THEME_NAMES[t.dataset.thm]||"Themed set",$("#tab-home").hidden?"basics":"home");return}
+  if(t.dataset.area){openArea(t.dataset.area,$("#tab-home").hidden?"basics":"home");return}
+  if(t.dataset.diag){openDiag(t.dataset.diag);return}
+  if(t.dataset.skills){openSkills(t.dataset.skills);return}
+  if(t.dataset.place2){doStep("place");return}
+  if(t.dataset.newgoal){store.set("ot_goal",+t.dataset.newgoal);homeRender();return}
+  if(t.id==="skRetest"){openDiag($("#skBack").dataset.to==="home"?"home":"basics");return}
+  if(t.id==="skBack"){showTab(t.dataset.to||"home");return}
+  if(t.id==="bDiagSkip"){if(BZ.diag&&!BZ.done)diagResult(false);return}
+  if(t.id==="bDiagNext"){clearTimeout(BZ.t);diagNext();return}});
+
+/* ---- onboarding: offer the test after the level question ---- */
+obSteps=(function(o){return function(){var s=o();var i=s.indexOf("level");if(i<0)i=s.indexOf("user");if(i<0)i=s.indexOf("site");s.splice(i+1,0,"diag");return s}})(obSteps);
+obDraw=(function(o){return function(){var k=obSteps()[OB.i];if(k!=="diag"){o();return}
+  OB.diag=OB.diag===undefined?null:OB.diag;var box=$("#onb");o();
+  var body=box.querySelector(".ob-body"),cta=box.querySelector(".ob-cta");if(!body)return;
+  body.innerHTML='<h1>Want to find your strengths?</h1><p>24 quick positions across 8 skills, about 8 minutes. You\'ll see exactly where you\'re strong and what to work on first. You can always do it later from Home.</p>'+obOpt("diag:yes","Yes, after setup","Takes about 8 minutes",OB.diag===true)+obOpt("diag:no","Skip for now","Start training right away",OB.diag===false);
+  body.dataset.k="diag";if(cta)cta.innerHTML="";
+  var h=body.querySelector("h1");if(h){h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(e){}}}})(obDraw);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('#onb [data-ob^="diag:"]');if(!b)return;e.stopImmediatePropagation();OB.diag=b.dataset.ob==="diag:yes";obNext()},true);
+obFirstStep=(function(o){return function(){if(OB.diag)return {t:"Find your strengths (about 8 minutes)",btn:"Start the skills test",go:"diag"};return o()}})(obFirstStep);
+doStep=(function(o){return function(go){if(go==="diag"){openDiag("home");return}return o(go)}})(doStep);
+obFinish=(function(o){return function(){var m=OB.mins||10;o();store.set("ot_mins",m);var d=store.get("ot_daily",null);if(typeof d!=="object"||!d)store.set("ot_daily",{last:null,streak:0})}})(obFinish);
+
+/* ---- goal planner uses the same weekly mix ---- */
+runGoal=(function(o){return function(){o();var out=$("#goalOut"),cur=+$("#gCur").value,hrs=+$("#gHrs").value;if(!out||!(cur>0)||!(hrs>0))return;var panels=out.querySelectorAll(".panel");if(panels.length<2)return;
+  var mix=planMix(cur),cols=["#e8ebf1","#b9c0cc","#8d96a7","#6f7888","#5b6475","#4a5262","#3a4150"],bar="",rows="";
+  mix.items.forEach(function(it,ci){bar+='<i style="width:'+it.pct+'%;background:'+cols[ci%cols.length]+'"></i>';rows+='<tr><td><span class="lg-dot" style="background:'+cols[ci%cols.length]+'" aria-hidden="true"></span>'+esc(it.name)+(it.boost?' <small>(extra: weak area)</small>':'')+'</td><td><span class="num">'+(hrs*it.pct/100).toFixed(1)+'</span> h</td><td><span class="num">'+it.pct+'%</span></td></tr>'});
+  panels[1].innerHTML='<h2>Weekly split</h2><p style="margin:0 0 8px">The same mix as your weekly plan on Home: set for '+esc(mix.band.toLowerCase())+(mix.weak?', with extra time on your weakest areas':'')+'.</p><div class="bar">'+bar+'</div><table><tr><th>Area</th><th>Time</th><th>Share</th></tr>'+rows+'</table>'}})(runGoal);
+
 })();
 </script>
 <style id="climb">
+.note-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.note-acts .btn.sm{padding:9px 14px;font-size:14px;min-height:40px}
 /* ===== WORLD: The climb (Dec 2026). Light, Rubik, ink actions, green = progress. Dark kept behind data-theme="dark". ===== */
 @font-face{font-family:"Rubik";font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Rubik";font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format("woff2")}
@@ -5992,6 +6286,105 @@ textarea,input.in,.moves,.gr-evbar span,.tmr{font-family:"Rubik",system-ui,sans-
 .climb .you small .up{color:var(--accent)}
 #homeSplits{margin-top:18px}#homeSplits .srow.cur{border-color:var(--line);box-shadow:none}
 #homeSplits .srow .v:has(.sr-only){visibility:hidden}
+/* ===== Prompt 11: ladder as a list, skills test results, weekly plan ===== */
+.climb2{list-style:none;margin:18px 0 6px;padding:0;position:relative}
+.climb2 .rg{position:relative;display:grid;grid-template-columns:44px 22px 1fr;column-gap:12px;align-items:start;padding:0 0 18px}
+.climb2 .rg::before{content:"";position:absolute;left:64px;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--line)}
+.climb2 .rg:first-child::before{top:12px}.climb2 .rg:last-child::before{bottom:calc(100% - 12px)}
+.climb2 .rg.done::before,.climb2 .rg.you::before{background:var(--accent)}
+.climb2 .rg.you::before{top:0;bottom:0}
+.climb2 .rg-r{text-align:right;font:500 13px/24px "Rubik";color:var(--mute);font-variant-numeric:tabular-nums}
+.climb2 .rg-dot{position:relative;z-index:1;width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;margin-top:1px;box-sizing:border-box}
+.climb2 .rg-dot svg{width:12px;height:12px;color:var(--on-accent)}
+.climb2 .rg.done .rg-dot{background:var(--accent);border-color:var(--accent)}
+.climb2 .rg.goal .rg-dot{border-color:var(--text)}.climb2 .rg.goal .rg-r{color:var(--text);font-weight:600}
+.climb2 .rg.next .rg-dot{border-color:var(--accent)}
+.climb2 .rg-b{min-width:0;padding-top:2px}.climb2 .rg-b>b{font:500 15.5px/1.3 "Rubik"}
+.climb2 .rg-b>small{display:block;font:400 13.5px/1.35 "Rubik";color:var(--mute);margin-top:2px}
+.climb2 .rg-b>small.rg-need{color:var(--text)}
+.climb2 .rg.done .rg-b>b{color:var(--mute)}
+.rg-miss{margin-top:8px}.rg-miss>small{display:block;font:400 12.5px/1.3 "Rubik";color:var(--mute);margin-bottom:6px}
+.rg-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 13px/1 "Rubik";color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 12px;min-height:34px;cursor:pointer;transition:transform 160ms var(--ease-out,ease),background-color 160ms ease}
+.chip:active{transform:scale(.97)}.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chip.me{border-color:var(--accent2);color:var(--accent2)}
+.rg-miss.dim .chip{background:transparent;color:var(--mute)}
+@media (hover:hover) and (pointer:fine){.chip:hover{background:var(--panel2)}}
+/* you */
+.climb2 .rg.you{grid-template-columns:44px 22px 1fr}
+.climb2 .rg.you .rg-card{grid-column:1 / -1;margin-left:58px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);position:relative;z-index:1}
+.rg-me{display:flex;align-items:center;gap:12px}.rg-me b{font:600 22px/1 "Rubik"}.rg-me small{display:block;font:400 13px/1.3 "Rubik";color:var(--mute);margin-top:3px}
+.rg-me .pw{width:44px;height:44px;border-radius:14px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex:none;color:var(--bg)}
+.rg-me .up{color:var(--accent)}
+.rg-bl{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:transform 160ms var(--ease-out,ease)}
+.rg-bl:active{transform:scale(.985)}.rg-bl>svg{width:20px;height:20px;flex:none;color:var(--accent2)}.rg-bl>span{flex:1}.rg-bl b{font:500 15px/1.25 "Rubik"}.rg-bl small{display:block;font:400 13px "Rubik";color:var(--mute)}
+.rg-main.btn{display:flex;width:100%;margin-top:12px;min-height:50px}
+.climb-h.win{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.cl-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.cl-acts .btn{flex:1 1 auto;min-height:48px}
+.cl-dip{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);font:400 14.5px/1.45 "Rubik";color:var(--text)}
+.climb2.ghost .rg-r{color:var(--mute)}
+.skcard{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:transform 160ms var(--ease-out,ease)}
+.skcard:active{transform:scale(.985)}.skcard .gl{width:24px;height:24px;color:var(--accent)}.skcard>span:nth-child(2){flex:1}.skcard b{font:500 16px "Rubik"}.skcard small{display:block;font:400 13.5px "Rubik";color:var(--mute);margin-top:2px}.skcard>svg{width:18px;height:18px;color:var(--mute)}
+/* weekly plan */
+.wp{margin-top:12px;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.wp-h,.wp-th{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.wp h2{font:600 18px "Rubik";margin:0}.wp h3{font:600 15px "Rubik";margin:16px 0 0}.wp-h span,.wp-th span{font:400 13.5px "Rubik";color:var(--mute)}
+.wp-why{font:400 13.5px/1.4 "Rubik";color:var(--mute);margin:4px 0 10px}
+.wp-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px}.wp-bar i{display:block;height:100%}
+.wp-leg{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;font:400 13px "Rubik"}
+.wp-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:0}
+.wp-boost{font-size:11.5px;color:var(--accent2);border:1px solid currentColor;border-radius:99px;padding:1px 6px}
+.wp-today{list-style:none;padding:0;margin:8px 0 0}
+.wp-today li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}
+.wp-ck{display:flex;align-items:center;justify-content:center;width:44px;height:52px;flex:none;cursor:pointer}
+.wp-ck input{width:20px;height:20px;accent-color:var(--accent);cursor:pointer}
+.wp-go{flex:1;text-align:left;background:none;border:0;color:var(--text);font:inherit;padding:10px 0;cursor:pointer}
+.wp-go b{font:500 15px "Rubik"}.wp-go small{display:block;font:400 13px "Rubik";color:var(--mute);margin-top:2px}
+.wp-today li.on .wp-go b{text-decoration:line-through;color:var(--mute)}
+/* skills results */
+#tab-skills .skwrap{max-width:560px;margin:0 auto}
+#tab-skills h1{font:600 26px/1.2 "Rubik";letter-spacing:-.3px;margin:8px 0 6px}
+.sk-sub{color:var(--mute);font:400 15px/1.45 "Rubik";margin:0 0 4px}
+.radar{display:block;width:100%;max-width:420px;margin:4px auto 0}
+.radar .grid{fill:none;stroke:var(--line);stroke-width:1}
+.radar .lvl{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 4}
+.radar .prev{fill:none;stroke:var(--accent2);stroke-width:2;stroke-dasharray:5 4}
+.radar polygon.you{fill:var(--accent);fill-opacity:.18;stroke:var(--accent);stroke-width:2.5}
+.radar circle.you{fill:var(--accent)}
+.radar text{font:500 12.5px "Rubik";fill:var(--text)}
+.sk-leg{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;font:400 13px "Rubik";color:var(--mute);margin:2px 0 14px}
+.sk-leg .lg{display:inline-block;width:16px;height:0;border-top:3px solid var(--accent);margin-right:6px;vertical-align:3px}
+.sk-leg .lg.lvl{border-top:2px dashed var(--mute)}.sk-leg .lg.prev{border-top:2px dashed var(--accent2)}
+.sk-list{list-style:none;padding:0;margin:0}
+.sk-row{padding:14px 0;border-top:1px solid var(--line)}
+.sk-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.sk-top b{font:500 16px "Rubik"}
+.sk-tag{display:inline-flex;align-items:center;gap:4px;font:500 12.5px "Rubik";padding:4px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.sk-tag svg{width:12px;height:12px}
+.sk-row.strong .sk-tag{color:var(--accent);border-color:var(--accent)}
+.sk-row.needswork .sk-tag{color:var(--accent2);border-color:var(--accent2)}
+.sk-row p{margin:6px 0 0;font:400 14.5px/1.45 "Rubik";color:var(--text)}
+.sk-row p.sk-ev{color:var(--mute);font-size:13.5px}
+.sk-dv{font-weight:500}.sk-dv.up{color:var(--accent)}.sk-dv.dn{color:var(--accent2)}
+.sk-go.btn{display:flex;width:100%;margin-top:10px;min-height:48px}
+.sk-foot{border-top:1px solid var(--line);padding:16px 0 8px}.sk-foot p{color:var(--mute);font:400 14px/1.45 "Rubik";margin:0 0 10px}
+
+/* review round: ladder rail + compact rungs */
+.climb2 .rg.you .rg-card{grid-column:3;margin-left:0}
+.climb2 .rg-dot.me{width:26px;height:26px;margin-left:-2px;background:var(--ink);border:0;box-shadow:0 0 0 4px var(--bg);margin-top:14px}
+.climb2 .rg.you::before{top:0;bottom:0}
+.climb2 .rg.you:last-child::before{bottom:auto;height:27px}
+.climb2 .rg.you .rg-r{line-height:54px}
+.rg-me b{font:600 24px/1 "Rubik"}
+.rg-links{display:block;font:400 13px/1.5 "Rubik";color:var(--mute);margin-top:3px}
+.lnk{background:none;border:0;padding:6px 0;margin:-6px 0;font:500 13px "Rubik";color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer}
+.climb2 .rg.done .lnk{color:var(--mute)}
+.lnk:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.climb2 .rg{padding-bottom:14px}.climb2 .rg.full{padding-bottom:18px}
+.climb-h .cl-dip{margin-top:12px}
+.wp-boost{color:var(--text);border-color:var(--line)}
+#goBtn:not(.primary){min-height:48px;font-size:15px;border-radius:14px}
+body:has(#tab-basics:not([hidden]) #bLesson:not([hidden])) #homeBtn{display:none}
+.rg-links .nw{white-space:nowrap}
 </style>
 
 </body>
