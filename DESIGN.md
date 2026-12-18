@@ -122,6 +122,8 @@ components:
     height: "42px"
 ---
 
+> **Current world: The climb (Dec 17, 2026).** Light by default, Rubik everywhere (tabular figures for numbers), ink `#101418` main buttons, text green `#177a4c`, progress green `#1f9d63`, background `#eef1ee`, white cards, radius 16–22, sentence-case labels (no uppercase tracking), sage last-move tint. Dark is an optional Settings theme. Where older sections below mention gold main actions, JetBrains Mono numbers, 6px radii or "dark only", they describe the retired Splits world and no longer apply.
+
 # Design System: ChessSplits
 
 <!-- impeccable:design-map -->
