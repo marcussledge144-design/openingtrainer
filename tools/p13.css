@@ -1,0 +1,44 @@
+/* ===== Prompt 13: the Learn mountain ===== */
+.mtn{list-style:none;margin:8px 0 0;padding:0}
+.mt-tier{margin:0 0 10px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.mt-tier.locked{background:var(--panel2)}
+.mt-th{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:none;border:0;color:var(--text);font:inherit;text-align:left;cursor:pointer;min-height:64px;transition:transform 160ms var(--ease-out,ease)}
+.mt-th:active{transform:scale(.985)}.mt-th>svg{width:18px;height:18px;color:var(--mute);flex:none}
+.mt-th[aria-expanded="true"]>svg.ic{transform:rotate(90deg)}
+.mt-tn{flex:1;min-width:0}.mt-tn b{display:block;font:600 17px "Rubik"}.mt-tn small{display:block;font:400 13px/1.35 "Rubik";color:var(--mute);margin-top:2px}
+.mt-tier.here .mt-tn b::after{content:"You are here";margin-left:8px;font:500 11.5px "Rubik";color:var(--accent);vertical-align:2px}
+/* tier badge: the Split Pawn mark in a ring, tier dots under it */
+.tbadge{display:inline-flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.tb-ring{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;background:var(--panel2)}
+.tb-ring svg{width:24px;height:24px;opacity:.5}
+.tbadge.earned .tb-ring{border-color:var(--accent);background:var(--ink)}.tbadge.earned .tb-ring svg{opacity:1}
+.tb-dots{display:flex;gap:2px}.tb-dots i{width:4px;height:4px;border-radius:50%;background:var(--line)}.tb-dots i.on{background:var(--mute)}.tbadge.earned .tb-dots i.on{background:var(--accent)}
+.mt-tier.locked .tb-ring{border-style:dashed}
+.mt-body{list-style:none;margin:0;padding:0 14px 14px}
+.mt-lv{list-style:none}.mt-lv h4{font:600 14px "Rubik";margin:14px 0 6px;color:var(--text)}.mt-lv h4 small{font:400 13px "Rubik";color:var(--mute);margin-left:6px}
+.mt-nodes{list-style:none;margin:0;padding:0;position:relative}
+.mt-node{position:relative}
+.mt-node::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:3px;background:var(--line);margin-left:-1px}
+.mt-node.done::before{background:var(--accent)}
+.mt-node>button{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 4px 6px 0;background:none;border:0;color:var(--text);font:inherit;text-align:left;cursor:pointer;border-radius:12px;transition:transform 160ms var(--ease-out,ease)}
+.mt-node>button:active{transform:scale(.985)}
+.mt-node>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.mt-node>button:hover{background:var(--panel2)}}
+.mt-dot{position:relative;z-index:1;flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.mt-dot svg{width:14px;height:14px;color:var(--on-accent)}
+.mt-node.done .mt-dot{background:var(--accent);border-color:var(--accent)}
+.mt-node.next .mt-dot{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
+.mt-node.camp .mt-dot{border-radius:9px;border-color:var(--text)}.mt-node.camp.done .mt-dot{border-color:var(--accent)}
+.mt-node.ahead .mt-l b{color:var(--mute);font-weight:400}
+.mt-l{flex:1;min-width:0}.mt-l b{display:block;font:500 15px/1.3 "Rubik"}.mt-l small{display:block;font:400 12.5px/1.35 "Rubik";color:var(--mute)}
+.mt-kind{display:inline-block;font:500 11px "Rubik";color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-top:3px}
+.mt-go{flex:none;font:600 13px "Rubik";color:var(--on-pb);background:var(--pb);border-radius:99px;padding:7px 14px}
+.mt-lock{list-style:none;padding:6px 0 2px}.mt-lock p{font:400 14px/1.45 "Rubik";color:var(--mute);margin:0 0 10px}.mt-lock .btn{width:100%}
+.stars{display:inline-flex;gap:1px;flex:none;font-size:14px;line-height:1}.stars i{font-style:normal;color:var(--line)}.stars i.on{color:var(--accent2)}
+.ls-stars{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:400 13.5px "Rubik";color:var(--mute)}.ls-stars .stars{font-size:20px}
+.ck-clock{margin-left:10px;font:600 13px "Rubik";color:var(--text);border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.tier-nm{color:var(--text);font-weight:500}
+.tierup{display:flex;gap:14px;align-items:center}
+.tierup .tb-ring{width:64px;height:64px}.tierup .tb-ring svg{width:38px;height:38px}
+@media (prefers-reduced-motion:no-preference){.tierup .tbadge{animation:tbIn 520ms var(--ease-out,ease) both}@keyframes tbIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}}
+.sk-start{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px;background:var(--panel)}.sk-start p{margin:0 0 10px;font:400 14.5px/1.45 "Rubik"}.sk-start .btn{width:100%}
