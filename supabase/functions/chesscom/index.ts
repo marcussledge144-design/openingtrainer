@@ -7,7 +7,7 @@ const cors = {
   "Access-Control-Allow-Headers": "authorization, apikey, content-type",
 };
 const OK = /^player\/[a-z0-9_-]{1,40}(\/stats|\/games\/archives|\/games\/\d{4}\/\d{2}(\/pgn)?)?$/;
-const UA = "OpeningTrainer/1.0 (+https://marcussledge144-design.github.io/openingtrainer/; chess training web app)";
+const UA = "ChessSplits/1.0 (+https://chesssplits.com/; chess training web app)";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });

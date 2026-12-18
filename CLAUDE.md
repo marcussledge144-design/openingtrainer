@@ -1,7 +1,7 @@
 # ChessSplits
 
 Subscription chess trainer for beginners. Slogan: "Anyone can learn chess". Owner: Marcus (GitHub `marcussledge144-design`).
-Live site: https://marcussledge144-design.github.io/openingtrainer/ (GitHub Pages serves `index.html` from the repo root on `main`).
+Live site: https://chesssplits.com/ (Cloudflare Pages serves the repo root on `main`; the old GitHub Pages address redirects here from the `gh-pages-redirect` branch).
 Read `PRODUCT.md` (product and audience) and `DESIGN.md` (visual system, "The climb" light theme) before any UI work.
 
 ## Docs (read the ones your task touches)

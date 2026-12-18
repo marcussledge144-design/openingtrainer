@@ -31,4 +31,4 @@ localStorage.setItem('ot_pro','true'); localStorage.setItem('ot_mins','15'); loc
 ```
 
 ## Live site
-Can't be checked from a cloud sandbox (github.io is often blocked). After pushing, open `https://marcussledge144-design.github.io/openingtrainer/?v=<N+1>`.
+Can't be checked from a cloud sandbox (the site is often blocked there). After pushing, open `https://chesssplits.com/?v=<N+1>`.

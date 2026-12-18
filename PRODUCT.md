@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static single-file site: vanilla HTML/CSS/JS, chess.js for rules, in-browser Stockfish (WASM) for engine analysis. No framework, no build step. Hosted free on GitHub Pages (`marcussledge144-design.github.io/openingtrainer`); data (openings DB, puzzle sets) shipped as JSON alongside `index.html`.
+Static single-file site: vanilla HTML/CSS/JS, chess.js for rules, in-browser Stockfish (WASM) for engine analysis. No framework, no build step. Hosted free on Cloudflare Pages at chesssplits.com; data (openings DB, puzzle sets) shipped as JSON alongside `index.html`.
 
 ## Users
 
