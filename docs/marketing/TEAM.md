@@ -21,7 +21,7 @@ Nothing is posted, sent, paid for or signed up for without Marcus. Claude never 
 | Scheduling posts | Buffer free (TikTok, Instagram, YouTube), drafts approved by Marcus | $0 | Waiting for the TikTok account |
 | Creator tracker | Google Sheet "Creator Outreach Tracker" (tabs: Creators, Email log), owned by the business Gmail. `marketing/private/creators.csv` is the local copy | $0 | Working: 20 creators in, grouped First wave / Check first / Reach goal |
 | Site visits and trials | Anonymous `visits` table in Supabase, read by Claude | $0 | Live since 2026-12-18 |
-| Dashboard | Private Claude artifact (prompt: `docs/prompts/DASHBOARD.md`), refreshed every Sunday | $0 | Prompt written, not built yet |
+| Dashboard | Private Claude artifact, refreshed every Sunday: https://claude.ai/artifact/XBXkXWQPpCqvXXaVnRyEBQ (owner only; prompt: `docs/prompts/DASHBOARD.md`) | $0 | Built 2026-12-18. Members, traffic, creators and app health load live (read-only) from Stripe, Supabase and the Google Sheet each time it opens |
 | Payments and creator codes | Stripe connector (test mode until live) | Stripe fees | Connected |
 
 Skipped, and why, is in STACK-RESEARCH.md section 3. In short: anything that auto-posts, wants keys typed into chat, sends data somewhere unknown, or costs money we don't need to spend yet.
@@ -49,6 +49,7 @@ Skipped, and why, is in STACK-RESEARCH.md section 3. In short: anything that aut
 - Claude's report: views, watch %, shares, saves and follows per format, link clicks and trials, creator replies. Formats are judged against our own medians, never one post.
 - Claude updates the weekly mix, the posting stage, and this file.
 - Marcus copies the few watch-time numbers the APIs don't give.
+- Claude refreshes the dashboard's two copied files: the video log (from `marketing/video/LOG.md`) and the next-actions list (source in `marketing/private/dashboard/`, git-ignored). Everything else on it is live. Keep it owner-only; never share it or reuse the look in anything public.
 
 **Monthly**
 - Creator payout table from Stripe (30-day hold, $25 minimum). Marcus approves and pays.
