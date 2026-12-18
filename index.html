@@ -3717,7 +3717,7 @@ var GR_BADGE={
 function grBadge(k,cls){if(!GR_BADGE[k])return "";return '<svg class="mvb '+k+(cls?' '+cls:'')+'" viewBox="0 0 16 16" role="img" aria-label="'+GR_LABEL[k]+'"><rect x=".75" y=".75" width="14.5" height="14.5" rx="3.5"/>'+GR_BADGE[k]+'</svg>'}
 function openGameReview(idx){
   var g=GR.games[idx];if(!g)return;GR.cur=g;GR.i=0;GR.showBest=false;
-  var c=new Chess();c.load_pgn(g.pgn);var hist=c.history({verbose:true}),w=new Chess(),fens=[w.fen()];hist.forEach(function(m){w.move(m);fens.push(w.fen())});
+  var c=new Chess();c.load_pgn(g.pgn);var hh=c.header()||{},hist=c.history({verbose:true}),w=hh.FEN?new Chess(hh.FEN):new Chess(),fens=[w.fen()];hist.forEach(function(m){w.move(m);fens.push(w.fen())});
   g.hist=hist;g.fens=fens;var key=g.when+g.opp;if(!GR.an[key])GR.an[key]={ev:[],best:[],done:false};g.an=GR.an[key];
   $("#leakMain").hidden=true;var box=$("#gReview");box.hidden=false;try{window.scrollTo(0,0)}catch(e){}
   box.innerHTML='<button class="back" data-gr="list">← All games</button>'
@@ -3932,7 +3932,10 @@ document.addEventListener("click",async function(e){var b=e.target.closest&&e.ta
   else if(a==="undo"){if(!plCanUndo())return;g.undo();if(g.turn()!==PL.col)g.undo();PL.tb++;PL.last=null;PL.best=null;PL.sel=null;plDraw();plMsg("Taken back. Your move.")}
   else if(a==="hint"){PL.busy=true;plDraw();var r=null;try{r=await engEval(g.fen(),10,1)}catch(x){}PL.busy=false;var m=r&&r[0]?g.moves({verbose:true}).filter(function(x){return x.from+x.to+(x.promotion||"")===r[0].move})[0]:null;if(m){PL.best=[m.from,m.to];plMsg("The engine likes <b>"+esc(m.san)+"</b> here.")}plDraw()}
   else if(a==="again"){var o={col:PL.col,str:PL.str,pre:PL.pre,white:PL.white,black:PL.black,goal:PL.goal,conv:PL.conv,from:PL.from};playOpen(PL.fen0,o)}
-  else if(a==="review"){var c=new Chess(),ok=true;PL.pre.forEach(function(s){if(ok&&!c.move(s))ok=false});var full=ok?c:new Chess(PL.fen0);
+  else if(a==="review"){var c=new Chess(),ok=PL.pre.length>0;PL.pre.forEach(function(s){if(ok&&!c.move(s))ok=false});
+        if(ok&&c.fen().split(" ").slice(0,4).join(" ")!==PL.fen0.split(" ").slice(0,4).join(" "))ok=false;   // the moves before must really lead to the start position
+        if(!ok&&PL.fen0.split(" ").slice(0,4).join(" ")===new Chess().fen().split(" ").slice(0,4).join(" "))ok=true,c=new Chess();
+        var full=ok?c:new Chess(PL.fen0);
         PL.g.history().forEach(function(s){full.move(s)});var res=PL.g.in_checkmate()?(PL.g.turn()==="w"?"0-1":"1-0"):PL.g.in_draw()||PL.g.in_stalemate()?"1/2-1/2":(PL.col==="w"?"0-1":"1-0");
     var me=GR.cur&&GR.cur.me||"You",hdr='[Event "Play from here"]\n[Site "ChessSplits"]\n[Date "'+new Date().toISOString().slice(0,10).replace(/-/g,".")+'"]\n[White "'+(PL.col==="w"?me:"Computer")+'"]\n[Black "'+(PL.col==="b"?me:"Computer")+'"]\n[Result "'+res+'"]\n'+(ok?'':'[SetUp "1"]\n[FEN "'+PL.fen0+'"]\n');
     var pgn=hdr+"\n"+full.pgn({max_width:0}).replace(/^\[.*\]\s*$/gm,"").trim()+" "+res+"\n";var gs=grParse(pgn,me.toLowerCase());if(!gs||!gs.length)return;GR.games.unshift(gs[0]);showTab("leaks");openGameReview(0)}});
@@ -4787,9 +4790,9 @@ function puzStart(){
   var c=BZ.cur;BZ.game=new Chess(c.fen);BZ.ply=0;BZ.flip=BZ.game.turn()==="w";BZ.userColor=BZ.game.turn()==="w"?"b":"w";BZ.busy=true;
   bDraw();
   bMsg((BZ.rated?'<small style="color:var(--mute)">Puzzle rated '+c.rating+'</small><br>':'')+'Watch your opponent\'s move…');
-  clearTimeout(BZ.ot);BZ.ot=setTimeout(function(){puzOpp();bMsg((BZ.rated?'<small style="color:var(--mute)">Puzzle rated '+c.rating+'</small><br>':'')+'<b>You play '+(BZ.userColor==="w"?"White":"Black")+'. '+(c.packPrompt?'Find the move that was played here.':'Find the best move.')+'</b>')},600);
+  clearTimeout(BZ.ot);var myC=c;BZ.ot=setTimeout(function(){if(BZ.cur!==myC)return;puzOpp();bMsg((BZ.rated?'<small style="color:var(--mute)">Puzzle rated '+c.rating+'</small><br>':'')+'<b>You play '+(BZ.userColor==="w"?"White":"Black")+'. '+(c.packPrompt?'Find the move that was played here.':'Find the best move.')+'</b>')},600);
 }
-function puzOpp(){var c=BZ.cur,u=c.moves[BZ.ply];var m=BZ.game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});BZ.last=m;BZ.ply++;BZ.busy=false;bDraw()}
+function puzOpp(){var c=BZ.cur;if(!c||!c.moves||BZ.ply>=c.moves.length)return;var u=c.moves[BZ.ply];var m=BZ.game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});BZ.last=m;BZ.ply++;BZ.busy=false;bDraw()}
 function sanOf(g,u){var x=g.moves({verbose:true}).filter(function(m){return uci(m)===u})[0];return x?x.san:u}
 function puzUser(mv){
   var c=BZ.cur,want=c.moves[BZ.ply],g=BZ.game;
@@ -6418,6 +6421,10 @@ body:has(#tab-basics:not([hidden]) #bLesson:not([hidden])) #homeBtn{display:none
 
 .bplay{margin-top:10px}.bplay:empty{display:none}.bplay .btn{width:100%;justify-content:center}
 .gr-play[disabled]{opacity:.55;cursor:default}
+
+/* smoke-test round: small fixes */
+@media (max-width:480px){.gr-stats small{white-space:normal;overflow:visible;text-overflow:clip;font-size:11.5px;line-height:1.15;hyphens:auto;overflow-wrap:anywhere}}
+.lnk{padding:15px 3px;margin:-15px -3px}
 </style>
 
 </body>
