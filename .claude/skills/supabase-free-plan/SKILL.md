@@ -21,6 +21,10 @@ ChessSplits runs on the Supabase **free plan** (project ref `yjrdzbxigktpqspdiqz
 - Backups contain member emails. Never write them inside the repo, and never print them in chat.
 - Report in plain words, 3 to 8 lines, results first.
 
+## Two runners
+- **Cloud scheduled task** "ChessSplits: Supabase free-plan check" (every 2 days, runs without the desktop app). It runs steps 1, 2, 3, 5 and 6. It **skips step 4** (the off-site copy needs Marcus's PC) and **skips the log file in step 7**: its report is the run's final message on claude.ai/code. It must never write backups or emails anywhere in the cloud checkout, and never commit or push.
+- **Local scheduled task** `supabase-free-plan-check` (weekly, in the desktop app; catches up on the next launch if the PC was off). It does step 4 (off-site copy) plus a quick step 1 ping, and appends the step 7 log line.
+
 ## The check (run every step and report each)
 
 Use the Supabase MCP tools (`get_project`, `restore_project`, `execute_sql`) with project id `yjrdzbxigktpqspdiqzm`. If a tool isn't loaded, load it with ToolSearch.
