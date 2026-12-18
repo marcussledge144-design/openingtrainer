@@ -1,6 +1,6 @@
 """ChessSplits smoke / regression suite.
-Run:  python3 <webapp-testing>/scripts/with_server.py --server "cd dist && python3 -m http.server 8765" --port 8765 -- python3 tests/smoke.py [--quick]
-Needs dist/test.html (made by the build's test step), which exposes window.__t / window.__p hooks.
+Run:  python3 <webapp-testing>/scripts/with_server.py --server "python3 -m http.server 8765" --port 8765 -- python3 tests/smoke.py [--quick]
+Needs test.html in the repo root (python3 tests/mktest2.py), which exposes window.__t / window.__p hooks.
 Writes tests/out/report.json and screenshots to tests/out/<config>/.
 """
 import json, os, sys, time, re, traceback
