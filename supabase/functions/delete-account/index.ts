@@ -1,7 +1,7 @@
 // Deletes the signed-in user's account and data, and cancels their Stripe subscription.
 // Checks the user's own sign-in token itself (so browser preflight requests work).
-import Stripe from "npm:stripe@17";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import Stripe from "npm:stripe@17.7.0";
+import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",

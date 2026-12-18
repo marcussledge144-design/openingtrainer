@@ -1,6 +1,6 @@
 // Stripe tells us about payments here. Stripe signs every call; unsigned calls are rejected.
-import Stripe from "npm:stripe@17";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import Stripe from "npm:stripe@17.7.0";
+import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") ?? "", { httpClient: Stripe.createFetchHttpClient() });
 const whsec = Deno.env.get("STRIPE_WEBHOOK_SECRET") ?? "";
