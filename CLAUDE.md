@@ -4,6 +4,24 @@ Subscription chess trainer for beginners. Slogan: "Anyone can learn chess". Owne
 Live site: https://marcussledge144-design.github.io/openingtrainer/ (GitHub Pages serves `index.html` from the repo root on `main`).
 Read `PRODUCT.md` (product and audience) and `DESIGN.md` (visual system, "The climb" light theme) before any UI work.
 
+## Docs (read the ones your task touches)
+- `docs/ARCHITECTURE.md`: how the single-page app is built, every screen and its main functions, the wrapper pattern, the nested-scope gotcha, the engine.
+- `docs/DATA.md`: every saved setting (`ot_*` localStorage keys), data files, puzzle formats.
+- `docs/LEARN.md`: the 20-level Learn mountain, lesson kinds, stars, camp checks.
+- `docs/BACKEND.md`: Supabase tables, policies, edge functions (source in `supabase/functions/`), Stripe setup, known security gaps.
+- `docs/TESTING.md`: build, test hooks, smoke suite, what the tests work around.
+- `docs/HISTORY.md`: every product decision and why, what each numbered prompt built, what's still to do.
+- `docs/WORKING-WITH-MARCUS.md`: how Marcus likes to work.
+- `docs/prompts/`: the full text of numbered prompts (13 done, 14 next).
+
+## Gotchas
+- Edit `src/template.html`, never `index.html` (it's generated). Rebuild with `python3 src/build.py`.
+- Some functions live in nested `(function(){...})()` blocks and can't be overridden from outside (see ARCHITECTURE.md, "Scope gotcha"). Check scope before wrapping.
+- CSS is layered; the last matching rule wins. Search selectors from the bottom of the `<style>` up.
+- Any change to the shape of an `ot_*` key needs a migration so users keep their progress.
+- The page has no `alert()`/`confirm()` dialogs; don't add any.
+- Learn, Today's 10, review and blunders all share the `BZ` lesson state object; check `BZ.review` / `BZ.check` / `BZ.camp` before changing lesson flow.
+
 ## Rules that always apply
 - Never paste or type secrets (Stripe secret key, webhook secret, Google client secret, Apple key, Gmail app password). Marcus types those into the dashboards himself.
 - Never deploy without tests passing.
@@ -24,7 +42,7 @@ Read `PRODUCT.md` (product and audience) and `DESIGN.md` (visual system, "The cl
 - `src/vendor/chess.js`: chess.js (BSD, Jeff Hlywa), inlined.
 - Fetched at runtime, not inlined: `puzzles/*.json` (lesson puzzle sets, rated-puzzle shards, `diag.json`, `typical-shape.json`, `r2/missed-by-band.json`), `openings-db.json`, `engine/` (Stockfish, GPLv3), `fonts/` (Rubik).
 - `src/tools/`: generators used to make the data (e.g. `build_learn2.py` made `curriculum.js` and the lesson puzzle files from the Lichess puzzle database, `build_diag.py`, `build_typical.py`, `shapes.py`). They need the big Lichess source files, which are not in the repo.
-- Backend: Supabase (accounts, sync, Stripe webhook edge functions) and Stripe. Edge function source lives in the Supabase project, not this repo.
+- Backend: Supabase (accounts, sync, Stripe webhook edge functions) and Stripe (test mode). Edge function source is copied in `supabase/functions/`; the deployed copies live in the Supabase project.
 
 ## Build, test, deploy
 ```

@@ -1,0 +1,41 @@
+# History and decisions
+
+Why things are the way they are. Built Dec 13–17, 2026 in a long claude.ai chat, then moved to Claude Code.
+
+## Product decisions (Marcus's calls; don't reverse without asking)
+- **What it is:** a $4 companion to Chess.com/Lichess that gives the training value of Chess.com's top (Diamond) membership. Not a place to play games. Picked over other ideas (reseller tools, Roblox games) as less saturated.
+- **Name and slogan:** ChessSplits (Dec 15; "EasyChess" was considered). "Anyone can learn chess".
+- **Pricing (Dec 15):** $4/month or $35/year, real monthly billing. He dislikes competitors (e.g. ChessReps) that advertise an annual plan as a monthly price. Show the actual charge big, per-month equivalent small. "Cancel anytime" must be literally true: monthly stops next month, yearly renewal off in one tap. Email a reminder a week before a yearly renewal. Line: "No tricks. Monthly means monthly."
+- **No free tier (Dec 15):** everything is paid, 7-day trial with card up front. No "continue with the free version".
+- **Creator program:** 30% of every payment for life, 35% after 50 paying subs, 40% after 250. Viewers get a 14-day trial + 20% off the first payment only. Paid ads allowed. Monthly payouts, 30-day hold, $25 minimum. One Stripe promo code per creator. Creators get free Pro for life and a branded puzzle pack from their own games (with permission).
+- **Game import:** by username in the browser, no OAuth, no server. Lichess is the default tab. Ratings from both sites load into the app and set the starting level.
+- **Begin Training (Goal planner):** a big button giving a personal next step by rating band (0–400, 400–800, 800–1200, above): a lesson, review a recent game, or play a ranked game.
+- **Outside links:** never link to free lessons elsewhere. Only send people to chess sites to play a game, then come back to review it.
+- **Learning approach:** lessons built on documented learning science (spaced review, interleaving, retrieval practice, first-try scoring).
+- **Review rating** only needs to land close to Chess.com's and Chessigma's.
+- **Logo (Dec 17):** "Split Pawn". **Visual direction (Dec 17):** "The climb": light, home screen as a rating ladder toward your goal.
+- **Puzzles (Dec 17):** millions of rated puzzles; Marcus supplied the Lichess puzzle database (~2.7M used).
+- **Goals:** 2,500 paying members. Post 3–5 times a day, faceless content, mainly TikTok. Claude acts as the marketing team after the app is done, while Marcus is in school. Possible later: a language option for global users; hiring overseas promoters.
+- **Accounts before App Store** (Dec 15). Marcus has an Apple developer account but no Mac.
+
+## Build history (the numbered prompts)
+Marcus writes feature work as numbered prompts and feeds them one at a time.
+- Early (Dec 13–15): opening trainer (courses, lines, drills), leak finder from imported games, goal planner, explorer, famous-game daily puzzle, paywall + Stripe test links, accounts and sync (Supabase), Chess.com proxy, delete account, privacy page, onboarding (piece style, level).
+- Dec 16 feature batch: retry the key moment in review, unlimited rated puzzles, Play from here vs the computer, Brilliant/Great/Miss badges, eval bar, labeled puzzle answer button, coach voice.
+- Design passes: "speedrun splits" dark look, then the switch to "The climb" (light), type pass, Emil Kowalski motion/feel rules, logo.
+- **Prompt 11:** foolproof ladder, skills test (diag), most common mistakes per rating band, blunder training habits, weekly plan, typical skill shape per 100-point band (from Lichess game data).
+- **Prompt 12:** full app check with a smoke suite, then the design leftovers (coach bubble, rating card, review headline, desktop review layout, tap targets, font preload). Fixed: blank review after Play from here; stale puzzle timer crash.
+- **Prompt 13:** the Learn mountain (see LEARN.md and `docs/prompts/PROMPT-13.md`). Live Dec 17 (?v=22).
+- **Prompt 14:** drafted, not run (`docs/prompts/PROMPT-14.md`).
+
+## Still to do
+- Prompt 14 (launch-readiness: cleanup, security, speed/cost, CI, marketing, videos).
+- Stripe live mode (Marcus makes live links and webhook; swap URLs in `STRIPE`).
+- Sign in with Apple. App Store build (needs a Mac or a cloud Mac build service).
+- Spanish and other languages (an earlier "Prompt 8" plan).
+- Dedicated site email address (not made as of Dec 15). Creator outreach emails (drafts need Marcus's approval).
+- Creator payouts are manual for now.
+
+## Tools Marcus installed (claude.ai skills; many also work in Claude Code)
+webapp-testing, cost-reducer, researcher, Superpowers (brainstorming, writing-plans, TDD, systematic-debugging, verification-before-completion, code review…), Trail of Bits security (semgrep, sharp-edges, differential-review…), HyperFrames (video), Ponytail, Graphify, Humanizer, Addy Osmani agent-skills, Corey Haines marketing skills (start with product-marketing), automation-recommender, impeccable and emil-design-eng (design).
+Not installed on purpose: OmniRoute (security concerns), Headroom (CLI tool, could be added in Claude Code). Ruflo: being trialled in a separate test folder only.

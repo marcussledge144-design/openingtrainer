@@ -1,0 +1,75 @@
+# Architecture
+
+How ChessSplits is put together. Written Dec 17, 2026 from the code at commit after Prompt 13. Line numbers drift; search for the names instead.
+
+## The big picture
+
+- **One static page.** No framework, no server rendering. `src/build.py` stitches `src/template.html` + data files + chess.js into `index.html`, which GitHub Pages serves. (PRODUCT.md still says "no build step"; that was true before the source moved into `src/`. There is now a one-command build.)
+- **Everything runs in the browser:** chess rules (chess.js), engine analysis (Stockfish WASM in `engine/`, run in a Web Worker), game import from Lichess/Chess.com by username, puzzle selection, ratings, spaced review.
+- **Progress lives in `localStorage`** (keys starting `ot_`, see DATA.md). When signed in, the whole `ot_` set is synced to Supabase as one JSON blob (`progress.data`).
+- **Payments:** Stripe Payment Links (test mode right now). Stripe calls the `stripe-webhook` edge function, which sets `profiles.pro`. The app reads `profiles.pro` after sign-in (`proPull`). See BACKEND.md.
+
+## The file `src/template.html` (about 4,600 lines)
+
+Order inside the file:
+
+1. `<head>`, then CSS. CSS has grown in layers; later blocks override earlier ones. Main CSS blocks, in order:
+   - base styles, then `WORLD: speedrun splits` (the older dark "splits" look: gold = personal best, green = ahead)
+   - `finish-review fixes`, `TYPE PASS` (type scale)
+   - `WORLD: The climb` (the current light theme: Rubik, ink actions, green = progress; dark kept behind `data-theme="dark"`)
+   - `Feel (Emil Kowalski's design-engineering rules)` (press states, easing, reduced motion)
+   - `review round 1 fixes`, `Prompt 11` (ladder list, skills results, weekly plan), `Prompt 12 Part B`, `review round 2`, `Prompt 13: the Learn mountain`
+   When changing a style, search for the selector from the bottom up: the last matching rule usually wins.
+2. HTML for every screen (all present at once; `showTab(name)` hides the others) plus modals (onboarding, trial intro / paywall, account, lesson intro `#lintro`).
+3. `<!--CHESSJS-->` and `<!--DATA-->` placeholders the build fills.
+4. The main script: one big `(function(){ ... })();` that holds almost all app code. **Feature modules are appended at the end of it** (Prompt 11, 13 blocks).
+
+### Scope gotcha (important)
+A few modules are wrapped in their own nested `(function(){ ... })();` inside the main one: the spaced-review + level-check module (`rlAll`, `rlOk`, `checkItems`, `checkDone`, `openLevelCheck`, `passMark`), and a couple of one-liners. Functions defined inside those are **not visible** from code appended at the end of the main script. Reassigning them from outside silently creates a new variable instead of overriding. That's why `checkDone` hands off to `window.__campDone` and the module exports `window.__lc = {rlOk, passMark}`. Check which scope a function lives in before wrapping it.
+
+### The wrapper pattern
+Later features change earlier behaviour by wrapping functions, e.g.
+```js
+var bGotOne13=bGotOne; bGotOne=function(t){ ...extra...; bGotOne13(t) };
+```
+`homeRender`, `bGotOne`, `bMsg`, `bNextItem`, `bDraw`, `poolFor`, `openLesson`, `basicsList`, `openSkills`, `bHead` are wrapped several times over (Prompt 11, 12, 13). Order matters: the last wrapper added runs first. Prompt 14 Phase 2 plans to flatten these. Until then, add new behaviour the same way and name the saved original after the prompt (`xxx14`).
+
+## Screens (tab ids)
+
+`showTab(id)` switches screens. Ids are old; labels are what users see.
+
+| id | Label / screen | Main functions |
+|---|---|---|
+| `home` | Home: rating ladder ("the climb"), Continue button, rows for Learn, Today's 10, Puzzles, Review, Practice, Goal planner, weekly plan card | `homeRender`, `climbHTML`, `homeTiles`, `dailyCard`, `planCardHTML`, `basicsHomeCard` |
+| `basics` | Learn: the mountain map (6 tiers, 20 levels), lessons, mini-games, camp checks | `basicsList`, `mapHTML`, `openLesson`, `bNextItem`, `bDraw`, `bGotOne`, `openCamp` (see LEARN.md) |
+| `puzzles` | Puzzles: rated puzzles (Glicko-style rating), daily famous-game puzzle, themes | `openRated`, `ratedNext`, `r2Load`, `r2Pick`, `puzRate`, `g2get/g2upd`, `thStats` |
+| `openings` | Practice: opening courses and lines from `openings.js`, drills, spaced practice | `openTrainer`, `renderLines`, `runStep`, `courseLoad/Save`, `nextMixLine`, `explainWrong` |
+| `explorer` | Explorer: opening tree from `openings-db.json` | `initExplorer`, `loadDB`, `xRender`, `xTryMove` |
+| `play` | Play from here: play any position against the engine | `playOpen`, `plEngine`, `plDraw`, `bPlayable`, `grPlayEnsure` |
+| `leaks` | Review your games: import by username, opening leaks, guided game review with eval bar, badges (Brilliant/Great/Miss), retry the key moment, blunder habits | `cnImport`, `runLeaks`, `openGameReview`, `grAnalyse`, `grBadge`, `grHeadline`, `rtOn` (retry), `habitsFor`, `scanBlunders` |
+| `goal` | Rating goal planner: goal rating, weeks, Begin Training next step | `runGoal`, `drawPlan`, `nextStep`, `doStep` |
+| `skills` | Skills test results: radar vs typical shape for your rating, weak areas | `openSkills`, `radarSVG`, `skillRows` |
+
+Other flows:
+- **Onboarding** (`openOnboard`, `obSteps`, `obFinish`): piece style, level, goal, minutes a day, optional skills test, then the trial intro.
+- **Trial intro / paywall** (`openTrialIntro`, `goCheckout`, `payLink`): hard paywall. Card up front, 7-day trial (14 with a creator code). `lockApp` / `unlockApp`.
+- **Account** (`acctOpen`, `oauthGo`, `syncBoot`, `syncPush/Pull`, `wipeLocal`): email magic link (OTP) or Google sign-in through Supabase Auth.
+- **Skills test** (`openDiag`, `diagNext`, `diagResult`, `diagPerf`): mixed puzzles by area, rating estimate per area.
+- **Today's 10** (`openDaily`, `dailyState`): daily mixed set incl. spaced-review items and blunders due.
+- **Blunder training** (`openBlunders`, `blunders`, `BOX_DAYS`): your own mistakes from imported games, Leitner boxes 0/1/3/7/14/30 days.
+- **Weekly plan** (`planMix`, `planToday`): minutes split across Learn / puzzles / review / practice by rating band.
+- **Coach voice** (`speak`, `voToggle`): browser speech for coach lines.
+- **Splits / personal bests** (`splitResult`, `pbGet`): timing per lesson shown like speedrun splits.
+
+## Engine
+
+`engEval(fen, depth, multipv)` returns a promise of lines `[{move:"e2e4", cp, mate, pv}]`. One Stockfish worker, queued. Used by review analysis, Play from here, endgame drills (Learn), and "why was that wrong" explanations.
+
+## Ratings and levels
+
+- `curRating()` = best known rating (imported, skills test, or puzzle rating). `hiddenR()` hidden estimate. `prate()` puzzle rating.
+- `lvFromR(r)` maps a rating to a Learn level (1–20) by tier band. `applyRating(r)` sets rating, level and goal defaults.
+- Home ladder rungs = tier starts (400/700/1000/1300/1700) plus your goal.
+
+## Build output
+`index.html` ~780 KB (all code + inlined data). Puzzles and the engine load on demand.
