@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/rubik-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <title>ChessSplits</title>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -5904,11 +5907,11 @@ dailyState=function(){var d=store.get("ot_daily",null);return d&&typeof d==="obj
 function dayMins(){return +store.get("ot_mins",0)||10}
 
 /* ---- data: most-missed themes per 100-point band ---- */
-var MB=null;
+var MB={"puzzles":5108870,"bands":{"3":[["mateIn1",0.5898],["mateIn2",0.2811],["backRankMate",0.198],["hangingPiece",0.0717],["rookEndgame",0.0605],["fork",0.0353]],"4":[["mateIn1",0.5409],["mateIn2",0.2482],["backRankMate",0.1489],["fork",0.0783],["hangingPiece",0.0631],["rookEndgame",0.057]],"5":[["mateIn1",0.4827],["mateIn2",0.2219],["fork",0.1255],["backRankMate",0.1077],["rookEndgame",0.0552],["hangingPiece",0.0541]],"6":[["mateIn1",0.4068],["mateIn2",0.2202],["fork",0.1546],["backRankMate",0.0772],["rookEndgame",0.0549],["hangingPiece",0.0447]],"7":[["mateIn1",0.3341],["mateIn2",0.2217],["fork",0.1667],["backRankMate",0.0591],["rookEndgame",0.0534],["discoveredAttack",0.0418]],"8":[["mateIn1",0.2708],["mateIn2",0.2151],["fork",0.1702],["rookEndgame",0.0529],["discoveredAttack",0.051],["backRankMate",0.0474]],"9":[["mateIn1",0.218],["mateIn2",0.2056],["fork",0.168],["discoveredAttack",0.0577],["rookEndgame",0.0528],["sacrifice",0.0483]],"10":[["mateIn2",0.1927],["mateIn1",0.1751],["fork",0.1628],["discoveredAttack",0.0617],["sacrifice",0.0556],["pin",0.0553]],"11":[["mateIn2",0.1759],["fork",0.1562],["mateIn1",0.1374],["sacrifice",0.0657],["discoveredAttack",0.0638],["pin",0.0635]],"12":[["mateIn2",0.1543],["fork",0.1495],["mateIn1",0.1072],["sacrifice",0.0761],["pin",0.0698],["discoveredAttack",0.0642]],"13":[["fork",0.1437],["mateIn2",0.1316],["sacrifice",0.0861],["mateIn1",0.0802],["pin",0.0747],["discoveredAttack",0.0635]],"14":[["fork",0.1373],["mateIn2",0.1116],["sacrifice",0.0937],["pin",0.0778],["advancedPawn",0.066],["discoveredAttack",0.0622]],"15":[["fork",0.1317],["sacrifice",0.0996],["mateIn2",0.095],["pin",0.0793],["advancedPawn",0.0685],["discoveredAttack",0.0607]],"16":[["fork",0.1256],["sacrifice",0.1039],["mateIn2",0.0806],["pin",0.08],["advancedPawn",0.0714],["defensiveMove",0.0658]],"17":[["fork",0.1191],["sacrifice",0.1067],["pin",0.0803],["defensiveMove",0.0787],["advancedPawn",0.0747],["mateIn2",0.0661]],"18":[["fork",0.1124],["sacrifice",0.1087],["defensiveMove",0.0929],["pin",0.0804],["advancedPawn",0.0785],["quietMove",0.0586]],"19":[["sacrifice",0.1097],["defensiveMove",0.1092],["fork",0.1049],["advancedPawn",0.0828],["pin",0.0801],["quietMove",0.07]],"20":[["defensiveMove",0.1241],["sacrifice",0.1099],["fork",0.0993],["advancedPawn",0.0865],["quietMove",0.0827],["pin",0.0805]],"21":[["defensiveMove",0.1387],["sacrifice",0.1107],["quietMove",0.0961],["fork",0.0942],["advancedPawn",0.0897],["pin",0.0811]],"22":[["defensiveMove",0.1538],["sacrifice",0.1115],["quietMove",0.1109],["advancedPawn",0.0933],["fork",0.0895],["pin",0.0817]],"23":[["defensiveMove",0.1697],["quietMove",0.1287],["sacrifice",0.1121],["advancedPawn",0.097],["pawnEndgame",0.0862],["fork",0.0853]],"24":[["defensiveMove",0.188],["quietMove",0.1522],["sacrifice",0.1129],["advancedPawn",0.102],["pawnEndgame",0.0935],["pin",0.0828]],"25":[["defensiveMove",0.2034],["quietMove",0.1732],["sacrifice",0.114],["advancedPawn",0.1062],["pawnEndgame",0.0985],["pin",0.0834]],"26":[["defensiveMove",0.2187],["quietMove",0.193],["sacrifice",0.1154],["advancedPawn",0.1101],["pawnEndgame",0.1029],["pin",0.0835]],"27":[["defensiveMove",0.2321],["quietMove",0.2116],["sacrifice",0.1159],["advancedPawn",0.1142],["pawnEndgame",0.1058],["pin",0.0834]],"28":[["defensiveMove",0.2445],["quietMove",0.2312],["advancedPawn",0.118],["sacrifice",0.116],["pawnEndgame",0.1094],["pin",0.083]]}};   /* inlined (3 KB) so the ladder never re-renders after load */
 function mbLoad(){if(MB)return Promise.resolve(MB);return getJSON(MB_PATH).then(function(j){MB=j;return j})}
 function mbBand(v){return clampN(Math.floor((v-1)/100),3,28)}
 function mbTop(v,n){if(!MB)return [];var b=MB.bands[mbBand(v)]||[];return b.filter(function(x){return THEME_NAMES[x[0]]}).slice(0,n||3)}
-mbLoad().then(function(){try{if(!$("#tab-home").hidden)homeRender()}catch(e){}}).catch(function(){});
+/* MB is inlined above, nothing to wait for */
 
 /* ---- the skills test ---- */
 function diagAll(){return store.get("ot_diag",{hist:[]})||{hist:[]}}
@@ -6222,6 +6225,7 @@ function grHeadRender(){var g=GR.cur,box=$("#gReview");if(!g||!box||box.hidden)r
   var mp=box.querySelector(".gr-head>p");if(mp&&mp.firstChild&&mp.firstChild.nodeType===3)mp.firstChild.nodeValue=mp.firstChild.nodeValue.replace(/^(You won|You lost|Draw) with /,"")}
 var openGameReview2=openGameReview;openGameReview=function(){openGameReview2.apply(this,arguments);grHeadRender()};
 var grSummary2=grSummary;grSummary=function(){grSummary2.apply(this,arguments);grHeadRender()};
+try{homeRender()}catch(e){}   /* first paint already has the final Home (no jump) */
 })();
 </script>
 <style id="climb">
@@ -6515,6 +6519,13 @@ body:has(#tab-basics:not([hidden]) #bLesson:not([hidden])) #homeBtn{display:none
 #bLesson .prow2 .num{font-weight:500;color:var(--mute)}
 /* wrong-move bubble uses the theme's error color, not the amber */
 .coach-row #bMsg.no{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+
+/* minors from the app check: comfortable tap targets */
+@media (max-width:899px){.chip{min-height:44px;padding:10px 14px}}
+#goalOut .lines button{min-height:44px}
+#acct .x,#acct [aria-label="Close"],#setup .x{min-width:44px;min-height:44px}
+.closex{min-width:44px;min-height:44px}
+#acct a[href*="privacy"],#tab-basics p a{display:inline-block;padding:13px 4px;margin:-13px -4px}
 </style>
 
 </body>

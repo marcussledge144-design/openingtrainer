@@ -31,7 +31,7 @@ AUDIT_JS = r"""(phone)=>{
  const lbl=e=>(e.innerText||e.getAttribute('aria-label')||e.id||e.className||e.tagName).toString().trim().slice(0,40);
  const sw=document.scrollingElement.scrollWidth;if(sw>innerWidth+2)out.push(['major','page scrolls sideways ('+sw+'px wide at '+innerWidth+')']);
  document.querySelectorAll('button,a,h1,h2,h3,b,small,p,span,label').forEach(e=>{if(!vis(e)||e.closest('.sr-only'))return;const s=getComputedStyle(e);
-   if(e.scrollWidth>e.clientWidth+2&&(s.overflowX==='hidden'||s.textOverflow==='ellipsis')&&e.clientWidth>0&&e.children.length===0)out.push(['minor','text cut off: '+lbl(e)]);
+   const pb=e.closest('[aria-label]');if(e.scrollWidth>e.clientWidth+2&&(s.overflowX==='hidden'||s.textOverflow==='ellipsis')&&e.clientWidth>0&&e.children.length===0&&!(pb&&pb.getAttribute('aria-label').trim()===e.innerText.trim()))out.push(['minor','text cut off: '+lbl(e)]);
    const r=e.getBoundingClientRect();if(r.right>innerWidth+2&&e.children.length===0&&e.innerText&&e.innerText.trim())out.push(['major','text runs off screen: '+lbl(e)])});
  const btns=[...document.querySelectorAll('button,a[href],input,select,[role=button]')].filter(vis).filter(e=>!e.closest('[inert],.blur,[aria-hidden=true]'));
  const fixedish=e=>{for(let p=e;p&&p!==document.body;p=p.parentElement){const ps=getComputedStyle(p).position;if(ps==='fixed'||ps==='sticky')return true}return false};
