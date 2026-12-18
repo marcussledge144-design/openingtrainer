@@ -30,3 +30,10 @@ Nothing secret is in this repo. Secrets live only in the Supabase and Stripe das
 
 ## Error reports (Prompt 14 Phase 4)
 Table `client_errors` (msg ≤300, src, line, col, screen, build = deploy date, ua). RLS on; `anon`/`authenticated` may only INSERT those columns; nobody but the service role/dashboard can read. Trigger `client_errors_cap` drops inserts past 300 in the last hour. pg_cron job `client-errors-30d` (03:17 daily) deletes rows older than 30 days (the privacy policy promises this). Client code: the small script before `<!--CHESSJS-->` in `src/template.html`.
+
+## Free plan safety (Dec 18 2026)
+Staying on the free plan until profit covers Pro. Guards:
+- `.github/workflows/keepalive.yml` pings the API twice a day (free projects pause after 7 days with no API traffic). A failed run emails the owner.
+- Schema `backup` (not exposed to the API): `backup.snapshots` + `backup.take_snapshot()`; pg_cron `nightly-snapshot` 03:30 UTC keeps 14 days of profiles, progress and auth-user summaries.
+- Off-site copies: `C:\Users\marcu\Documents\ChessSplits-backups\` on Marcus's PC (never in the repo: emails), md5-checked against the database.
+- Skill `.claude/skills/supabase-free-plan` (run every 2 days by the scheduled task "ChessSplits: keep Supabase free plan alive"): restores if paused, checks the Action, backups, limits, and says when profit (≥ $50/month net) makes Pro worth it.
