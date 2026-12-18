@@ -1064,6 +1064,30 @@ function report(msg,src,line,col){try{
 window.addEventListener("error",function(e){if(e.message)report(e.message,e.filename,e.lineno,e.colno)});
 window.addEventListener("unhandledrejection",function(e){var r=e.reason;report("(promise) "+(r&&r.message?r.message:String(r)),r&&r.fileName||"",0,0)});
 })();
+/* Visit log (marketing): one anonymous row per visit, so we can see which posts and creator codes bring people in.
+   Sends only: event, utm_* tags, creator code from the link (?code= or ?ref=), page path, first visit on this device.
+   No IP, browser info, account or cookies. Once per browser session; skipped with Do Not Track / Global Privacy Control,
+   in tests and off the live https site. Never blocks the page; failures are ignored. */
+(function(){
+function off(){return !!window.__OT_TEST||navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl===true||!/^https:/.test(location.protocol)}
+function clip(v,n){v=v==null?"":String(v).trim();return v?v.slice(0,n):null}
+function landing(){var q;try{q=new URLSearchParams(location.search)}catch(e){return {}}
+  var code=String(q.get("code")||q.get("ref")||"").toUpperCase().replace(/[^A-Z0-9_-]/g,"").slice(0,32);
+  return {utm_source:clip(q.get("utm_source"),100),utm_medium:clip(q.get("utm_medium"),100),utm_campaign:clip(q.get("utm_campaign"),100),
+    utm_content:clip(q.get("utm_content"),100),ref_code:code||null,path:clip(location.pathname,200)}}
+function row(ev){var a=null;try{a=JSON.parse(sessionStorage.getItem("ot_visit")||"null")}catch(e){}a=a||landing();
+  var isNew=false;try{isNew=!localStorage.getItem("ot_visited")}catch(e){}
+  return {event:ev,utm_source:a.utm_source||null,utm_medium:a.utm_medium||null,utm_campaign:a.utm_campaign||null,utm_content:a.utm_content||null,ref_code:a.ref_code||null,path:a.path||null,is_new:isNew}}
+function send(r){fetch("https://yjrdzbxigktpqspdiqzm.supabase.co/rest/v1/visits",{method:"POST",keepalive:true,
+  headers:{apikey:"sb_publishable_OOX4TCVROZly0qi_sbNRBw_3Tw9RG-I","Content-Type":"application/json",Prefer:"return=minimal"},
+  body:JSON.stringify(r)}).catch(function(){})}
+function visit(){try{if(off()||sessionStorage.getItem("ot_visit"))return;var a=landing();sessionStorage.setItem("ot_visit",JSON.stringify(a));
+  send(row("visit"));localStorage.setItem("ot_visited","1")}catch(e){}}
+// called by the app when a trial checkout starts; once per session
+window.__otVisit=function(ev){try{if(off()||ev!=="trial_start"&&ev!=="signup")return;var k="ot_visit_"+ev;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");send(row(ev))}catch(e){}};
+window.__otVisitRow=row; // read-only helper for tests: builds the row without sending
+window.addEventListener("load",function(){setTimeout(visit,1500)});
+})();
 </script>
 <script>/*
  * Copyright (c) 2020, Jeff Hlywa (jhlywa@gmail.com)
@@ -3242,6 +3266,7 @@ function trialDays(){return codeOK()?14:7}
 function goCheckout(plan,retry){var link=payLink(plan);if(!link){acctOpen("Checkout isn't available right now",null,"Please try again in a few minutes.");return true}
   if(!signedIn()){acctOpen("Create your account first",retry,"Pro is tied to your account, so it works on every device and you can manage it anytime.");return true}
   var qs=[],ss=sess();if(state.code)qs.push("prefilled_promo_code="+encodeURIComponent(state.code));qs.push("client_reference_id="+encodeURIComponent(ss.uid));if(ss.email)qs.push("prefilled_email="+encodeURIComponent(ss.email));
+  try{if(window.__otVisit)window.__otVisit("trial_start")}catch(e){}
   location.href=link+(link.indexOf("?")<0?"?":"&")+qs.join("&");return true}
 function payLink(plan){return codeOK()?(plan==="year"?STRIPE.creatorYearly:STRIPE.creatorMonthly):(plan==="year"?STRIPE.yearly:STRIPE.monthly)}
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -5313,7 +5338,7 @@ renderList();renderStarter();renderGoalGate();showTab("home");
 window.__ot={state:state,OPENINGS:OPENINGS,runLeaks:runLeaks,runGoal:runGoal,T:T,tryMove:tryMove,ms:ms,bz:function(){return BZ},bsol:function(){return bSolution()},sfx:sfx,moveSound:moveSound};
 /* ---------- accounts (Supabase): email-code sign-in, synced progress, Pro from Stripe ---------- */
 var SB={url:"https://yjrdzbxigktpqspdiqzm.supabase.co",key:"sb_publishable_OOX4TCVROZly0qi_sbNRBw_3Tw9RG-I"};
-var NOSYNC={ot_sess:1,ot_pro:1,ot_sub:1,ot_synced:1,ot_paidat:1,ot_owner:1};
+var NOSYNC={ot_sess:1,ot_pro:1,ot_sub:1,ot_synced:1,ot_paidat:1,ot_owner:1,ot_visited:1};
 // whose progress is on this device; another account signing in starts clean instead of inheriting it
 function wipeLocal(){var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("ot_")===0&&k!=="ot_sess")ks.push(k)}ks.forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}
 function sess(){return store.get("ot_sess",null)}

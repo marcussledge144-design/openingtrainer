@@ -27,6 +27,7 @@ Marcus writes feature work as numbered prompts and feeds them one at a time.
 - **Prompt 12:** full app check with a smoke suite, then the design leftovers (coach bubble, rating card, review headline, desktop review layout, tap targets, font preload). Fixed: blank review after Play from here; stale puzzle timer crash.
 - **Prompt 13:** the Learn mountain (see LEARN.md and `docs/prompts/PROMPT-13.md`). Live Dec 17 (?v=22).
 - **Prompt 14:** drafted, not run (`docs/prompts/PROMPT-14.md`).
+- **Visit log (Dec 18, branch `marketing/visit-log`):** Marcus chose a free Supabase visit log with Claude as the dashboard (no analytics service). Anonymous `visits` table (utm tags, creator code, first visit; no IP/cookies), insert-only from the app. See BACKEND.md.
 
 ## Still to do
 - Prompt 14 (launch-readiness: cleanup, security, speed/cost, CI, marketing, videos).

@@ -39,6 +39,9 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_retry` | stats for "retry the key moment" in review |
 | `ot_plstr` | Play from here engine strength |
 | `ot_pb`, `ot_last` | personal-best times (splits); last result per area |
+| `ot_visited` | `"1"` once this device has logged a visit (makes `is_new` false in the visit log). Device-only: in `NOSYNC`, never synced. |
+
+Session-only (`sessionStorage`, cleared when the tab closes): `ot_visit` (this session's landing link tags, JSON; also the "already logged" flag), `ot_visit_trial_start` (trial start already logged this session).
 
 ## Data files inlined by the build (`src/`)
 
