@@ -198,13 +198,14 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
   </div>
   <div id="bLesson" hidden>
     <button class="back" id="bBack">← All lessons</button>
+    <div class="b-top" id="bTop"></div>
     <div class="tr-wrap">
       <div><div class="board" id="bboard" aria-label="Chess board"></div><p class="tip" id="bTip">Drag a piece, or tap it and then a dot.</p></div>
       <div class="side">
         <h2 id="bTitle"></h2>
         <div id="bCrumb"></div>
         <div id="bText" style="font-size:15px;line-height:1.5"></div>
-        <div class="msg" id="bMsg" role="status" aria-live="polite"></div>
+        <div class="coach-row"><span class="coach-av" aria-hidden="true" id="bCoachAv"></span><div class="msg" id="bMsg" role="status" aria-live="polite"></div></div>
         <div class="btns" id="bBtns"></div>
         <div class="bplay" id="bPlay"></div>
       </div>
@@ -3762,7 +3763,7 @@ function grDraw(){
   $("#grNow").innerHTML=now;$("#grNow").className="msg "+(an.cls&&i>0&&g.hist[i-1].color===g.col?({blunder:"no",mistake:"no",inacc:""}[an.cls[i-1]]||""):"");
   // move list
   var h="";for(var j=0;j<g.hist.length;j+=2){h+='<div class="gr-pair"><span class="n num">'+(j/2+1)+'.</span>'+grCell(j)+(g.hist[j+1]?grCell(j+1):'<span></span>')+'</div>'}
-  $("#grMoves").innerHTML=h;var on=$("#grMoves .on");if(on)try{on.scrollIntoView({block:"nearest"})}catch(e){}
+  $("#grMoves").innerHTML=h;var on=$("#grMoves .on");if(on)try{var ML=$("#grMoves");if(ML.scrollHeight>ML.clientHeight+4)ML.scrollTop=on.offsetTop-ML.offsetTop-ML.clientHeight/2;else on.scrollIntoView({block:"nearest"})}catch(e){}
   grGraph()}
 function grBestBtn(){return '<button class="btn gr-best'+(GR.showBest?' on':'')+'" data-gr="best" aria-pressed="'+GR.showBest+'">'+ic("best")+'<span>'+(GR.showBest?'Back to the game':'Show best move')+'</span></button>'}
 function grCell(j){var g=GR.cur,an=g.an,k=grK(g,j),mine=g.hist[j].color===g.col;
@@ -6190,6 +6191,37 @@ function grPlayEnsure(){var g=GR.cur,el=$("#grNow");if(!g||!el||$("#tab-leaks").
   if(ex){ex.outerHTML=btn;return}var sub=el.querySelector(".gc-sub");
   if(sub)sub.insertAdjacentHTML("beforeend",btn);else el.insertAdjacentHTML("beforeend",'<span class="why">'+btn+'</span>')}
 (function(){var busy=false;new MutationObserver(function(){if(busy)return;busy=true;try{grPlayEnsure()}finally{busy=false}}).observe(document.body,{childList:true,subtree:true})})();
+
+/* ---------- Prompt 12 Part B ---------- */
+/* lesson + puzzle head: on phone the title, progress and puzzle rating sit above the board */
+function bPlaceHead(){var top=$("#bTop"),side=document.querySelector("#bLesson .side"),t=$("#bTitle"),c=$("#bCrumb");if(!top||!side||!t||!c)return;
+  var phone=matchMedia("(max-width: 899px)").matches;
+  if(phone&&t.parentNode!==top){top.appendChild(t);top.appendChild(c)}
+  else if(!phone&&t.parentNode!==side){side.insertBefore(c,side.firstChild);side.insertBefore(t,c)}
+  top.hidden=!phone;
+  var av=$("#bCoachAv");if(av&&!av.innerHTML){var mk=document.querySelector(".logo-mark");if(mk)av.innerHTML=mk.outerHTML}}
+try{bPlaceHead();matchMedia("(max-width: 899px)").addEventListener("change",bPlaceHead)}catch(e){}
+/* puzzle rating card: rating, today's change, provisional */
+function pToday(){var t=dkey(new Date());return (store.get("ot_phist",[])||[]).filter(function(x){return dkey(new Date(x[0]))===t}).reduce(function(a,x){return a+(x[3]||0)},0)}
+pRatedHead=function(delta){var s=g2get(),prov=s.rd>110,td=pToday();
+  return '<span class="rc"><small>Puzzle rating</small><b class="num">'+Math.round(s.r)+'</b>'+(prov?'<small class="prov">provisional</small>':'')
+   +(delta!=null?'<span class="pdelta '+(delta>=0?"up":"dn")+'">'+(delta>=0?"+":"")+delta+'</span>':'')
+   +'<span class="rc-today">'+(td?(td>0?'+':'')+td+' today':'No change today')+(BZ&&BZ.cur&&BZ.cur.rating?' · This puzzle: <span class="num">'+BZ.cur.rating+'</span>':'')+'</span></span>'};
+var bMsg3=bMsg;bMsg=function(h,k){if(BZ&&BZ.rated&&typeof h==="string")h=h.replace(/<small[^>]*>Puzzle rated \d+<\/small><br>/,"");bMsg3(h,k);
+  if(BZ&&BZ.rated&&BZ.cur&&!BZ.done){var c=$("#bCrumb");if(c&&c.querySelector(".rc")&&!/This puzzle/.test(c.textContent))c.innerHTML=pRatedHead(null)}};
+var bHead2=bHead;bHead=function(){bHead2.apply(this,arguments);var L=$("#bLesson");if(L)L.classList.toggle("rated",!!(BZ&&BZ.rated))};
+
+/* review headline: one line, above the board */
+function grHeadline(g){var an=g.an;if(!an||!an.done)return 'Analyzing your game…';var mine=0;
+  try{mine=habitsFor(g).filter(function(x){return x.best}).length}catch(e){g.hist.forEach(function(m,j){if(m.color===g.col&&(an.cls[j]==="mistake"||an.cls[j]==="blunder"))mine++})}
+  var res=g.res==="W"?"You won":g.res==="L"?"You lost":"You drew",acc=an.acc;
+  return res+(acc!=null?' with '+acc+'% accuracy':'')+'. '+(mine?(mine===1?'1 mistake':mine+' mistakes')+' to learn from.':'No big mistakes to fix.')}
+function grHeadRender(){var g=GR.cur,box=$("#gReview");if(!g||!box||box.hidden)return;var el=$("#grHl");
+  if(!el){var w=box.querySelector(".tr-wrap");if(!w)return;w.insertAdjacentHTML("beforebegin",'<p class="gr-hl" id="grHl" role="status"></p>');el=$("#grHl")}
+  var t=grHeadline(g);if(el.textContent!==t)el.textContent=t;
+  var mp=box.querySelector(".gr-head>p");if(mp&&mp.firstChild&&mp.firstChild.nodeType===3)mp.firstChild.nodeValue=mp.firstChild.nodeValue.replace(/^(You won|You lost|Draw) with /,"")}
+var openGameReview2=openGameReview;openGameReview=function(){openGameReview2.apply(this,arguments);grHeadRender()};
+var grSummary2=grSummary;grSummary=function(){grSummary2.apply(this,arguments);grHeadRender()};
 })();
 </script>
 <style id="climb">
@@ -6425,6 +6457,64 @@ body:has(#tab-basics:not([hidden]) #bLesson:not([hidden])) #homeBtn{display:none
 /* smoke-test round: small fixes */
 @media (max-width:480px){.gr-stats small{white-space:normal;overflow:visible;text-overflow:clip;font-size:11.5px;line-height:1.15;hyphens:auto;overflow-wrap:anywhere}}
 .lnk{padding:15px 3px;margin:-15px -3px}
+
+/* ===== Prompt 12 Part B ===== */
+/* lesson head above the board (phone) */
+.b-top{margin:2px 0 12px}.b-top[hidden]{display:none}
+.b-top h2{font:600 24px/1.2 "Rubik";letter-spacing:-.3px;margin:0 0 4px}
+.b-top #bCrumb{color:var(--mute);font:400 14px/1.4 "Rubik"}
+/* coach speech bubble */
+.coach-row{display:flex;align-items:flex-start;gap:10px;margin:12px 0 0}
+.coach-av{flex:none;width:36px;height:36px;border-radius:12px;background:var(--ink);display:flex;align-items:center;justify-content:center;margin-top:4px}
+.coach-av svg{width:24px;height:24px}
+.coach-row #bMsg{position:relative;flex:1;min-width:0;margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:12px 14px}
+.coach-row #bMsg::before{content:"";position:absolute;left:-7px;top:10px;width:12px;height:12px;background:inherit;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg);border-radius:0 0 0 3px}
+.coach-row #bMsg.ok{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.coach-row #bMsg.no{border-color:color-mix(in srgb,var(--accent2) 45%,var(--line))}
+.coach-row #bMsg:empty{display:none}.coach-row:has(#bMsg:empty) .coach-av{display:none}
+/* puzzle rating card */
+#bCrumb .rc{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+#bCrumb .rc small:first-child{flex-basis:100%;font:500 12.5px "Rubik";color:var(--mute)}
+#bCrumb .rc b{font:600 26px/1 "Rubik";color:var(--text)}
+#bCrumb .rc-today{margin-left:auto;font:400 13px "Rubik";color:var(--mute)}
+#bCrumb .pdelta{font:600 14px "Rubik"}
+
+/* review headline */
+.gr-hl{font:600 19px/1.3 "Rubik";letter-spacing:-.2px;margin:4px 0 12px;color:var(--text)}
+/* desktop review: board left (sticky), coach right with sticky controls, moves under it */
+@media (min-width:1024px){
+  #gReview .tr-wrap{grid-template-columns:minmax(0,min(560px,calc(100vh - 230px))) minmax(340px,1fr);gap:24px;align-items:start}
+  #gReview .tr-wrap>div:first-child{position:sticky;top:84px}
+  #gReview.guide #grNow{position:sticky;top:84px;z-index:3;box-shadow:var(--shadow)}
+  #gReview.guide .side{margin-top:0}
+  #gReview .gr-moves{max-height:none}
+}
+@media (max-width:899px){#bLesson .coach-row{order:-3;margin:0 0 4px}}
+@media (min-width:1024px){
+  #gReview.guide .gr-players,#gReview.guide #grSum,#gReview.guide .gr-head>p{display:none}
+  #gReview.guide .gr-head{display:flex;flex-direction:column;gap:12px}
+  #gReview.guide #grNow{order:1}#gReview.guide #grMoves{order:2;max-height:260px;overflow:auto;border-top:0}#gReview.guide #grGraph{order:3}
+  #gReview .gr-moves{overscroll-behavior:contain}
+}
+.coach-av{background:var(--panel);border:1px solid var(--line)}
+
+/* ===== review round 2 (Prompt 12 Part B) ===== */
+@media (min-width:1024px){
+  #gReview.guide .side{position:sticky;top:84px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;background:none;border:0;box-shadow:none;padding:0}
+  #gReview.guide .gr-head{flex:1 1 auto;min-height:0}
+  #gReview.guide #grNow{position:static;flex:none}
+  #gReview.guide #grMoves{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:6px 12px}
+}
+@media (min-width:900px){#bLesson .side #bCrumb .rc{border:0;padding:0 0 12px;border-radius:0;border-bottom:1px solid var(--line);background:none}}
+/* lesson: the idea right after the coach bubble, before the buttons */
+@media (max-width:899px){#bLesson .coach-row{order:-4}#bLesson #bText{order:-3;margin-top:2px}}
+/* progress: round climb dots, not checkboxes */
+#bLesson .dots{display:inline-flex;gap:6px;align-items:center}
+#bLesson .dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:none;box-sizing:border-box}
+#bLesson .dots i.on{background:var(--accent);border-color:var(--accent)}
+#bLesson .prow2 .num{font-weight:500;color:var(--mute)}
+/* wrong-move bubble uses the theme's error color, not the amber */
+.coach-row #bMsg.no{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
 </style>
 
 </body>

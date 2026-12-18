@@ -16,7 +16,10 @@ with sync_playwright() as p:
         pg.evaluate("__t.showTab('basics')"); pg.wait_for_timeout(400)
         pg.evaluate("(()=>{const b=document.querySelector('#bList .bls button');if(b)b.click()})()"); pg.wait_for_timeout(700)
         if pg.evaluate("!document.querySelector('#lintro').hidden"): pg.click("#lintro [data-li=go]"); pg.wait_for_timeout(1200)
-        pg.screenshot(path=f"{OUT}/{tag}_lesson.png")
+        pg.screenshot(path=f"{OUT}/{tag}_lesson.png", full_page=w<600)
+        for k, txt in [("no", "Not quite: Kb1 isn't it. Look at what they just left undefended."), ("ok", "<b>Correct!</b> That piece was free.")]:
+            pg.evaluate("([k,t])=>{const m=document.querySelector('#bMsg');m.className='msg '+k;m.innerHTML=t}", [k, txt]); pg.wait_for_timeout(150)
+            pg.screenshot(path=f"{OUT}/{tag}_lesson_{k}.png")
         # rated puzzle
         pg.evaluate("__t.showTab('puzzles')"); pg.wait_for_timeout(500); pg.click("#pStartRated"); pg.wait_for_timeout(3000)
         pg.screenshot(path=f"{OUT}/{tag}_puzzle.png")
