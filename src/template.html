@@ -1598,7 +1598,7 @@ function grParse(txt,uname){
     var op=h.Opening||"";if(!op&&h.ECOUrl){op=decodeURIComponent(h.ECOUrl.split("/").pop()||"").replace(/-/g," ").replace(/\s\d.*$/,"")}
     var tc=h.TimeControl||"";if(/^\d+\+\d+$/.test(tc)){var a=tc.split("+");tc=Math.round(+a[0]/60)+"+"+a[1]}else if(/^\d+$/.test(tc))tc=Math.round(+tc/60)+" min";else if(/^1\/\d+$/.test(tc))tc="Daily";
     var d=(h.UTCDate||h.Date||"").replace(/\./g,"-"),t=h.UTCTime||h.EndTime||"";
-    out.push({pgn:p,col:col,me:col==="w"?w:b,opp:col==="w"?b:w,oppElo:col==="w"?h.BlackElo:h.WhiteElo,myElo:col==="w"?h.WhiteElo:h.BlackElo,res:won?"W":lost?"L":"D",opening:op,tc:tc,date:d,when:d+" "+t,moves:c.history().length,site:h.Site||""})});
+    out.push({pgn:p,col:col,me:col==="w"?w:b,opp:col==="w"?b:w,oppElo:col==="w"?h.BlackElo:h.WhiteElo,myElo:col==="w"?h.WhiteElo:h.BlackElo,res:won?"W":lost?"L":"D",opening:op,tc:tc,date:d,when:d+" "+t,moves:c.history().length,site:h.Site||"",eco:h.ECO||""})});
   out.sort(function(a,b){return a.when<b.when?1:a.when>b.when?-1:0});
   return out}
 function grDate(d){if(!d||!/^\d{4}-\d{2}-\d{2}/.test(d))return d||"";var x=new Date(d+"T12:00:00Z");return x.toLocaleDateString(undefined,{month:"short",day:"numeric"})}
@@ -2292,7 +2292,7 @@ async function cnImport(){
   try{
     var pgn="";
     if(s==="lichess"){
-      var r=await fetch("https://lichess.org/api/games/user/"+encodeURIComponent(u)+"?max=50&moves=true&tags=true&clocks=false&evals=false&opening=true",{headers:{Accept:"application/x-chess-pgn"}});
+      var r=await fetch("https://lichess.org/api/games/user/"+encodeURIComponent(u)+"?max=50&moves=true&tags=true&clocks=true&evals=false&opening=true",{headers:{Accept:"application/x-chess-pgn"}});
       if(r.status===404){msg.textContent="No Lichess user named "+u+". Check the spelling.";return}
       if(!r.ok)throw new Error("status "+r.status);
       pgn=await r.text();
@@ -4424,6 +4424,89 @@ var homeRenderEndg=homeRender;homeRender=function(){homeRenderEndg.apply(this,ar
 if(window.__OT_TEST){var __pv=null,__eh={endgList:function(){endgOpenList();return endgSet().map(function(x){var o=endgSaved()[x.id];return {id:x.id,name:x.name,tier:x.tier,goal:x.goal,best:o?o.best:null}})},endgOpen:endgStart,
   endgForce:function(r){if(PL&&PL.endg&&!PL.over)endgEnd(r)},endgState:function(){return PL?{endg:PL.endg,over:PL.over,goal:PL.goal,hold:PL.hold,lose:PL.lose,okm:PL.okm}:null},playItOutAvailable:function(){return !!$("#bPlayOut")}};
   Object.defineProperty(window,"__p",{configurable:true,get:function(){return __pv},set:function(v){__pv=Object.assign(v||{},__eh)}});window.__p=window.__p||{}}
+/* ---------- Prompt 17 data: game summaries ----------
+   ot_gstats = {gameKey: S}, one compact summary per analysed game (newest 100 by date).
+   S = {d,s,c,r,tc,base,inc,eco,op,myElo,oppElo,acc:{o,m,e},n,tt,ta30,at}. No per-ply arrays are stored.
+   Globals: gstAll(), gstStatus(), gstStart(), gstPause(); fires document "gstats" whenever data or status change.
+   Games come from GR.games (any assignment, via a setter), are analysed in the background at depth 8 (paused while
+   the user is in review, play, puzzles, lessons or endgames), and a game opened in review overwrites its summary.
+   Test hooks (only when window.__OT_TEST, merged into __p through the Prompt 16 accessor):
+     __p.gstImport(pgn,user) parses through grParse and queues; __p.gstRun(n) analyses up to n queued games at depth 6;
+     __p.gstAll(); __p.gstStatus(); __p.gstClear(). */
+var GST={q:[],keys:[],running:false,user:false,work:false,part:null,err:false};
+function gstDb(){var o=store.get("ot_gstats",{});return o&&typeof o==="object"?o:{}}
+function gstEmit(){try{document.dispatchEvent(new CustomEvent("gstats"))}catch(e){}}
+function gstSleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function gstNewer(a,b){return a.d<b.d?1:a.d>b.d?-1:(b.at||0)-(a.at||0)}
+function gstPut(key,S){var db=gstDb();db[key]=S;var ks=Object.keys(db);
+  if(ks.length>100){ks.sort(function(a,b){return gstNewer(db[a],db[b])});ks.slice(100).forEach(function(k){delete db[k]})}
+  store.set("ot_gstats",db);gstEmit()}
+function gstAll(){var db=gstDb();return Object.keys(db).map(function(k){var s=Object.assign({},db[k]);s.k=k;return s}).sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:a.k<b.k?1:-1})}
+function gstStatus(){var db=gstDb(),n=Object.keys(db).length;if(!GST.keys.length)return {total:n,done:n,running:false};
+  var done=GST.keys.filter(function(k){return db[k]}).length;return {total:GST.keys.length,done:done,running:!!(GST.running&&!GST.user&&GST.q.length)}}
+function gstPrep(g){var c=new Chess();if(!c.load_pgn(g.pgn))return null;var h=c.header()||{};if(h.Variant&&!/^standard$/i.test(h.Variant))return null;
+  var hist=c.history({verbose:true}),w=h.FEN?new Chess(h.FEN):new Chess(),fens=[w.fen()];hist.forEach(function(m){w.move(m);fens.push(w.fen())});
+  return {h:h,hist:hist,fens:fens}}
+function gstClocks(pgn,n){var re=/\[%clk\s+(\d+):(\d+):(\d+(?:\.\d+)?)\]/g,a=[],m;while((m=re.exec(pgn)))a.push(+m[1]*3600+(+m[2])*60+(+m[3]));return a.length===n&&n>0?a:null}
+function gstBase(tc){var m=/^(\d+)(?:\+(\d+))?$/.exec(tc||"");return m?{base:+m[1],inc:+(m[2]||0)}:{base:null,inc:null}}
+function gstNpm(fen){var p=fen.split(" ")[0],o={w:{m:0,r:0,q:0},b:{m:0,r:0,q:0}};
+  for(var i=0;i<p.length;i++){var ch=p[i],l=ch.toLowerCase(),s=ch===l?"b":"w";if(l==="n"||l==="b")o[s].m++;else if(l==="r")o[s].r++;else if(l==="q")o[s].q++}return o}
+function gstIsEnd(fen){var o=gstNpm(fen),v=function(x){return 3*x.m+5*x.r+9*x.q};
+  if(v(o.w)<=13&&v(o.b)<=13)return true;return o.w.q+o.b.q===0&&o.w.r<=1&&o.b.r<=1&&o.w.m<=1&&o.b.m<=1}
+function gstMean(a){return a.length<3?null:Math.round(a.reduce(function(x,y){return x+y},0)/a.length)}
+function gstBookEnd(fens){if(typeof BOOK==="undefined"||!BOOK)return null;var n=0;for(var j=0;j<fens.length-1;j++){if(!BOOK.pos[bkKey(fens[j+1])])break;n=j+1}return n}
+function gstClockStats(g,P,clk,ev,base){var col=g.col,tt=false,ta30=null;if(!clk)return {tt:false,ta30:null};
+  var p30=col==="w"?58:59;if(p30<clk.length)ta30=Math.round(clk[p30]);
+  if(base)for(var j=0;j<P.hist.length;j++){if(P.hist[j].color!==col||clk[j]>=0.1*base)continue;
+    tt=g.res!=="W"&&ev[j+1]!=null&&-ev[j+1]>=-100;break}
+  return {tt:tt,ta30:ta30}}
+function gstBuild(g,P,ev,bookEnd){var col=g.col,n=P.hist.length,openEnd=Math.min(24,bookEnd==null?24:bookEnd),eg=null,acc={o:[],m:[],e:[]};
+  for(var i=0;i<P.fens.length;i++){if(gstIsEnd(P.fens[i])){eg=i;break}}
+  P.hist.forEach(function(m,j){if(m.color!==col||ev[j]==null||ev[j+1]==null)return;
+    acc[j<openEnd?"o":(eg!=null&&j>=eg)?"e":"m"].push(moveAcc(ev[j],-ev[j+1]))});
+  var tcr=gstBase(P.h.TimeControl),cs=gstClockStats(g,P,gstClocks(g.pgn,n),ev,tcr.base),num=function(x){x=parseInt(x,10);return x>0?x:null};
+  var d=/^\d{4}-\d{2}-\d{2}$/.test(g.date||"")?g.date:new Date().toISOString().slice(0,10),eco=/^[A-E]\d\d$/.test(P.h.ECO||"")?P.h.ECO:null;
+  return {d:d,s:/lichess\.org/i.test(g.site||"")?"lichess":/chess\.com/i.test(g.site||"")?"chesscom":"pgn",c:col,r:g.res,tc:g.tc||"",base:tcr.base,inc:tcr.inc,
+    eco:eco,op:g.opening||null,myElo:num(g.myElo),oppElo:num(g.oppElo),acc:{o:gstMean(acc.o),m:gstMean(acc.m),e:gstMean(acc.e)},n:n,tt:cs.tt,ta30:cs.ta30,at:Date.now()}}
+function gstBusy(){try{var ids=["tab-play","tab-puzzles","tab-basics","tab-endg","tab-explorer","tab-skills","tab-goal","gReview"];
+  for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&!el.hidden)return true}
+  var tr=document.getElementById("trainer");if(tr&&tr.classList.contains("on"))return true;return !!(ENG.cur||ENG.q.length)}catch(e){return false}}
+// wait while the user is busy elsewhere; false if the user paused
+async function gstGate(force){while(!force&&!GST.user&&gstBusy())await gstSleep(1500);return force||!GST.user}
+async function gstEvalGame(g,P,depth,force){var key=gameKey(g),ev=GST.part&&GST.part.key===key?GST.part.ev:[];GST.part={key:key,ev:ev};
+  for(var i=ev.length;i<P.fens.length;i++){if(!await gstGate(force))return null;var ch=new Chess(P.fens[i]);
+    if(ch.game_over())ev[i]=ch.in_checkmate()?-1500:0;
+    else{var r=await engEval(P.fens[i],depth,1);ev[i]=clampCp(r&&r[0]?r[0].cp:0)}
+    await gstSleep(0)}
+  GST.part=null;return ev}
+async function gstLoop(force,max,depth){if(GST.work)return 0;GST.work=true;GST.err=false;var n=0;
+  try{try{await bookLoad()}catch(e){}
+    while(GST.q.length&&(max==null||n<max)&&(force||!GST.user)){var g=GST.q[0],P=gstPrep(g);
+      if(!P||P.hist.length<10){GST.q.shift();continue}
+      var ev=await gstEvalGame(g,P,depth||8,force);if(!ev)break;
+      if(GST.q[0]===g){GST.q.shift();gstPut(gameKey(g),gstBuild(g,P,ev,gstBookEnd(P.fens)));n++}}}
+  catch(e){GST.err=true}
+  finally{GST.work=false}return n}
+function gstStart(){GST.user=false;if(GST.running||GST.work){gstEmit();return}GST.running=true;gstEmit();
+  gstLoop(false,null,8).then(function(){GST.running=false;gstEmit()})}
+function gstPause(){GST.user=true;gstEmit()}
+function gstQueue(games){var db=gstDb(),ks=Object.keys(db),minD="";
+  if(ks.length>=100)minD=ks.map(function(k){return db[k].d}).sort()[0];
+  var el=(games||[]).filter(function(g){return g.moves>=10&&(!minD||(g.date||"")>=minD)}).slice(0,100);
+  GST.keys=el.map(gameKey);GST.q=el.filter(function(g){return !db[gameKey(g)]});GST.part=null;gstEmit();return GST.q.length}
+(function(){var cur=GR.games;Object.defineProperty(GR,"games",{configurable:true,enumerable:true,get:function(){return cur},set:function(v){cur=v;
+  try{var u=($("#uname")||{}).value;if((u||"").trim().toLowerCase()==="demo")return;
+    if(gstQueue(v)&&(!window.__OT_TEST||window.__GST_AUTO))setTimeout(gstStart,300)}catch(e){}}})})();
+function gstFromReview(g){var P=gstPrep(g),an=g.an;if(!P||P.hist.length<10||an.ev.length!==P.fens.length)return;
+  gstPut(gameKey(g),gstBuild(g,P,an.ev,an.bookEnd==null?gstBookEnd(P.fens):an.bookEnd));
+  var key=gameKey(g);GST.q=GST.q.filter(function(x){return gameKey(x)!==key})}
+var grAnalyseP17=grAnalyse;grAnalyse=async function(g){await grAnalyseP17.apply(this,arguments);try{if(g&&g.an&&g.an.done)gstFromReview(g)}catch(e){}};
+window.gstAll=gstAll;window.gstStatus=gstStatus;window.gstStart=gstStart;window.gstPause=gstPause;
+if(window.__OT_TEST){var __gh={gstImport:function(pgn,u){GR.games=grParse(pgn,String(u||"").toLowerCase());return GST.q.length},
+  gstRun:function(n){return gstLoop(true,n==null?null:n,6)},gstAll:gstAll,gstStatus:gstStatus,gstStart:gstStart,gstPause:gstPause,
+  gstClear:function(){store.set("ot_gstats",{});GST.q=[];GST.keys=[];GST.part=null;gstEmit()}};
+  Object.assign(__eh,__gh);if(__pv)Object.assign(__pv,__gh)}
+/* ---------- end Prompt 17 data ---------- */
 })();
 </script>
 <style id="climb">
