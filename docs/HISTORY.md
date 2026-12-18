@@ -26,11 +26,15 @@ Marcus writes feature work as numbered prompts and feeds them one at a time.
 - **Prompt 11:** foolproof ladder, skills test (diag), most common mistakes per rating band, blunder training habits, weekly plan, typical skill shape per 100-point band (from Lichess game data).
 - **Prompt 12:** full app check with a smoke suite, then the design leftovers (coach bubble, rating card, review headline, desktop review layout, tap targets, font preload). Fixed: blank review after Play from here; stale puzzle timer crash.
 - **Prompt 13:** the Learn mountain (see LEARN.md and `docs/prompts/PROMPT-13.md`). Live Dec 17 (?v=22).
-- **Prompt 14:** drafted, not run (`docs/prompts/PROMPT-14.md`).
+- **Prompt 14:** launch-readiness pass. Phases 1–4 done Dec 18 (cleanup, security, speed/cost; log in `docs/prompts/PROMPT-14-LOG.md`). Phases 5–7 not started.
+- **Free plan safety (Dec 18):** stay on Supabase free until profit; keep-alive GitHub Action, nightly in-database snapshots, cloud check every 2 days, weekly off-site copy. See BACKEND.md and `.claude/skills/supabase-free-plan`.
+- **Hosting move (Dec 18):** moved from GitHub Pages (terms bar paid apps) to Cloudflare on **chesssplits.com**, live as ?v=25. Old address redirects. Details in `docs/HOSTING-MOVE.md`.
+- **Skills (Dec 18):** added `grill-me` / `grilling` (Matt Pocock, MIT) to stress-test plans. Marcus wants to start with `/grill-me` on filling gaps before launch.
 - **Visit log (Dec 18; table applied to Supabase and deployed the same day):** Marcus chose a free Supabase visit log with Claude as the dashboard (no analytics service). Anonymous `visits` table (utm tags, creator code, first visit; no IP/cookies), insert-only from the app. See BACKEND.md.
 
 ## Still to do
-- Prompt 14 (launch-readiness: cleanup, security, speed/cost, CI, marketing, videos).
+- Prompt 14 Phases 5–7 (CI + ship checklist, marketing, videos).
+- Creator codes enforced server-side before any payouts. Load-time layout shift (CLS ~0.9 on slow phones).
 - Stripe live mode (Marcus makes live links and webhook; swap URLs in `STRIPE`).
 - Sign in with Apple. App Store build (needs a Mac or a cloud Mac build service).
 - Spanish and other languages (an earlier "Prompt 8" plan).

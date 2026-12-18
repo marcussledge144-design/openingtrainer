@@ -4,7 +4,7 @@ How ChessSplits is put together. Written Dec 17, 2026 from the code at commit af
 
 ## The big picture
 
-- **One static page.** No framework, no server rendering. `src/build.py` stitches `src/template.html` + data files + chess.js into `index.html`, which GitHub Pages serves. (PRODUCT.md still says "no build step"; that was true before the source moved into `src/`. There is now a one-command build.)
+- **One static page.** No framework, no server rendering. `src/build.py` stitches `src/template.html` + data files + chess.js into `index.html`, which Cloudflare serves at chesssplits.com (see HOSTING-MOVE.md). (PRODUCT.md still says "no build step"; that was true before the source moved into `src/`. There is now a one-command build.)
 - **Everything runs in the browser:** chess rules (chess.js), engine analysis (Stockfish WASM in `engine/`, run in a Web Worker), game import from Lichess/Chess.com by username, puzzle selection, ratings, spaced review.
 - **Progress lives in `localStorage`** (keys starting `ot_`, see DATA.md). When signed in, the whole `ot_` set is synced to Supabase as one JSON blob (`progress.data`).
 - **Payments:** Stripe Payment Links (test mode right now). Stripe calls the `stripe-webhook` edge function, which sets `profiles.pro`. The app reads `profiles.pro` after sign-in (`proPull`). See BACKEND.md.

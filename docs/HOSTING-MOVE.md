@@ -1,5 +1,15 @@
 # Moving ChessSplits from GitHub Pages to Cloudflare Pages
 
+> **DONE Dec 18, 2026.** What actually happened (differs from the plan below in places):
+> - Cloudflare made it a **Worker with static assets** named `chesssplits` (not a Pages project). Test address: `chesssplits.marcussledge144.workers.dev`. It deploys from `main` on every push. `_headers` works there (checked).
+> - The domain was already on Cloudflare (DNS + Email Routing for marcus@chesssplits.com; MX/SPF untouched). Custom domains `chesssplits.com` and `www.chesssplits.com` are attached to the Worker (Worker > Domains). There is no www-to-root redirect; both serve the site.
+> - Supabase Auth: Site URL `https://chesssplits.com/`; redirect allow-list has `https://chesssplits.com/**`, `https://www.chesssplits.com/**` and the old github.io address (remove that one in a few weeks).
+> - Google (EasyChess Cloud project, client "ChessSplits web"): JS origins now include chesssplits.com and www; redirect URI is the Supabase callback (unchanged). Branding home page and privacy links point at chesssplits.com. The app has no "Sign in with Google" button yet. Google warns the client has two secrets; Marcus to delete the old one.
+> - Stripe test Payment Links (4): after-payment redirect is now `https://chesssplits.com/?paid=1&plan=...&session={CHECKOUT_SESSION_ID}`.
+> - `chesscom` edge function redeployed (v4) with the new User-Agent.
+> - GitHub Pages now serves the `gh-pages-redirect` branch (index.html + 404.html that forward path, query and hash to chesssplits.com). Checked live.
+> - Not done: "sign in before we move" notice (skipped; few members), TikTok bio / Search Console (Marcus).
+
 Why: GitHub's terms say Pages isn't for paid apps. Pages also has a 100 GB a month soft limit and a fixed 10-minute cache. Cloudflare Pages is free, has no bandwidth limit, and reads our `_headers` file for proper caching.
 
 Your domain is written as **YOURDOMAIN** below (for example `chesssplits.com`). Swap in the real name.

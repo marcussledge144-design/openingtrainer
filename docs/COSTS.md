@@ -39,6 +39,8 @@ Live usage today: database 12 MB, 2 accounts, saved progress about 2.4 KB each.
 
 ## Website hosting (GitHub Pages): two problems before launch
 
+> Solved Dec 18, 2026: moved to Cloudflare on chesssplits.com (free, no bandwidth cap). See HOSTING-MOVE.md.
+
 1. **GitHub's terms.** GitHub says Pages isn't meant to host a site whose main purpose is commercial transactions or commercial SaaS. A paid subscription app fits that description, so they could take the site down.
 2. **Traffic.** Pages has a soft limit of 100 GB a month. Rough download per active member per month:
    - the app page a few times: ~1.2 MB
