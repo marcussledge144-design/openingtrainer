@@ -5881,7 +5881,8 @@ var DIAG_AREAS=[
   {k:"calc",name:"Calculation",sh:"Calculation",th:null},
   {k:"end",name:"Endgames",sh:"Endgames",th:["pawnEndgame","rookEndgame","queenEndgame","knightEndgame","bishopEndgame"]},
   {k:"open",name:"Openings and development",sh:"Openings",th:null}];
-var DIAG_N=3,DIAG_STEP=150,DIAG_PATH="puzzles/diag.json",MB_PATH="puzzles/r2/missed-by-band.json";
+var DIAG_N=3,DIAG_STEP=150,DIAG_PATH="puzzles/diag.json",MB_PATH="puzzles/r2/missed-by-band.json",TYP_PATH="puzzles/typical-shape.json";
+function typFor(r){var T=LPC[TYP_PATH];if(!T||!T.bands)return null;var ks=Object.keys(T.bands).map(Number).sort(function(a,b){return a-b});if(!ks.length)return null;var b=clampN(Math.floor(r/100),ks[0],ks[ks.length-1]);return T.bands[b]||null}
 var THEME_AREA={hangingPiece:"free",fork:"fork",pin:"pin",skewer:"pin",mateIn1:"mate",mateIn2:"mate",backRankMate:"mate",defensiveMove:"def",pawnEndgame:"end",rookEndgame:"end",quietMove:"calc",sacrifice:"calc",attackingF2F7:"open"};
 var HABIT_AREA={hung:"def",allowmate:"def",fork:"fork",free:"free",punish:"free",mate:"mate"};
 function areaOf(k){for(var i=0;i<DIAG_AREAS.length;i++)if(DIAG_AREAS[i].k===k)return DIAG_AREAS[i];return null}
@@ -5964,31 +5965,34 @@ function gameEvidence(){var log=store.get("ot_habits",{}),ks=Object.keys(log).so
   return {n:n,ev:ev}}
 
 /* ---- results: radar + weakest-first list ---- */
-function radarSVG(cur,prev,overall){var W=380,H=300,cx=190,cy=150,R=100,n=DIAG_AREAS.length;
+function radarSVG(cur,prev,overall,typ){var W=380,H=300,cx=190,cy=150,R=100,n=DIAG_AREAS.length;
   function f(v){return clampN(0.55+(v-overall)/800,0.2,1)}
   function pt(i,fr){var an=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(an)*R*fr,cy+Math.sin(an)*R*fr]}
   function poly(rec){return DIAG_AREAS.map(function(x,i){var p=pt(i,f(rec[x.k]));return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")}
   var s='<svg class="radar" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Skill profile chart. The same scores are listed below.">';
   [0.33,0.55,0.78,1].forEach(function(fr){s+='<polygon class="'+(fr===0.55?"lvl":"grid")+'" points="'+DIAG_AREAS.map(function(_,i){var p=pt(i,fr);return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")+'"/>'});
   DIAG_AREAS.forEach(function(_,i){var p=pt(i,1);s+='<line class="grid" x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'"/>'});
+  if(typ){var tr={};DIAG_AREAS.forEach(function(x){tr[x.k]=overall+(typ[x.k]||0)});s+='<polygon class="typ" points="'+poly(tr)+'"/>'}
   if(prev)s+='<polygon class="prev" points="'+poly(prev)+'"/>';
   s+='<polygon class="you" points="'+poly(cur)+'"/>';
   DIAG_AREAS.forEach(function(x,i){var p=pt(i,f(cur[x.k]));s+='<circle class="you" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5"/>';
     var q=pt(i,1.2),anc=Math.abs(q[0]-cx)<8?"middle":q[0]>cx?"start":"end";s+='<text x="'+q[0].toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" text-anchor="'+anc+'">'+esc(x.sh)+'</text>'});
   return s+'</svg>'}
 function skillRows(d,prev){var ov=d.overall;return DIAG_AREAS.map(function(x){var sv=d.s&&d.s[x.k];return {a:x,v:d.a[x.k],d:d.a[x.k]-ov,lab:diagLabel(d.a[x.k],ov),pv:prev?prev.a[x.k]:null,sv:sv?sv[0]:null,n:sv?sv[1]:0}}).sort(function(p,q){return p.d-q.d})}
-function openSkills(from){var d=diagLast();if(!d){openDiag(from);return}var prev=diagPrev(),rows=skillRows(d,prev),ge=gameEvidence(),el=$("#skillsBody");
+function openSkills(from){var d=diagLast();if(!d){openDiag(from);return}if(!LPC[TYP_PATH]){getJSON(TYP_PATH).then(function(){openSkills(from)},function(){LPC[TYP_PATH]={bands:{}};openSkills(from)});return}var prev=diagPrev(),rows=skillRows(d,prev),ge=gameEvidence(),el=$("#skillsBody");
   showTab("skills");$("#skBack").hidden=from==="home";$("#skBack").textContent="← Learn";$("#skBack").dataset.to=from==="home"?"home":"basics";
   var words=function(r){var d=r.d,got=r.sv;return (d>=100?"Above your level":d>-100?"Around your level":d>-250?"A bit below your level":"Well below your level")+(got!==null?". You solved "+got+" of "+r.n+".":".")};
   var head='<h1>Your skill profile</h1><p class="sk-sub">'+(d.set?'Your starting rating: <b>'+d.overall+'</b>. ':'Measured against your rating of <b>'+d.overall+'</b>. ')+'You solved '+d.solved+' of '+d.n+'.'+(prev?' The dashed shape is your last test.':'')+'</p>';
-  var legend='<div class="sk-leg"><span><i class="lg you"></i>You</span><span><i class="lg lvl"></i>Your level ('+d.overall+')</span>'+(prev?'<span><i class="lg prev"></i>Last test</span>':'')+'</div>';
+  var typ=typFor(d.overall);
+  var legend='<div class="sk-leg"><span><i class="lg you"></i>You</span>'+(typ?'<span><i class="lg typ"></i>Typical at '+Math.floor(d.overall/100)*100+'</span>':'')+'<span><i class="lg lvl"></i>Your level ('+d.overall+')</span>'+(prev?'<span><i class="lg prev"></i>Last test</span>':'')+'</div>';
   var list='<ol class="sk-list">'+rows.map(function(r,i){var dv=r.pv!==null?r.v-r.pv:null,evs=(ge.ev[r.a.k]||[]);
     return '<li class="sk-row '+r.lab.replace(" ","").toLowerCase()+'"><div class="sk-top"><b>'+esc(r.a.name)+'</b><span class="sk-tag">'+(r.lab==="Strong"?ic("check"):"")+esc(r.lab)+'</span></div>'
       +'<p>'+esc(words(r))+(dv?' <span class="sk-dv '+(dv>0?"up":"dn")+'">'+(dv>0?"+":"")+dv+' since last test</span>':'')+'</p>'
+      +(typ?(function(){var rel=r.d-(typ[r.a.k]||0);return '<p class="sk-peer">'+(rel<=-100?'<b>Behind most players at your rating here.</b>':rel>=100?'Ahead of most players at your rating here.':'About the same as most players at your rating.')+'</p>'})():'')
       +(evs.length?'<p class="sk-ev">In your games: '+evs.map(esc).join(". ")+'.</p>':'')
       +(i<3&&r.lab!=="Strong"?'<button class="btn'+(i===0?" primary":"")+' sk-go" type="button" data-area="'+r.a.k+'">Start training: '+esc(r.a.sh)+'</button>':'')+'</li>'}).join("")+'</ol>';
   var foot='<div class="sk-foot"><p>'+(diagDue()?'It\'s been a while. Take the test again to see what changed.':'Take it again in about 4 weeks, or after 150 puzzles, to see what changed.')+'</p><button class="btn" type="button" id="skRetest">'+(diagDue()?'Retake the test':'Retake anyway')+'</button></div>';
-  el.innerHTML=head+radarSVG(d.a,prev?prev.a:null,d.overall)+legend+list+foot;
+  el.innerHTML=head+radarSVG(d.a,prev?prev.a:null,d.overall,typ)+legend+list+foot+(typ?'<p class="sk-src">The typical shape comes from the mistakes players made in tens of thousands of computer-analyzed Lichess games (June 2025, about 3,000 players per band), sorted into these 8 skills for every 100-point rating band.</p>':'');
   try{var h1=el.querySelector("h1");h1.tabIndex=-1;h1.focus({preventScroll:true})}catch(e){}
 }
 
@@ -6385,6 +6389,11 @@ textarea,input.in,.moves,.gr-evbar span,.tmr{font-family:"Rubik",system-ui,sans-
 #goBtn:not(.primary){min-height:48px;font-size:15px;border-radius:14px}
 body:has(#tab-basics:not([hidden]) #bLesson:not([hidden])) #homeBtn{display:none}
 .rg-links .nw{white-space:nowrap}
+
+.radar .typ{fill:var(--accent2);fill-opacity:.07;stroke:var(--accent2);stroke-width:1.75;stroke-dasharray:2 3}
+.sk-leg .lg.typ{border-top:2px dotted var(--accent2)}
+.sk-row p.sk-peer{font-size:13.5px;color:var(--mute)}.sk-row p.sk-peer b{color:var(--text);font-weight:500}
+.sk-src{font:400 12.5px/1.45 "Rubik";color:var(--mute);margin:4px 0 16px}
 </style>
 
 </body>
