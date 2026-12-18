@@ -206,6 +206,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
         <div id="bText" style="font-size:15px;line-height:1.5"></div>
         <div class="msg" id="bMsg" role="status" aria-live="polite"></div>
         <div class="btns" id="bBtns"></div>
+        <div class="bplay" id="bPlay"></div>
       </div>
     </div>
   </div>
@@ -3886,7 +3887,7 @@ function plCfg(){return PL.str==="gentle"?{d:2,mpv:4,mg:300,bl:.2}:PL.str==="ful
 function playOpen(fen,o){o=o||{};var g=new Chess(fen);
   PL={fen0:fen,g:g,col:o.col||g.turn(),str:o.str||store.get("ot_plstr","matched"),pre:o.pre||[],white:o.white,black:o.black,goal:o.goal||null,conv:o.conv||null,sel:null,last:null,best:null,busy:false,over:false,tb:0,hold:0,peak:0,from:o.from||"leaks",flip:null};
   PL.flip=PL.col==="b";showTab("play");try{window.scrollTo(0,0)}catch(e){}
-  $("#yTitle").textContent=PL.conv?"Convert it":"Play from here";$("#yBack").textContent=PL.from==="leaks"?"← Back to review":"← Back";
+  $("#yTitle").textContent=PL.conv?"Convert it":"Play from here";$("#yBack").textContent=PL.from==="leaks"?"← Back to review":PL.from==="drill"?"← Back to training":"← Back";
   plDraw();plMsg(PL.goal?'<b>'+esc(PL.goal)+'</b>':'You play <b>'+(PL.col==="w"?"White":"Black")+'</b> from here against the computer. Take your time.');
   if(g.turn()!==PL.col)plEngine()}
 function plDraw(){var g=PL.g,bd=$("#yboard");moveSound("y",PL.last);bd.innerHTML=boardHTML(g,{flip:PL.flip,sel:PL.sel,last:PL.last,best:PL.best});
@@ -5031,7 +5032,7 @@ function bNextItem(){
   BZ.cur=BZ.queue.shift();
   if(BZ.cur&&BZ.cur.puz){LASTK.b="";if(BZ.cur.title&&!(BZ.review&&!BZ.cur.bid))$("#bCrumb").textContent=BZ.crumb+" · "+BZ.cur.title;$("#bBtns").innerHTML='<button class="btn" id="bHintL">Hint</button><button class="btn" id="bRedo">Start over</button>';bHead();puzStart();return}
   if(L.kind==="stars"){BZ.game=loneGame(L.piece,BZ.cur.from);BZ.stars=BZ.cur.stars.slice();BZ.moves=0;bMsg("Tap the piece, then a green dot. Stars left: <b>"+BZ.stars.length+"</b>");$("#bBtns").innerHTML='<button class="btn" id="bRedo">Start over</button>'}
-  else{BZ.game=new Chess(BZ.cur.fen);bMsg((BZ.review&&BZ.cur.title&&BZ.cur.bid?'<small style="color:var(--mute)">'+esc(BZ.cur.title)+'</small><br>':'')+"<b>"+esc(BZ.cur.prompt||"")+"</b>");$("#bBtns").innerHTML='<button class="btn" id="bHintL">Hint</button><button class="btn" id="bRedo">Start over</button>'}
+  else{BZ.game=new Chess(BZ.cur.fen);if(BZ.cur.bid)BZ.flip=BZ.game.turn()==="b";bMsg((BZ.review&&BZ.cur.title&&BZ.cur.bid?'<small style="color:var(--mute)">'+esc(BZ.cur.title)+'</small><br>':'')+"<b>"+esc(BZ.cur.prompt||"")+"</b>");$("#bBtns").innerHTML='<button class="btn" id="bHintL">Hint</button><button class="btn" id="bRedo">Start over</button>'}
   bHead();bDraw();
 }
 function bGotOne(text){if(BZ.blunder&&BZ.cur&&BZ.cur.bid)blunderResult(BZ.cur.bid,!BZ.missed);if(BZ.cur&&BZ.cur.puz&&!BZ.missed)markSeen(BZ.cur.id);
@@ -5846,7 +5847,7 @@ var grDraw1=grDraw;grDraw=function(){grDraw1();
   setTimeout(function(){var el=$("#grNow"),g=GR.cur;if(!el||!g)return;
     if(GR.guide&&VOX.ok){var row=el.querySelector(".gc-sub")||el.querySelector(".gc-btns");if(row&&!row.querySelector("[data-voice]"))row.insertAdjacentHTML("beforeend",'<button class="btn lblbtn vbtn'+(voiceOn()?' on':'')+'" data-voice type="button" aria-pressed="'+voiceOn()+'" aria-label="Coach voice '+(voiceOn()?'on':'off')+'">'+ic(voiceOn()?"speaker":"speakeroff")+'<span>Voice</span></button>')}
     if(GR.guide&&voiceOn()&&!GR.anim){var t=spokenText(el),key=GR.i+"|"+t;if(key!==VOX.last){VOX.last=key;speak(t)}}else if(GR.anim)voStop()},0);try{grBarDraw()}catch(e){}
-  (function(){var g=GR.cur,el=$("#grNow");if(!g||!el||!g.an||!g.an.done||rtActive()||el.querySelector("[data-play]"))return;var ch=new Chess(g.fens[GR.i]);if(ch.game_over())return;var sub=el.querySelector(".gc-sub"),btn='<button class="btn lblbtn gr-play" data-play type="button">'+ic("play")+'<span>Play from here</span></button>';if(sub)sub.insertAdjacentHTML("beforeend",btn);else el.insertAdjacentHTML("beforeend",'<span class="why">'+btn+'</span>')})();
+  (function(){var g=GR.cur,el=$("#grNow");if(!g||!el||el.querySelector("[data-play]"))return;var ch=new Chess(g.fens[GR.i]),over=ch.game_over();var sub=el.querySelector(".gc-sub"),btn='<button class="btn lblbtn gr-play" data-play type="button"'+(over?' disabled aria-disabled="true"':'')+'>'+ic("play")+'<span>'+(over?'Game over at this move':'Play from here')+'</span></button>';if(sub)sub.insertAdjacentHTML("beforeend",btn);else el.insertAdjacentHTML("beforeend",'<span class="why">'+btn+'</span>')})();
   (function(){var g=GR.cur;if(!g||!g.an||!g.an.bookDone)return;var an=g.an,i=GR.i,o=$("#grOpen");if(o&&an.opening){var nm=i>0&&i<=an.bookEnd&&an.names[i-1]?an.names[i-1]:an.opening;o.textContent=" · "+nm.split(":")[0]}
     var el=$("#grNow");if(!el||GR.guide||i<1)return;if(an.cls[i-1]==="book"&&an.names[i-1]&&!el.querySelector(".bk-name"))el.insertAdjacentHTML("beforeend",'<span class="why bk-name">'+esc(an.names[i-1])+'</span>');
     if(an.leftJ!=null&&i-1===an.leftJ&&!el.querySelector(".book-left"))el.insertAdjacentHTML("beforeend",bookLeftText(g))})();
@@ -6058,7 +6059,7 @@ function planGo(k){var d=diagLast(),weak=d?skillRows(d,null)[0].a.k:null;
   if(k==="puzzles"){if(weak&&["free","fork","pin","mate","def"].indexOf(weak)>=0){openArea(weak,"home");return}showTab("basics");openRated("puzzles");return}
   if(k==="calc"||k==="end"){openArea(k,"home");return}
   if(k==="open"){showTab("openings");return}
-  if(k==="blunders"){openBlunders();if(BZ&&BZ.blunder)BZ.home=true;return}
+  if(k==="blunders"){openBlunders();if(BZ&&BZ.blunder){BZ.home=true;$("#bBack").textContent="← Home"}return}
   if(k==="games"){showTab("leaks");return}}
 function planCardHTML(){var mix=planMix(),items=planToday(),done=planDone(),M=dayMins(),nd=items.filter(function(x){return done[x.k]}).length;
   var cols=["var(--ink)","color-mix(in srgb,var(--ink) 62%,var(--panel))","color-mix(in srgb,var(--ink) 38%,var(--panel))","color-mix(in srgb,var(--ink) 20%,var(--panel))","color-mix(in srgb,var(--ink) 10%,var(--panel))"];
@@ -6135,7 +6136,7 @@ var homeRender1=homeRender;homeRender=function(){homeRender1.apply(this,argument
   hl.insertAdjacentHTML("beforeend",r?'<div id="skHome">'+skillsCardHTML()+'</div>'+planCardHTML():'')};
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-goproxy],[data-blnow],[data-thm],[data-area],[data-diag],[data-skills],[data-place2],[data-newgoal],#skRetest,#skBack,#bDiagSkip,#bDiagNext");if(!t)return;
   if(t.dataset.goproxy){var g=$("#goBtn");if(g)g.click();return}
-  if(t.dataset.blnow){openBlunders();if(BZ&&BZ.blunder)BZ.home=true;return}
+  if(t.dataset.blnow){openBlunders();if(BZ&&BZ.blunder){BZ.home=true;$("#bBack").textContent="← Home"}return}
   if(t.dataset.thm){var tr=+t.dataset.tr||curRating()||prate();openThemed([t.dataset.thm],tr,THEME_NAMES[t.dataset.thm]||"Themed set",$("#tab-home").hidden?"basics":"home");return}
   if(t.dataset.area){openArea(t.dataset.area,$("#tab-home").hidden?"basics":"home");return}
   if(t.dataset.diag){openDiag(t.dataset.diag);return}
@@ -6166,6 +6167,26 @@ runGoal=(function(o){return function(){o();var out=$("#goalOut"),cur=+$("#gCur")
   mix.items.forEach(function(it,ci){bar+='<i style="width:'+it.pct+'%;background:'+cols[ci%cols.length]+'"></i>';rows+='<tr><td><span class="lg-dot" style="background:'+cols[ci%cols.length]+'" aria-hidden="true"></span>'+esc(it.name)+(it.boost?' <small>(extra: weak area)</small>':'')+'</td><td><span class="num">'+(hrs*it.pct/100).toFixed(1)+'</span> h</td><td><span class="num">'+it.pct+'%</span></td></tr>'});
   panels[1].innerHTML='<h2>Weekly split</h2><p style="margin:0 0 8px">The same mix as your weekly plan on Home: set for '+esc(mix.band.toLowerCase())+(mix.weak?', with extra time on your weakest areas':'')+'.</p><div class="bar">'+bar+'</div><table><tr><th>Area</th><th>Time</th><th>Share</th></tr>'+rows+'</table>'}})(runGoal);
 
+
+/* ---------- Play from here in every drill (blunders, Today's 10, puzzles, practice sets, lessons with a real position) ---------- */
+function bPlayable(){if(!BZ||!BZ.game||BZ.diag||BZ.check||BZ.place)return false;var L=BZ.l||{};if(L.kind==="stars"||L.kind==="info")return false;
+  try{var c=new Chess(BZ.game.fen());if(c.game_over())return false;var k=c.board().reduce(function(n,row){return n+row.filter(function(x){return x&&x.type==="k"}).length},0);return k===2}catch(e){return false}}
+function bPlayRender(){var el=$("#bPlay");if(!el)return;if(!bPlayable()){el.innerHTML="";return}
+  if(!el.querySelector("[data-bplay]"))el.innerHTML='<button class="btn lblbtn gr-play" data-bplay type="button">'+ic("play")+'<span>Play from here</span></button>'}
+var bDraw2=bDraw;bDraw=function(){bDraw2.apply(this,arguments);try{bPlayRender()}catch(e){}};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bplay]");if(!b||!bPlayable())return;
+  clearTimeout(BZ.t);clearTimeout(BZ.ot);var fen=BZ.game.fen(),col=BZ.cur&&BZ.cur.puz&&BZ.userColor?BZ.userColor:BZ.game.turn();
+  BZ.paused=true;playOpen(fen,{col:col,from:"drill"})});
+/* back from play returns to the same drill, same position */
+$("#yBack").addEventListener("click",function(e){if(!PL||PL.from!=="drill")return;e.stopImmediatePropagation();PL.over=true;
+  showTab("basics");$("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(x){}bDraw()},true);
+
+/* the review panel is redrawn from several places; make sure Play from here is always there */
+function grPlayEnsure(){var g=GR.cur,el=$("#grNow");if(!g||!el||$("#tab-leaks").hidden)return;var ex=el.querySelector("[data-play]");if(ex&&ex.dataset.i===String(GR.i))return;var ch;try{ch=new Chess(g.fens[GR.i])}catch(e){return}var over=ch.game_over();
+  var btn='<button class="btn lblbtn gr-play" data-play data-i="'+GR.i+'" type="button"'+(over?' disabled aria-disabled="true"':'')+'>'+ic("play")+'<span>'+(over?'Game over at this move':'Play from here')+'</span></button>';
+  if(ex){ex.outerHTML=btn;return}var sub=el.querySelector(".gc-sub");
+  if(sub)sub.insertAdjacentHTML("beforeend",btn);else el.insertAdjacentHTML("beforeend",'<span class="why">'+btn+'</span>')}
+(function(){var busy=false;new MutationObserver(function(){if(busy)return;busy=true;try{grPlayEnsure()}finally{busy=false}}).observe(document.body,{childList:true,subtree:true})})();
 })();
 </script>
 <style id="climb">
@@ -6394,6 +6415,9 @@ body:has(#tab-basics:not([hidden]) #bLesson:not([hidden])) #homeBtn{display:none
 .sk-leg .lg.typ{border-top:2px dotted var(--accent2)}
 .sk-row p.sk-peer{font-size:13.5px;color:var(--mute)}.sk-row p.sk-peer b{color:var(--text);font-weight:500}
 .sk-src{font:400 12.5px/1.45 "Rubik";color:var(--mute);margin:4px 0 16px}
+
+.bplay{margin-top:10px}.bplay:empty{display:none}.bplay .btn{width:100%;justify-content:center}
+.gr-play[disabled]{opacity:.55;cursor:default}
 </style>
 
 </body>
