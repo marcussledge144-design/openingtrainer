@@ -14,9 +14,9 @@ Shorter fallback: `Anyone can learn chess. Daily puzzles for beginners.`
 
 **Website link:**
 ```
-https://chesssplits.com/?utm_source=tiktok
+chesssplits.com/tiktok
 ```
-The `utm_source` tag makes TikTok visits show up as TikTok in the visit log and on the dashboard. Use `instagram` and `youtube` on those profiles.
+TikTok won't save a link with `?` in it, so this short address forwards to `chesssplits.com/?utm_source=tiktok` (set in `_redirects`). That makes TikTok visits show up as TikTok in the visit log and on the dashboard. Use `chesssplits.com/instagram` and `chesssplits.com/youtube` on those profiles.
 
 **Profile photo:** the Split Pawn symbol on the light background (`brand/symbol-on-light.svg`, exported to a 1080 × 1080 PNG). It shows as a small circle, so keep the pawn centred with room around it.
 
