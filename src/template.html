@@ -1047,6 +1047,24 @@ details.bch>summary{display:flex;align-items:center}details.bch>summary h3{flex:
 .pw-scale{display:grid;gap:8px;margin:0 0 12px}.pw-scale div{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:baseline;font-size:15px}.pw-scale span{color:var(--mute)}
 .lg-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
 </style>
+<script>
+/* Error reports (Prompt 14 Phase 4): when something breaks, send a short note so it can be fixed. No personal data:
+   the message (emails blanked), file, line, which screen, deploy date and browser. At most 3 a visit; never in tests. */
+(function(){var sent=0,seen={};
+function screenNow(){var m=document.querySelector(".setup:not([hidden]),.onb:not([hidden])");if(m&&m.id)return "modal:"+m.id;var t=document.getElementById("trainer");if(t&&t.classList.contains("on"))return "trainer";
+  var s=document.querySelector("[id^='tab-']:not([hidden])");return s?s.id:""}
+function report(msg,src,line,col){try{
+  if(window.__OT_TEST||sent>=3||!/^https:/.test(location.protocol))return;
+  msg=String(msg||"").replace(/[^\s@]+@[^\s@]+/g,"[email]").slice(0,300);if(!msg||msg==="Script error."||seen[msg])return;
+  src=String(src||"");if(src&&src.indexOf(location.origin)!==0)return;try{src=src?new URL(src).pathname.slice(-120):""}catch(e){src=""}
+  seen[msg]=1;sent++;var d=new Date(document.lastModified);
+  fetch("https://yjrdzbxigktpqspdiqzm.supabase.co/rest/v1/client_errors",{method:"POST",keepalive:true,
+    headers:{apikey:"sb_publishable_OOX4TCVROZly0qi_sbNRBw_3Tw9RG-I","Content-Type":"application/json",Prefer:"return=minimal"},
+    body:JSON.stringify({msg:msg,src:src,line:line|0,col:col|0,screen:screenNow().slice(0,40),build:isNaN(d)?"":d.toISOString().slice(0,16),ua:navigator.userAgent.slice(0,160)})}).catch(function(){})}catch(e){}}
+window.addEventListener("error",function(e){if(e.message)report(e.message,e.filename,e.lineno,e.colno)});
+window.addEventListener("unhandledrejection",function(e){var r=e.reason;report("(promise) "+(r&&r.message?r.message:String(r)),r&&r.fileName||"",0,0)});
+})();
+</script>
 <!--CHESSJS-->
 <!--DATA-->
 <script>

@@ -27,3 +27,6 @@ Nothing secret is in this repo. Secrets live only in the Supabase and Stripe das
 - Creator codes are still listed in the page source (move server-side before payouts).
 - Webhook re-reads the subscription from Stripe on `customer.subscription.*`, so out-of-order events can't undo a cancel.
 - Full findings table: `docs/prompts/PROMPT-14-LOG.md`, Phase 3.
+
+## Error reports (Prompt 14 Phase 4)
+Table `client_errors` (msg ≤300, src, line, col, screen, build = deploy date, ua). RLS on; `anon`/`authenticated` may only INSERT those columns; nobody but the service role/dashboard can read. Trigger `client_errors_cap` drops inserts past 300 in the last hour. pg_cron job `client-errors-30d` (03:17 daily) deletes rows older than 30 days (the privacy policy promises this). Client code: the small script before `<!--CHESSJS-->` in `src/template.html`.
