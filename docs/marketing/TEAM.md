@@ -21,7 +21,7 @@ Nothing is posted, sent, paid for or signed up for without Marcus. Claude never 
 | Scheduling posts | Buffer free (TikTok, Instagram, YouTube), drafts approved by Marcus | $0 | Waiting for the TikTok account |
 | Creator tracker | Google Sheet "Creator Outreach Tracker" (tabs: Creators, Email log), owned by the business Gmail. `marketing/private/creators.csv` is the local copy | $0 | Working: 20 creators in, grouped First wave / Check first / Reach goal |
 | Site visits and trials | Anonymous `visits` table in Supabase, read by Claude | $0 | Live since 2026-12-18 |
-| Dashboard | Claude's Sunday report | $0 | Starts once there's data |
+| Dashboard | Private Claude artifact (prompt: `docs/prompts/DASHBOARD.md`), refreshed every Sunday | $0 | Prompt written, not built yet |
 | Payments and creator codes | Stripe connector (test mode until live) | Stripe fees | Connected |
 
 Skipped, and why, is in STACK-RESEARCH.md section 3. In short: anything that auto-posts, wants keys typed into chat, sends data somewhere unknown, or costs money we don't need to spend yet.
