@@ -1,0 +1,6 @@
+# Short links for social profiles. Some apps (TikTok) won't save a bio link with "?" in it.
+# Each one forwards to the home page with a tag, so the visit log counts the platform.
+# Format: https://developers.cloudflare.com/workers/static-assets/redirects/
+/tiktok /?utm_source=tiktok 302
+/instagram /?utm_source=instagram 302
+/youtube /?utm_source=youtube 302
