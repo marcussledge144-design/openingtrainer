@@ -346,7 +346,7 @@ const html = `<!doctype html>
       .track span.top { background: var(--green); }
       .rp { width: 96px; text-align: right; font-weight: 700; font-size: 34px; opacity: 0; }
       #t1, #t2 { position: absolute; left: ${BX}px; width: ${B}px; font-weight: 700; opacity: 0; }
-      #t1 { top: ${BY + B + 18}px; font-size: 52px; color: var(--green); }
+      #t1 { top: ${BY + B + 18}px; font-size: ${Math.min(52, Math.floor(B / (0.6 * title1.length)))}px; white-space: nowrap; color: var(--green); }
       #t2 { top: ${BY + B + 86}px; font-size: 40px; }
       #end { position: absolute; inset: 0; background: #fff; opacity: 0; }
       #lockup { position: absolute; left: 160px; top: 560px; width: 760px; opacity: 0; }

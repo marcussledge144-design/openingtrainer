@@ -65,7 +65,7 @@ function rng(seed) {
 const R = rng(vid + KEY);
 const pick = (a) => a[Math.floor(R() * a.length)];
 const SQ = 72, B = SQ * 8, BX = 140, BY = pick([424, 432, 440]);
-const COL = { g: pick(["#1f9d63", "#177a4c"]), r: "#c0392b", k: "#101418", y: "#d4a017" };
+const COL = { g: "#177a4c", r: "#c0392b", k: "#101418", y: "#d4a017" };
 const sqXY = (s) => { let f = s.charCodeAt(0) - 97, r = 8 - Number(s[1]); if (flip) { f = 7 - f; r = 7 - r; } return [f * SQ, r * SQ]; };
 const GL = { p: "♟︎", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚" };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
