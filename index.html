@@ -5921,6 +5921,36 @@ b,strong,h1,h2,h3{font-weight:600}
 .ptag,.gr-chip{background:var(--panel2);border-color:transparent;color:var(--text)}
 .gr-stats small{text-transform:none!important;letter-spacing:0!important;font-weight:400!important;font-size:12.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:480px){.pg-title{font-size:26px}.gr-stats small{font-size:12px!important}.gr-stats b{font-size:22px}}
+/* ===== Feel (Emil Kowalski's design-engineering rules) ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1)}
+/* every pressable thing answers the press */
+.btn,.seg button,.srow,.tile,.card,.course>summary,.pwq,.closex,.gear,.arw,.ob-opt,.ob-back,.homebtn,.lvtabs button,.chips button,.gr-share,.gr-play,.vbtn,.plan,.opt,.pill,.back{transition:transform 160ms var(--ease-out),background-color 150ms ease,border-color 150ms ease,color 150ms ease,box-shadow 150ms ease,opacity 150ms ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:not(:disabled):active,.seg button:active,.pwq:active,.closex:active,.gear:active,.arw:active,.ob-back:active,.homebtn:active,.lvtabs button:active,.chips button:active,.pill:active,.back:active{transform:scale(.97)}
+/* big cards move less, or they feel like they're collapsing */
+.srow:active,.tile:active,.card:active,.ob-opt:active,.plan:active,.opt:active{transform:scale(.985)}
+/* things you tap dozens of times a minute stay instant: board squares and the move list */
+.sq,.gr-mv{transition:none!important}
+/* disabled means disabled: no press, no hover */
+.btn:disabled,.btn[disabled],.btn[aria-disabled="true"]{transform:none!important;cursor:not-allowed;box-shadow:none}
+/* hover only where a real pointer exists; taps on phones don't leave sticky hover */
+@media (hover:none){.tile:hover,.card:hover,.srow:hover,.ob-opt:hover,.ob-back:hover,.prow button:hover,.btn:hover{border-color:var(--line);filter:none}
+  .btn.primary:hover{border-color:var(--pb)}}
+@media (hover:hover) and (pointer:fine){
+  .btn:not(.primary):not(:disabled):hover{border-color:color-mix(in srgb,var(--text) 35%,var(--line))}
+  .btn.primary:not(:disabled):hover{background:color-mix(in srgb,var(--pb) 86%,var(--bg));border-color:color-mix(in srgb,var(--pb) 86%,var(--bg))}
+  .srow:hover,.tile:hover,.card:hover{border-color:color-mix(in srgb,var(--text) 25%,var(--line))}}
+.btn.primary:active{filter:none}
+/* one clear focus ring for keyboard users, none for mouse and touch */
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.btn:focus-visible,.srow:focus-visible{outline-offset:3px}
+/* dialogs fade and settle in (centered, so they scale from the center) */
+.setup:not([hidden]){transition:background-color 200ms ease}
+.setup:not([hidden]) .box{transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out)}
+@starting-style{.setup:not([hidden]){background-color:rgba(0,0,0,0)}.setup:not([hidden]) .box{opacity:0;transform:scale(.96) translateY(6px)}}
+/* pop-ins never start from almost nothing */
+@keyframes brpop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes dotpop{0%{transform:scale(.7)}100%{transform:scale(1)}}
 </style>
 
 </body>
