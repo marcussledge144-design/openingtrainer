@@ -445,9 +445,15 @@ textarea{min-height:130px;font-family:ui-monospace,Menlo,Consolas,monospace;font
   <p id="endgSub" style="color:var(--mute);margin:0 0 10px;font-size:15px"></p>
   <ul class="eg-list" id="endgRows"></ul>
 </section>
+<section id="tab-stats" hidden>
+  <button class="back" data-go2="leaks" type="button">← Review</button>
+  <h1 class="pg-title">Your stats</h1>
+  <div id="statsBody"></div>
+</section>
 <section id="tab-leaks" hidden>
 <div id="leakMain">
   <div id="convCard"></div>
+  <button class="btn" id="bStatsGo" type="button" style="width:100%;margin:0 0 12px;justify-content:center">Your stats<small style="display:block;font-weight:400;color:var(--mute)">Accuracy by phase, openings and time trouble</small></button>
   <div class="revbar" id="revBar" hidden></div>
   <div class="panel" id="revSetup">
     <h2>Review your games</h2>
@@ -4424,6 +4430,95 @@ var homeRenderEndg=homeRender;homeRender=function(){homeRenderEndg.apply(this,ar
 if(window.__OT_TEST){var __pv=null,__eh={endgList:function(){endgOpenList();return endgSet().map(function(x){var o=endgSaved()[x.id];return {id:x.id,name:x.name,tier:x.tier,goal:x.goal,best:o?o.best:null}})},endgOpen:endgStart,
   endgForce:function(r){if(PL&&PL.endg&&!PL.over)endgEnd(r)},endgState:function(){return PL?{endg:PL.endg,over:PL.over,goal:PL.goal,hold:PL.hold,lose:PL.lose,okm:PL.okm}:null},playItOutAvailable:function(){return !!$("#bPlayOut")}};
   Object.defineProperty(window,"__p",{configurable:true,get:function(){return __pv},set:function(v){__pv=Object.assign(v||{},__eh)}});window.__p=window.__p||{}}
+
+/* ---------- Prompt 17 screen: your stats ----------
+   UI only. Data layer contract (other module): ot_gstats {gameKey:S}; gstAll() newest first with .k; gstStatus() {total,done,running};
+   gstStart(), gstPause(); document event "gstats". If the real layer is absent the wrappers below read ot_gstats directly (empty in production).
+   Test hooks (only when window.__OT_TEST, merged into window.__p): statsOpen(), statsSeed(n), statsState() -> {games,phases:{o,m,e},openings,hasTime,work} */
+function stAll(){try{if(typeof gstAll==="function")return gstAll()||[]}catch(e){}
+  var o=store.get("ot_gstats",{})||{};return Object.keys(o).map(function(k){var s=o[k];s.k=k;return s}).sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0})}
+function stStatus(){try{if(typeof gstStatus==="function")return gstStatus()||{total:0,done:0,running:false}}catch(e){}return {total:0,done:0,running:false}}
+var ST_PH=[["o","Opening","opening"],["m","Middlegame","middlegame"],["e","Endgame","endgame"]],ST_MIN=10,ST_COL="w";
+function stAvg(g,p){var v=g.map(function(x){return x.acc&&x.acc[p]}).filter(function(x){return typeof x==="number"});
+  return v.length>=3?{avg:Math.round(v.reduce(function(a,b){return a+b},0)/v.length),n:v.length}:null}
+function stPhases(g){var r={};ST_PH.forEach(function(p){r[p[0]]=stAvg(g,p[0])});return r}
+function stWeak(ph){var l=ST_PH.filter(function(p){return ph[p[0]]});if(l.length<2)return null;
+  l.sort(function(a,b){return ph[a[0]].avg-ph[b[0]].avg});var lo=l[0],hi=l[l.length-1];return ph[hi[0]].avg-ph[lo[0]].avg>=3?{weak:lo,strong:hi}:null}
+function stHead(n){var i=n.indexOf(":");return (i>0?n.slice(0,i):n).trim()}
+function stOpenings(g,col){var m={};g.forEach(function(x){if(!x.op||x.c!==col)return;var h=stHead(x.op),o=m[h]||(m[h]={name:h,n:0,W:0,D:0,L:0});o.n++;o[x.r]=(o[x.r]||0)+1});
+  return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return b.n-a.n||(a.name<b.name?-1:1)}).slice(0,6)}
+function stOpId(name){var l=name.toLowerCase(),o=(typeof OPENINGS!=="undefined"?OPENINGS:[]).filter(function(x){return x.name.toLowerCase()===l})[0];return o?o.id:null}
+function stTime(g){var c=g.filter(function(x){return typeof x.ta30==="number"||x.tt===true});if(!c.length)return null;
+  var ls=c.filter(function(x){return x.r==="L"}),tt=ls.filter(function(x){return x.tt}),t=c.filter(function(x){return typeof x.ta30==="number"}).map(function(x){return x.ta30});
+  return {losses:ls.length,tt:tt.length,pct:ls.length?Math.round(100*tt.length/ls.length):0,avg:t.length?Math.round(t.reduce(function(a,b){return a+b},0)/t.length):null}}
+function stClock(s){var m=Math.floor(s/60),r=Math.round(s%60);if(r===60){m++;r=0}return m+":"+(r<10?"0":"")+r}
+function stTotal(x){var v=["o","m","e"].map(function(k){return x.acc&&x.acc[k]}).filter(function(y){return typeof y==="number"});return v.length?v.reduce(function(a,b){return a+b},0)/v.length:null}
+function stTrend(g){return g.slice(0,30).map(stTotal).filter(function(x){return x!==null}).reverse()}
+function stWork(g){var ph=stPhases(g),tm=stTime(g),w=stWeak(ph);
+  if(tm&&tm.losses>=3&&tm.pct>=50)return {k:"time",ph:ph,tm:tm};
+  return {k:w?w.weak[2]:null,ph:ph,tm:tm,w:w}}
+function stPhaseHTML(ph,w){var rows=ST_PH.filter(function(p){return ph[p[0]]});if(!rows.length)return "";
+  var h='<div class="panel"><h2>Accuracy by phase</h2><p class="st-sub">Average over the games where each phase was reached.</p>';
+  rows.forEach(function(p){var a=ph[p[0]].avg,weak=w&&w.weak[0]===p[0];h+='<div class="st-ph"><b>'+p[1]+'</b><span class="st-track" role="img" aria-label="'+p[1]+' accuracy '+a+' percent"><span class="st-fill'+(weak?" weak":"")+'" style="width:'+a+'%"></span></span><span class="v">'+a+'%</span></div>'});
+  if(w)h+='<p class="st-line">Your <b>'+w.strong[2]+'</b> is your strongest phase. The <b>'+w.weak[2]+'</b> is where you lose the most ground.</p>';
+  else if(rows.length>1)h+='<p class="st-line">Your phases are about level. No single one is holding you back.</p>';
+  return h+'</div>'}
+function stOpenRows(list){if(!list.length)return '<p class="st-sub">No games with a known opening yet as this colour.</p>';
+  return '<div class="st-ops">'+list.map(function(o){var id=stOpId(o.name),t=o.n,w=o.W||0,d=o.D||0,l=o.L||0,tag=id?"button":"div",
+    inner='<span class="st-opn"><b>'+esc(o.name)+'</b><span>'+t+(t===1?" game":" games")+' · '+w+'W '+d+'D '+l+'L'+(id?' ›':'')+'</span></span><span class="st-wdl" role="img" aria-label="'+w+' wins, '+d+' draws, '+l+' losses"><i class="w" style="flex:'+w+'"></i><i class="d" style="flex:'+d+'"></i><i class="l" style="flex:'+l+'"></i></span>';
+    return '<'+tag+' class="st-op"'+(id?' type="button" data-stop="'+id+'"':'')+'>'+inner+'</'+tag+'>'}).join("")+'</div>'}
+function stOpeningsHTML(g){var any=g.some(function(x){return x.op});if(!any)return "";
+  var cw=stOpenings(g,"w"),cb=stOpenings(g,"b");if(ST_COL==="w"&&!cw.length&&cb.length)ST_COL="b";if(ST_COL==="b"&&!cb.length&&cw.length)ST_COL="w";
+  return '<div class="panel"><h2>Results by opening</h2><div class="seg" id="stCol" role="group" aria-label="Colour" style="margin:8px 0 6px"><button type="button" data-stc="w" class="'+(ST_COL==="w"?"on":"")+'" aria-pressed="'+(ST_COL==="w")+'">As White</button><button type="button" data-stc="b" class="'+(ST_COL==="b"?"on":"")+'" aria-pressed="'+(ST_COL==="b")+'">As Black</button></div>'
+    +stOpenRows(ST_COL==="w"?cw:cb)+'<div class="st-key"><span><i class="w"></i>Win</span><span><i class="d"></i>Draw</span><span><i class="l"></i>Loss</span></div></div>'}
+function stTimeHTML(tm){if(!tm)return "";
+  var h='<div class="panel"><h2>Time trouble</h2>';
+  h+='<div class="st-big">'+(tm.losses?'<div><b>'+tm.pct+'%</b><span>of your losses came with under 10% of your time left ('+tm.tt+' of '+tm.losses+')</span></div>':'<div><b>0</b><span>losses in the games with a clock, so nothing to look at yet</span></div>')
+    +(tm.avg!==null?'<div><b>'+stClock(tm.avg)+'</b><span>average time left after your 30th move</span></div>':'')+'</div>';
+  if(tm.losses>=3&&tm.pct>=50)h+='<p class="st-line">The clock is costing you games. Try spending less time on the first 15 moves.</p>';
+  return h+'</div>'}
+function stTrendHTML(g){var t=stTrend(g);if(t.length<5)return "";
+  var W=320,H=130,L=32,R=30,T=10,B=22,mn=Math.max(0,Math.floor(Math.min.apply(0,t)/10)*10),mx=Math.min(100,Math.ceil(Math.max.apply(0,t)/10)*10);if(mx-mn<20)mx=Math.min(100,mn+20),mn=mx-20;
+  var X=function(i){return L+(W-L-R)*i/(t.length-1)},Y=function(v){return T+(H-T-B)*(1-(v-mn)/(mx-mn))},pts=t.map(function(v,i){return X(i).toFixed(1)+","+Y(v).toFixed(1)}).join(" "),last=t[t.length-1],first=t[0];
+  var f=Math.round(t.slice(0,5).reduce(function(a,b){return a+b},0)/5),l=Math.round(t.slice(-5).reduce(function(a,b){return a+b},0)/5),dir=l-f>=2?"up":f-l>=2?"down":"flat";
+  var svg='<svg class="st-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Accuracy over your last '+t.length+' games, from '+Math.round(first)+' percent to '+Math.round(last)+' percent"><line class="ax" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(mn)+'" y2="'+Y(mn)+'"/><line class="ax" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(mx)+'" y2="'+Y(mx)+'"/>'
+    +'<text x="'+(L-6)+'" y="'+(Y(mx)+4)+'" text-anchor="end">'+mx+'%</text><text x="'+(L-6)+'" y="'+(Y(mn)+4)+'" text-anchor="end">'+mn+'%</text><text x="'+L+'" y="'+(H-5)+'">older</text><text x="'+(W-R)+'" y="'+(H-5)+'" text-anchor="end">latest</text>'
+    +'<polyline class="ln" points="'+pts+'"/><circle class="dot" cx="'+X(t.length-1)+'" cy="'+Y(last)+'" r="5"/><text x="'+(W-R+8)+'" y="'+(Y(last)+4)+'">'+Math.round(last)+'%</text></svg>';
+  var rows=t.map(function(v,i){return '<tr><td>Game '+(i+1)+'</td><td>'+Math.round(v)+'%</td></tr>'}).join("");
+  return '<div class="panel"><h2>Trend</h2><p class="st-sub">Average accuracy over your last '+t.length+' games, oldest to newest.</p>'+svg
+    +'<p class="st-line">'+(dir==="up"?"Your recent games are a little sharper than your earlier ones. Keep going.":dir==="down"?"Your last few games are a little below your earlier ones. That happens, and it evens out.":"Your accuracy has been steady.")+'</p>'
+    +'<details class="st-det"><summary>See the numbers</summary><table>'+rows+'</table></details></div>'}
+var ST_TIPS={opening:["Your opening is the weakest part of your games.","Open the trainer","Open the trainer and drill the lines you actually play."],middlegame:["Your middlegame is the weakest part of your games.","Practice with rated puzzles","Rated puzzles train the tactics that decide middlegames."],endgame:["Your endgame is the weakest part of your games.","Open Endgame practice","Playing classic endings out against the engine is the fastest fix."],time:["You are often short of time when you lose.","","Try a simple rule: if a move is not forced, decide within a minute. Quick, solid moves in the opening save your clock for later."]};
+function stWorkHTML(g){var w=stWork(g);if(!w.k)return "";var t=ST_TIPS[w.k];
+  return '<div class="panel st-work"><h2>What to work on</h2><p class="st-line" style="margin-top:4px">'+t[0]+' '+t[2]+'</p>'+(t[1]?'<button class="btn primary" type="button" data-stw="'+w.k+'">'+t[1]+'</button>':'')+'</div>'}
+function stEmptyHTML(n){return '<div class="panel"><h2>Not enough games yet</h2><p class="st-sub">Your stats need at least '+ST_MIN+' games to be honest. '+(n?'So far I have read '+n+'. ':'')+'Import your games from Lichess or Chess.com in Review and I will read them in the background: how accurate you are in each phase, which openings score for you, and when the clock hurts.</p><button class="btn primary" type="button" data-stw="import">Go to Review</button></div>'}
+function stProg(){var s=stStatus();return s.running&&s.total?'<p class="st-prog" role="status">Reading your games: '+s.done+' of '+s.total+'</p>':''}
+function statsRender(){var el=$("#statsBody");if(!el)return;var g=stAll(),n=g.length;
+  var head='<p class="st-sub" style="margin-bottom:6px">Based on '+n+(n===1?' game':' games')+'</p>'+stProg();
+  if(n<ST_MIN){el.innerHTML=head+stEmptyHTML(n);return}
+  var ph=stPhases(g);el.innerHTML=head+stPhaseHTML(ph,stWeak(ph))+stOpeningsHTML(g)+stTimeHTML(stTime(g))+stTrendHTML(g)+stWorkHTML(g)}
+function statsOpen(){statsRender();showTab("stats")}
+function stDo(k){if(k==="endgame")endgOpenList();else if(k==="opening")showTab("openings");else if(k==="middlegame"){showTab("basics");openRated("puzzles")}else if(k==="import")showTab("leaks")}
+document.addEventListener("click",function(e){var t=e.target,c=t.closest&&t.closest("#bStatsGo,#statsHome");if(c){statsOpen();return}
+  var o=t.closest&&t.closest("[data-stop]");if(o){var s=$("#tab-stats");if(s)s.hidden=true;openTrainer(o.dataset.stop);return}
+  var w=t.closest&&t.closest("[data-stw]");if(w){stDo(w.dataset.stw);return}
+  var k=t.closest&&t.closest("[data-stc]");if(k){ST_COL=k.dataset.stc;statsRender()}});
+document.addEventListener("gstats",function(){var s=$("#tab-stats");if(s&&!s.hidden)statsRender()});
+var showTabStats=showTab;showTab=function(t){showTabStats(t);var el=$("#tab-stats");if(el)el.hidden=(t!=="stats");if(t==="stats"){$("#homeBtn").hidden=false;try{window.scrollTo(0,0)}catch(x){}}};
+var homeRenderStats=homeRender;homeRender=function(){homeRenderStats.apply(this,arguments);var g=stAll(),h=$("#statsHome"),box=$("#homeSplits"),pro=box&&box.querySelector('[data-go="goal"]');
+  if(g.length<ST_MIN||!pro){if(h)h.remove();return}
+  if(!h){h=document.createElement("button");h.id="statsHome";h.type="button";h.className="srow";pro.parentNode.insertBefore(h,pro)}
+  var w=stWeak(stPhases(g)),tip=w?"Your "+w.weak[2]+" is where you lose the most ground":"Accuracy, openings and time trouble";
+  h.innerHTML='<span class="gl">'+ic("gauge")+'</span><span><b>Your stats</b><small>'+tip+'</small></span><span class="v"><span class="num">'+g.length+'</span></span>'};
+if(window.__OT_TEST){var __sh={statsOpen:function(){statsOpen()},statsSeed:function(n){var o={},ops=["Italian Game","Sicilian Defense: Najdorf Variation","Queen's Gambit","London System","Caro-Kann Defense","Scandinavian Defense","Bird Opening","Vienna Gambit"],d=new Date(2026,11,18);
+    for(var i=0;i<n;i++){var dt=new Date(d.getTime()-i*864e5),r=i%5===0?"D":i%3===0?"L":"W",c=i%2?"b":"w",tt=r==="L"&&i%2===0;
+      o["g"+i]={d:dt.toISOString().slice(0,10),s:"lichess",c:c,r:r,tc:"blitz",base:300,inc:0,eco:"C50",op:i%7===6?null:ops[i%ops.length],myElo:1200,oppElo:1200,acc:{o:i%11===0?null:80-(i%5),m:70+(i%7),e:i%6===0?null:56+(i%9)},n:60,tt:tt,ta30:i%8===0?null:60+(i*7)%120,at:Date.now()};}
+    store.set("ot_gstats",o);document.dispatchEvent(new Event("gstats"))},
+    statsState:function(){var g=stAll(),ph=stPhases(g),r={o:ph.o?ph.o.avg:null,m:ph.m?ph.m.avg:null,e:ph.e?ph.e.avg:null},m={};g.forEach(function(x){if(x.op)m[stHead(x.op)]=1});
+      return {games:g.length,phases:r,openings:Object.keys(m).length,hasTime:!!stTime(g),work:g.length<ST_MIN?null:stWork(g).k}}};
+  var __pd=Object.getOwnPropertyDescriptor(window,"__p");
+  if(__pd&&__pd.set){Object.defineProperty(window,"__p",{configurable:true,get:__pd.get,set:function(v){__pd.set.call(window,v);Object.assign(__pd.get.call(window),__sh)}});Object.assign(window.__p,__sh)}}
+/* ---------- end Prompt 17 screen ---------- */
 })();
 </script>
 <style id="climb">
@@ -4777,6 +4872,33 @@ body:has(#tab-basics:not([hidden]) #bLesson:not([hidden])) #homeBtn{display:none
 .eg-b{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mute);white-space:nowrap}
 .eg-b.win{border-color:var(--accent);color:var(--accent)}.eg-b.drawn{color:var(--mute)}.eg-b.hold{border-color:var(--accent);color:var(--text)}
 #bPlayOut{display:inline-flex;align-items:center;gap:6px}
+/* Prompt 17 */
+#statsBody .panel h2{font-size:17px;margin:0 0 4px}
+.st-sub{color:var(--mute);font-size:14px;margin:0 0 10px}
+.st-prog{color:var(--mute);font-size:14px;margin:0 0 12px}
+.st-line{margin:10px 0 0;font-size:15px}
+.st-ph{display:grid;grid-template-columns:92px 1fr 44px;gap:10px;align-items:center;margin:10px 0}
+.st-ph b{font-weight:500;font-size:15px}.st-ph .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.st-track{height:12px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.st-fill{display:block;height:100%;background:var(--accent);border-radius:0 6px 6px 0}
+.st-fill.weak{background:var(--accent2)}
+.st-op{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 0;color:var(--text);font:inherit}
+.st-ops>:first-child{border-top:0}
+button.st-op{cursor:pointer;min-height:48px}
+@media (hover:hover){button.st-op:hover{background:var(--panel2)}}
+.st-opn{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:6px}.st-opn b{font-weight:500}.st-opn span{color:var(--mute);font-size:13px;white-space:nowrap}
+.st-wdl{display:flex;height:10px;gap:2px;border-radius:5px;overflow:hidden}
+.st-wdl i{display:block;height:100%}.st-wdl .w{background:var(--accent)}.st-wdl .d{background:var(--mute);opacity:.6}.st-wdl .l{background:var(--bad)}
+.st-key{display:flex;gap:14px;flex-wrap:wrap;color:var(--mute);font-size:13px;margin:8px 0 0}
+.st-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.st-key .w{background:var(--accent)}.st-key .d{background:var(--mute);opacity:.6}.st-key .l{background:var(--bad)}
+.st-big{display:flex;gap:22px;flex-wrap:wrap;margin:6px 0}.st-big div{min-width:120px}.st-big b{display:block;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}.st-big span{color:var(--mute);font-size:13px}
+.st-chart{width:100%;max-width:520px;height:auto;display:block;margin:8px 0 0}
+.st-chart .ax{stroke:var(--line);stroke-width:1}.st-chart .ln{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.st-chart .dot{fill:var(--accent);stroke:var(--panel);stroke-width:2}.st-chart text{fill:var(--mute);font:400 11px "Rubik",system-ui,sans-serif}
+.st-work{border-color:var(--accent)}.st-work .btn{margin-top:10px}
+#statsHome .v{color:var(--mute)}
+.st-det{margin-top:8px;font-size:13px;color:var(--mute)}.st-det summary{cursor:pointer}.st-det td{padding:2px 12px 2px 0;font-variant-numeric:tabular-nums}
 </style>
 
 </body>

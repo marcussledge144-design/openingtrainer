@@ -228,6 +228,33 @@ def f_endgame(r):
     if not best or best.get("best") != "hold": r.bug("major", "endgame", "practice result was not saved: %s" % best)
 
 
+def f_stats(r):
+    """Prompt 17 screen: Your stats (empty state, full render, work button, Back)"""
+    r.setst(STATES["mid"]); r.ev("__t.showTab('leaks')"); r.pg.wait_for_timeout(300)
+    if not r.visible("#bStatsGo"): r.bug("major", "stats", "no Your stats button on the Review tab"); return
+    r.ev("__p.statsSeed(0)"); r.pg.click("#bStatsGo"); r.pg.wait_for_timeout(300)
+    if not r.visible("#tab-stats"): r.bug("major", "stats", "Your stats did not open"); return
+    if "Not enough games" not in r.ev("document.querySelector('#statsBody').innerText"): r.bug("major", "stats", "empty state missing with 0 games")
+    r.audit("stats", "empty")
+    r.ev("__p.statsSeed(40)"); r.pg.wait_for_timeout(300)
+    st = r.ev("__p.statsState()")
+    if not st or st["games"] != 40 or not st["hasTime"] or st["openings"] < 3 or st["work"] is None: r.bug("major", "stats", "stats state wrong: %s" % st); return
+    txt = r.ev("document.querySelector('#statsBody').innerText")
+    for t in ["Based on 40 games", "Accuracy by phase", "Results by opening", "Time trouble", "Trend", "What to work on"]:
+        if t not in txt: r.bug("major", "stats", "section missing: " + t)
+    if r.ev("document.documentElement.scrollWidth>document.documentElement.clientWidth+1"): r.bug("major", "stats", "stats screen scrolls sideways")
+    r.pg.wait_for_timeout(200); r.audit("stats", "full")
+    r.ev("document.querySelector('[data-stc=b]').click()"); r.pg.wait_for_timeout(200)
+    if not r.visible("#tab-stats"): r.bug("major", "stats", "Black toggle left the screen")
+    if not r.ev("!!document.querySelector('[data-stw]')"): r.bug("major", "stats", "no work button"); return
+    r.ev("document.querySelector('[data-stw]').click()"); r.pg.wait_for_timeout(500)
+    if r.visible("#tab-stats"): r.bug("major", "stats", "the work button did not navigate")
+    r.ev("__p.statsOpen()"); r.pg.wait_for_timeout(200)
+    r.pg.click("#tab-stats .back"); r.pg.wait_for_timeout(300)
+    if not r.visible("#tab-leaks"): r.bug("major", "stats", "Back did not return to Review")
+    r.ev("__p.statsSeed(0)")
+
+
 def f_drills(r):
     r.setst(STATES["mid"], {"ot_blunders": BLUNDERS})
     def started(sel_js, flow, label, wait=3000):
@@ -390,6 +417,7 @@ def run_config(args):
         r.flow("home", lambda: f_home_states(r))
         r.flow("learn", lambda: f_learn(r))
         r.flow("endgame", lambda: f_endgame(r))
+        r.flow("stats", lambda: f_stats(r))
         r.flow("drills", lambda: f_drills(r))
         r.flow("skills", lambda: f_skills(r))
         r.flow("blunders", lambda: f_blunders(r))
