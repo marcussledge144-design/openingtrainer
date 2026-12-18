@@ -1,0 +1,20 @@
+{
+ "format": "find-move",
+ "id": "sample",
+ "built": "2026-12-18",
+ "duration": 11.95,
+ "puzzle": "Q3VcO",
+ "url": "https://lichess.org/training/Q3VcO",
+ "rating": 805,
+ "theme": "fork",
+ "side": "White",
+ "hook": "Rated 805. Find the fork.",
+ "title1": "Knight fork",
+ "result": "Wins the rook.",
+ "line": [
+  "Ne6+",
+  "Kf6",
+  "Nxd8"
+ ],
+ "log_tag": "lichess:Q3VcO"
+}

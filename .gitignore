@@ -5,3 +5,13 @@ __pycache__/
 # ruflo working data (local only)
 .claude-flow/
 .swarm/
+
+# marketing: renders, recordings and private stats stay local (repo is public)
+marketing/video/out/
+marketing/video/inbox/*
+!marketing/video/inbox/.gitkeep
+marketing/private/
+*.mp4
+*.wav
+*.m4a
+marketing/video/**/.hyperframes/

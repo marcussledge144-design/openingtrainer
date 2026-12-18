@@ -1,0 +1,169 @@
+{
+ "_about": "Topics for the howto format (tools/howto.mjs). Each step: fen (new board) and/or pre (SAN moves applied silently to that fen), moves (SAN, animated), arrows [[from,to,color g|r]], highlight [sq or [sq,color y|g|r]], illegal (SAN that chess.js must reject here, checked before moves), expect (check|mate after moves), caption, hold (extra seconds). Every move is replayed with src/vendor/chess.js; a bad move or a false 'illegal' stops the build.",
+ "castle": {
+  "keyword": "how to castle in chess",
+  "hook": "How to castle|in chess",
+  "end": "Castling, done right.",
+  "hashtags": ["#chess", "#chessforbeginners", "#howtoplaychess", "#castling"],
+  "steps": [
+   {"fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1", "highlight": ["e1", "h1", "a1"],
+    "caption": "Castling is the one move where two pieces move at once: your king and a rook."},
+   {"moves": ["O-O"], "arrows": [["e1", "g1"]], "highlight": [["f1", "g"]],
+    "caption": "Kingside: the king slides two squares toward the rook. The rook hops over to f1."},
+   {"fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1", "moves": ["O-O-O"], "arrows": [["e1", "c1"]], "highlight": [["d1", "g"]],
+    "caption": "Queenside works the same way: king two squares left, rook to d1."},
+   {"fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/RN2K1NR w KQkq - 0 1", "illegal": ["O-O", "O-O-O"], "highlight": [["b1", "r"], ["g1", "r"]],
+    "caption": "Rule 1: every square between the king and the rook must be empty."},
+   {"fen": "4k3/8/8/8/2b5/8/PPPP1PPP/R3K2R w KQ - 0 1", "illegal": ["O-O"], "arrows": [["c4", "f1", "r"]], "highlight": [["f1", "r"]],
+    "caption": "Rule 2: no castling out of check, through an attacked square, or into check."},
+   {"fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1", "moves": ["Kf1", "Kf8", "Ke1", "Ke8"], "illegal_after": ["O-O", "O-O-O"],
+    "caption": "Rule 3: once the king has moved, even if it walks back, castling is gone for the game."},
+   {"fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1", "moves": ["O-O"], "highlight": [["f2", "g"], ["g2", "g"], ["h2", "g"]],
+    "caption": "Castle early. Your king hides behind its pawns and the rook joins the game."}
+  ],
+  "script": [
+   "Here's how to castle in chess.",
+   "Castling is the one move where two pieces move at once: your king and a rook.",
+   "On the kingside, the king slides two squares toward the rook, and the rook hops over next to it.",
+   "Queenside works the same way. King two squares left, rook to d1.",
+   "Three rules. The squares between them have to be empty.",
+   "You can't castle out of check, through an attacked square, or into check.",
+   "And once your king has moved, even if it walks back, castling is gone for the rest of the game.",
+   "So castle early. Your king gets a wall of pawns and your rook gets into the game."
+  ]
+ },
+ "en-passant": {
+  "keyword": "en passant explained",
+  "hook": "En passant|explained simply",
+  "end": "Now you know en passant.",
+  "hashtags": ["#chess", "#chessforbeginners", "#enpassant", "#chessrules"],
+  "steps": [
+   {"fen": "4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1", "highlight": ["e5", "d7"],
+    "caption": "En passant is a special pawn capture. It can only happen right after one kind of move."},
+   {"moves": ["d5"], "arrows": [["d7", "d5"]],
+    "caption": "Black's pawn jumps two squares and lands right next to White's pawn."},
+   {"arrows": [["e5", "d6"]], "highlight": [["d5", "r"], ["d6", "g"]],
+    "caption": "White may now capture it as if it had moved only one square."},
+   {"moves": ["exd6"], "highlight": [["d6", "g"]],
+    "caption": "White's pawn lands on d6 and Black's pawn leaves the board."},
+   {"fen": "4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1", "moves": ["d5", "Kd2", "Kf7"], "illegal_after": ["exd6"], "highlight": [["d5", "r"]],
+    "caption": "Use it right away. Make any other move first and the chance is gone."},
+   {"hold": 0.6, "caption": "Only pawns, only beside you, only right after a two-square jump."}
+  ],
+  "script": [
+   "En passant, explained.",
+   "It's a special pawn capture, and it can only happen right after one kind of move.",
+   "Black's pawn jumps two squares and lands right next to White's pawn.",
+   "White can now capture it as if it had moved only one square.",
+   "White's pawn lands on d6 and Black's pawn comes off the board.",
+   "But you have to do it right away. Make any other move first and the chance is gone.",
+   "Only pawns, only beside you, only right after a two-square jump."
+  ]
+ },
+ "promotion": {
+  "keyword": "pawn promotion in chess",
+  "hook": "How pawn promotion|works in chess",
+  "end": "Every pawn wants to be a queen.",
+  "hashtags": ["#chess", "#chessforbeginners", "#pawnpromotion", "#chessrules"],
+  "steps": [
+   {"fen": "7k/1P6/8/8/8/8/8/K7 w - - 0 1", "arrows": [["b7", "b8"]], "highlight": [["b8", "g"]],
+    "caption": "When a pawn reaches the last row, it turns into a new piece."},
+   {"moves": ["b8=Q+"], "expect": "check",
+    "caption": "You choose the piece. Most of the time that's a queen, the strongest one."},
+   {"fen": "8/3q1P1k/8/8/8/8/8/K7 w - - 0 1", "highlight": ["f7"],
+    "caption": "But a queen isn't always best. Look at this one."},
+   {"moves": ["f8=N+"], "expect": "check", "arrows": [["f8", "h7", "r"], ["f8", "d7", "r"]],
+    "caption": "A knight gives check and attacks the queen at the same time."},
+   {"moves": ["Kg7", "Nxd7"],
+    "caption": "The king has to move, and the knight takes the queen."}
+  ],
+  "script": [
+   "Here's how pawn promotion works in chess.",
+   "When a pawn reaches the last row, it turns into a new piece.",
+   "You choose which one. Most of the time it's a queen, the strongest piece.",
+   "But a queen isn't always best. Look at this one.",
+   "Promote to a knight and it checks the king and attacks the queen at the same time.",
+   "The king has to move, and the knight takes the queen."
+  ]
+ },
+ "two-rooks": {
+  "keyword": "how to checkmate with two rooks",
+  "hook": "How to checkmate|with two rooks",
+  "end": "The ladder never fails.",
+  "hashtags": ["#chess", "#chessforbeginners", "#checkmate", "#chessendgame"],
+  "steps": [
+   {"fen": "8/8/8/8/6k1/1R6/8/R5K1 w - - 0 1", "highlight": ["a1", "b3"],
+    "caption": "Two rooks can checkmate a lone king without any help from your own king."},
+   {"arrows": [["b3", "h3"]], "highlight": ["f3", "g3", "h3"],
+    "caption": "One rook guards a row, so the king can't come back down."},
+   {"moves": ["Ra4+", "Kf5"], "arrows": [["a1", "a4"]],
+    "caption": "The other rook gives check. The king has to step up."},
+   {"moves": ["Rb5+", "Kg6"], "arrows": [["b3", "b5"]],
+    "caption": "Now the rooks swap jobs, like climbing a ladder."},
+   {"moves": ["Ra6+", "Kf7", "Rb7+", "Kg8"],
+    "caption": "Check, step up. Check, step up."},
+   {"moves": ["Ra8#"], "expect": "mate", "highlight": [["g8", "g"]],
+    "caption": "Rook to the last row. Checkmate."}
+  ],
+  "script": [
+   "Here's how to checkmate with two rooks.",
+   "You don't even need your king.",
+   "One rook guards a row, so the enemy king can't come back down.",
+   "The other rook gives check, and the king has to step up.",
+   "Then the rooks swap jobs, like climbing a ladder.",
+   "Check, step up. Check, step up.",
+   "Rook to the last row. Checkmate."
+  ]
+ },
+ "king-rook": {
+  "keyword": "how to checkmate with king and rook",
+  "hook": "King and rook|checkmate pattern",
+  "end": "Face to face, then check.",
+  "hashtags": ["#chess", "#chessforbeginners", "#checkmate", "#chessendgame"],
+  "steps": [
+   {"fen": "4k3/8/4K3/8/8/8/8/R7 w - - 0 1", "highlight": ["e8"],
+    "caption": "King and rook checkmate always ends the same way: the enemy king on the edge."},
+   {"highlight": [["d7", "g"], ["e7", "g"], ["f7", "g"]],
+    "caption": "Your king stands face to face with theirs and guards the squares in front of it."},
+   {"moves": ["Ra8#"], "expect": "mate", "arrows": [["a1", "a8"]],
+    "caption": "Then the rook checks along the edge. No way out. Checkmate."},
+   {"fen": "4k3/8/3K4/8/8/8/8/R7 w - - 0 1", "moves": ["Ra8+", "Kf7"], "highlight": [["f7", "r"]],
+    "caption": "If the kings aren't face to face, the check does nothing. The king walks away."},
+   {"hold": 0.4, "caption": "So push the king to the edge with your rook, bring your king up, then check."}
+  ],
+  "script": [
+   "Here's the king and rook checkmate pattern.",
+   "It always ends the same way, with the enemy king on the edge of the board.",
+   "Your king stands face to face with theirs and guards the squares in front of it.",
+   "Then the rook checks along the edge. No way out. Checkmate.",
+   "If the kings aren't face to face, the check does nothing. The king just walks away.",
+   "So push the king to the edge with your rook, bring your king up, and then check."
+  ]
+ },
+ "scholars-mate": {
+  "keyword": "how to checkmate in 4 moves",
+  "hook": "How to checkmate|in 4 moves",
+  "end": "Now you can spot it coming.",
+  "hashtags": ["#chess", "#chessforbeginners", "#scholarsmate", "#checkmate"],
+  "steps": [
+   {"fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "moves": ["e4", "e5"],
+    "caption": "This is Scholar's Mate, the 4-move checkmate. It starts with normal moves."},
+   {"moves": ["Bc4", "Nc6"], "highlight": [["f7", "r"]],
+    "caption": "The bishop aims at f7, the weakest square near Black's king."},
+   {"moves": ["Qh5", "Nf6"], "arrows": [["h5", "f7", "r"], ["c4", "f7", "r"]],
+    "caption": "The queen joins. Black attacks the queen but misses the real threat."},
+   {"moves": ["Qxf7#"], "expect": "mate",
+    "caption": "Queen takes f7, guarded by the bishop. Checkmate."},
+   {"fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "pre": ["e4", "e5", "Bc4", "Nc6", "Qh5"], "moves": ["g6"], "arrows": [["g6", "h5", "g"]],
+    "caption": "If someone tries it on you, ...g6 blocks the attack and chases the queen away."}
+  ],
+  "script": [
+   "Here's how to checkmate in 4 moves. It's called Scholar's Mate.",
+   "It starts with normal moves.",
+   "The bishop aims at f7, the weakest square near Black's king.",
+   "The queen joins in. Black attacks the queen but misses the real threat.",
+   "Queen takes f7, guarded by the bishop. Checkmate.",
+   "If someone tries it on you, pawn to g6 blocks the attack and chases the queen away."
+  ]
+ }
+}
