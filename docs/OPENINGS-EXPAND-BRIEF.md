@@ -25,3 +25,6 @@ One or two plain sentences, 40 to 250 characters, saying why: the idea, the thre
 Keep replies to yourself short; don't narrate. Target: about 15 tool calls per course. Touch only your own `src/openings/<id>.json` files and your scratch folder. No git, no build, no servers.
 
 Final reply, under 100 words: per course, lines before and after, new notes, engine check result, anything uncertain.
+
+## Thin-course pass (only when your prompt says "thin pass")
+Game data runs out early in these openings, so `gaps` misses real main lines. Also add the main named variations a club player meets (the "Named variations" list from `gaps`, plus the main systems you know for this opening), each as a line verified by `todo` and the engine. Aim for about 18 to 25 lines for a main opening, about 12 to 16 for a narrow system. Skip anything another course teaches.

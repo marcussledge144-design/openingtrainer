@@ -47,6 +47,43 @@
    "n": "4...Qe7 5.Nc3",
    "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Nxd5 exd5+ Qxe3+ Bxe3 Ne7 O-O-O",
    "end": "After the trades, castle long and use the rooks. Black's king is stuck in the center and your pawn on d5 gives you space."
+  },
+  {
+   "id": "centergame-charousek",
+   "n": "4...Bb4+ 5.c3 Be7 (Charousek)",
+   "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bb4+ c3 Be7 Nf3 Nf6 Bd3 O-O O-O Re8 c4",
+   "end": "Play Nbd2, Re1 and e5 ideas. You have a lead in the center and the queen on e3 supports the push."
+  },
+  {
+   "id": "centergame-lhermet",
+   "n": "4...f5: l'Hermet",
+   "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 f5 exf5+ Be7 Nf3 Nf6 Bd3 O-O O-O",
+   "end": "Castle and put the queen to a good square. You are a pawn up, so just develop safely and stop ...d5."
+  },
+  {
+   "id": "centergame-nf6-be7",
+   "n": "4...Nf6 5.Nc3 Be7",
+   "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Be7 Bc4 Nb4 Bb3 d5 Nge2 dxe4 Nxe4",
+   "end": "Take the pawn when it helps and develop. Keep the king safe, as the queen on e3 can be hit by ...Bg4 or ...Ng4."
+  },
+  {
+   "id": "centergame-bc5",
+   "n": "Rare: 4...Bc5?",
+   "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bc5 Qxc5 d6 Qa3 a5 Be3 Nf6 Nf3",
+   "end": "You have won a piece. Keep it simple: develop, castle, and trade down.",
+   "rare": true
+  },
+  {
+   "id": "centergame-nge7",
+   "n": "4...Nge7 5.Nc3",
+   "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nge7 Nc3 a6 Bd2 d6 O-O-O",
+   "end": "You have castled long, so bring the other rook to the d-file and push the kingside pawns. Black has wasted time on ...a6."
+  },
+  {
+   "id": "centergame-g6",
+   "n": "4...g6 5.Nc3 Bg7",
+   "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 g6 Nc3 Bg7 b3 d6 Bb2",
+   "end": "Finish development with Nf3 and castle long. The bishop on b2 covers your queenside and Black's bishop on g7 is hemmed in by the knight on c3."
   }
  ],
  "notes": {
@@ -117,7 +154,51 @@
   "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Nxd5 exd5+ Qxe3+": "Black takes your queen with check.",
   "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Nxd5 exd5+ Qxe3+ Bxe3": "You take the queen back with the bishop, which attacks a7.",
   "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Nxd5 exd5+ Qxe3+ Bxe3 Ne7": "The knight attacks the pawn on d5.",
-  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Nxd5 exd5+ Qxe3+ Bxe3 Ne7 O-O-O": "Castle long and the rook comes to the center. You have a good game."
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Nxd5 exd5+ Qxe3+ Bxe3 Ne7 O-O-O": "Castle long and the rook comes to the center. You have a good game.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bb4+ c3 Be7": "Black retreats the bishop to e7, the Charousek Variation. It is solid, so just keep developing with Nf3.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bb4+ c3 Be7 Nf3": "White develops and prepares to castle and play Bd3. The queen on e3 stays safe while your pieces come out.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bb4+ c3 Be7 Nf3 Nf6": "Black attacks the e4 pawn and develops. Defend with Bd3 or e5.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bb4+ c3 Be7 Nf3 Nf6 Bd3": "The bishop defends e4 and prepares castling. White stays compact.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bb4+ c3 Be7 Nf3 Nf6 Bd3 O-O": "Black castles. Both sides are developed and the position is balanced.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bb4+ c3 Be7 Nf3 Nf6 Bd3 O-O O-O": "White castles too and the king is safe. Now plan c4, Nc3 and the d-file.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bb4+ c3 Be7 Nf3 Nf6 Bd3 O-O O-O Re8": "Black lines up the rook on the e-file against your e4 pawn. It is defended by the bishop, so there is no threat yet.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bb4+ c3 Be7 Nf3 Nf6 Bd3 O-O O-O Re8 c4": "You take space and stop ...d5. Develop with Nc3 and Rd1 and keep your pieces defended.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 f5": "Black attacks e4 with ...f5 to open lines. This weakens its king, so you can punish it.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 f5 exf5+": "You take the pawn with check, since the e-file is open and your queen is on e3. Black has to block.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 f5 exf5+ Be7": "Black blocks the check with the bishop. Black is a pawn down and needs compensation.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 f5 exf5+ Be7 Nf3": "White develops and covers d4 and e5. The extra pawn is safe if you keep developing.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 f5 exf5+ Be7 Nf3 Nf6": "Black develops the knight and prepares to castle. You are a pawn up, so keep developing and trade pieces when you can.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 f5 exf5+ Be7 Nf3 Nf6 Bd3": "White develops the bishop and prepares to castle. You are a pawn up and do not need to rush.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 f5 exf5+ Be7 Nf3 Nf6 Bd3 O-O": "Black castles. Now you can castle too and stop ...d5 with c4.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 f5 exf5+ Be7 Nf3 Nf6 Bd3 O-O O-O": "You castle and your king is safe. Plan Nc3 and Bg5 and use your extra pawn.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Be7": "Black develops the bishop and prepares castling. White gets a free move to develop.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Be7 Bc4": "The bishop eyes f7. White develops with tempo and stays active.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Be7 Bc4 Nb4": "Black's knight jumps to b4, attacking a2 and c2. Retreat the bishop to b3 to guard c2.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Be7 Bc4 Nb4 Bb3": "The bishop guards c2 and still aims at f7. You can castle long soon.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Be7 Bc4 Nb4 Bb3 d5": "Black hits e4 and opens the center. You can answer with Nf3 or Nge2.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Be7 Bc4 Nb4 Bb3 d5 Nge2": "White develops the knight and keeps e4 protected. It is a little passive but safe.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Be7 Bc4 Nb4 Bb3 d5 Nge2 dxe4": "Black takes the pawn. White will recapture and reach an equal-looking position.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Be7 Bc4 Nb4 Bb3 d5 Nge2 dxe4 Nxe4": "You retake and attack the knight on f6. Castle long and bring the bishop to d2.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bc5": "Black's bishop attacks your queen, but it is not defended. Take it and win a whole piece.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bc5 Qxc5": "You win a bishop for free and the queen attacks the knight on c6 and the pawn on a7.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bc5 Qxc5 d6": "Black attacks the queen so you must move it. You are a piece ahead, so stay calm.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bc5 Qxc5 d6 Qa3": "The queen retreats and hits d6 and a7. Black's center is under pressure.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bc5 Qxc5 d6 Qa3 a5": "Black tries to open the queenside, but you are a piece up. Keep developing.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bc5 Qxc5 d6 Qa3 a5 Be3": "You develop the bishop and cover d4 and c5. Then castle long.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bc5 Qxc5 d6 Qa3 a5 Be3 Nf6": "Black attacks the e4 pawn. Stay calm and defend, since you are up a bishop.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Bc5 Qxc5 d6 Qa3 a5 Be3 Nf6 Nf3": "White develops, though this leaves e4 loose. Nc3 would be stronger, but you are still winning.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nge7": "Black develops the knight and prepares ...Ng6 or ...d5. Develop with Nc3.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nge7 Nc3": "White develops the knight and guards e4. You are ahead in development.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nge7 Nc3 a6": "Black plays a waiting move and loses time. White can take advantage by developing.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nge7 Nc3 a6 Bd2": "The bishop develops and gets ready for castling long.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nge7 Nc3 a6 Bd2 d6": "Black opens the bishop on c8 and supports the center. Castle long and bring the rook to d1.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nge7 Nc3 a6 Bd2 d6 O-O-O": "You castle long and put the rook on the d-file. Black's pieces are not yet active, so White has a lasting edge.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 g6": "Black gets ready for ...Bg7. Develop with Nc3 and keep your queen safe.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 g6 Nc3": "White develops the knight and supports e4. The queen stays safe on e3.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 g6 Nc3 Bg7": "The bishop attacks your knight on c3. Defend it with b3 or Bd2.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 g6 Nc3 Bg7 b3": "You defend the knight and open the diagonal for the bishop on b2. A calm, solid way to develop.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 g6 Nc3 Bg7 b3 d6": "Black supports the center and opens the bishop on c8. White continues with Bb2.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 g6 Nc3 Bg7 b3 d6 Bb2": "The bishop enters the long diagonal and defends the knight on c3. White is ready to castle and has a stable game."
  },
  "plans": {
   "summary": "White opens the center on move 2 and takes the pawn back with the queen. Black gains a tempo with the knight, so White retreats to e3 and builds a calm position with Nc3 and long castling. Black wants to use the lead in development and the extra tempo.",

@@ -76,6 +76,49 @@
    "n": "vs 4.dxe5 Nxe4 5.exd6",
    "m": "e4 e5 Nf3 d6 d4 Nf6 dxe5 Nxe4 exd6 Nxd6 Bd3 Be7 O-O O-O Nc3 Bf6 Nd5 Be6 Nxf6+ Qxf6",
    "end": "Material is level and your queen is active on f6. Bring the b8 knight to c6 or d7, put a rook on e8, and look for ...Bf5 to trade off White's d3 bishop."
+  },
+  {
+   "id": "philidor-steinitz-c3",
+   "n": "vs 3.Bc4 Be7 4.c3",
+   "m": "e4 e5 Nf3 d6 Bc4 Be7 c3 Nf6 Qe2 Nc6 h3 O-O",
+   "end": "Develop all your pieces and castle. White can only build slowly, and you can play ...d5 or ...Nb8-d7 at the right moment."
+  },
+  {
+   "id": "philidor-bc4-h3",
+   "n": "vs 3.Bc4 Be7 4.h3",
+   "m": "e4 e5 Nf3 d6 Bc4 Be7 h3 Nf6 Nc3 Nxe4 Nxe4 d5 Bb3 dxe4 Nxe5 O-O",
+   "end": "h3 only stops a pin, and it lets you win a pawn with ...Nxe4 and ...d5. Castle now while your pieces and pawn are safe."
+  },
+  {
+   "id": "philidor-morphy",
+   "n": "vs 3.d4 exd4 4.Bc4 (Morphy Gambit)",
+   "m": "e4 e5 Nf3 d6 d4 exd4 Bc4 Be7 Nxd4 Nf6 Nc3 O-O Bf4 Nc6",
+   "end": "Give the pawn back and build pieces. Develop with ...Nf6, castle, and add ...Nc6 to hit the knight on d4."
+  },
+  {
+   "id": "philidor-exchange-bc4",
+   "n": "vs 3...exd4 4.Nxd4 Nf6 5.Nc3 Be7 6.Bc4",
+   "m": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bc4 O-O O-O Nc6",
+   "end": "Castle and challenge the center with ...Nc6. The pin on the knight on d4 will force White to decide what to do."
+  },
+  {
+   "id": "philidor-exchange-bd3",
+   "n": "vs 3...exd4 4.Nxd4 Nf6 5.Bd3",
+   "m": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Bd3 Be7 O-O O-O Nc3 Nc6",
+   "end": "Develop with ...Be7, castle and put a knight on c6 to question the center. Your position is solid and your pieces are fine."
+  },
+  {
+   "id": "philidor-bird",
+   "n": "vs 3.d4 exd4 4.c3",
+   "m": "e4 e5 Nf3 d6 d4 exd4 c3 Nf6 Qxd4 Qe7 Bd3 Nc6 Qe3 Ng4",
+   "end": "Rare: White offers a pawn for development. Develop with tempo, chase the queen with ...Nc6 and ...Ng4, and keep your extra pawn.",
+   "rare": true
+  },
+  {
+   "id": "philidor-exchange-bg5",
+   "n": "vs 3...exd4 4.Nxd4 Nf6 5.Nc3 Be7 6.Bg5",
+   "m": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bg5 Nxe4 Bxe7 Qxe7 Nd5 Qe5",
+   "end": "Win a pawn with ...Nxe4 and unpin with ...Qe5. The queen is active and eyes d5 and the center, so you are fine."
   }
  ],
  "notes": {
@@ -222,7 +265,55 @@
   "e4 e5 Nf3 d6 d4 Nf6 dxe5 Nxe4 Qd5 Bf5": "This defends the knight, but it ignores f7 and b7. The right move is 5...Nc5.",
   "e4 e5 Nf3 d6 d4 Nf6 dxe5 Nxe4 Qd5 Bf5 Bc4": "Now Qxf7 is checkmate, so you must defend f7.",
   "e4 e5 Nf3 d6 d4 Nf6 dxe5 Nxe4 Qd5 Bf5 Bc4 Bg6": "This covers f7, but it leaves the b7 pawn without a defender.",
-  "e4 e5 Nf3 d6 d4 Nf6 dxe5 Nxe4 Qd5 Bf5 Bc4 Bg6 Qxb7": "White grabs b7 and attacks your a8 rook and b8 knight. You lose more material."
+  "e4 e5 Nf3 d6 d4 Nf6 dxe5 Nxe4 Qd5 Bf5 Bc4 Bg6 Qxb7": "White grabs b7 and attacks your a8 rook and b8 knight. You lose more material.",
+  "e4 e5 Nf3 d6 Bc4 Be7 c3": "White prepares d4 to build a big center.",
+  "e4 e5 Nf3 d6 Bc4 Be7 c3 Nf6": "Attack the pawn on e4 and develop. Black stays flexible.",
+  "e4 e5 Nf3 d6 Bc4 Be7 c3 Nf6 Qe2": "Defend e4 and get ready to castle.",
+  "e4 e5 Nf3 d6 Bc4 Be7 c3 Nf6 Qe2 Nc6": "Develop the knight and pressure the center.",
+  "e4 e5 Nf3 d6 Bc4 Be7 c3 Nf6 Qe2 Nc6 h3": "White stops ...Bg4 and ...Ng4.",
+  "e4 e5 Nf3 d6 Bc4 Be7 c3 Nf6 Qe2 Nc6 h3 O-O": "Castle now. Black's position is safe and ...d5 is a good break.",
+  "e4 e5 Nf3 d6 Bc4 Be7 h3": "White stops ...Bg4 pins but spends time in the center.",
+  "e4 e5 Nf3 d6 Bc4 Be7 h3 Nf6": "Attack the pawn on e4 and develop. The pawn on e4 is loose, so ...Nxe4 is a real threat.",
+  "e4 e5 Nf3 d6 Bc4 Be7 h3 Nf6 Nc3": "White defends e4 with a knight, but it can be taken.",
+  "e4 e5 Nf3 d6 Bc4 Be7 h3 Nf6 Nc3 Nxe4": "Take the pawn. If White retakes, ...d5 forks the bishop and the knight.",
+  "e4 e5 Nf3 d6 Bc4 Be7 h3 Nf6 Nc3 Nxe4 Nxe4": "White takes the knight on e4.",
+  "e4 e5 Nf3 d6 Bc4 Be7 h3 Nf6 Nc3 Nxe4 Nxe4 d5": "Fork the bishop on c4 and the knight on e4.",
+  "e4 e5 Nf3 d6 Bc4 Be7 h3 Nf6 Nc3 Nxe4 Nxe4 d5 Bb3": "White saves the bishop and attacks d5.",
+  "e4 e5 Nf3 d6 Bc4 Be7 h3 Nf6 Nc3 Nxe4 Nxe4 d5 Bb3 dxe4": "Take the knight, attacking the knight on f3.",
+  "e4 e5 Nf3 d6 Bc4 Be7 h3 Nf6 Nc3 Nxe4 Nxe4 d5 Bb3 dxe4 Nxe5": "White takes the pawn on e5, aiming at f7.",
+  "e4 e5 Nf3 d6 Bc4 Be7 h3 Nf6 Nc3 Nxe4 Nxe4 d5 Bb3 dxe4 Nxe5 O-O": "Castle and finish development. Material is even and your king is safe.",
+  "e4 e5 Nf3 d6 d4 exd4 Bc4": "White offers the pawn on d4 for development. The bishop eyes f7.",
+  "e4 e5 Nf3 d6 d4 exd4 Bc4 Be7": "A solid reply: develop the bishop and prepare to castle.",
+  "e4 e5 Nf3 d6 d4 exd4 Bc4 Be7 Nxd4": "White takes the pawn back.",
+  "e4 e5 Nf3 d6 d4 exd4 Bc4 Be7 Nxd4 Nf6": "Attack the pawn on e4, which is undefended.",
+  "e4 e5 Nf3 d6 d4 exd4 Bc4 Be7 Nxd4 Nf6 Nc3": "Defend the pawn on e4 and develop the last minor piece. White has a pleasant lead in development.",
+  "e4 e5 Nf3 d6 d4 exd4 Bc4 Be7 Nxd4 Nf6 Nc3 O-O": "Castle and keep the king safe.",
+  "e4 e5 Nf3 d6 d4 exd4 Bc4 Be7 Nxd4 Nf6 Nc3 O-O Bf4": "White attacks the pawn on d6.",
+  "e4 e5 Nf3 d6 d4 exd4 Bc4 Be7 Nxd4 Nf6 Nc3 O-O Bf4 Nc6": "Attack the knight on d4 and develop. Trading it off relieves your cramp.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bc4": "Aim the bishop at f7 and prepare to castle.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bc4 O-O": "Castle to safety. Your pieces are developed and the bishop on c4 is blunted by the pawn on d6.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bc4 O-O O-O": "White castles too. Both sides are developed, so now you can challenge the center.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bc4 O-O O-O Nc6": "Challenge the knight on d4. You can trade pieces or look at ...Nxe4.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Bd3": "White develops the bishop and eyes the kingside.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Bd3 Be7": "Develop the bishop and prepare to castle.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Bd3 Be7 O-O": "White castles and brings the king to safety. The two kings are now both close to castling.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Bd3 Be7 O-O O-O": "Castle and hide the king.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Bd3 Be7 O-O O-O Nc3": "White develops the last knight.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Bd3 Be7 O-O O-O Nc3 Nc6": "Challenge the knight on d4 and bring your last piece into the game.",
+  "e4 e5 Nf3 d6 d4 exd4 c3": "White offers a pawn. The pawn on d4 is loose, but taking it opens lines for White.",
+  "e4 e5 Nf3 d6 d4 exd4 c3 Nf6": "Attack the pawn on e4, which is undefended, and develop.",
+  "e4 e5 Nf3 d6 d4 exd4 c3 Nf6 Qxd4": "White takes the pawn back with the queen, which hits d6 and f6.",
+  "e4 e5 Nf3 d6 d4 exd4 c3 Nf6 Qxd4 Qe7": "Attack e4 with the queen as well.",
+  "e4 e5 Nf3 d6 d4 exd4 c3 Nf6 Qxd4 Qe7 Bd3": "White defends e4 and develops.",
+  "e4 e5 Nf3 d6 d4 exd4 c3 Nf6 Qxd4 Qe7 Bd3 Nc6": "Attack the queen on d4 with a developing move.",
+  "e4 e5 Nf3 d6 d4 exd4 c3 Nf6 Qxd4 Qe7 Bd3 Nc6 Qe3": "The queen moves and eyes a7.",
+  "e4 e5 Nf3 d6 d4 exd4 c3 Nf6 Qxd4 Qe7 Bd3 Nc6 Qe3 Ng4": "Attack the queen on e3 and the pawn on f2. You develop with tempo and the position is balanced.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bg5": "White attacks the knight on f6. The pawn on e4 is attacked too, so you can take it.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bg5 Nxe4": "Take the pawn and attack the bishop on g5. White must trade.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bg5 Nxe4 Bxe7": "White takes the bishop, attacking the queen.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bg5 Nxe4 Bxe7 Qxe7": "Recapture with the queen.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bg5 Nxe4 Bxe7 Qxe7 Nd5": "White attacks the queen on e7.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bg5 Nxe4 Bxe7 Qxe7 Nd5 Qe5": "Centralize the queen so it attacks d4, d5 and h2. You have a good game."
  },
  "plans": {
   "summary": "Black keeps a pawn on e5 supported by d6 and builds a compact position behind it. White gets more space; Black waits for the right moment to strike with ...exd4, ...d5 or ...b5. Against fast development by White, the key is not to fall behind, so get castled early.",

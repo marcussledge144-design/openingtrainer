@@ -25,61 +25,134 @@
    "id": "antipetrov-nc3",
    "n": "5.Nc3: castle long and attack",
    "m": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O c6 Bd3 d5 h4 Nc5 Ng5",
-   "end": "Your pieces aim at Black's king while yours sits safely behind the c-pawns. Push h5, bring a rook to e1 or h3, and if Black takes on d3, recapture with the queen to keep the pressure on h7."
+   "end": "Your pieces aim at Black's king while yours sits safely behind the c-pawns. Push h5, bring a rook to e1 or h3, and if Black takes on d3, recapture with the queen to keep the pressure on h7.",
+   "rare": true
   },
   {
    "id": "antipetrov-nc3-nc6",
    "n": "5.Nc3: Black castles long too",
    "m": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 Nc6 Qd2 Be6 O-O-O Qd7 Kb1 O-O-O Ng5",
-   "end": "After ...Bxg5 Bxg5 you have the two bishops. Put a rook on e1, push f4 and f5 to chase the e6 bishop, and keep Black's knight out of e5."
+   "end": "After ...Bxg5 Bxg5 you have the two bishops. Put a rook on e1, push f4 and f5 to chase the e6 bishop, and keep Black's knight out of e5.",
+   "rare": true
   },
   {
    "id": "antipetrov-damiano",
    "n": "3...Nxe4: 4.Qe2 Qe7",
    "m": "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Qe7 Qxe4 d6 d4 dxe5 dxe5 Nc6 Nc3 Qxe5 Qxe5+ Nxe5 Bf4 f6 O-O-O Bd7 Nb5",
-   "end": "You are ahead in development. The knight hits c7 and a7, and if Black castles long, Nxa7 check grabs a pawn. Keep the bishops active and use your rook on the d-file."
+   "end": "You are ahead in development. The knight hits c7 and a7, and if Black castles long, Nxa7 check grabs a pawn. Keep the bishops active and use your rook on the d-file.",
+   "rare": true
   },
   {
    "id": "antipetrov-damiano-d5",
    "n": "3...Nxe4: 4.Qe2 d5",
    "m": "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 d5 d3 Qe7 dxe4 Qxe5 exd5 Qxe2+ Bxe2 Bd6 Nc3 O-O Be3",
-   "end": "You are a clean pawn up. Castle queenside, back up the d5 pawn with c4, and aim for an endgame where the extra pawn becomes a passed pawn."
+   "end": "You are a clean pawn up. Castle queenside, back up the d5 pawn with c4, and aim for an endgame where the extra pawn becomes a passed pawn.",
+   "rare": true
   },
   {
    "id": "antipetrov-qe7",
    "n": "3...Qe7: 5...Nxe4",
    "m": "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 d6 Nf3 Nxe4 Be2 Qd8 O-O Be7 Re1 Nf6 Bd3 O-O c4",
-   "end": "You have more space and quicker development. Bring the knight to c3 and the bishop to f4 or g5, and look for d5 to cramp Black further."
+   "end": "You have more space and quicker development. Bring the knight to c3 and the bishop to f4 or g5, and look for d5 to cramp Black further.",
+   "rare": true
   },
   {
    "id": "antipetrov-qe7-qxe4",
    "n": "3...Qe7: 5...Qxe4+",
    "m": "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 d6 Nf3 Qxe4+ Be2 Bf5 Na3 Qe7 O-O Qd7 c4 Be7 Nh4",
-   "end": "Take the f5 bishop to get the two bishops, then put a rook on e1 and the c1 bishop on f4 or g5. Black's queen has moved four times and Black is behind in development."
+   "end": "Take the f5 bishop to get the two bishops, then put a rook on e1 and the c1 bishop on f4 or g5. Black's queen has moved four times and Black is behind in development.",
+   "rare": true
   },
   {
    "id": "antipetrov-stafford",
    "n": "Stafford Gambit: 6...h5",
    "m": "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 h5 c3 Ng4 d4 Bd6 e5 Be7 h3 Nh6 Nd2",
-   "end": "You are a pawn up and every Black piece has been pushed back. Castle, bring the knight to e4 or f3, and keep an eye on the loose h5 pawn."
+   "end": "You are a pawn up and every Black piece has been pushed back. Castle, bring the knight to e4 or f3, and keep an eye on the loose h5 pawn.",
+   "rare": true
   },
   {
    "id": "antipetrov-stafford-ng4",
    "n": "Stafford Gambit: 6...Ng4",
    "m": "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 Ng4 Bxg4 Qh4 g3 Qxg4 Qxg4 Bxg4 Be3",
-   "end": "A pawn up in a calm endgame. Bring the knight to d2 and the king toward the center, trade pieces, and make the extra pawn count."
+   "end": "A pawn up in a calm endgame. Bring the knight to d2 and the king toward the center, trade pieces, and make the extra pawn count.",
+   "rare": true
   },
   {
    "id": "antipetrov-d4",
    "n": "Option: 3.d4 Nxe4",
    "m": "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 d5 Nxe5 Nd7 Nxd7 Bxd7 O-O Bd6 c4 c6 Nc3 Nxc3 bxc3 dxc4 Re1+ Be6 Bxc4 O-O Bxe6 fxe6 Qg4",
-   "end": "Pile up on the weak e6 pawn with Rxe6 or Re4 and Rh4. Black's pawns are split, and your queen and rooks will find targets."
+   "end": "Pile up on the weak e6 pawn with Rxe6 or Re4 and Rh4. Black's pawns are split, and your queen and rooks will find targets.",
+   "rare": true
   },
   {
    "id": "antipetrov-d4-exd4",
    "n": "Option: 3.d4 exd4",
    "m": "e4 e5 Nf3 Nf6 d4 exd4 e5 Ne4 Qxd4 d5 exd6 Nxd6 Bd3 Nc6 Qf4 g6 Nc3 Bg7 Be3 O-O O-O-O",
-   "end": "Your pieces are active and the d6 knight sits on the open d-file in front of your rook. Bring the other rook to e1 and look for Bc5 to add pressure on d6."
+   "end": "Your pieces are active and the d6 knight sits on the open d-file in front of your rook. Bring the other rook to e1 and look for Bc5 to add pressure on d6.",
+   "rare": true
+  },
+  {
+   "id": "antipetrov-bc5",
+   "n": "Rare: 3...Bc5 4.d4",
+   "m": "e4 e5 Nf3 Nf6 Nxe5 Bc5 d4 Bb6 Nc3 Nc6 Bc4 O-O Nxf7 Rxf7 Bxf7+ Kxf7 e5",
+   "end": "Black hangs the e4 pawn and the f7 square. Hit the bishop, develop with tempo, and cash in the knight sacrifice only when the e5 follow-up keeps the extra material.",
+   "rare": true
+  },
+  {
+   "id": "antipetrov-qe7-nxe4",
+   "n": "3...Qe7 5.d4 Nxe4",
+   "m": "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 Nxe4 Bd3 d6 Bxe4 dxe5 O-O f5 Bd5 c6 Bb3 Be6 dxe5",
+   "end": "Black grabbed a pawn but your bishop pair and open lines are worth more. Take back on e5 and keep developing while Black's king is still in the middle.",
+   "rare": true
+  },
+  {
+   "id": "antipetrov-d4-nc6",
+   "n": "Option: 3.d4 Nc6",
+   "m": "e4 e5 Nf3 Nf6 d4 Nc6 d5 Nb8 Nxe5 Qe7 Nd3 Qxe4+ Be2 Qxd5 O-O Be7 Bf3",
+   "end": "Black's knight was driven back and you are a pawn up. Finish development, trade the dangerous queen if you can, and use the open e-file against Black's king.",
+   "rare": true
+  },
+  {
+   "id": "antipetrov-d4-d6",
+   "n": "Option: 3.d4 d6",
+   "m": "e4 e5 Nf3 Nf6 d4 d6 Nc3 Nbd7 h3 c6 Be3 Be7 g4 h6 a4 Qa5 Bd3",
+   "end": "A calm Philidor-style position where you own more space. Castle on the side that matches Black's, and use your center and the g4 push to gain more room.",
+   "rare": true
+  },
+  {
+   "id": "antipetrov-d4-nxe4-nc6",
+   "n": "Option: 3.d4 Nxe4 4.Bd3 Nc6",
+   "m": "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 Nc6 d5 Nf6 Nc3 Nb4 Nxe5 Nxd3+ Nxd3 Be7 Qf3",
+   "end": "Black's knight on c6 is pushed around and your pieces get active squares. Finish with Qf3 and castling. The d5 pawn and strong knight on d3 give you a small, lasting edge.",
+   "rare": true
+  },
+  {
+   "id": "antipetrov-d4-d5",
+   "n": "Option: 3.d4 d5",
+   "m": "e4 e5 Nf3 Nf6 d4 d5 exd5 exd4 Qxd4 Qxd5 Nc3 Qxd4 Nxd4 Bc5 Nb3 Bb6 a4",
+   "end": "After the queens come off you have a lead in development. Use the bishop on c4 or d3, castle early, and play against the weak squares around Black's king.",
+   "rare": true
+  },
+  {
+   "id": "antipetrov-damiano-nf6",
+   "n": "Rare: 3...Nxe4 4.Qe2 Nf6",
+   "m": "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+ Be7 Nxd8",
+   "end": "This is the famous Petrov trap. The knight discovers check from the e-file, and when the king steps aside you win the queen for a knight.",
+   "rare": true
+  },
+  {
+   "id": "antipetrov-damiano-d6",
+   "n": "Rare: 3...Nxe4 4.Qe2 d6",
+   "m": "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 d6 Nxf7 Kxf7 Qxe4 c6 d4",
+   "end": "Black ignored the pin on the e-file. The knight sacrifice on f7 drags the king out and your queen then picks up the loose knight on e4.",
+   "rare": true
+  },
+  {
+   "id": "antipetrov-damiano-f5",
+   "n": "Rare: 3...Nxe4 4.Qe2 f5",
+   "m": "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 f5 Qh5+ g6 Nxg6 hxg6 Qxh8",
+   "end": "The check on h5 wins material by force. Black's pawn on g6 gets taken and your queen grabs the rook on h8.",
+   "rare": true
   }
  ],
  "notes": {
@@ -248,7 +321,91 @@
   "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d3 Bc5 dxe4": "You win a piece, but the d-file is now open toward your queen.",
   "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d3 Bc5 dxe4 Bxf2+": "Check. If Kxf2, Black takes your queen on d1.",
   "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d3 Bc5 dxe4 Bxf2+ Ke2": "The king avoids the queen trick, but there is another one.",
-  "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d3 Bc5 dxe4 Bxf2+ Ke2 Bg4+": "Check again, and your queen on d1 sits right behind the king on the same diagonal. After the king moves, Black takes it."
+  "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d3 Bc5 dxe4 Bxf2+ Ke2 Bg4+": "Check again, and your queen on d1 sits right behind the king on the same diagonal. After the king moves, Black takes it.",
+  "e4 e5 Nf3 Nf6 Nxe5 Bc5": "Black hits f2 and leaves the e4 pawn hanging. This is weak: you can kick the bishop with d4 and keep your extra pawn.",
+  "e4 e5 Nf3 Nf6 Nxe5 Bc5 d4": "Attacks the undefended bishop on c5 and takes the center. You are a pawn up, so keep making threats.",
+  "e4 e5 Nf3 Nf6 Nxe5 Bc5 d4 Bb6": "The bishop retreats and keeps an eye on d4. Defend your center and develop so Black never gets time to take on d4 or e4.",
+  "e4 e5 Nf3 Nf6 Nxe5 Bc5 d4 Bb6 Nc3": "Develops and protects e4 with a piece. Your center is solid and Black has nothing to attack.",
+  "e4 e5 Nf3 Nf6 Nxe5 Bc5 d4 Bb6 Nc3 Nc6": "Black hits both d4 and your knight on e5. The d4 pawn guards the knight, so keep developing.",
+  "e4 e5 Nf3 Nf6 Nxe5 Bc5 d4 Bb6 Nc3 Nc6 Bc4": "The bishop aims straight at f7, which only the king guards. Next you can castle and look for a strike on f7.",
+  "e4 e5 Nf3 Nf6 Nxe5 Bc5 d4 Bb6 Nc3 Nc6 Bc4 O-O": "Black castles right into the f7 attack. Now you can cash in with a sacrifice on f7.",
+  "e4 e5 Nf3 Nf6 Nxe5 Bc5 d4 Bb6 Nc3 Nc6 Bc4 O-O Nxf7": "The knight takes f7 and attacks the queen on d8. Black has to take the knight, and your bishop recaptures with check.",
+  "e4 e5 Nf3 Nf6 Nxe5 Bc5 d4 Bb6 Nc3 Nc6 Bc4 O-O Nxf7 Rxf7": "Black wins a knight for a pawn, but the rook on f7 can now be taken by your bishop.",
+  "e4 e5 Nf3 Nf6 Nxe5 Bc5 d4 Bb6 Nc3 Nc6 Bc4 O-O Nxf7 Rxf7 Bxf7+": "The bishop takes the rook with check. You gave up a knight and a bishop but took a rook and two pawns.",
+  "e4 e5 Nf3 Nf6 Nxe5 Bc5 d4 Bb6 Nc3 Nc6 Bc4 O-O Nxf7 Rxf7 Bxf7+ Kxf7": "The king takes the bishop. Black's king is exposed and the knight on f6 can be hit by e5.",
+  "e4 e5 Nf3 Nf6 Nxe5 Bc5 d4 Bb6 Nc3 Nc6 Bc4 O-O Nxf7 Rxf7 Bxf7+ Kxf7 e5": "Attacks the knight on f6 with a pawn and gains time. Black's king has little cover, so your pieces come in with threats.",
+  "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 Nxe4": "Black grabs a pawn and hits f2, but the knight on e4 has no defender. Bd3 wins it right back.",
+  "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 Nxe4 Bd3": "Attacks the undefended knight on e4. Black has to defend or move it, and you keep developing with tempo.",
+  "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 Nxe4 Bd3 d6": "Kicks your knight on e5 but leaves the knight on e4 loose. Take it first.",
+  "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 Nxe4 Bd3 d6 Bxe4": "Takes the knight and puts a strong bishop on the long diagonal toward b7 and h7. Your knight on e5 is attacked, so Black will take it.",
+  "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 Nxe4 Bd3 d6 Bxe4 dxe5": "Black takes the knight. Recapture with the pawn to keep a strong center and open lines.",
+  "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 Nxe4 Bd3 d6 Bxe4 dxe5 O-O": "Castles before the center opens up. The bishop on e4 eyes b7 and h7 and Black is behind in development.",
+  "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 Nxe4 Bd3 d6 Bxe4 dxe5 O-O f5": "Black attacks your loose bishop on e4. Move it to d5, where it eyes b7 and keeps the long diagonal.",
+  "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 Nxe4 Bd3 d6 Bxe4 dxe5 O-O f5 Bd5": "The bishop retreats with a threat on b7. Black has to answer, and you keep the initiative.",
+  "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 Nxe4 Bd3 d6 Bxe4 dxe5 O-O f5 Bd5 c6": "Black chases the bishop with a pawn. Retreat it to b3 and keep it on the diagonal toward f7.",
+  "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 Nxe4 Bd3 d6 Bxe4 dxe5 O-O f5 Bd5 c6 Bb3": "Keeps the bishop safe from pawn attacks and aimed at f7. Black will try to trade it off.",
+  "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 Nxe4 Bd3 d6 Bxe4 dxe5 O-O f5 Bd5 c6 Bb3 Be6": "Black attacks your bishop on b3 and leaves the e5 pawn loose. Take the pawn first.",
+  "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 Nxe4 Bd3 d6 Bxe4 dxe5 O-O f5 Bd5 c6 Bb3 Be6 dxe5": "Wins a pawn. You have the safer king and the better pieces, so trade when you can.",
+  "e4 e5 Nf3 Nf6 d4 Nc6": "Black attacks d4 and leaves e4 loose. Push d5 to kick the knight.",
+  "e4 e5 Nf3 Nf6 d4 Nc6 d5": "Attacks the knight on c6 with a pawn. It has to move, and the e5 pawn loses its guard.",
+  "e4 e5 Nf3 Nf6 d4 Nc6 d5 Nb8": "The knight retreats and leaves e5 unprotected. Grab it.",
+  "e4 e5 Nf3 Nf6 d4 Nc6 d5 Nb8 Nxe5": "Wins a pawn. The knight attacks f7 and d7, but the pawn on e4 is loose.",
+  "e4 e5 Nf3 Nf6 d4 Nc6 d5 Nb8 Nxe5 Qe7": "Black's queen attacks the knight on e5, which has no defender. Retreat it; the knight on d3 is safe and keeps the d5 pawn.",
+  "e4 e5 Nf3 Nf6 d4 Nc6 d5 Nb8 Nxe5 Qe7 Nd3": "The knight retreats to a safe square. Black will take e4 with check, but your pieces come out with tempo.",
+  "e4 e5 Nf3 Nf6 d4 Nc6 d5 Nb8 Nxe5 Qe7 Nd3 Qxe4+": "Black takes e4 with check. Block with the bishop, which also protects the knight on d3.",
+  "e4 e5 Nf3 Nf6 d4 Nc6 d5 Nb8 Nxe5 Qe7 Nd3 Qxe4+ Be2": "Blocks the check, guards d3 and prepares castling. Black's queen is out early, so keep developing.",
+  "e4 e5 Nf3 Nf6 d4 Nc6 d5 Nb8 Nxe5 Qe7 Nd3 Qxe4+ Be2 Qxd5": "Black takes d5 and hits a2, g2 and the knight on d3. Castle to protect g2 and bring your pieces out.",
+  "e4 e5 Nf3 Nf6 d4 Nc6 d5 Nb8 Nxe5 Qe7 Nd3 Qxe4+ Be2 Qxd5 O-O": "Gets the king safe and guards g2. Your lead in development makes up for the pawns Black grabbed.",
+  "e4 e5 Nf3 Nf6 d4 Nc6 d5 Nb8 Nxe5 Qe7 Nd3 Qxe4+ Be2 Qxd5 O-O Be7": "Black develops and prepares to castle. Hit the queen to gain more time.",
+  "e4 e5 Nf3 Nf6 d4 Nc6 d5 Nb8 Nxe5 Qe7 Nd3 Qxe4+ Be2 Qxd5 O-O Be7 Bf3": "Attacks the queen on d5 with the bishop. Black must move it, and you gain time for Re1 and Nc3.",
+  "e4 e5 Nf3 Nf6 d4 d6": "Black guards e5 with a pawn instead of taking on e4. This is passive, and you keep your space.",
+  "e4 e5 Nf3 Nf6 d4 d6 Nc3": "Develops and protects e4. Now d4 is backed up and your center is comfortable.",
+  "e4 e5 Nf3 Nf6 d4 d6 Nc3 Nbd7": "Black develops and supports e5. The pieces are solid but a bit cramped.",
+  "e4 e5 Nf3 Nf6 d4 d6 Nc3 Nbd7 h3": "Stops ...Bg4 and ...Ng4, so your bishop can come out safely. A useful waiting move.",
+  "e4 e5 Nf3 Nf6 d4 d6 Nc3 Nbd7 h3 c6": "Black prepares ...Qc7 or ...d5. Keep developing and don't worry about the center.",
+  "e4 e5 Nf3 Nf6 d4 d6 Nc3 Nbd7 h3 c6 Be3": "Develops and protects d4. The bishop also prepares Qd2 and long castling.",
+  "e4 e5 Nf3 Nf6 d4 d6 Nc3 Nbd7 h3 c6 Be3 Be7": "Black finishes development and prepares to castle.",
+  "e4 e5 Nf3 Nf6 d4 d6 Nc3 Nbd7 h3 c6 Be3 Be7 g4": "Gains space on the kingside and prepares g5 to kick the f6 knight. Push only when your king has a safe home.",
+  "e4 e5 Nf3 Nf6 d4 d6 Nc3 Nbd7 h3 c6 Be3 Be7 g4 h6": "Stops g5. Black's kingside is shut for now.",
+  "e4 e5 Nf3 Nf6 d4 d6 Nc3 Nbd7 h3 c6 Be3 Be7 g4 h6 a4": "Stops ...b5 and keeps your queenside space. A small but useful pawn move.",
+  "e4 e5 Nf3 Nf6 d4 d6 Nc3 Nbd7 h3 c6 Be3 Be7 g4 h6 a4 Qa5": "Attacks the knight on c3 and the pawn on a4. Both are protected, so just keep developing.",
+  "e4 e5 Nf3 Nf6 d4 d6 Nc3 Nbd7 h3 c6 Be3 Be7 g4 h6 a4 Qa5 Bd3": "Develops the last bishop and prepares to castle. Your center and space give you a lasting edge.",
+  "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 Nc6": "Black defends e5 and hits d4. The knight on e4 is left undefended, so be careful.",
+  "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 Nc6 d5": "Attacks the knight on c6 and gains space. The game gets sharp because the knight on e4 is also loose.",
+  "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 Nc6 d5 Nf6": "The knight returns and attacks your d5 pawn, which is loose. Defend it with a developing move.",
+  "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 Nc6 d5 Nf6 Nc3": "Develops and protects d5 with a piece. Black's knight on c6 is still attacked.",
+  "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 Nc6 d5 Nf6 Nc3 Nb4": "The knight attacks your bishop on d3, a2, c2 and d5. Take the e5 pawn and let the bishops come off.",
+  "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 Nc6 d5 Nf6 Nc3 Nb4 Nxe5": "Takes the e5 pawn and attacks d7 and f7. Black will take your bishop on d3 with check.",
+  "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 Nc6 d5 Nf6 Nc3 Nb4 Nxe5 Nxd3+": "Takes the bishop with check and attacks your knight on e5. Recapture with the knight and keep your structure healthy.",
+  "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 Nc6 d5 Nf6 Nc3 Nb4 Nxe5 Nxd3+ Nxd3": "Recaptures and keeps the space advantage from d5. Black's pieces are a little cramped.",
+  "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 Nc6 d5 Nf6 Nc3 Nb4 Nxe5 Nxd3+ Nxd3 Be7": "Black develops and prepares to castle. You keep a small edge in space.",
+  "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 Nc6 d5 Nf6 Nc3 Nb4 Nxe5 Nxd3+ Nxd3 Be7 Qf3": "Develops the queen and attacks the knight on f6. Castle next and keep d5 protected.",
+  "e4 e5 Nf3 Nf6 d4 d5": "Black hits e4 with the pawn. Capture on d5 and open the center.",
+  "e4 e5 Nf3 Nf6 d4 d5 exd5": "Takes on d5. The d5 pawn has no defender, so count carefully before the next moves.",
+  "e4 e5 Nf3 Nf6 d4 d5 exd5 exd4": "Black takes d4 and leaves d5 loose. Retake with the queen.",
+  "e4 e5 Nf3 Nf6 d4 d5 exd5 exd4 Qxd4": "Retakes in the center with threats to f6 and a7. Black must respond before you take on d5.",
+  "e4 e5 Nf3 Nf6 d4 d5 exd5 exd4 Qxd4 Qxd5": "Black takes on d5 and offers a queen trade. Nc3 hits the queen and develops at the same time.",
+  "e4 e5 Nf3 Nf6 d4 d5 exd5 exd4 Qxd4 Qxd5 Nc3": "Attacks the queen on d5 and develops at the same time. Black will trade queens, which leaves you better developed.",
+  "e4 e5 Nf3 Nf6 d4 d5 exd5 exd4 Qxd4 Qxd5 Nc3 Qxd4": "Black trades queens. Recapture with the knight and keep developing.",
+  "e4 e5 Nf3 Nf6 d4 d5 exd5 exd4 Qxd4 Qxd5 Nc3 Qxd4 Nxd4": "Recaptures with the knight. The queen trade leaves a calm position where development matters.",
+  "e4 e5 Nf3 Nf6 d4 d5 exd5 exd4 Qxd4 Qxd5 Nc3 Qxd4 Nxd4 Bc5": "Black attacks the knight on d4, which has no defender. Move it to b3 with tempo against the bishop.",
+  "e4 e5 Nf3 Nf6 d4 d5 exd5 exd4 Qxd4 Qxd5 Nc3 Qxd4 Nxd4 Bc5 Nb3": "Attacks the bishop on c5. Black will retreat it to b6.",
+  "e4 e5 Nf3 Nf6 d4 d5 exd5 exd4 Qxd4 Qxd5 Nc3 Qxd4 Nxd4 Bc5 Nb3 Bb6": "The bishop retreats and eyes f2. Keep your pieces safe and chase the bishop with a pawn.",
+  "e4 e5 Nf3 Nf6 d4 d5 exd5 exd4 Qxd4 Qxd5 Nc3 Qxd4 Nxd4 Bc5 Nb3 Bb6 a4": "Threatens a5 and gains space. The position is close to equal, with a small edge for you in space and development.",
+  "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+ Be7": "Black blocks the check, but the knight on c6 now takes the queen.",
+  "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+ Be7 Nxd8": "Wins the queen. Black will take the knight back, so you end up a queen for a knight ahead. Then trade pieces and play safely.",
+  "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 d6": "Black attacks the knight on e5, but the knight on e4 is undefended and your queen is eyeing it. Sacrifice on f7 to drag the king out.",
+  "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 d6 Nxf7": "Takes a pawn and attacks the queen on d8 and the rook on h8. Black has to take the knight, and then your queen takes e4.",
+  "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 d6 Nxf7 Kxf7": "Black takes the knight, but the king is exposed and the knight on e4 is still undefended.",
+  "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 d6 Nxf7 Kxf7 Qxe4": "Wins the knight and attacks b7 and h7. You are ahead in material and Black's king is open.",
+  "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 d6 Nxf7 Kxf7 Qxe4 c6": "Black blocks the queen's attack on b7 and prepares ...d5. Take the center with d4 first.",
+  "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 d6 Nxf7 Kxf7 Qxe4 c6 d4": "Takes space and opens the bishop on c1. Black's king is still exposed and you are ahead in material.",
+  "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 f5": "This pawn move leaves the king exposed on the h5-e8 diagonal. Punish it with a queen check.",
+  "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 f5 Qh5+": "Check on the diagonal that also attacks the pawns on f5 and h7. Black has to block or move the king.",
+  "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 f5 Qh5+ g6": "Black blocks with a pawn that attacks your queen. Take the pawn on g6 with the knight.",
+  "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 f5 Qh5+ g6 Nxg6": "Takes the pawn and attacks the bishop on f8 and the rook on h8. Black has to take the knight, but the rook will fall.",
+  "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 f5 Qh5+ g6 Nxg6 hxg6": "Black takes the knight and attacks the queen on h5. Take the rook on h8.",
+  "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 f5 Qh5+ g6 Nxg6 hxg6 Qxh8": "Wins the rook and attacks the bishop on f8. You are well ahead in material."
  },
  "plans": {
   "summary": "Take on e5, and after 3...d6 4.Nf3 Nxe4 play 5.Nc3. After the knight trade you castle queenside and use the open d-file and your pieces against Black's king. Against the copycat 3...Nxe4 and the early 3...Qe7, use the e-file and quick development. Against the Stafford Gambit, keep the extra pawn with d3, Be2 and c3, and walk around every trap.",

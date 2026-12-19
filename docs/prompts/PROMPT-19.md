@@ -1,4 +1,4 @@
-# Prompt 19: Openings and defenses in full detail (BUILT Dec 19 on branch prompt-19-openings, expanded to 100 courses; waiting for Marcus's OK)
+# Prompt 19: Openings and defenses in full detail (LIVE Dec 19 as ?v=28: 100 courses, 2,165 lines)
 
 Why: the opening courses are broad but shallow. There are 37 openings and 187 lines, but most lines stop at move 9–11, and only 43 lines have move-by-move explanations; every other move says "A standard move in this line." Players from 1000 to 2000 (our "first move to 2000" promise) need full courses: every main variation, deep enough to reach the middlegame plan, every move explained, plus the plans, traps and pawn structures that make the moves make sense. Marcus is learning the King's Indian Defense himself, so the King's Indian is the flagship course and is built first, to the standard every other course then follows. About 4–6 days in total; the King's Indian alone is about 1.5 days.
 

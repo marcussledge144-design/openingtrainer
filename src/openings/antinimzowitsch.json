@@ -65,6 +65,25 @@
    "n": "2...d6 3.Nf3 Nf6 4.Nc3",
    "m": "e4 Nc6 d4 d6 Nf3 Nf6 Nc3 Bg4 Be3 e5 d5 Ne7 h3 Bd7 Qd3 Ng6 h4 h5 Ng5",
    "end": "Castle, keep e4 and d5 supported, and use the knight on g5 and the h-pawn to keep Black cramped. You have more space."
+  },
+  {
+   "id": "antinimzowitsch-f6",
+   "n": "2...f6 3.Nf3",
+   "m": "e4 Nc6 d4 f6 Nf3 e5 d5 Nce7 c4 d6 Nc3",
+   "end": "Black has weakened the e8-h5 diagonal. Play Be3 and Nd2 and aim at f6, with a safe lead in space."
+  },
+  {
+   "id": "antinimzowitsch-a6",
+   "n": "Rare: 2...a6 (Woodchuck)",
+   "m": "e4 Nc6 d4 a6 d5 Nb8 Nf3 d6 c4 e5 Nc3",
+   "end": "Play Be2 and O-O. Black has lost a lot of time, so enjoy your space edge and keep it solid.",
+   "rare": true
+  },
+  {
+   "id": "antinimzowitsch-d5-exd5",
+   "n": "2...d5 3.exd5 Qxd5",
+   "m": "e4 Nc6 d4 d5 exd5 Qxd5 Nf3 e5 Nc3 Bb4 Bd2 Bxc3 Bxc3",
+   "end": "Take the center back and keep the bishop pair. Black's queen has been chased around, so get castled and open lines."
   }
  ],
  "notes": {
@@ -188,7 +207,32 @@
   "e4 Nc6 d4 d6 Nf3 Nf6 Nc3 Bg4 Be3 e5 d5 Ne7 h3 Bd7 Qd3 Ng6": "The knight goes to g6, eyeing f4 and h4.",
   "e4 Nc6 d4 d6 Nf3 Nf6 Nc3 Bg4 Be3 e5 d5 Ne7 h3 Bd7 Qd3 Ng6 h4": "Gain space and threaten h5, kicking the knight.",
   "e4 Nc6 d4 d6 Nf3 Nf6 Nc3 Bg4 Be3 e5 d5 Ne7 h3 Bd7 Qd3 Ng6 h4 h5": "Black pushes the pawn so the knight on g6 cannot be kicked by h5.",
-  "e4 Nc6 d4 d6 Nf3 Nf6 Nc3 Bg4 Be3 e5 d5 Ne7 h3 Bd7 Qd3 Ng6 h4 h5 Ng5": "Jump to g5, attacking f7 and keeping pressure on."
+  "e4 Nc6 d4 d6 Nf3 Nf6 Nc3 Bg4 Be3 e5 d5 Ne7 h3 Bd7 Qd3 Ng6 h4 h5 Ng5": "Jump to g5, attacking f7 and keeping pressure on.",
+  "e4 Nc6 d4 f6": "Black wants ...e5 and a pawn chain, but ...f6 weakens e6 and the king. Develop and stay in the center.",
+  "e4 Nc6 d4 f6 Nf3": "White develops the knight and watches e5. Black can try ...e5 now.",
+  "e4 Nc6 d4 f6 Nf3 e5": "Black hits d4. You can push d5 to gain space and chase the knight.",
+  "e4 Nc6 d4 f6 Nf3 e5 d5": "The pawn attacks the knight on c6 and gains space. Black has to move it.",
+  "e4 Nc6 d4 f6 Nf3 e5 d5 Nce7": "Black's knight goes to e7 and attacks d5. Support the center with c4.",
+  "e4 Nc6 d4 f6 Nf3 e5 d5 Nce7 c4": "You protect d5 and take more space. Now Nc3 and Be2 develop smoothly.",
+  "e4 Nc6 d4 f6 Nf3 e5 d5 Nce7 c4 d6": "Black opens the bishop on c8 and fights for the center. White still has a big space edge.",
+  "e4 Nc6 d4 f6 Nf3 e5 d5 Nce7 c4 d6 Nc3": "The knight develops and covers d5. You are ahead in space and development, so castle after Be2.",
+  "e4 Nc6 d4 a6": "A rare move: Black plans ...b5 and ...Bb7, but it loses time. Take space with d5.",
+  "e4 Nc6 d4 a6 d5": "The pawn attacks the knight on c6 and gains space. The knight must move.",
+  "e4 Nc6 d4 a6 d5 Nb8": "The knight retreats, so Black has lost time. Develop quickly.",
+  "e4 Nc6 d4 a6 d5 Nb8 Nf3": "White develops the knight and stays flexible. You have more space and a lead in development.",
+  "e4 Nc6 d4 a6 d5 Nb8 Nf3 d6": "Black opens the c8 bishop and prepares ...e5. The pawn on d6 is solid but gives you space.",
+  "e4 Nc6 d4 a6 d5 Nb8 Nf3 d6 c4": "White grabs even more space. Nc3 and Be2 will complete your development.",
+  "e4 Nc6 d4 a6 d5 Nb8 Nf3 d6 c4 e5": "Black closes the center. You can develop with Nc3 and Bd3.",
+  "e4 Nc6 d4 a6 d5 Nb8 Nf3 d6 c4 e5 Nc3": "The knight develops and supports the center. White has a big space edge and an easy plan.",
+  "e4 Nc6 d4 d5 exd5": "White takes the pawn, which attacks the knight on c6. Black will recapture with the queen.",
+  "e4 Nc6 d4 d5 exd5 Qxd5": "Black's queen is active and hits a2 and d4, but it can be chased. You can develop with tempo.",
+  "e4 Nc6 d4 d5 exd5 Qxd5 Nf3": "White develops the knight and defends d4. The knight also eyes e5.",
+  "e4 Nc6 d4 d5 exd5 Qxd5 Nf3 e5": "Black takes space and attacks d4. Develop with Nc3 to hit the queen.",
+  "e4 Nc6 d4 d5 exd5 Qxd5 Nf3 e5 Nc3": "The knight attacks the queen on d5. It has no defender, so Black has to deal with it.",
+  "e4 Nc6 d4 d5 exd5 Qxd5 Nf3 e5 Nc3 Bb4": "Black pins the knight on c3 to the king. The queen is safe for now because of the pin.",
+  "e4 Nc6 d4 d5 exd5 Qxd5 Nf3 e5 Nc3 Bb4 Bd2": "White unpins and protects the knight. The bishop also prepares castling.",
+  "e4 Nc6 d4 d5 exd5 Qxd5 Nf3 e5 Nc3 Bb4 Bd2 Bxc3": "Black takes the knight and White takes back. Black gives up its bishop for a knight.",
+  "e4 Nc6 d4 d5 exd5 Qxd5 Nf3 e5 Nc3 Bb4 Bd2 Bxc3 Bxc3": "You retake with the bishop. White has the bishop pair and a healthy position."
  },
  "plans": {
   "summary": "You answer 1...Nc6 with 2.d4, taking a big center. Black can attack it with ...d5 or ...e5, but each time you have a clear reply and the extra space.",

@@ -85,6 +85,57 @@
    "n": "Falkbeer: 3.Nf3",
    "m": "e4 e5 f4 d5 Nf3 exf4 exd5 Nf6 d4 Nxd5 Bc4 Be6 Qe2 Bb4+",
    "end": "Whatever White does about the check, castle next. You are a pawn up and your pieces are well placed."
+  },
+  {
+   "id": "kgblack-falkbeer-fxe5",
+   "n": "Falkbeer: 3.fxe5",
+   "m": "e4 e5 f4 d5 fxe5 Qh4+ g3 Qxe4+ Qe2 Qxh1",
+   "end": "White grabbed a pawn and left the king open. The queen check wins the rook on h1, so take it and then bring out your pieces."
+  },
+  {
+   "id": "kgblack-falkbeer-nc3",
+   "n": "Falkbeer: 3.Nc3",
+   "m": "e4 e5 f4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ Qxf6 Nf3 exf4 Bb5+ c6 Bc4 Bd6",
+   "end": "The position is level. Finish development with ...Bg4 or ...O-O, and watch the e-file where both kings still stand."
+  },
+  {
+   "id": "kgblack-falkbeer-d4",
+   "n": "Falkbeer: 3.d4",
+   "m": "e4 e5 f4 d5 d4 exd4 exd5 Qxd5 Nf3 Nc6",
+   "end": "You have fought for the center and your queen is active. Develop with ...Bg4 and ...O-O-O and keep the d4 pawn from running."
+  },
+  {
+   "id": "kgblack-classical-b4",
+   "n": "Declining with 2...Bc5: 4.b4",
+   "m": "e4 e5 f4 Bc5 Nf3 d6 b4 Bb6 Bb2 Nf6 Nc3 Nc6",
+   "end": "White tries a wild gambit. Keep the bishop on the long diagonal and finish development before taking anything."
+  },
+  {
+   "id": "kgblack-classical-qh5",
+   "n": "Rare: 3.Qh5",
+   "m": "e4 e5 f4 Bc5 Qh5 Nc6 Nf3 Nf6 Qh4 exf4",
+   "end": "White brings the queen out early. Gain time against it with ...Nf6 and ...d6, then castle.",
+   "rare": true
+  },
+  {
+   "id": "kgblack-kga-nc3",
+   "n": "Rare: King's Gambit Accepted: 3.Nc3",
+   "m": "e4 e5 f4 exf4 Nc3 Qh4+ Ke2 d6 Nf3 Bg4",
+   "end": "White has given up castling. Develop with ...Nc6 and ...O-O-O ideas and target the exposed king.",
+   "rare": true
+  },
+  {
+   "id": "kgblack-kga-d4",
+   "n": "Rare: King's Gambit Accepted: 3.d4",
+   "m": "e4 e5 f4 exf4 d4 Qh4+ Ke2 d5 exd5 Bg4+",
+   "end": "White has lost the right to castle. Develop quickly and attack the exposed king.",
+   "rare": true
+  },
+  {
+   "id": "kgblack-classical-fxe5-qh4",
+   "n": "Declining with 2...Bc5: 3.fxe5",
+   "m": "e4 e5 f4 Bc5 fxe5 Qh4+ g3 Qxe4+ Qe2 Qxh1",
+   "end": "White took a pawn and left the king open again. The queen check wins the rook on h1 once the e4 pawn falls."
   }
  ],
  "notes": {
@@ -225,7 +276,55 @@
   "e4 e5 f4 exf4 Bc4 Nf6 e5": "White kicks your knight right away. That costs time and gives your knight the e4 square.",
   "e4 e5 f4 exf4 Bc4 Nf6 e5 d5": "Counterattack. The pawn hits the c4 bishop, and your knight can jump to e4 next.",
   "e4 e5 f4 exf4 Bc4 Nf6 e5 d5 Bb3": "White retreats the bishop to keep it, but the pawn on e5 still hangs over your knight and the center is loosened.",
-  "e4 e5 f4 exf4 Bc4 Nf6 e5 d5 Bb3 Ne4": "Your knight lands on e4, safe and strong, and it attacks the pawn on d2. You are a pawn up with a comfortable game."
+  "e4 e5 f4 exf4 Bc4 Nf6 e5 d5 Bb3 Ne4": "Your knight lands on e4, safe and strong, and it attacks the pawn on d2. You are a pawn up with a comfortable game.",
+  "e4 e5 f4 d5 fxe5": "White takes the pawn, but this is a mistake: the e4 pawn is loose and the king has no pawn shield. Punish it with a queen check.",
+  "e4 e5 f4 d5 fxe5 Qh4+": "Check from h4 hits the king and the loose e4 pawn at the same time. White cannot cover both.",
+  "e4 e5 f4 d5 fxe5 Qh4+ g3": "White blocks with g3, which attacks your queen. It is the only block, so move the queen with another check.",
+  "e4 e5 f4 d5 fxe5 Qh4+ g3 Qxe4+": "Take the e4 pawn with check. The queen now also eyes the rook on h1 and the pawn on e5.",
+  "e4 e5 f4 d5 fxe5 Qh4+ g3 Qxe4+ Qe2": "White offers a queen trade to cover the king, but the rook on h1 is still loose, so you do not have to trade.",
+  "e4 e5 f4 d5 fxe5 Qh4+ g3 Qxe4+ Qe2 Qxh1": "Grab the rook. You are up a full rook, and your queen hits the knight on g1 and the h2 pawn, so White is lost.",
+  "e4 e5 f4 d5 Nc3": "White hits d5 with the knight instead of exchanging. Take on e4 and keep the game level and open.",
+  "e4 e5 f4 d5 Nc3 dxe4": "Taking the pawn keeps things level. Your pawns on e5 and e4 are both loose, so be ready to defend them.",
+  "e4 e5 f4 d5 Nc3 dxe4 Nxe4": "White wins the pawn back, and now the f4 pawn is undefended while your e5 pawn is loose too.",
+  "e4 e5 f4 d5 Nc3 dxe4 Nxe4 Nf6": "Attack the knight on e4 so White has to trade or move it. This also keeps an eye on the loose f4 pawn.",
+  "e4 e5 f4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+": "White trades knights with check. The knight on f6 hits h7 and your king, so recapture right away.",
+  "e4 e5 f4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ Qxf6": "Recapture with the queen. It now attacks the f4 pawn, so White has to defend it or give it up.",
+  "e4 e5 f4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ Qxf6 Nf3": "White develops and attacks the e5 pawn. Take on f4 to win a pawn and remove the target on e5.",
+  "e4 e5 f4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ Qxf6 Nf3 exf4": "You win the f4 pawn. You are a pawn up for now, so develop quickly and keep your king safe.",
+  "e4 e5 f4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ Qxf6 Nf3 exf4 Bb5+": "White gives check to gain time. Block with the c pawn so the bishop has to retreat.",
+  "e4 e5 f4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ Qxf6 Nf3 exf4 Bb5+ c6": "The pawn blocks the check and hits the bishop, which is undefended. White has to retreat and you keep your extra pawn.",
+  "e4 e5 f4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ Qxf6 Nf3 exf4 Bb5+ c6 Bc4": "White retreats the bishop and aims at f7. Your king covers it, so just keep developing.",
+  "e4 e5 f4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ Qxf6 Nf3 exf4 Bb5+ c6 Bc4 Bd6": "Develop the bishop to a good square. It guards the f4 pawn and prepares castling.",
+  "e4 e5 f4 d5 d4": "White tries to smash your center. Take the pawn so your e5 pawn is not left hanging.",
+  "e4 e5 f4 d5 d4 exd4": "Take on d4. White's e4 pawn is loose now and White's center is breaking up in your favor.",
+  "e4 e5 f4 d5 d4 exd4 exd5": "White takes d5, but your d4 pawn is left alone for a moment. Take back with the queen and stay ahead.",
+  "e4 e5 f4 d5 d4 exd4 exd5 Qxd5": "Recapture with the queen. It sits in the center and hits the pawns on a2 and g2, so White must be careful.",
+  "e4 e5 f4 d5 d4 exd4 exd5 Qxd5 Nf3": "White develops and attacks your d4 pawn. Answer with a developing move that defends it.",
+  "e4 e5 f4 d5 d4 exd4 exd5 Qxd5 Nf3 Nc6": "The knight defends d4 and develops. You are a pawn up with good piece play.",
+  "e4 e5 f4 Bc5 Nf3 d6 b4": "White offers a pawn to hit your bishop. Keep the bishop and retreat it, since taking invites danger.",
+  "e4 e5 f4 Bc5 Nf3 d6 b4 Bb6": "Retreat to b6. The bishop stays on the strong diagonal and keeps its pressure on f2.",
+  "e4 e5 f4 Bc5 Nf3 d6 b4 Bb6 Bb2": "White develops the bishop on the long diagonal and eyes your e5 pawn.",
+  "e4 e5 f4 Bc5 Nf3 d6 b4 Bb6 Bb2 Nf6": "Develop with an attack on the e4 pawn. White's pawns on e4 and f4 are both loose.",
+  "e4 e5 f4 Bc5 Nf3 d6 b4 Bb6 Bb2 Nf6 Nc3": "White defends e4 and develops, but the pawns on f4 and b4 are both weak.",
+  "e4 e5 f4 Bc5 Nf3 d6 b4 Bb6 Bb2 Nf6 Nc3 Nc6": "Develop and hit the b4 pawn. White's f4 and b4 pawns are both loose, so castle soon and stay safe.",
+  "e4 e5 f4 Bc5 Qh5": "White brings the queen out to hit e5, f7 and h7. Defend e5 with a developing move; there is no need to panic.",
+  "e4 e5 f4 Bc5 Qh5 Nc6": "Develop the knight to guard e5. Your lead in development matters more than any pawn.",
+  "e4 e5 f4 Bc5 Qh5 Nc6 Nf3": "White attacks e5 a second time. Counter by attacking the queen.",
+  "e4 e5 f4 Bc5 Qh5 Nc6 Nf3 Nf6": "Hit the queen and the e4 pawn at once. The queen must move, and you gain time.",
+  "e4 e5 f4 Bc5 Qh5 Nc6 Nf3 Nf6 Qh4": "The queen hits your knight on f6, but the knight is defended. Ignore it and take the loose f4 pawn.",
+  "e4 e5 f4 Bc5 Qh5 Nc6 Nf3 Nf6 Qh4 exf4": "Take on f4 and win a pawn. White's e4 pawn is loose and your pieces are developed faster.",
+  "e4 e5 f4 exf4 Nc3": "White develops instead of rushing the attack. A check on h4 is a strong reply because it takes away castling.",
+  "e4 e5 f4 exf4 Nc3 Qh4+": "Check on the king. After this White cannot castle and must use the king to answer.",
+  "e4 e5 f4 exf4 Nc3 Qh4+ Ke2": "White's king steps to e2 and gives up castling. Keep developing with tempo.",
+  "e4 e5 f4 exf4 Nc3 Qh4+ Ke2 d6": "Open the c8 bishop and cover e5. Next comes ...Bg4 to pin the knight against the king.",
+  "e4 e5 f4 exf4 Nc3 Qh4+ Ke2 d6 Nf3": "The knight attacks your queen on h4. Do not retreat: pin the knight to the king with ...Bg4.",
+  "e4 e5 f4 exf4 Nc3 Qh4+ Ke2 d6 Nf3 Bg4": "The pin works: the knight on f3 cannot take your queen because the white king stands behind it on e2.",
+  "e4 e5 f4 exf4 d4": "White grabs the center but leaves the f4 pawn alone and opens the h4 to e1 diagonal. Check on h4.",
+  "e4 e5 f4 exf4 d4 Qh4+": "Check takes away White's castling rights, because the king must move.",
+  "e4 e5 f4 exf4 d4 Qh4+ Ke2": "White's king walks out and cannot castle. Strike the center with ...d5 and develop with tempo.",
+  "e4 e5 f4 exf4 d4 Qh4+ Ke2 d5": "Hit the e4 pawn at once. White's center is loose and your king stays safe.",
+  "e4 e5 f4 exf4 d4 Qh4+ Ke2 d5 exd5": "White takes on d5, which opens the e-file with the white king on it. Look for checks.",
+  "e4 e5 f4 exf4 d4 Qh4+ Ke2 d5 exd5 Bg4+": "Check on the king. The bishop on g4 attacks the king on e2, so White must block or move it."
  },
  "plans": {
   "summary": "The King's Gambit offers the f-pawn so White can open the f-file and attack f7. Black takes the pawn and hits back in the center with ...d5 and ...Nf6, giving back material if needed to get the pieces out and the king castled. The decline with 2...Bc5 and the Falkbeer 2...d5 are calm options that lead to the same kind of game.",

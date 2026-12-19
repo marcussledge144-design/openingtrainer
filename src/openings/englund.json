@@ -83,6 +83,30 @@
    "gambit": true,
    "m": "d4 e5 dxe5 Nc6 Bf4 g5 Bg3 Bg7 Nc3 Nxe5",
    "end": "Black has won the pawn back and a strong bishop on g7. Look for ...d6 and ...Nxf3+, and don't weaken your king more than necessary."
+  },
+  {
+   "id": "englund-e3",
+   "n": "4.e3 Nxe5",
+   "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 e3 Nxe5 Nxe5 Qxe5 Nc3 Bb4",
+   "end": "White tries to be solid with e3, but you take on e5 and trade knights. Pin the knight on c3 with Bb4 and use your lead in development."
+  },
+  {
+   "id": "englund-e4",
+   "n": "4.e4 Nxe5",
+   "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 e4 Nxe5 Nc3 c6 Nxe5 Qxe5",
+   "end": "White has a big center and a lead in development, but you won the pawn back. Keep your pieces active and trade when you can."
+  },
+  {
+   "id": "englund-qd2",
+   "n": "4.Bf4 Qb4+ 5.Qd2 Qxb2",
+   "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Qd2 Qxb2 c3 Qxa1 Qc2 d6",
+   "end": "Take b2 and then the rook on a1, and watch for tricks that trap your queen. Once you break out you are a rook up."
+  },
+  {
+   "id": "englund-c3",
+   "n": "4.Bf4 Qb4+ 5.c3 Qxf4",
+   "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ c3 Qxf4 e3 Qf5 Qd5 Qe6",
+   "end": "White lost the bishop and has nothing to show for it. Trade queens and keep your material lead."
   }
  ],
  "notes": {
@@ -141,7 +165,31 @@
   "d4 e5 dxe5 Nc6 Bf4 g5 Bg3 Bg7 Nc3": "White develops a knight, but it does not defend e5 enough.",
   "d4 e5 dxe5 Nc6 Bf4 g5 Bg3 Bg7 Nc3 Nxe5": "Black takes the pawn back on e5. Material is even and Black has the bishop pair.",
   "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Bd2": "White unpins the bishop but leaves the rook on a1 hanging.",
-  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Bd2 Qxa1": "The queen takes the rook for free. Black is now winning."
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Bd2 Qxa1": "The queen takes the rook for free. Black is now winning.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e3": "White supports the center with e3. The pawn on e5 is still loose, so take it back with the knight.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e3 Nxe5": "Wins the pawn back and attacks the knight on f3. White will probably trade.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e3 Nxe5 Nxe5": "White trades knights. Recapture with the queen, since the knight on e5 is undefended.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e3 Nxe5 Nxe5 Qxe5": "Takes the knight and attacks b2, e3 and h2. Your queen is active and material is even.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e3 Nxe5 Nxe5 Qxe5 Nc3": "White develops and covers the center. Pin the knight with ...Bb4 or develop with ...Nf6.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e3 Nxe5 Nxe5 Qxe5 Nc3 Bb4": "Pins the knight on c3 against the king and keeps developing. The position is balanced.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e4": "White builds a big center. The pawn on e5 is loose, so take it with the knight.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e4 Nxe5": "Wins the pawn back. The knight attacks f3, and White will probably trade.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e4 Nxe5 Nc3": "White develops instead of trading. Your knight attacks f3, so make a useful move like ...c6.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e4 Nxe5 Nc3 c6": "Prepares ...d5 to challenge the center. White's e4 pawn becomes a target.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e4 Nxe5 Nc3 c6 Nxe5": "White trades knights. Recapture with the queen, which then attacks e4 and h2.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e4 Nxe5 Nc3 c6 Nxe5 Qxe5": "Takes the knight and attacks h2, c3 and e4. White has a lead in development, but your position is solid.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Qd2": "White blocks the check but leaves the b2 pawn loose. Take it and attack the rook.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Qd2 Qxb2": "Takes b2 and attacks the rook on a1, which has no defender, plus the knight on b1.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Qd2 Qxb2 c3": "White tries to trap your queen with c3. Take the rook on a1 first.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Qd2 Qxb2 c3 Qxa1": "Wins the rook. Your queen on a1 attacks the knight on b1 and the pawns on a2 and c3, so be careful about being trapped.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Qd2 Qxb2 c3 Qxa1 Qc2": "White hits h7 and hopes to trap your queen. Break out with ...d6.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Qd2 Qxb2 c3 Qxa1 Qc2 d6": "Attacks the pawn on e5 and opens the diagonal for your bishop. You have won the rook, so trade pieces and stay careful with your queen.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ c3": "White attacks your queen with the pawn, but the bishop on f4 is unprotected. Take it.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ c3 Qxf4": "Takes the bishop. Your queen now attacks e5, h2 and the knight on f3.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ c3 Qxf4 e3": "White attacks your queen. Move it with a threat.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ c3 Qxf4 e3 Qf5": "Attacks the knights on b1 and f3 and the pawn on e5. The queen is safe on f5.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ c3 Qxf4 e3 Qf5 Qd5": "White's queen hits c6, d7 and f7. Trade queens to defuse the threats.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ c3 Qxf4 e3 Qf5 Qd5 Qe6": "Offers a queen trade. You are a piece up, so trading queens makes the win easy."
  },
  "traps": [
   {

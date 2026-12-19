@@ -312,6 +312,7 @@ def check_course(c, inline, names, line_ids, eng_depth=None, eng=None, quiet=Fal
                     mv = b.parse_san(s); b2 = b.copy(); b2.push(mv)
                     cp1, _, _ = eng.an(b2, eng_depth)
                     loss = (cp0 - cp1) if learner == 'w' else (cp1 - cp0)
+                    if best == s: loss = min(loss, 0)  # the engine's own best move never counts as a loss
                     done[key] = loss
                     if loss > 70 and k < orig.get(l['id'], 0):
                         W('%s ply %d %s loses %d cp but is an original move that cannot change; the note should name the better move (%s)' % (l['id'], k + 1, s, loss, best))
