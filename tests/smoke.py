@@ -305,6 +305,37 @@ def f_skills(r):
     if not r.ev("!!__p.BZ().diag"): r.bug("major", "skills", "Retake did not start the test")
 
 
+def f_skillgames(r):
+    """the skill shape starts from the skills test, then moves with game tallies (ot_gstats .sk)"""
+    import time
+    A = {"free": 900, "fork": 850, "pin": 880, "mate": 920, "def": 860, "calc": 870, "end": 840, "open": 900}
+    diag = {"hist": [{"t": int(time.time() * 1000), "pn": 0, "overall": 880, "a": A, "s": {k: [2, 3] for k in A}, "solved": 16, "n": 24, "set": False}]}
+    def games(n, sk):
+        return {"2026.12.%02d|opp%d" % (n - i, i): {"d": "2026-12-%02d" % (n - i), "s": "lichess", "c": "w", "r": "W", "tc": "10+0", "base": 600, "inc": 0, "eco": None, "op": None,
+                "myElo": 880, "oppElo": 880, "acc": {"o": 96, "m": 83, "e": 80}, "n": 60, "tt": False, "ta30": None, "at": 1, "sk": sk} for i in range(n)}
+    # test only: the shape is exactly the test result
+    r.setst(STATES["mid"], {"ot_diag": diag, "ot_gstats": {}}); r.ev("__p.openSkills('home')"); r.pg.wait_for_timeout(900)
+    if not r.visible("#tab-skills"): raise Exception("skills screen did not open with a saved test")
+    if r.ev("document.querySelectorAll('.radar polygon.prev').length"): r.bug("major", "skillgames", "dashed shape shown with no games and one test")
+    t0 = r.ev("document.querySelector('.radar polygon.you').getAttribute('points')")
+    # 12 games: finds every fork, misses most quiet only-moves, weaker endgame accuracy than typical
+    r.setst(STATES["mid"], {"ot_diag": diag, "ot_gstats": games(12, {"fork": [2, 0], "calc": [0, 3], "free": [2, 0], "def": [1, 1]})}); r.ev("__p.openSkills('home')"); r.pg.wait_for_timeout(900)
+    t1 = r.ev("document.querySelector('.radar polygon.you').getAttribute('points')")
+    tp = r.ev("(document.querySelector('.radar polygon.prev')||{getAttribute:()=>null}).getAttribute('points')")
+    if t1 == t0: r.bug("major", "skillgames", "games did not change the skill shape")
+    if tp != t0: r.bug("major", "skillgames", "dashed shape is not the skills test")
+    rows = r.ev("[...document.querySelectorAll('.sk-row')].map(e=>e.innerText)")
+    fork = [x for x in rows if x.startswith("Forks")][0] if any(x.startswith("Forks") for x in rows) else ""
+    calc = [x for x in rows if x.startswith("Calculation")][0] if any(x.startswith("Calculation") for x in rows) else ""
+    endg = [x for x in rows if x.startswith("Endgames")][0] if any(x.startswith("Endgames") for x in rows) else ""
+    if "+" not in fork or "from your games" not in fork: r.bug("major", "skillgames", "found forks did not raise Forks: " + fork[:120])
+    if "from your games" not in calc or "-" not in calc.split("from your games")[0][-12:]: r.bug("major", "skillgames", "missed only-moves did not lower Calculation: " + calc[:120])
+    if "accuracy here" not in endg: r.bug("minor", "skillgames", "Endgames row has no game accuracy line: " + endg[:120])
+    if rows and not rows[0].startswith(("Calculation", "Endgames")): r.bug("major", "skillgames", "weakest skill should come from the games, got: " + rows[0][:40])
+    r.audit("skillgames", "skills-with-games")
+    r.ev("__t.showTab('home')"); r.ev("__p.homeRender()"); r.pg.wait_for_timeout(400)
+
+
 def f_blunders(r):
     r.setst(STATES["mid"], {"ot_blunders": BLUNDERS, "ot_habits": {"a": {"t": 1, "h": [["hung", "x", "a6", "e5", 300, 1]], "opp": "", "date": ""}, "b": {"t": 2, "h": [["hung", "y", "a6", "e5", 300, 4]], "opp": "", "date": ""}}})
     r.ev("__t.showTab('home')"); r.pg.wait_for_timeout(300)
@@ -420,6 +451,7 @@ def run_config(args):
         r.flow("stats", lambda: f_stats(r))
         r.flow("drills", lambda: f_drills(r))
         r.flow("skills", lambda: f_skills(r))
+        r.flow("skillgames", lambda: f_skillgames(r))
         r.flow("blunders", lambda: f_blunders(r))
         if not QUICK: r.flow("review", lambda: f_review(r))
         r.flow("misc", lambda: f_misc(r))

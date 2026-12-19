@@ -21,6 +21,7 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_basics` | finished Learn lessons `{lessonId: 1}` |
 | `ot_stars` | Learn stars per lesson `{lessonId: 1–3}` |
 | `ot_lv` | current Learn level (1–20) |
+| `ot_gstats` | Prompt 17 game summaries `{gameKey: {d,s,c,r,tc,base,inc,eco,op,myElo,oppElo,acc:{o,m,e},n,tt,ta30,at,sk:{skill:[found,missed]},rv?}}`, newest 100 by date; `sk` feeds the live skill shape |
 | `ot_endg` | Endgame practice bests `{posId: {best:"win"|"hold"|"loss", moves:n}}` (Prompt 16; positions in `GAMES.endg`) |
 | `ot_camp` | passed camp checks `{tierIndex: 1}` |
 | `ot_lvpass` | old 5-level checks (kept for migration) |

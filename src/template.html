@@ -3848,6 +3848,31 @@ function mbTop(v,n){if(!MB)return [];var b=MB.bands[mbBand(v)]||[];return b.filt
 function diagAll(){return store.get("ot_diag",{hist:[]})||{hist:[]}}
 function diagLast(){var h=diagAll().hist;return h.length?h[h.length-1]:null}
 function diagPrev(){var h=diagAll().hist;return h.length>1?h[h.length-2]:null}
+/* ---- the live skill shape (Prompt 17): starts from your skills test, then each skill moves up to SK_MAX points
+   with your last SK_GAMES analysed games. Found vs missed key moments (ot_gstats .sk) for the tactical skills,
+   phase accuracy for openings and endgames. Each is compared with what typical players get (SK_P0 / SK_ACC0,
+   measured on public games), then centred on your own average, so the shape shows strengths and weaknesses
+   rather than overall level (your rating already moves for that). Newer games count more; few games count less. */
+var SK_GAMES=20,SK_MAX=150,SK_TAC=["free","fork","pin","mate","def","calc"];
+var SK_P0={free:0.82,fork:0.26,pin:0.24,mate:0.62,def:0.37,calc:0.16},SK_ACC0={o:96,m:83,e:89}; // measured Dec 19 on 156 public Chess.com blitz/rapid games, ratings 500-1750
+function skGames(){try{return typeof gstAll==="function"?gstAll().filter(function(x){return x.sk}).slice(0,SK_GAMES):[]}catch(e){return[]}}
+function skillNow(){var d=diagLast();if(!d)return null;var gs=skGames();if(gs.length<3)return d;
+  var W={},C={},ph={o:[],m:[],e:[]};SK_TAC.forEach(function(k){W[k]=[0,0];C[k]=[0,0]});
+  gs.forEach(function(x,i){var w=Math.pow(0.93,i);Object.keys(x.sk).forEach(function(k){if(!W[k])return;W[k][0]+=w*x.sk[k][0];W[k][1]+=w*x.sk[k][1];C[k][0]+=x.sk[k][0];C[k][1]+=x.sk[k][1]});
+    if(x.acc)["o","m","e"].forEach(function(q){if(x.acc[q]!=null)ph[q].push([x.acc[q],w])})});
+  var sh={},z={},zs=[];SK_TAC.forEach(function(k){var g=W[k][0],b=W[k][1];if(g+b<0.5)return;z[k]=(g+2*SK_P0[k])/(g+b+2)-SK_P0[k];zs.push(z[k])});
+  var mz=zs.length?zs.reduce(function(a,b){return a+b},0)/zs.length:0;
+  Object.keys(z).forEach(function(k){var nn=W[k][0]+W[k][1];sh[k]=Math.round(clampN(600*(z[k]-mz)*nn/(nn+4),-SK_MAX,SK_MAX))});
+  var wavg=function(a){var t=0,ww=0;a.forEach(function(x){t+=x[0]*x[1];ww+=x[1]});return ww?t/ww:null},pz={},pzs=[],acc={};
+  ["o","m","e"].forEach(function(q){if(ph[q].length<3)return;acc[q]=wavg(ph[q]);pz[q]=acc[q]-SK_ACC0[q];pzs.push(pz[q])});
+  var mp=pzs.length?pzs.reduce(function(a,b){return a+b},0)/pzs.length:0;
+  [["open","o"],["end","e"]].forEach(function(y){if(pz[y[1]]==null||pzs.length<2)return;var n=ph[y[1]].length;sh[y[0]]=Math.round(clampN(10*(pz[y[1]]-mp)*n/(n+4),-SK_MAX,SK_MAX))});
+  var a={};DIAG_AREAS.forEach(function(x){a[x.k]=d.a[x.k]+(sh[x.k]||0)});
+  return Object.assign({},d,{a:a,test:d,gev:{n:gs.length,shift:sh,cnt:C,acc:acc}})}
+function skEvLine(G,k){if(!G)return "";var sh=G.shift[k]||0,c=G.cnt[k],q=k==="open"?"o":k==="end"?"e":null,t="";
+  if(q){if(G.acc[q]==null)return "";t="Your accuracy here in your last "+G.n+" games: "+Math.round(G.acc[q])+"%."}
+  else{if(!c||c[0]+c[1]<1)return "";t="In your last "+G.n+" games: "+plural(c[0],"good find")+", "+(c[1]===1?"1 miss":c[1]+" misses")+"."}
+  return '<p class="sk-ev">'+esc(t)+(Math.abs(sh)>=20?' <span class="sk-dv '+(sh>0?"up":"dn")+'">'+(sh>0?"+":"")+sh+' from your games</span>':'')+'</p>'}
 function diagDue(){var d=diagLast();if(!d)return false;return Date.now()-d.t>=28*864e5||store.get("ot_pn",0)-(d.pn||0)>=150}
 function diagBase(){return Math.round(curRating()||prate())}
 function diagPerf(h,base){var lo=200,hi=3000;for(var it=0;it<40;it++){var mid=(lo+hi)/2,exp=2/(1+Math.pow(10,(base-mid)/400)),got=1;
@@ -3918,20 +3943,20 @@ function radarSVG(cur,prev,overall,typ){var W=380,H=300,cx=190,cy=150,R=100,n=DI
   return s+'</svg>'}
 function skillRows(d,prev){var ov=d.overall;return DIAG_AREAS.map(function(x){var sv=d.s&&d.s[x.k];return {a:x,v:d.a[x.k],d:d.a[x.k]-ov,lab:diagLabel(d.a[x.k],ov),pv:prev?prev.a[x.k]:null,sv:sv?sv[0]:null,n:sv?sv[1]:0}}).sort(function(p,q){return p.d-q.d})}
 // the skills results screen; openSkills adds the recommended Learn starting point
-function openSkillsBase(from){var d=diagLast();if(!d){openDiag(from);return}if(!LPC[TYP_PATH]){getJSON(TYP_PATH).then(function(){openSkills(from)},function(){LPC[TYP_PATH]={bands:{}};openSkills(from)});return}var prev=diagPrev(),rows=skillRows(d,prev),ge=gameEvidence(),el=$("#skillsBody");
+function openSkillsBase(from){var d=diagLast();if(!d){openDiag(from);return}var now=skillNow(),G=now.gev||null;if(!LPC[TYP_PATH]){getJSON(TYP_PATH).then(function(){openSkills(from)},function(){LPC[TYP_PATH]={bands:{}};openSkills(from)});return}var prev=diagPrev(),rows=skillRows(now,prev),ge=gameEvidence(),el=$("#skillsBody");
   showTab("skills");$("#skBack").hidden=from==="home";$("#skBack").textContent="← Learn";$("#skBack").dataset.to=from==="home"?"home":"basics";
   var words=function(r){var d=r.d,got=r.sv;return (d>=100?"Above your level":d>-100?"Around your level":d>-250?"A bit below your level":"Well below your level")+(got!==null?". You solved "+got+" of "+r.n+".":".")};
-  var head='<h1>Your skill profile</h1><p class="sk-sub">'+(d.set?'Your starting rating: <b>'+d.overall+'</b>. ':'Measured against your rating of <b>'+d.overall+'</b>. ')+'You solved '+d.solved+' of '+d.n+'.'+(prev?' The dashed shape is your last test.':'')+'</p>';
+  var head='<h1>Your skill profile</h1><p class="sk-sub">'+(d.set?'Your starting rating: <b>'+d.overall+'</b>. ':'Measured against your rating of <b>'+d.overall+'</b>. ')+'You solved '+d.solved+' of '+d.n+'.'+(G?' Your shape starts from the test and moves with your last '+G.n+' analyzed games: key moves you find push a skill up, ones you miss pull it down. The dashed shape is the test alone.':prev?' The dashed shape is your last test.':' Import your games on the Review tab and your shape will keep updating from them.')+'</p>';
   var typ=typFor(d.overall);
-  var legend='<div class="sk-leg"><span><i class="lg you"></i>You</span>'+(typ?'<span><i class="lg typ"></i>Typical at '+Math.floor(d.overall/100)*100+'</span>':'')+'<span><i class="lg lvl"></i>Your level ('+d.overall+')</span>'+(prev?'<span><i class="lg prev"></i>Last test</span>':'')+'</div>';
-  var list='<ol class="sk-list">'+rows.map(function(r,i){var dv=r.pv!==null?r.v-r.pv:null,evs=(ge.ev[r.a.k]||[]);
+  var legend='<div class="sk-leg"><span><i class="lg you"></i>You</span>'+(typ?'<span><i class="lg typ"></i>Typical at '+Math.floor(d.overall/100)*100+'</span>':'')+'<span><i class="lg lvl"></i>Your level ('+d.overall+')</span>'+(G?'<span><i class="lg prev"></i>Skills test</span>':prev?'<span><i class="lg prev"></i>Last test</span>':'')+'</div>';
+  var list='<ol class="sk-list">'+rows.map(function(r,i){var dv=prev?d.a[r.a.k]-prev.a[r.a.k]:null,evs=(ge.ev[r.a.k]||[]);
     return '<li class="sk-row '+r.lab.replace(" ","").toLowerCase()+'"><div class="sk-top"><b>'+esc(r.a.name)+'</b><span class="sk-tag">'+(r.lab==="Strong"?ic("check"):"")+esc(r.lab)+'</span></div>'
       +'<p>'+esc(words(r))+(dv?' <span class="sk-dv '+(dv>0?"up":"dn")+'">'+(dv>0?"+":"")+dv+' since last test</span>':'')+'</p>'
       +(typ?(function(){var rel=r.d-(typ[r.a.k]||0);return '<p class="sk-peer">'+(rel<=-100?'<b>Behind most players at your rating here.</b>':rel>=100?'Ahead of most players at your rating here.':'About the same as most players at your rating.')+'</p>'})():'')
-      +(evs.length?'<p class="sk-ev">In your games: '+evs.map(esc).join(". ")+'.</p>':'')
+      +skEvLine(G,r.a.k)+(evs.length?'<p class="sk-ev">In your reviewed games: '+evs.map(esc).join(". ")+'.</p>':'')
       +(i<3&&r.lab!=="Strong"?'<button class="btn'+(i===0?" primary":"")+' sk-go" type="button" data-area="'+r.a.k+'">Start training: '+esc(r.a.sh)+'</button>':'')+'</li>'}).join("")+'</ol>';
   var foot='<div class="sk-foot"><p>'+(diagDue()?'It\'s been a while. Take the test again to see what changed.':'Take it again in about 4 weeks, or after 150 puzzles, to see what changed.')+'</p><button class="btn" type="button" id="skRetest">'+(diagDue()?'Retake the test':'Retake anyway')+'</button></div>';
-  el.innerHTML=head+radarSVG(d.a,prev?prev.a:null,d.overall,typ)+legend+list+foot+(typ?'<p class="sk-src">The typical shape comes from the mistakes players made in tens of thousands of computer-analyzed Lichess games (June 2025, about 3,000 players per band), sorted into these 8 skills for every 100-point rating band.</p>':'');
+  el.innerHTML=head+radarSVG(now.a,G?d.a:prev?prev.a:null,d.overall,typ)+legend+list+foot+(typ?'<p class="sk-src">The typical shape comes from the mistakes players made in tens of thousands of computer-analyzed Lichess games (June 2025, about 3,000 players per band), sorted into these 8 skills for every 100-point rating band.</p>':'');
   try{var h1=el.querySelector("h1");h1.tabIndex=-1;h1.focus({preventScroll:true})}catch(e){}
 }
 
@@ -3975,7 +4000,7 @@ function planBand(r){return r<800?0:r<1200?1:r<1600?2:3}
 function planMix(r){r=r||curRating()||prate();var b=planBand(r);
   var m=[{lessons:40,puzzles:40,games:20},{lessons:20,puzzles:50,games:20,blunders:10},{lessons:10,puzzles:40,end:20,games:30},{calc:30,end:20,open:20,games:30}][b];
   var focus={lessons:b===0?"How the pieces move and checkmates":b===1?"Tactics lessons":"Next lesson",puzzles:b===0?"Free pieces and mate in 1":b===1?"Forks, pins and back-rank mates":"Combinations and calculation",games:b===3?"Then review every game deeply":"15 minutes or longer, then review it",end:"Pawn and rook endgames",calc:"Longer puzzles",open:b===2?"One opening for each color":"Your openings",blunders:"Mistakes from your own games"};
-  var d=diagLast(),boosted=[];
+  var d=skillNow(),boosted=[];
   var named={};
   if(d){skillRows(d,null).slice(0,3).forEach(function(row){if(row.lab==="Strong")return;var k=row.a.k,cat=m[k]!==undefined?k:k==="open"?(m.lessons!==undefined?"lessons":"open"):(m.puzzles!==undefined?"puzzles":"calc");
     if(m[cat]===undefined)return;if(boosted.indexOf(cat)<0){m[cat]*=1.5;boosted.push(cat)}(named[cat]=named[cat]||[]).push(row.a.sh)});
@@ -3991,7 +4016,7 @@ function planToday(){var M=dayMins(),mix=planMix(),dow=new Date().getDay(),out=[
   return out}
 function planDone(){var p=store.get("ot_plan",{})||{};return p[today()]||{}}
 function planCheck(k,on){var t=today(),cur=Object.assign({},planDone()),p={};if(on)cur[k]=1;else delete cur[k];p[t]=cur;store.set("ot_plan",p)}
-function planGo(k){var d=diagLast(),weak=d?skillRows(d,null)[0].a.k:null;
+function planGo(k){var d=skillNow(),weak=d?skillRows(d,null)[0].a.k:null;
   if(k==="lessons"){var nx=bFirstOpen();showTab("basics");if(nx)openLesson(nx[0],nx[1]);return}
   if(k==="puzzles"){if(weak&&["free","fork","pin","mate","def"].indexOf(weak)>=0){openArea(weak,"home");return}showTab("basics");openRated("puzzles");return}
   if(k==="calc"||k==="end"){openArea(k,"home");return}
@@ -4017,13 +4042,13 @@ function chipsHTML(v,dim,t){t=t||rungTop(v);if(!t.length)return "";var b=mbBand(
   return '<div class="rg-miss"><small>Practice what players at '+b*100+'–'+(b*100+100)+' miss most</small><span class="rg-chips">'+t.map(function(x){return '<button class="chip" '+chipAttrs(x[0],b*100+50)+'>'+esc(THEME_NAMES[x[0]])+'</button>'}).join("")+'</span></div>'}
 function linksHTML(v){var t=rungTop(v);if(!t.length)return "";var b=mbBand(v);
   return '<small class="rg-links">Most missed at '+b*100+'–'+(b*100+100)+': '+t.map(function(x,i){return '<span class="nw"><button class="lnk" '+chipAttrs(x[0],b*100+50)+'>'+esc(THEME_NAMES[x[0]])+'</button>'+(i<t.length-1?',':'')+'</span>'}).join(" ")+'</small>'}
-function rungNeed(v){var k=null;rungTop(v).some(function(x){k=THEME_AREA[x[0]]||null;return k});var a=k&&areaOf(k);if(!a)return "";var d=diagLast(),now=d?diagLabel(d.a[a.k],d.overall):null;
+function rungNeed(v){var k=null;rungTop(v).some(function(x){k=THEME_AREA[x[0]]||null;return k});var a=k&&areaOf(k);if(!a)return "";var d=skillNow(),now=d?diagLabel(d.a[a.k],d.overall):null;
   return 'Players who get to '+v+' are usually good at '+a.sh.toLowerCase()+(now?' (yours: '+now.toLowerCase()+')':'')+'.'}
 function etaText(r,g,h){if(h.length<2)return null;var last=h[h.length-1],first=h[0];if(last[0]-first[0]<14)return null;
   var ago=null;for(var i=h.length-1;i>=0;i--){if(h[i][0]<=last[0]-14){ago=h[i];break}}if(!ago||r<=ago[1])return null;for(var j=0;j<h.length;j++)if(h[j][0]>=last[0]-7&&h[j][1]>r+15)return null;
   var span=Math.max(14,last[0]-first[0]),rate=(r-first[1])/(span/7);if(!(rate>0))return null;var w=Math.max(1,Math.ceil((g-r)/rate));
   if(w>26)return "far";return w>8?"about "+plural(Math.round(w/4.345),"month")+" at this pace":"about "+plural(w,"week")+" at this pace"}
-function personalChips(){var out=[],d=diagLast(),hc=habitCounts();
+function personalChips(){var out=[],d=skillNow(),hc=habitCounts();
   Object.keys(hc.c).filter(function(k){return hc.c[k]>=2&&HABIT[k]}).sort(function(a,b){return hc.c[b]-hc.c[a]}).slice(0,2).forEach(function(k){out.push('<button class="chip me" '+chipAttrs(HABIT[k].theme,"")+'>'+esc(HABIT[k].name)+'</button>')});
   if(d)skillRows(d,null).filter(function(r){return r.lab==="Needs work"}).slice(0,2).forEach(function(r){out.push('<button type="button" class="chip me" data-area="'+r.a.k+'" aria-label="Practice set: '+esc(r.a.sh)+', 10 puzzles">'+esc(r.a.sh)+'</button>')});
   return out}
@@ -4061,7 +4086,7 @@ climbHTML=function(r,g,h,dlt){
 function inviteHTML(){return '<div class="climb-h"><h1>Your climb starts here.</h1><p>Take the skills test to get your starting rating and see exactly what to work on first.</p></div>'
   +'<ol class="climb2 ghost" aria-label="Your climb">'+[["?","Your goal","Set after the test"],["","Your strengths","8 skills, measured"],["","Your starting point","24 positions, about 8 minutes"]].map(function(x,i){return '<li class="rg'+(i===2?" next":"")+'"><span class="rg-r num">'+x[0]+'</span><span class="rg-dot" aria-hidden="true"></span><div class="rg-b"><b>'+x[1]+'</b><small>'+x[2]+'</small></div></li>'}).join("")+'</ol>'
   +'<div class="cl-acts"><button class="btn primary" type="button" data-diag="home">Find your strengths</button><button class="btn" type="button" data-place2="1">Quick 2-minute level check</button></div>'}
-function skillsCardHTML(){var d=diagLast();
+function skillsCardHTML(){var d=skillNow();
   if(!d)return '<button class="skcard" type="button" data-diag="home"><span class="gl">'+ic("puzzles")+'</span><span><b>Find your strengths</b><small>24 positions, 8 skills, about 8 minutes</small></span>'+ic("chev")+'</button>';
   var w=skillRows(d,null).slice(0,2).map(function(r){return r.a.sh}).join(" and ");
   return '<button class="skcard" type="button" data-skills="home"><span class="gl">'+ic("puzzles")+'</span><span><b>Your skill profile</b><small>'+(diagDue()?'Time to retake the test':'Work on: '+esc(w))+'</small></span>'+ic("chev")+'</button>'}
@@ -4432,7 +4457,7 @@ if(window.__OT_TEST){var __pv=null,__eh={endgList:function(){endgOpenList();retu
   Object.defineProperty(window,"__p",{configurable:true,get:function(){return __pv},set:function(v){__pv=Object.assign(v||{},__eh)}});window.__p=window.__p||{}}
 /* ---------- Prompt 17 data: game summaries ----------
    ot_gstats = {gameKey: S}, one compact summary per analysed game (newest 100 by date).
-   S = {d,s,c,r,tc,base,inc,eco,op,myElo,oppElo,acc:{o,m,e},n,tt,ta30,at}. No per-ply arrays are stored.
+   S = {d,s,c,r,tc,base,inc,eco,op,myElo,oppElo,acc:{o,m,e},n,tt,ta30,at,sk:{skill:[found,missed]},rv?}. No per-ply arrays are stored.
    Globals: gstAll(), gstStatus(), gstStart(), gstPause(); fires document "gstats" whenever data or status change.
    Games come from GR.games (any assignment, via a setter), are analysed in the background at depth 8 (paused while
    the user is in review, play, puzzles, lessons or endgames), and a game opened in review overwrites its summary.
@@ -4466,31 +4491,64 @@ function gstClockStats(g,P,clk,ev,base){var col=g.col,tt=false,ta30=null;if(!clk
   if(base)for(var j=0;j<P.hist.length;j++){if(P.hist[j].color!==col||clk[j]>=0.1*base)continue;
     tt=g.res!=="W"&&ev[j+1]!=null&&-ev[j+1]>=-100;break}
   return {tt:tt,ta30:ta30}}
-function gstBuild(g,P,ev,bookEnd){var col=g.col,n=P.hist.length,openEnd=Math.min(24,bookEnd==null?24:bookEnd),eg=null,acc={o:[],m:[],e:[]};
+function gstBuild(g,P,ev,bookEnd,X){var col=g.col,n=P.hist.length,openEnd=Math.min(24,bookEnd==null?24:bookEnd),eg=null,acc={o:[],m:[],e:[]};
   for(var i=0;i<P.fens.length;i++){if(gstIsEnd(P.fens[i])){eg=i;break}}
   P.hist.forEach(function(m,j){if(m.color!==col||ev[j]==null||ev[j+1]==null)return;
     acc[j<openEnd?"o":(eg!=null&&j>=eg)?"e":"m"].push(moveAcc(ev[j],-ev[j+1]))});
   var tcr=gstBase(P.h.TimeControl),cs=gstClockStats(g,P,gstClocks(g.pgn,n),ev,tcr.base),num=function(x){x=parseInt(x,10);return x>0?x:null};
   var d=/^\d{4}-\d{2}-\d{2}$/.test(g.date||"")?g.date:new Date().toISOString().slice(0,10),eco=/^[A-E]\d\d$/.test(P.h.ECO||"")?P.h.ECO:null;
   return {d:d,s:/lichess\.org/i.test(g.site||"")?"lichess":/chess\.com/i.test(g.site||"")?"chesscom":"pgn",c:col,r:g.res,tc:g.tc||"",base:tcr.base,inc:tcr.inc,
-    eco:eco,op:g.opening||null,myElo:num(g.myElo),oppElo:num(g.oppElo),acc:{o:gstMean(acc.o),m:gstMean(acc.m),e:gstMean(acc.e)},n:n,tt:cs.tt,ta30:cs.ta30,at:Date.now()}}
+    eco:eco,op:g.opening||null,myElo:num(g.myElo),oppElo:num(g.oppElo),acc:{o:gstMean(acc.o),m:gstMean(acc.m),e:gstMean(acc.e)},n:n,tt:cs.tt,ta30:cs.ta30,at:Date.now(),sk:X?skEvGame(col,P,ev,X,bookEnd||0):undefined}}
+/* skill tallies per game: at every "only move" (best move at least 150 cp better than the second best) of mine, found or missed,
+   sorted into the skills-test areas by what the best move does; big mistakes elsewhere count against the skill the opponent's best reply uses. */
+function skVal(x){return x.type==="k"?100:(PV1[x.type]||0)}
+function skHits(B,s,p){var r0=8-(+s[1]),f0=s.charCodeAt(0)-97,out=[],ok=function(r,f){return r>=0&&r<8&&f>=0&&f<8};
+  var R=p.type==="b"?[[1,1],[1,-1],[-1,1],[-1,-1]]:p.type==="r"?[[1,0],[-1,0],[0,1],[0,-1]]:p.type==="q"?[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]]:null;
+  if(R){R.forEach(function(d){var first=null,behind=null;for(var r=r0+d[0],f=f0+d[1];ok(r,f);r+=d[0],f+=d[1]){var x=B[r][f];if(!x)continue;
+      if(!first){if(x.color===p.color)break;first=x;continue}if(x.color!==p.color)behind=x;break}
+    if(first)out.push({hit:first,behind:behind})});return out}
+  var off=p.type==="n"?[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]:p.type==="k"?[[1,1],[1,0],[1,-1],[0,1],[0,-1],[-1,1],[-1,0],[-1,-1]]:p.color==="w"?[[-1,1],[-1,-1]]:[[1,1],[1,-1]];
+  off.forEach(function(d){var r=r0+d[0],f=f0+d[1];if(ok(r,f)&&B[r][f]&&B[r][f].color!==p.color)out.push({hit:B[r][f],behind:null})});return out}
+// what a move does: "free" (wins material outright), "fork", "pin" (pin or skewer) or null
+function skMoveKind(fen,b){try{var c=new Chess(fen),mv=c.move(b.san);if(!mv)return null;
+    if(mv.captured&&(PV1[mv.captured]||0)-seeOn(c,mv.to)>=2)return "free";
+    var hs=skHits(c.board(),mv.to,{type:mv.promotion||mv.piece,color:mv.color}),big=hs.filter(function(h){return skVal(h.hit)>=3});
+    if(big.length>=2)return "fork";
+    if(/[bqr]/.test(mv.promotion||mv.piece)&&hs.some(function(h){var a=h.hit,z=h.behind;return z&&a.type!=="p"&&z.type!=="p"&&skVal(a)!==skVal(z)&&Math.min(skVal(a),skVal(z))>=3}))return "pin"}catch(e){}
+  return null}
+// does the opponent threaten something right now (a piece to win, or mate in one)?
+function skThreat(fen,col){try{var c=new Chess(fen);if(c.in_check())return true;var q=cloneG(turnFen(fen,col==="w"?"b":"w"));if(!q)return false;
+    return q.moves({verbose:true}).some(function(x){if(x.captured&&(PV1[x.captured]||0)>=3){var t=cloneG(q.fen());t.move(x);if((PV1[x.captured]||0)-seeOn(t,x.to)>=2)return true}
+      var u=cloneG(q.fen());u.move(x);return u.in_checkmate()})}catch(e){return false}}
+function skEvGame(col,P,ev,X,bk){var sk={},add=function(k,i){(sk[k]=sk[k]||[0,0])[i]++};
+  P.hist.forEach(function(m,j){if(m.color!==col||j<bk||ev[j]==null||ev[j+1]==null)return;var mate=X.raw[j]>=9000;
+    if(Math.abs(ev[j])>600&&!mate)return;
+    var b=X.bm[j],best=!!(b&&b.san===m.san),loss=best?0:Math.max(0,ev[j]+ev[j+1]);
+    if(b&&X.gap[j]!=null&&X.gap[j]>=150){var k=mate?"mate":skMoveKind(P.fens[j],b)||(skThreat(P.fens[j],col)?"def":"calc");
+      if(best)add(k,0);else if(loss>=100)add(k,1);return}
+    if(loss>=150){var rp=X.bm[j+1],kk=X.raw[j+1]>=9000?"def":rp?({free:"def",fork:"fork",pin:"pin"}[skMoveKind(P.fens[j+1],rp)]||"calc"):"calc";add(kk,1)}});
+  return sk}
 function gstBusy(){try{var ids=["tab-play","tab-puzzles","tab-basics","tab-endg","tab-explorer","tab-skills","tab-goal","gReview"];
   for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&!el.hidden)return true}
   var tr=document.getElementById("trainer");if(tr&&tr.classList.contains("on"))return true;return !!(ENG.cur||ENG.q.length)}catch(e){return false}}
 // wait while the user is busy elsewhere; false if the user paused
 async function gstGate(force){while(!force&&!GST.user&&gstBusy())await gstSleep(1500);return force||!GST.user}
-async function gstEvalGame(g,P,depth,force){var key=gameKey(g),ev=GST.part&&GST.part.key===key?GST.part.ev:[];GST.part={key:key,ev:ev};
+async function gstEvalGame(g,P,depth,force){var key=gameKey(g),pt=GST.part&&GST.part.key===key?GST.part:{key:key,ev:[],bm:[],raw:[],gap:[]},ev=pt.ev;GST.part=pt;
   for(var i=ev.length;i<P.fens.length;i++){if(!await gstGate(force))return null;var ch=new Chess(P.fens[i]);
-    if(ch.game_over())ev[i]=ch.in_checkmate()?-1500:0;
-    else{var r=await engEval(P.fens[i],depth,1);ev[i]=clampCp(r&&r[0]?r[0].cp:0)}
+    if(ch.game_over()){pt.bm[i]=null;pt.raw[i]=ch.in_checkmate()?-10000:0;pt.gap[i]=null;ev[i]=ch.in_checkmate()?-1500:0}
+    else{var mine=i<P.hist.length&&P.hist[i].color===g.col,r=await engEval(P.fens[i],depth,mine?2:1),r0=r&&r[0];
+      var bm=r0?ch.moves({verbose:true}).filter(function(x){return x.from+x.to+(x.promotion||"")===r0.move})[0]:null;
+      pt.bm[i]=bm?{san:bm.san,from:bm.from,to:bm.to}:null;pt.raw[i]=r0?r0.cp:0;pt.gap[i]=mine&&r&&r[1]?clampCp(r0.cp)-clampCp(r[1].cp):null;
+      ev[i]=clampCp(r0?r0.cp:0)}
     await gstSleep(0)}
-  GST.part=null;return ev}
+  GST.part=null;return pt}
 async function gstLoop(force,max,depth){if(GST.work)return 0;GST.work=true;GST.err=false;var n=0;
   try{try{await bookLoad()}catch(e){}
     while(GST.q.length&&(max==null||n<max)&&(force||!GST.user)){var g=GST.q[0],P=gstPrep(g);
       if(!P||P.hist.length<10){GST.q.shift();continue}
-      var ev=await gstEvalGame(g,P,depth||8,force);if(!ev)break;
-      if(GST.q[0]===g){GST.q.shift();gstPut(gameKey(g),gstBuild(g,P,ev,gstBookEnd(P.fens)));n++}}}
+      var X=await gstEvalGame(g,P,depth||8,force);if(!X)break;
+      if(GST.q[0]===g){GST.q.shift();var key=gameKey(g),S=gstBuild(g,P,X.ev,gstBookEnd(P.fens),X),old=gstDb()[key];
+        if(old&&old.rv){old.sk=S.sk;delete old.rv;S=old}gstPut(key,S);n++}}}
   catch(e){GST.err=true}
   finally{GST.work=false}return n}
 function gstStart(){GST.user=false;if(GST.running||GST.work){gstEmit();return}GST.running=true;gstEmit();
@@ -4499,19 +4557,21 @@ function gstPause(){GST.user=true;gstEmit()}
 function gstQueue(games){var db=gstDb(),ks=Object.keys(db),minD="";
   if(ks.length>=100)minD=ks.map(function(k){return db[k].d}).sort()[0];
   var el=(games||[]).filter(function(g){return g.moves>=10&&(!minD||(g.date||"")>=minD)}).slice(0,100);
-  GST.keys=el.map(gameKey);GST.q=el.filter(function(g){return !db[gameKey(g)]});GST.part=null;gstEmit();return GST.q.length}
+  GST.keys=el.map(gameKey);GST.q=el.filter(function(g){var o=db[gameKey(g)];return !o||!o.sk});GST.part=null;gstEmit();return GST.q.length}
 (function(){var cur=GR.games;Object.defineProperty(GR,"games",{configurable:true,enumerable:true,get:function(){return cur},set:function(v){cur=v;
   try{var u=($("#uname")||{}).value;if((u||"").trim().toLowerCase()==="demo")return;
     if(gstQueue(v)&&(!window.__OT_TEST||window.__GST_AUTO))setTimeout(gstStart,300)}catch(e){}}})})();
 function gstFromReview(g){var P=gstPrep(g),an=g.an;if(!P||P.hist.length<10||an.ev.length!==P.fens.length)return;
-  gstPut(gameKey(g),gstBuild(g,P,an.ev,an.bookEnd==null?gstBookEnd(P.fens):an.bookEnd));
-  var key=gameKey(g);GST.q=GST.q.filter(function(x){return gameKey(x)!==key})}
+  var key=gameKey(g),old=gstDb()[key],S=gstBuild(g,P,an.ev,an.bookEnd==null?gstBookEnd(P.fens):an.bookEnd);
+  if(old&&old.sk){S.sk=old.sk;GST.q=GST.q.filter(function(x){return gameKey(x)!==key})}else S.rv=1;
+  gstPut(key,S)}
 var grAnalyseP17=grAnalyse;grAnalyse=async function(g){await grAnalyseP17.apply(this,arguments);try{if(g&&g.an&&g.an.done)gstFromReview(g)}catch(e){}};
 window.gstAll=gstAll;window.gstStatus=gstStatus;window.gstStart=gstStart;window.gstPause=gstPause;
 if(window.__OT_TEST){var __gh={gstImport:function(pgn,u){GR.games=grParse(pgn,String(u||"").toLowerCase());return GST.q.length},
-  gstRun:function(n){return gstLoop(true,n==null?null:n,6)},gstAll:gstAll,gstStatus:gstStatus,gstStart:gstStart,gstPause:gstPause,
+  gstRun:function(n,dp){return gstLoop(true,n==null?null:n,dp||6)},gstAll:gstAll,gstStatus:gstStatus,gstStart:gstStart,gstPause:gstPause,
   gstClear:function(){store.set("ot_gstats",{});GST.q=[];GST.keys=[];GST.part=null;gstEmit()}};
   Object.assign(__eh,__gh);if(__pv)Object.assign(__pv,__gh)}
+document.addEventListener("gstats",function(){var t=$("#tab-skills");if(t&&!t.hidden&&diagLast()&&$("#skBack"))try{openSkills($("#skBack").dataset.to==="home"?"home":"basics")}catch(e){}});
 /* ---------- end Prompt 17 data ---------- */
 
 /* ---------- Prompt 17 screen: your stats ----------
@@ -4526,7 +4586,8 @@ function stAvg(g,p){var v=g.map(function(x){return x.acc&&x.acc[p]}).filter(func
   return v.length>=3?{avg:Math.round(v.reduce(function(a,b){return a+b},0)/v.length),n:v.length}:null}
 function stPhases(g){var r={};ST_PH.forEach(function(p){r[p[0]]=stAvg(g,p[0])});return r}
 function stWeak(ph){var l=ST_PH.filter(function(p){return ph[p[0]]});if(l.length<2)return null;
-  l.sort(function(a,b){return ph[a[0]].avg-ph[b[0]].avg});var lo=l[0],hi=l[l.length-1];return ph[hi[0]].avg-ph[lo[0]].avg>=3?{weak:lo,strong:hi}:null}
+  var rel=function(p){return ph[p[0]].avg-(typeof SK_ACC0!=="undefined"?SK_ACC0[p[0]]:0)}; // against what typical players score in that phase
+  l.sort(function(a,b){return rel(a)-rel(b)});var lo=l[0],hi=l[l.length-1];return rel(hi)-rel(lo)>=3?{weak:lo,strong:hi}:null}
 function stHead(n){var i=n.indexOf(":");return (i>0?n.slice(0,i):n).trim()}
 function stOpenings(g,col){var m={};g.forEach(function(x){if(!x.op||x.c!==col)return;var h=stHead(x.op),o=m[h]||(m[h]={name:h,n:0,W:0,D:0,L:0});o.n++;o[x.r]=(o[x.r]||0)+1});
   return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return b.n-a.n||(a.name<b.name?-1:1)}).slice(0,6)}
@@ -4543,7 +4604,7 @@ function stWork(g){var ph=stPhases(g),tm=stTime(g),w=stWeak(ph);
 function stPhaseHTML(ph,w){var rows=ST_PH.filter(function(p){return ph[p[0]]});if(!rows.length)return "";
   var h='<div class="panel"><h2>Accuracy by phase</h2><p class="st-sub">Average over the games where each phase was reached.</p>';
   rows.forEach(function(p){var a=ph[p[0]].avg,weak=w&&w.weak[0]===p[0];h+='<div class="st-ph"><b>'+p[1]+'</b><span class="st-track" role="img" aria-label="'+p[1]+' accuracy '+a+' percent"><span class="st-fill'+(weak?" weak":"")+'" style="width:'+a+'%"></span></span><span class="v">'+a+'%</span></div>'});
-  if(w)h+='<p class="st-line">Your <b>'+w.strong[2]+'</b> is your strongest phase. The <b>'+w.weak[2]+'</b> is where you lose the most ground.</p>';
+  if(w)h+='<p class="st-line">Your <b>'+w.strong[2]+'</b> is your strongest phase. The <b>'+w.weak[2]+'</b> is where you lose the most ground, compared with typical players.</p>';
   else if(rows.length>1)h+='<p class="st-line">Your phases are about level. No single one is holding you back.</p>';
   return h+'</div>'}
 function stOpenRows(list){if(!list.length)return '<p class="st-sub">No games with a known opening yet as this colour.</p>';

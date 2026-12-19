@@ -35,7 +35,8 @@ with sync_playwright() as p:
     ds = [s["d"] for s in allg]; check("sorted newest first", ds == sorted(ds, reverse=True), ds)
     byk = {s["k"]: s for s in allg}
     for s in allg:
-        ok = (set(["d","s","c","r","tc","base","inc","eco","op","myElo","oppElo","acc","n","tt","ta30","at","k"]) == set(s.keys())
+        ok = (set(["d","s","c","r","tc","base","inc","eco","op","myElo","oppElo","acc","n","tt","ta30","at","k","sk"]) == set(s.keys())
+              and isinstance(s["sk"], dict) and all(k in ("free","fork","pin","mate","def","calc") and len(v) == 2 for k, v in s["sk"].items())
               and s["s"] in ("lichess","chesscom","pgn") and s["c"] in "wb" and s["r"] in ("W","L","D") and set(s["acc"].keys()) == {"o","m","e"}
               and all(v is None or 0 <= v <= 100 for v in s["acc"].values()) and s["n"] >= 10)
         if not ok: check("shape " + s["k"], False, s)
