@@ -9,6 +9,9 @@ python3 -m http.server 8765   # from the repo root, leave running
 python3 tests/smoke.py        # or --quick, --only=phone-light, --flows=<name>
 python3 tests/p13u.py         # Learn mini-games, camp check, badge
 python3 tests/p13t.py         # 20 levels, 6+ lessons each, every pool >= need, migration
+python3 tests/p17data.py 8765 # game summaries and skill shape from imported games
+python3 tests/p19.py 8765     # opening catalog: every course opens, a note on every move, plans, traps, play it out, old progress kept (--quick for a sample)
+python3 src/tools/optools.py check --all   # opening course sources (add --engine 16 for the engine check)
 ```
 `tests/with_server.py` starts and stops the server for you:
 `python3 tests/with_server.py --server "python3 -m http.server 8765" --port 8765 -- python3 tests/smoke.py`

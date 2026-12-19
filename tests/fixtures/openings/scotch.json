@@ -1,0 +1,134 @@
+{
+ "id": "scotch",
+ "name": "Scotch Game",
+ "side": "white",
+ "level": "Beginner",
+ "style": "Open",
+ "idea": "Open the center at once with d4 and get easy piece activity.",
+ "family": "Scotch Game",
+ "eco": [
+  "C44-C45"
+ ],
+ "lichess": [
+  "Scotch Game"
+ ],
+ "lines": [
+  {
+   "id": "scotch-x0",
+   "n": "Main Line",
+   "m": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 Qh5",
+   "end": "Test plan from the end of this line, long enough to pass."
+  },
+  {
+   "id": "scotch-x1",
+   "n": "vs ...Bc5",
+   "m": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6 Na4 Rd8 Bd3 Bd4 O-O",
+   "end": "Test plan from the end of this line, long enough to pass."
+  },
+  {
+   "id": "scotch-x2",
+   "n": "Scotch Gambit",
+   "m": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6 O-O Bc5",
+   "end": "Test plan from the end of this line, long enough to pass."
+  },
+  {
+   "id": "scotch-x3",
+   "n": "vs ...Qh4",
+   "m": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4 Nb5 Bxc3+ bxc3 Kd8 O-O",
+   "end": "Test plan from the end of this line, long enough to pass."
+  },
+  {
+   "id": "scotch-xnew",
+   "n": "Test added line",
+   "m": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5",
+   "end": "Test plan from the end of the added line, long enough."
+  }
+ ],
+ "notes": {
+  "e4": "Test note for the position after e4.",
+  "e4 e5": "Test note for the position after e4 e5.",
+  "e4 e5 Nf3": "Test note for the position after e4 e5 Nf3.",
+  "e4 e5 Nf3 Nc6": "Test note for the position after e4 e5 Nf3 Nc6.",
+  "e4 e5 Nf3 Nc6 d4": "Test note for the position after e4 e5 Nf3 Nc6 d4.",
+  "e4 e5 Nf3 Nc6 d4 exd4": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 Qh5": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 Qh5.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6 Na4": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6 Na4.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6 Na4 Rd8": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6 Na4 Rd8.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6 Na4 Rd8 Bd3": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6 Na4 Rd8 Bd3.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6 Na4 Rd8 Bd3 Bd4": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6 Na4 Rd8 Bd3 Bd4.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6 Na4 Rd8 Bd3 Bd4 O-O": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6 Na4 Rd8 Bd3 Bd4 O-O.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Bc4.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6 O-O": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6 O-O.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6 O-O Bc5": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6 O-O Bc5.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4 Nb5": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4 Nb5.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4 Nb5 Bxc3+": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4 Nb5 Bxc3+.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4 Nb5 Bxc3+ bxc3": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4 Nb5 Bxc3+ bxc3.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4 Nb5 Bxc3+ bxc3 Kd8": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4 Nb5 Bxc3+ bxc3 Kd8.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4 Nb5 Bxc3+ bxc3 Kd8 O-O": "Test note for the position after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4 Nb5 Bxc3+ bxc3 Kd8 O-O.",
+  "e4 e5 Nf3 Nc6 Bc4": "Test note for the position after e4 e5 Nf3 Nc6 Bc4.",
+  "e4 e5 Nf3 Nc6 Bc4 Nd4": "Test note for the position after e4 e5 Nf3 Nc6 Bc4 Nd4.",
+  "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5": "Test note for the position after e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5.",
+  "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5": "Test note for the position after e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5.",
+  "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7": "Test note for the position after e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7.",
+  "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2": "Test note for the position after e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2.",
+  "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1": "Test note for the position after e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1.",
+  "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+": "Test note for the position after e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+.",
+  "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2": "Test note for the position after e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2.",
+  "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3#": "Test note for the position after e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3#."
+ },
+ "plans": {
+  "summary": "Test summary of the plans.",
+  "bullets": [
+   "Bullet one.",
+   "Bullet two.",
+   "Bullet three."
+  ],
+  "structures": [
+   {
+    "name": "Test structure",
+    "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3",
+    "text": "Test structure text."
+   }
+  ]
+ },
+ "traps": [
+  {
+   "n": "Test trap",
+   "m": "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3#",
+   "who": "them",
+   "lesson": "Test lesson: watch out for the knight jump to d4 and the queen raid on g2."
+  }
+ ],
+ "existing": true
+}

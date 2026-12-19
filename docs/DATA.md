@@ -49,9 +49,9 @@ Session-only (`sessionStorage`, cleared when the tab closes): `ot_visit` (this s
 
 | File | Contents |
 |---|---|
-| `openings.js` | `OPENINGS`: courses (Italian, London, Sicilian…) with lines, move notes and tips |
+| `openings.js` | `OPENINGS`: the 37 original courses (inline so Home and the list work at once). Prompt 19 extends them from `openings/catalog.json` |
 | `samples.js` | sample games for demo/review |
-| `explain.final.js` | "why was that wrong" explanation templates |
+| `explain.final.js` | `WHY`: the old per-line move notes for the 37 original courses (fallback when `openings/<id>.json` can't load) |
 | `puzzles.js` | daily famous-game puzzles |
 | `basics.js` | `BASICS`: original Level 1 lessons (pieces, check, mate…) |
 | `basics_sets.json` → `basics_sets.js` | `BASICS_SETS`: star boards and task positions for basics lessons (the build writes the .js) |
@@ -69,9 +69,17 @@ Session-only (`sessionStorage`, cleared when the tab closes): `ot_visit` (this s
 | `puzzles/r2/missed-by-band.json` | most-missed themes per rating band (also inlined) |
 | `puzzles/diag.json` | skills test items by area |
 | `puzzles/typical-shape.json` | typical skill shape per 100-point band, built from Lichess game data (used by the skills radar) |
-| `openings-db.json` | opening explorer tree |
+| `openings-db.json` | 3,865 named openings from the Lichess chess-openings list (CC0): `[ECO, name, SAN, score]`. Feeds the Explorer, `BOOK` and the course aliases |
+| `openings/catalog.json` | Prompt 19: every opening course's lines. `{v, courses:[{id,name,side,level,style,idea,family,eco,lichess,pop,lines:[{id,n,m,gambit?}]}], ext:{<id of an original course>:{family,eco,lichess,pop,lines}}}`. Fetched once and merged into `OPENINGS`: original lines keep their index (progress is keyed by it) and may only grow at the end; new lines are appended. `pop` = percent of 600 to 2000 games that reach the opening. |
+| `openings/<id>.json` | Prompt 19: one course's teaching content, fetched when the course opens: `{notes:{"<SAN moves so far>":"note"}, plans:{summary,bullets,structures:[{name,m,text}]}, traps:[{n,m,who:"you"|"them",lesson}], ends:{<lineId>:"plan from here"}}` |
 | `engine/` | Stockfish (GPLv3) |
 | `fonts/` | Rubik |
 | `brand/` | Split Pawn logo files |
 
 Puzzle and game data come from the Lichess open database (CC0). Generators are in `src/tools/` but need the raw Lichess files, which are not in the repo.
+
+### Opening courses (Prompt 19)
+- Source: `src/openings/<id>.json`, one per course (100 courses: the 37 originals extended plus 63 new). Format and quality bar: `docs/OPENINGS-AUTHORING.md`. The list and how it was picked: `docs/OPENINGS-LIST.md`.
+- `py src/tools/optools.py check --all [--engine 16]` validates them (legal moves, a note on every move, Lichess names, engine soundness of the learner's moves). `py src/tools/optools.py build` writes `openings/catalog.json` and `openings/<id>.json`; `src/build.py` stamps a hash of them into the page (`OPV`) so browsers fetch new versions.
+- Line ids (`<course>-<name>`) are permanent. Never rename or reorder lines of an original course; Prompt 18 (repertoire) and future progress use the ids.
+- `src/tools/optree_low.json` / `optree_high.json`: move counts from the first 645k games of the Lichess November 2026 database (600 to 2000 and 1800 to 2400, blitz and slower), and `opcounts.json`: opening-name counts. Used by the tools only, not by the app.

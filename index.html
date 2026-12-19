@@ -237,7 +237,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
   <div class="lsnote" id="openNote" hidden></div>
   <div class="grid" id="starter"></div>
   <div class="more">
-    <details id="allOpen"><summary>Browse all 37 openings</summary>
+    <details id="allOpen"><summary>Browse all openings</summary>
       <div class="filters" style="margin-top:10px">
         <input id="q" type="search" aria-label="Search openings" placeholder="Search openings">
         <select id="fSide" aria-label="Side"><option value="">White &amp; Black</option><option value="white">I play White</option><option value="black">I play Black</option></select>
@@ -6812,6 +6812,106 @@ if(window.__OT_TEST){var __sh={statsOpen:function(){statsOpen()},statsSeed:funct
   var __pd=Object.getOwnPropertyDescriptor(window,"__p");
   if(__pd&&__pd.set){Object.defineProperty(window,"__p",{configurable:true,get:__pd.get,set:function(v){__pd.set.call(window,v);Object.assign(__pd.get.call(window),__sh)}});Object.assign(window.__p,__sh)}}
 /* ---------- end Prompt 17 screen ---------- */
+/* ---------- Prompt 19: opening catalog (100 courses), notes, plans, traps ----------
+   openings/catalog.json = {v, courses:[{id,name,side,level,style,idea,family,eco,lichess,pop,lines:[{id,n,m,gambit?}]}],
+     ext:{<inline id>:{family,eco,lichess,pop,lines}}}. Fetched once and merged into OPENINGS. Existing lines keep their
+     index (progress is keyed by it) and may only grow at the end; new lines are appended.
+   openings/<id>.json = {notes:{"<SAN moves so far>":"note"}, plans:{summary,bullets,structures:[{name,m,text}]},
+     traps:[{n,m,who,lesson}], ends:{<lineId>:"plan from here"}}, fetched when a course opens.
+   Source: src/openings/<id>.json, compiled by src/tools/optools.py build (docs/OPENINGS-AUTHORING.md).
+   Test hooks (window.__OT_TEST): __p.opCatalog() promise; __p.opState(); __p.opNote(); __p.opExtras(); __p.opShow("t0"|"s0");
+   __p.opPlayable(). */
+var OPV="da39a3ee",OPX={p:null,ok:false,has:{},c:{},cp:{},back:null};
+function opFetch(u){return fetch(u+"?v="+OPV).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})}
+function opMerge(cat){
+  Object.keys(cat.ext||{}).forEach(function(id){var o=OPENINGS.filter(function(x){return x.id===id})[0],e=cat.ext[id];if(!o)return;OPX.has[id]=1;
+    o.family=e.family;o.eco=e.eco;o.lichess=e.lichess;o.pop=e.pop;var n0=o.lines.length;
+    e.lines.forEach(function(l,i){var ol=o.lines[i];
+      if(i<n0){if(ol&&(l.m===ol.m||l.m.indexOf(ol.m+" ")===0)){ol.m=l.m;ol.id=l.id;if(l.gambit)ol.gambit=true}}
+      else o.lines.push({id:l.id,n:l.n,m:l.m,gambit:!!l.gambit})})});
+  (cat.courses||[]).forEach(function(c){OPX.has[c.id]=1;if(!OPENINGS.some(function(x){return x.id===c.id}))OPENINGS.push(c)})}
+function opCatalog(){if(OPX.p)return OPX.p;
+  OPX.p=opFetch("openings/catalog.json").then(function(cat){opMerge(cat);OPX.ok=true;try{document.dispatchEvent(new Event("opcatalog"))}catch(e){}return true}).catch(function(){OPX.p=null;return false});
+  return OPX.p}
+function opContent(id){if(OPX.c[id])return Promise.resolve(OPX.c[id]);if(!OPX.has[id])return Promise.resolve(null);if(OPX.cp[id])return OPX.cp[id];
+  OPX.cp[id]=opFetch("openings/"+id+".json").then(function(j){OPX.c[id]=j;delete OPX.cp[id];return j}).catch(function(){delete OPX.cp[id];return null});
+  return OPX.cp[id]}
+function opBase(){return T.o&&(T.o._base||T.o)}
+function opC(){var b=opBase();return b?OPX.c[b.id]:null}
+var noteFor19=noteFor;noteFor=function(ply){var c=opC();if(c&&c.notes&&ply>0){var n=c.notes[T.toks.slice(0,ply).join(" ")];if(n)return n}return T.o&&T.o._x?"":noteFor19(ply)};
+function opMissing(){showTab("openings");var n=$("#openNote");if(n){n.hidden=false;n.textContent="That course didn't load. Check your connection and try again."}}
+var openTrainer19=openTrainer;openTrainer=function(id){
+  var go=function(){if(!OPENINGS.some(function(x){return x.id===id})){opMissing();return}openTrainer19(id);opExtras()};
+  if(OPX.ok&&(!OPX.has[id]||OPX.c[id]))return go();
+  var done=false,fin=function(){if(done)return;done=true;go()};setTimeout(fin,5000);
+  opCatalog().then(function(){return opContent(id)}).then(fin,fin)};
+function opExtras(){var b=opBase(),c=b&&OPX.c[b.id],el=$("#trMore");
+  if(!el){el=document.createElement("div");el.id="trMore";$("#trIdea").insertAdjacentElement("afterend",el)}
+  if(b&&b.eco&&b.eco.length&&!$("#trTags .op-eco"))$("#trTags").insertAdjacentHTML("beforeend",'<span class="tag op-eco">'+esc(b.eco.join(", "))+'</span>');
+  if(!c){el.innerHTML="";return}
+  var p=c.plans||{},h="";
+  if(p.summary)h+='<details class="op-more" id="opPlans"><summary>Plans</summary><p>'+esc(p.summary)+'</p>'+(p.bullets&&p.bullets.length?'<ul>'+p.bullets.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>':'')+
+    ((p.structures||[]).length?'<p class="op-h">Key pawn structures</p>'+p.structures.map(function(s,i){return '<div class="op-x"><b>'+esc(s.name)+'</b><span>'+esc(s.text)+'</span><br><button class="linkbtn" type="button" data-opx="s'+i+'">Show it on the board</button></div>'}).join(""):'')+'</details>';
+  if(c.traps&&c.traps.length)h+='<details class="op-more" id="opTraps"><summary>Traps ('+c.traps.length+')</summary>'+c.traps.map(function(t,i){return '<div class="op-x"><b>'+esc(t.n)+'</b><span class="tag">'+(t.who==="you"?"Your trap":"Watch out for it")+'</span> <span>'+esc(t.lesson)+'</span><br><button class="linkbtn" type="button" data-opx="t'+i+'">'+(t.who==="you"?"Learn it":"See it")+'</button></div>'}).join("")+'</details>';
+  el.innerHTML=h}
+function opShowX(key){var b=opBase(),c=b&&OPX.c[b.id];if(!c)return;var tr=key.charAt(0)==="t",x=tr?(c.traps||[])[+key.slice(1)]:((c.plans||{}).structures||[])[+key.slice(1)];if(!x)return;
+  stopAuto();T.o={_x:tr?(x.who==="you"?"trap":"avoid"):"structure",_base:b,id:b.id+"~x",name:b.name,side:b.side,level:b.level,style:b.style,idea:tr?x.lesson:x.text,lines:[{n:tr?x.n:x.name,m:x.m}]};
+  T.li=0;T.free=true;T.peek=false;T.mode="learn";syncMode();renderLines();drawCourse();loadLine();
+  if(!tr){while(T.ply<T.toks.length){T.last=T.game.move(T.toks[T.ply]);T.ply++}renderBoard();drawMoves();drawBtns();setMsg("<b>"+esc(x.name)+"</b><span class=\"why\">"+esc(x.text)+"</span>")}
+  else setMsg("<b>Trap: "+esc(x.n)+".</b> "+esc(x.lesson)+"<span class=\"why\">Use <b>Next</b> to step through it"+(x.who==="you"?", then choose <b>Your turn</b> to play it yourself.":".")+"</span>");
+  boardIntoView("#board")}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-opx]");if(b)opShowX(b.dataset.opx)});
+document.addEventListener("click",function(e){if(e.target&&e.target.id==="bCourse"&&T.o&&T.o._x)T.o=T.o._base},true);
+var renderLines19=renderLines;renderLines=function(){renderLines19();if(T.o&&T.o._x)$("#trLines").innerHTML=""};
+var drawCourse19=drawCourse;drawCourse=function(won){drawCourse19(won);if(T.o&&T.o._x){var el=$("#trCourse");el.innerHTML='<div class="st">'+(T.o._x==="structure"?"Pawn structure":"Trap")+'</div>This is outside the course, so it doesn\'t change your progress. <button class="btn" id="bCourse" style="margin-top:6px">Back to the course</button>'}};
+var drawBtns19=drawBtns;drawBtns=function(){drawBtns19();if(T.o&&T.o._x&&T.o._x!=="trap"){var t=$("#bTry");if(t)t.remove();$("#trMode").style.display="none"}};
+function opEnd(){var c=opC(),l=T.o&&!T.o._x&&T.o.lines[T.li];return c&&c.ends&&l&&l.id?c.ends[l.id]||"":""}
+function opAfterLine(){if(!T.o||T.o._x||T.pos)return;var m=$("#trMsg"),e=opEnd();
+  if(e&&m&&!m.querySelector(".op-end"))m.insertAdjacentHTML("beforeend",'<span class="why op-end"><b>Plan from here:</b> '+esc(e)+'</span>');
+  var bt=$("#trBtns");if(bt&&!$("#bOpPlay"))bt.insertAdjacentHTML("beforeend",'<button class="btn" id="bOpPlay" type="button">'+ic("play")+'<span>Play it out from here</span></button>')}
+var finishLine19=finishLine;finishLine=function(){
+  if(T.o&&T.o._x){setTimeout(function(){sfx("good")},150);T.busy=true;setMsg((T.mist===0?"<b>Nicely done.</b> ":"<b>Done.</b> ")+esc(T.o.idea),"ok");$("#trBtns").innerHTML='<button class="btn" id="bReset">Again</button><button class="btn primary" id="bCourse">Back to the course</button>';return}
+  finishLine19();opAfterLine()};
+var learnStep19=learnStep;learnStep=function(d){learnStep19(d);if(T.o&&!T.o._x&&T.ply>0&&T.ply===T.toks.length)opAfterLine()};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#bOpPlay");if(!b||!T.o||!T.game)return;
+  var base=opBase(),end=opEnd();OPX.back={id:base.id};stopAuto();$("#trainer").classList.remove("on");
+  playOpen(T.game.fen(),{col:T.userColor,from:"course",pre:T.toks.slice(0,T.ply),goal:end?"Play the plan: "+end:"Play on from the end of the line."})});
+var playOpen19=playOpen;playOpen=function(f,o){playOpen19(f,o);if(PL&&PL.from==="course")$("#yBack").textContent="← Back to the course"};
+$("#yBack").addEventListener("click",function(e){if(!PL||PL.from!=="course")return;e.stopImmediatePropagation();PL.over=true;var bk=OPX.back,tp=$("#tab-play");if(tp)tp.hidden=true;if(bk)openTrainer(bk.id);else showTab("openings")});
+/* Openings tab: grouped by side and family, most played first; search also matches ECO codes and Lichess names */
+function opFamPop(a){return a.reduce(function(m,o){return Math.max(m,o.pop||0)},0)}
+function opCard(o){var d=o.lines.filter(function(_,i){return state.prog[lineKey(o,i)]}).length,eco=o.eco&&o.eco.length?o.eco[0]:"";
+  return '<button class="card" data-id="'+o.id+'"><h3>'+esc(o.name)+'</h3><p>'+esc(o.idea)+'</p><div class="tags"><span class="tag '+(o.side==="white"?"w":"b")+'">You play '+(o.side==="white"?"White":"Black")+'</span><span class="tag">'+o.level+'</span>'+(eco?'<span class="tag">'+esc(eco)+'</span>':'')+'<span class="tag">'+o.lines.length+' lines</span>'+(o.pop>=2?'<span class="tag">Very common</span>':o.pop>=0.5?'<span class="tag">Common</span>':'')+'</div>'+(d?'<span class="done">✓ '+d+"/"+o.lines.length+' lines learned</span>':'')+'</button>'}
+function opRenderList(){var grid=$("#openGrid"),qi=$("#q");if(!grid||!qi)return;var q=qi.value.toLowerCase().trim(),s=$("#fSide").value,l=$("#fLevel").value;
+  var sum=$("#allOpen summary");if(sum)sum.textContent="Browse all "+OPENINGS.length+" openings";
+  var list=OPENINGS.filter(function(o){return (!s||o.side===s)&&(!l||o.level===l)&&(!q||(o.name+" "+o.style+" "+o.idea+" "+(o.family||"")+" "+(o.eco||[]).join(" ")+" "+(o.lichess||[]).join(" ")+" "+o.lines.map(function(x){return x.n}).join(" ")).toLowerCase().indexOf(q)>=0)});
+  if(!OPX.ok||!list.length){grid.classList.remove("op-grouped");return}
+  var rank={Beginner:0,Intermediate:1,Advanced:2},h="";
+  [["white","Openings as White"],["black","Defenses as Black"]].forEach(function(sd){
+    var L=list.filter(function(o){return o.side===sd[0]});if(!L.length)return;
+    var fams={};L.forEach(function(o){var f=o.family||o.name;(fams[f]=fams[f]||[]).push(o)});
+    var fk=Object.keys(fams).sort(function(a,b){return opFamPop(fams[b])-opFamPop(fams[a])||a.localeCompare(b)});
+    h+='<h2 class="op-side">'+sd[1]+' <small>'+L.length+'</small></h2>';
+    fk.forEach(function(f){var g=fams[f].sort(function(a,b){return (b.pop||0)-(a.pop||0)||rank[a.level]-rank[b.level]});
+      h+='<h3 class="op-fam">'+esc(f)+'</h3><div class="grid">'+g.map(opCard).join("")+'</div>'})});
+  grid.classList.add("op-grouped");grid.innerHTML=h}
+var renderList19=renderList;renderList=function(){renderList19();opRenderList()};
+["q","fSide","fLevel"].forEach(function(id){var el=$("#"+id);if(el)el.addEventListener("input",opRenderList)});
+opRenderList();
+var showTab19=showTab;showTab=function(t){showTab19(t);if(t==="openings")opCatalog()};
+document.addEventListener("opcatalog",function(){opRenderList();var s=$("#tab-stats");if(s&&!s.hidden)statsRender()});
+/* Stats: link a Lichess opening name to the course for the colour being shown (aliases come from the catalog) */
+stOpId=function(name){var l=String(name||"").toLowerCase(),side=ST_COL==="b"?"black":"white",best=null,bs=-1;
+  OPENINGS.forEach(function(o){if(o.side!==side)return;[o.name].concat(o.lichess||[]).forEach(function(n){var nl=n.toLowerCase(),sc=-1;
+    if(l===nl)sc=1000+nl.length;else if(l.indexOf(nl+":")===0||l.indexOf(nl+",")===0)sc=nl.length;if(sc>bs){bs=sc;best=o.id}})});
+  return best};
+(function(){var go=function(){opCatalog()};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:5000});else setTimeout(go,2500)})();
+if(window.__OT_TEST){var __oh={opCatalog:function(){return opCatalog()},opState:function(){return {ok:OPX.ok,n:OPENINGS.length,has:Object.keys(OPX.has).length,loaded:Object.keys(OPX.c),open:T.o?T.o.id:null,lines:T.o?T.o.lines.length:0}},
+    opNote:function(){return T&&T.toks?noteFor(T.ply):""},opExtras:function(){var m=$("#trMore");return m?{plans:!!m.querySelector("#opPlans"),structures:m.querySelectorAll('[data-opx^="s"]').length,traps:m.querySelectorAll('[data-opx^="t"]').length}:null},
+    opShow:function(k){opShowX(k)},opPlayable:function(){return !!$("#bOpPlay")}};
+  var __pd19=Object.getOwnPropertyDescriptor(window,"__p");
+  if(__pd19&&__pd19.set){Object.defineProperty(window,"__p",{configurable:true,get:__pd19.get,set:function(v){__pd19.set.call(window,v);Object.assign(__pd19.get.call(window),__oh)}});Object.assign(window.__p,__oh)}}
+/* ---------- end Prompt 19 ---------- */
 })();
 </script>
 <style id="climb">
@@ -7192,6 +7292,20 @@ button.st-op{cursor:pointer;min-height:48px}
 .st-work{border-color:var(--accent)}.st-work .btn{margin-top:10px}
 #statsHome .v{color:var(--mute)}
 .st-det{margin-top:8px;font-size:13px;color:var(--mute)}.st-det summary{cursor:pointer}.st-det td{padding:2px 12px 2px 0;font-variant-numeric:tabular-nums}
+/* Prompt 19: opening catalog */
+#openGrid.op-grouped{display:block}
+.op-side{font-size:19px;margin:18px 0 2px}.op-side small{color:var(--mute);font-weight:400;font-size:14px;margin-left:4px}
+.op-fam{font-size:14px;font-weight:500;color:var(--mute);margin:14px 0 8px;text-transform:none}
+#openGrid .grid{margin-bottom:4px}
+#trMore{margin:8px 0 2px}
+.op-more{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 8px;background:var(--panel);font-size:14.5px;line-height:1.45}
+.op-more summary{cursor:pointer;font-weight:500;min-height:28px;display:flex;align-items:center}
+.op-more ul{margin:6px 0;padding-left:20px}.op-more li{margin:4px 0}.op-more p{margin:6px 0}
+.op-h{color:var(--mute);font-size:13px;margin:10px 0 2px}
+.op-x{border-top:1px solid var(--line);padding:8px 0}.op-x:first-of-type{border-top:0}
+.op-x b{display:block;font-weight:500}.op-x span{color:var(--mute)}.op-x .tag{color:var(--text);margin-left:0}
+.op-x .linkbtn{display:inline;width:auto;margin:4px 0 0;padding:6px 0;color:var(--accent)}
+#bOpPlay{display:inline-flex;align-items:center;gap:6px}
 </style>
 
 </body>
