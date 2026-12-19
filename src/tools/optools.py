@@ -437,8 +437,83 @@ def cmd_skeleton(args):
     json.dump(c, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('wrote', p, '(%d old notes carried over; rewrite any that are weak)' % len(c['notes']))
 
+def side_cover(side, skip):
+    cov = {}
+    for cid in all_ids():
+        if cid == skip: continue
+        try: c = load_src(cid)
+        except Exception: continue
+        if c.get('side') != side: continue
+        for l in c['lines']:
+            t = l['m'].split()
+            for i in range(1, len(t) + 1): cov.setdefault(' '.join(t[:i]), cid)
+    return cov
+
+def gap_rows(cid, minpct=5.0, mingames=40, maxply=20):
+    c = load_src(cid); learner = chess.WHITE if c['side'] == 'white' else chess.BLACK
+    seqs = [l['m'].split() for l in c['lines']]
+    root = 0
+    while all(len(x) > root and x[root] == seqs[0][root] for x in seqs): root += 1
+    covered = set(' '.join(x[:i]) for x in seqs for i in range(len(x) + 1))
+    other = side_cover(c['side'], cid); out = {}
+    for x in seqs:
+        b = chess.Board()
+        for i in range(min(len(x), maxply)):
+            pre = ' '.join(x[:i])
+            if b.turn != learner and i >= max(1, root - 1):
+                for w in ('low', 'high'):
+                    node = tree(w).get(pre, {}); tot = sum(node.values())
+                    for mv, n in node.items():
+                        k = (pre + ' ' + mv).strip()
+                        if k in covered or n < 8 or 100 * n / tot < minpct: continue
+                        o = out.setdefault(k, [0, 0]); o[0] = max(o[0], round(100 * n / tot)); o[1] += n
+            b.push_san(x[i])
+    rows = [(k, v[0], v[1], other.get(k)) for k, v in out.items() if v[1] >= mingames]
+    return sorted(rows, key=lambda r: -r[2]), len(seqs)
+
+def cmd_gaps(args):
+    """Realistic opponent replies (>=5% share) along a course's lines that no line covers yet."""
+    cid = args[0]; rows, n = gap_rows(cid)
+    print('%s: %d lines now. Uncovered realistic replies (share, games):' % (cid, n))
+    for k, pct, g, oc in rows[:40]:
+        nm = name_for(k.split())
+        print('  %3d%% %6d  %s%s%s' % (pct, g, k, ('   [' + nm[1] + ']') if nm else '', ('   (taught in course ' + oc + ')') if oc else ''))
+    c = load_src(cid); fams = set(x.split(':')[0] for x in c.get('lichess', []))
+    seqs = [l['m'].split() for l in c['lines']]; cov = set(' '.join(x[:i]) for x in seqs for i in range(len(x) + 1))
+    learner = 0 if c['side'] == 'white' else 1
+    named = [(nm, m) for eco, nm, m in opdb() if nm.split(':')[0] in fams and m not in cov and len(m.split()) % 2 == learner
+             and any(' '.join(m.split()[:-1]) in cov for _ in [0])]
+    if named:
+        print('Named variations one opponent move off your lines (Lichess list):')
+        for nm, m in named[:25]: print('  %s   [%s]' % (m, nm))
+
+def cmd_todo(args):
+    """Compact facts for every line/trap ply that still has no note. Run after adding new lines."""
+    cid = args[0]; depth = 12
+    c = load_src(cid); notes = c.get('notes', {})
+    seqs = [l['m'].split() for l in c['lines']] + [t['m'].split() for t in c.get('traps', []) if t.get('m')]
+    seen = set(); e = Eng()
+    try:
+        for s in seqs:
+            b = chess.Board(); hdr = False
+            for i, t in enumerate(s):
+                k = ' '.join(s[:i + 1])
+                mv = b.parse_san(t)
+                if k in notes or k in seen:
+                    b.push(mv); continue
+                seen.add(k)
+                if not hdr: print('== ' + ' '.join(s)); hdr = True
+                before_cp, best, pv = e.an(b, depth); mover = b.turn
+                f = move_facts(b, mv); b.push(mv)
+                cp, nb, npv = e.an(b, depth)
+                loss = (before_cp - cp) if mover == chess.WHITE else (cp - before_cp)
+                print('%d %s | %+d | best %s loss %d | next %s%s' % (i + 1, t, cp, best, loss, ' '.join(npv[:3]),
+                      (' | ' + '; '.join(f)) if f else ''))
+    finally:
+        e.close()
+
 if __name__ == '__main__':
     if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
     if len(sys.argv) < 2: print(__doc__); sys.exit(0)
     {'tree': cmd_tree, 'facts': cmd_facts, 'check': cmd_check, 'build': cmd_build, 'inline': cmd_inline,
-     'skeleton': cmd_skeleton}[sys.argv[1]](sys.argv[2:])
+     'skeleton': cmd_skeleton, 'gaps': cmd_gaps, 'todo': cmd_todo}[sys.argv[1]](sys.argv[2:])
