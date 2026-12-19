@@ -1,0 +1,169 @@
+{
+ "id": "bogo",
+ "name": "Bogo-Indian Defense",
+ "side": "black",
+ "level": "Intermediate",
+ "style": "Solid",
+ "idea": "Check with ...Bb4+ so White has to block, then trade bishops or keep the tension and build a calm, solid position.",
+ "family": "Bogo-Indian Defense",
+ "eco": [
+  "E11"
+ ],
+ "lichess": [
+  "Bogo-Indian Defense",
+  "Bogo-Indian Defense: Exchange Variation",
+  "Bogo-Indian Defense: Grünfeld Variation",
+  "Bogo-Indian Defense: Haiti Variation",
+  "Bogo-Indian Defense: Monticelli Trap",
+  "Bogo-Indian Defense: New England Variation",
+  "Bogo-Indian Defense: Nimzowitsch Variation",
+  "Bogo-Indian Defense: Retreat Variation",
+  "Bogo-Indian Defense: Vitolins Variation",
+  "Bogo-Indian Defense: Wade-Smyslov Variation"
+ ],
+ "lines": [
+  {
+   "id": "bogo-nbxd2",
+   "n": "4.Bd2 Bxd2+ 5.Nbxd2",
+   "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4 d6 Bd3 e5 O-O Nc6 d5 Ne7 Re1 c5 b4 b6 a3 Ng6",
+   "end": "About equal. White plays on the queenside; you play on the kingside with ...Nf4, ...Nh5 or ...Ng4 and later ...f5. Keep the center closed and your knights active."
+  },
+  {
+   "id": "bogo-qxd2",
+   "n": "Rare: 5.Qxd2",
+   "rare": true,
+   "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 d5 e3 Qe7 Rc1 Rd8 cxd5 exd5 Bd3 Nc6 a3 Bg4",
+   "end": "Equal. Put a rook on e8, use ...Ne4 or ...Bxf3 when it weakens d4, and keep your pieces active around the center."
+  },
+  {
+   "id": "bogo-qe7",
+   "n": "4.Bd2 Qe7",
+   "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O a5 e4 e5 d5 Nb8 b3 O-O a3 Na6",
+   "end": "Balanced. Put the knight on c5 and the bishop on d7 or g4, and answer b4 with ...axb4 to use the a-file. Later, ...Nh5 or ...Ne8 and ...f5 gives you kingside play."
+  },
+  {
+   "id": "bogo-nbd2",
+   "n": "vs 4.Nbd2",
+   "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5 e5 Nfd7 Bd3 c5 O-O Nc6 Re1 cxd4 cxd5 exd5 Nb3 Qb6",
+   "end": "Equal. Keep the d4 pawn guarded with ...Bc5 or ...Rd8 for as long as it is safe, develop the c8 bishop, and use the open c-file. Keep your kingside covered against White's d3 bishop."
+  }
+ ],
+ "notes": {
+  "d4": "Along with 1.e4, the most popular first move. The pawn takes the center and opens a path for the c1 bishop.",
+  "d4 Nf6": "Your knight stops 2.e4 and keeps your options open. Against 1.d4 this starts the Indian defenses.",
+  "d4 Nf6 c4": "White grabs more space. A knight on c3 next would prepare e4.",
+  "d4 Nf6 c4 e6": "This opens your f8 bishop. If White plays Nc3 you can pin it with ...Bb4; otherwise ...b6 or ...d5 are ready.",
+  "d4 Nf6 c4 e6 Nf3": "White keeps the knight off c3 to avoid a pin. The f3 knight also guards d4 and e5.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+": "The Bogo-Indian. The check makes White block, and your bishop comes out with gain of time. If White blocks with Nc3, you are in a Nimzo-Indian.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2": "The most common block. The d2 bishop attacks yours, which has no defender.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+": "Trade bishops with check. Your plan is simple: castle, then fight for the center with ...d6 and ...e5 or with ...d5.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2": "The usual recapture at every level. The knight supports e4, which White plans next.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O": "Castle. Your king is safe, and now you can choose your central setup.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4": "White builds a big center with pawns on c4, d4 and e4.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4 d6": "Prepare ...e5. You fight for the center on the dark squares, where White has no bishop left.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4 d6 Bd3": "The bishop develops and guards e4, so White's center stays firm.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4 d6 Bd3 e5": "Strike the center. Your pawn hits d4 and claims the dark squares.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4 d6 Bd3 e5 O-O": "White castles. Next White chooses between d5 and dxe5.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4 d6 Bd3 e5 O-O Nc6": "Add a second attacker on d4. White has to push past or trade.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4 d6 Bd3 e5 O-O Nc6 d5": "White closes the center and kicks your knight.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4 d6 Bd3 e5 O-O Nc6 d5 Ne7": "The knight heads for g6 and the kingside. From e7 it also eyes d5.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4 d6 Bd3 e5 O-O Nc6 d5 Ne7 Re1": "The rook guards e4 and gets ready in case the center opens.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4 d6 Bd3 e5 O-O Nc6 d5 Ne7 Re1 c5": "Fix the queenside so White can't push c5 easily. Your play will be on the kingside.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4 d6 Bd3 e5 O-O Nc6 d5 Ne7 Re1 c5 b4": "White hits c5 to open the queenside, where White has more space.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4 d6 Bd3 e5 O-O Nc6 d5 Ne7 Re1 c5 b4 b6": "Keep the c5 pawn supported. If White takes on c5, you recapture and keep the files closed.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4 d6 Bd3 e5 O-O Nc6 d5 Ne7 Re1 c5 b4 b6 a3": "White supports the b4 pawn and keeps pushing on the queenside.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4 d6 Bd3 e5 O-O Nc6 d5 Ne7 Re1 c5 b4 b6 a3 Ng6": "The knight reaches g6, ready for ...Nf4 or ...Nh5 and a kingside push.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2": "The queen recaptures so the b1 knight can go to c3. It's the engine's top choice, though few club players play it.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O": "Castle, as usual. Next, ...d5 gives you a solid center.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3": "The knight comes to its best square to support e4.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 d5": "Stop e4 with a pawn. The c4 pawn is attacked and has no defender.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 d5 e3": "White guards d4 and opens the f1 bishop to defend c4.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 d5 e3 Qe7": "The queen connects your rooks and supports a later ...e5 or ...dxc4.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 d5 e3 Qe7 Rc1": "The rook goes to the c-file, ready for cxd5 and pressure on c7.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 d5 e3 Qe7 Rc1 Rd8": "The rook supports d5 and gets ready for the d-file to open.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 d5 e3 Qe7 Rc1 Rd8 cxd5": "White trades in the center to open the c-file.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 d5 e3 Qe7 Rc1 Rd8 cxd5 exd5": "Recapture with the pawn. Your c8 bishop now has a free diagonal.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 d5 e3 Qe7 Rc1 Rd8 cxd5 exd5 Bd3": "The bishop takes its best diagonal, aiming at h7.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 d5 e3 Qe7 Rc1 Rd8 cxd5 exd5 Bd3 Nc6": "The knight develops and hits d4, which is White's only central pawn.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 d5 e3 Qe7 Rc1 Rd8 cxd5 exd5 Bd3 Nc6 a3": "White stops ...Nb4, which would hit the d3 bishop.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 d5 e3 Qe7 Rc1 Rd8 cxd5 exd5 Bd3 Nc6 a3 Bg4": "Develop with a hit on the f3 knight, a key guard of d4.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7": "An alternative to trading: the queen guards the b4 bishop and keeps the tension.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3": "White prepares a fianchetto (the bishop goes to g2, behind the g-pawn).",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6": "The knight develops and hits d4, preparing ...e5.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2": "White completes the fianchetto and eyes your queenside along the long diagonal.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+": "Now trade bishops. White has to recapture, and the knight goes to d2.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2": "The knight recaptures and supports the e4 push White wants next.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6": "Prepare ...e5 to claim the dark squares.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O": "White castles and gets ready to push e4.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O a5": "Slow down b4 and gain queenside space. Later your knight may use the b4 square.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O a5 e4": "White grabs the center with a second pawn.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O a5 e4 e5": "Strike back. The pawn hits d4 and fights for the dark squares.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O a5 e4 e5 d5": "White closes the center and kicks your knight.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O a5 e4 e5 d5 Nb8": "The knight goes back to b8 to reroute via a6 to c5, a great square in front of White's pawns.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O a5 e4 e5 d5 Nb8 b3": "White prepares a3 and b4 to open the queenside.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O a5 e4 e5 d5 Nb8 b3 O-O": "Castle. Your king is safe and your knight is heading for c5.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O a5 e4 e5 d5 Nb8 b3 O-O a3": "White prepares b4 to keep a knight off c5.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O a5 e4 e5 d5 Nb8 b3 O-O a3 Na6": "The knight heads for c5. If White pushes b4, ...axb4 axb4 opens the a-file for your rook.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2": "White blocks with the knight and keeps both bishops. On d2 the knight is less active than on c3.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O": "Castle and wait. White has to spend a move to kick your bishop.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3": "White asks the bishop to leave. It has no defender on b4.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7": "Step back. White spent a move on a3, and your bishop is safe.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4": "White builds a big center with pawns on c4, d4 and e4.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5": "Strike right away: your pawn hits both c4 and e4.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5 e5": "White pushes past and kicks your f6 knight.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5 e5 Nfd7": "The knight retreats but attacks the e5 pawn. The structure now looks like a French Defense.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5 e5 Nfd7 Bd3": "The bishop aims at h7, so keep an eye on your king.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5 e5 Nfd7 Bd3 c5": "Hit the base of White's pawn chain at d4.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5 e5 Nfd7 Bd3 c5 O-O": "White castles and supports the center with pieces.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5 e5 Nfd7 Bd3 c5 O-O Nc6": "Develop and add pressure on both d4 and e5.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5 e5 Nfd7 Bd3 c5 O-O Nc6 Re1": "The rook backs up the e5 pawn along the e-file.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5 e5 Nfd7 Bd3 c5 O-O Nc6 Re1 cxd4": "Trade on d4 to open the c-file for your rook.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5 e5 Nfd7 Bd3 c5 O-O Nc6 Re1 cxd4 cxd5": "White takes on d5 first, hitting your c6 knight and e6.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5 e5 Nfd7 Bd3 c5 O-O Nc6 Re1 cxd4 cxd5 exd5": "Recapture. You are a pawn up for the moment, but White will try to win d4 back.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5 e5 Nfd7 Bd3 c5 O-O Nc6 Re1 cxd4 cxd5 exd5 Nb3": "The knight attacks your d4 pawn, which is now a target.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5 e5 Nfd7 Bd3 c5 O-O Nc6 Re1 cxd4 cxd5 exd5 Nb3 Qb6": "The queen defends d4 and attacks the b3 knight.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 b6": "A Queen's Indian setup: the bishop will go to b7 to control e4.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 b6 g3": "White plans a fianchetto to fight your bishop on the long diagonal.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 b6 g3 Bb7": "The bishop controls e4 and the long diagonal.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 b6 g3 Bb7 Bg2": "White's bishop faces yours on the long diagonal.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 b6 g3 Bb7 Bg2 O-O": "Castle. Your king is safe for now, but keep h7 in mind.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 b6 g3 Bb7 Bg2 O-O Nc3": "White develops the knight and supports the e4 square.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 b6 g3 Bb7 Bg2 O-O Nc3 Ne4": "The knight jumps to e4 to trade off White's c3 knight.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 b6 g3 Bb7 Bg2 O-O Nc3 Ne4 Qc2": "The queen hits your knight and points at h7 through it.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 b6 g3 Bb7 Bg2 O-O Nc3 Ne4 Qc2 Nxc3": "The trade looks natural, but it opens the queen's path to h7.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 b6 g3 Bb7 Bg2 O-O Nc3 Ne4 Qc2 Nxc3 Ng5": "The Monticelli Trap: White leaves the c3 knight and threatens both Bxb7 and Qxh7 mate.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 b6 g3 Bb7 Bg2 O-O Nc3 Ne4 Qc2 Nxc3 Ng5 Bxg2": "Taking the bishop is the mistake: now the queen lands on h7.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 b6 g3 Bb7 Bg2 O-O Nc3 Ne4 Qc2 Nxc3 Ng5 Bxg2 Qxh7#": "Checkmate. The g5 knight guards h7, and your king has no escape."
+ },
+ "plans": {
+  "summary": "The Bogo-Indian is a calm, solid answer to 3.Nf3. You check on b4, usually trade bishops on d2, castle, and then fight for the center with ...d6 and ...e5 or with ...d5. White keeps a little more space but has no easy targets.",
+  "bullets": [
+   "After the bishop trade White has no dark-squared bishop. Put your pawns on dark squares with ...d6 and ...e5 to control the center.",
+   "If White recaptures with the queen, ...d5 gives you a simple, solid Queen's Gambit style setup.",
+   "With 4...Qe7 you keep the bishop a little longer and play ...Nc6, ...d6 and ...e5. Use ...a5 to slow down b4.",
+   "When White closes the center with d5, reroute your knight to g6 or c5 and play on the side where you have more space.",
+   "Against 4.Nbd2, drop the bishop back to e7 when a3 comes and hit the center with ...d5 and ...c5.",
+   "Watch h7 whenever White has a queen on c2 and a knight or bishop that can join the attack."
+  ],
+  "structures": [
+   {
+    "name": "Closed center after d5",
+    "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e4 d6 Bd3 e5 O-O Nc6 d5",
+    "text": "The center is locked. White plays on the queenside with b4 and c5; you play on the kingside with ...Ne7-g6, ...Nh5 and ...f5. Knights love this kind of position."
+   },
+   {
+    "name": "Queen's Gambit style center",
+    "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 d5 e3 Qe7 Rc1 Rd8 cxd5 exd5",
+    "text": "Your d5 pawn is solid and the c8 bishop is free. Put your rooks on e8 and d8 or c8, use the e4 square for a knight, and keep White's d4 pawn under pressure."
+   }
+  ]
+ },
+ "traps": [
+  {
+   "n": "Monticelli Trap",
+   "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 b6 g3 Bb7 Bg2 O-O Nc3 Ne4 Qc2 Nxc3 Ng5 Bxg2 Qxh7#",
+   "who": "them",
+   "lesson": "When White's queen is on c2 and a knight can jump to g5, h7 is in danger. After 10.Ng5, don't grab the g2 bishop: play ...Qxg5 and the game stays close to level."
+  }
+ ]
+}

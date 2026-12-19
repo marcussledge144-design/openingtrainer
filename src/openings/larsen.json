@@ -1,0 +1,203 @@
+{
+ "id": "larsen",
+ "name": "Nimzo-Larsen Attack",
+ "side": "white",
+ "level": "Intermediate",
+ "style": "Flank",
+ "idea": "Play 1.b3 and put the bishop on b2 to eye e5 and g7. You build a flexible center with e3 and Nf3, then fight for e5 with Bb5 and f4, or break with c4 and d4.",
+ "family": "Nimzo-Larsen Attack",
+ "eco": [
+  "A01"
+ ],
+ "lichess": [
+  "Nimzo-Larsen Attack",
+  "Nimzo-Larsen Attack: Classical Variation",
+  "Nimzo-Larsen Attack: Indian Variation",
+  "Nimzo-Larsen Attack: Modern Variation"
+ ],
+ "lines": [
+  {
+   "id": "larsen-bd6-f4",
+   "n": "1...e5 2.Bb2 Nc6 3.e3 d5 4.Bb5 Bd6 5.f4",
+   "m": "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3 f6 Nc3 Be6 e4 d4 Nd5 Qd7 O-O",
+   "end": "Use the knight on d5 as a strong outpost, then castle and open the f-file with fxe5. Keep watch on the loose f4 pawn and your king's cover."
+  },
+  {
+   "id": "larsen-bd6-nf3",
+   "n": "1...e5: 4.Bb5 Bd6 5.Nf3 and c4",
+   "m": "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Nf3 Qe7 c4 dxc4 bxc4 Nf6 Bxc6+ bxc6 c5 Bxc5 Nxe5",
+   "end": "Use your open b-file and strong center. The knight on e5 attacks c6 and f7, and Black's doubled pawns are a long term weakness."
+  },
+  {
+   "id": "larsen-bd7",
+   "n": "1...e5: 4.Bb5 Bd7 (loose e5)",
+   "m": "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd7 Bxc6 Bxc6 Bxe5 Nf6 Nf3",
+   "end": "You are a clean pawn up with a bishop on e5. Develop, castle and trade pieces. Don't hurry to attack."
+  },
+  {
+   "id": "larsen-nf6",
+   "n": "1...e5 3...Nf6: 4.Bb5 d6",
+   "m": "b3 e5 Bb2 Nc6 e3 Nf6 Bb5 d6 Nf3 Bd7 O-O Be7 Be2 O-O d4",
+   "end": "Break with d4 or c4 when ready. Trade on e5 if it opens lines for your bishops, and keep the bishop on b2 active."
+  },
+  {
+   "id": "larsen-d5-nf6",
+   "n": "1...d5 2.Bb2 Nf6 with ...e6",
+   "m": "b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7 Bb5+ c6 Bd3 O-O O-O Nbd7 Be2 b6 d4 Bb7 Nbd2",
+   "end": "Play c4 or Ne5 next, bring a rook to c1 and keep your pieces behind the center. The position is calm, and you are fine."
+  },
+  {
+   "id": "larsen-c5",
+   "n": "1...d5 2.Bb2 c5",
+   "m": "b3 d5 Bb2 c5 e3 Nc6 Nf3 Nf6 Bb5 Bd7 O-O e6 Be2 Be7 d3",
+   "end": "Play c4 or d4 when you are ready, trade on c6 only if it hurts Black's pawns, and use the long diagonal."
+  },
+  {
+   "id": "larsen-g6",
+   "n": "1...Nf6 2.Bb2 g6",
+   "m": "b3 Nf6 Bb2 g6 e3 Bg7 Nf3 O-O Be2 d6 O-O Nbd7 d3",
+   "end": "Break with d4 or c4. The bishop on b2 and Black's bishop on g7 face each other, so decide when to trade and how to use the open lines."
+  },
+  {
+   "id": "larsen-bf5",
+   "n": "1...d5 2.Bb2 Bf5",
+   "m": "b3 d5 Bb2 Bf5 e3 e6 Nf3 Nf6 Be2 Be7 O-O O-O d3",
+   "end": "Play Nh4 or Nbd2 and c4 to claim the center. Black's bishop is a bit offside, so use that."
+  }
+ ],
+ "notes": {
+  "b3": "The Nimzo-Larsen Attack. The bishop will sit on the long diagonal b2 to h8, a fianchetto (a bishop behind its pawn on b3). White controls e5 from a distance and builds slowly.",
+  "b3 e5": "Black takes the center. White's bishop will now press on e5, so Black must defend it.",
+  "b3 e5 Bb2": "The bishop attacks the pawn on e5, which Black must defend. White happily keeps the bishop on this diagonal.",
+  "b3 e5 Bb2 Nc6": "Black defends e5 with the knight. It is the most common reply because it develops with a purpose.",
+  "b3 e5 Bb2 Nc6 e3": "White prepares Bb5 and Nf3 and opens the bishop on f1. The e3 pawn also keeps d4 covered.",
+  "b3 e5 Bb2 Nc6 e3 d5": "Black grabs the center. White now pins the knight that guards e5 with Bb5.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5": "The bishop attacks the knight on c6, which defends e5. If the knight leaves or is traded, e5 would be loose to the bishop on b2.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6": "Black defends e5 a second time with the bishop. Now the Bb5 pin is less biting, and e5 has two defenders.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4": "White attacks e5 with the f-pawn, adding a second attacker. Black can check with ...Qh4+, but g3 blocks.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7": "Black adds a third defender to e5. White keeps developing.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3": "White adds a third attacker to e5 and develops a piece. Now e5 is attacked and defended three times, so the tension stays.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3 f6": "Black adds another defender with ...f6, which also gives the queen room, but it weakens the kingside and e6.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3 f6 Nc3": "The knight attacks the pawn on d5, which has no defender yet. Black must defend it or push on.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3 f6 Nc3 Be6": "Black defends d5 with the bishop and develops it.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3 f6 Nc3 Be6 e4": "White attacks d5 a second time and opens the position. The pawn on f4 is now without a defender, so keep an eye on it.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3 f6 Nc3 Be6 e4 d4": "Black pushes the pawn, attacking the knight on c3. This takes space and gives the knight no good squares.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3 f6 Nc3 Be6 e4 d4 Nd5": "The knight jumps to d5, where the e4 pawn guards it. It attacks the queen on e7 and the pawns on f6 and c7.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3 f6 Nc3 Be6 e4 d4 Nd5 Qd7": "The queen steps out of attack. Black avoids losing the queen or material on f6 and c7.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3 f6 Nc3 Be6 e4 d4 Nd5 Qd7 O-O": "White castles. The knight on d5 is a strong outpost, and Black's king has no safe home yet. White is fine.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Nf3": "The knight adds a second attacker on e5 to the bishop on b2. Black must keep defending the pawn.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Nf3 Qe7": "The queen defends e5 a third time. The pawn on d5 loses its guard, which White can hit with c4.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Nf3 Qe7 c4": "The pawn attacks d5 right away, and d5 has no defender. Black must take or lose the pawn.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Nf3 Qe7 c4 dxc4": "Black captures a pawn for now, but White will recapture with the b-pawn and get a healthy center.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Nf3 Qe7 c4 dxc4 bxc4": "White recaptures with the b-pawn. It opens the b-file, and the pawn on c4 supports a later c5.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Nf3 Qe7 c4 dxc4 bxc4 Nf6": "Black develops and prepares to castle. The knight also eyes e4 and d5.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Nf3 Qe7 c4 dxc4 bxc4 Nf6 Bxc6+": "White removes the knight that guards e5. After the recapture, Black's pawns are doubled, and e5 has fewer defenders.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Nf3 Qe7 c4 dxc4 bxc4 Nf6 Bxc6+ bxc6": "Black recaptures and the pawns on c6 and b7 are doubled. The pawn on e5 still has the bishop and queen as defenders.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Nf3 Qe7 c4 dxc4 bxc4 Nf6 Bxc6+ bxc6 c5": "White attacks the bishop on d6 and deflects it from e5. If Black takes on c5, Nxe5 wins the pawn back.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Nf3 Qe7 c4 dxc4 bxc4 Nf6 Bxc6+ bxc6 c5 Bxc5": "Black takes the pawn, and the bishop eyes e3. Black is a pawn up for a moment.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Nf3 Qe7 c4 dxc4 bxc4 Nf6 Bxc6+ bxc6 c5 Bxc5 Nxe5": "White wins the pawn back, and the knight on e5 attacks c6 and f7. Material is level, and Black's pawns are broken.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd7": "Black unpins the knight, but the bishop on d7 leaves e5 without its second defender. White can now remove the last one.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd7 Bxc6": "White takes the knight, the only defender of e5. The bishop on c6 also attacks d5 and b7.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd7 Bxc6 Bxc6": "Black recaptures with the bishop, and the pawn on e5 now has no defender.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd7 Bxc6 Bxc6 Bxe5": "White wins a clean pawn, and the bishop on e5 attacks c7 and g7.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd7 Bxc6 Bxc6 Bxe5 Nf6": "Black develops and eyes the d5 center. Black's compensation is only time, which is not enough.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd7 Bxc6 Bxc6 Bxe5 Nf6 Nf3": "White develops the knight, which also guards the bishop on e5. White castles next and keeps the extra pawn.",
+  "b3 e5 Bb2 Nc6 e3 Nf6": "Black develops and hits e4 and d5. White's bishop on b2 attacks e5, which the knight on c6 guards.",
+  "b3 e5 Bb2 Nc6 e3 Nf6 Bb5": "The bishop attacks the knight on c6, which guards e5. If the knight goes, the bishop wins e5.",
+  "b3 e5 Bb2 Nc6 e3 Nf6 Bb5 d6": "Black defends e5 with the pawn. It is a very solid way to hold it, but it blocks the bishop on f8 a bit.",
+  "b3 e5 Bb2 Nc6 e3 Nf6 Bb5 d6 Nf3": "The knight adds a second attacker on e5. Now e5 is attacked twice and defended twice.",
+  "b3 e5 Bb2 Nc6 e3 Nf6 Bb5 d6 Nf3 Bd7": "Black unpins the knight by developing the bishop. Black will castle soon.",
+  "b3 e5 Bb2 Nc6 e3 Nf6 Bb5 d6 Nf3 Bd7 O-O": "White castles. The king is safe and the rooks can come to the center.",
+  "b3 e5 Bb2 Nc6 e3 Nf6 Bb5 d6 Nf3 Bd7 O-O Be7": "Black prepares to castle. Black also keeps ...e4 in mind to kick the knight on f3.",
+  "b3 e5 Bb2 Nc6 e3 Nf6 Bb5 d6 Nf3 Bd7 O-O Be7 Be2": "The bishop steps out of the pin so Black cannot trade it for the knight on c6. From e2 it also covers f3 and d3.",
+  "b3 e5 Bb2 Nc6 e3 Nf6 Bb5 d6 Nf3 Bd7 O-O Be7 Be2 O-O": "Black castles. All the minor pieces are developed, and ...e4 is still an idea.",
+  "b3 e5 Bb2 Nc6 e3 Nf6 Bb5 d6 Nf3 Bd7 O-O Be7 Be2 O-O d4": "White hits e5 with a pawn. If Black takes, exd4 opens the e-file and White's pieces are active. d4 is the key break in this structure.",
+  "b3 d5": "Black takes the center and stops e4. White carries on with Bb2, e3 and Nf3.",
+  "b3 d5 Bb2": "The bishop eyes g7 along the long diagonal. It also keeps an eye on e5.",
+  "b3 d5 Bb2 Nf6": "Black develops and blocks the long diagonal at f6.",
+  "b3 d5 Bb2 Nf6 e3": "White opens the bishop on f1 and guards d4 and f4.",
+  "b3 d5 Bb2 Nf6 e3 e6": "Black builds a solid center and frees the bishop on f8.",
+  "b3 d5 Bb2 Nf6 e3 e6 Nf3": "White develops. The knight covers e5 and d4.",
+  "b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7": "Black prepares to castle.",
+  "b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7 Bb5+": "A check forces Black to decide how to block. The bishop on b5 attacks the king on e8.",
+  "b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7 Bb5+ c6": "Black blocks with the pawn, which attacks the bishop. The bishop must move.",
+  "b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7 Bb5+ c6 Bd3": "The bishop retreats and now aims at h7, the pawn in front of Black's king.",
+  "b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7 Bb5+ c6 Bd3 O-O": "Black castles. The bishop on c8 is still shut in by the e6 pawn.",
+  "b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7 Bb5+ c6 Bd3 O-O O-O": "White castles too. The bishops and knights can aim at the kingside.",
+  "b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7 Bb5+ c6 Bd3 O-O O-O Nbd7": "Black develops and guards f6. Black wants ...c5 or ...b6 and ...Bb7 next.",
+  "b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7 Bb5+ c6 Bd3 O-O O-O Nbd7 Be2": "The bishop steps back to e2 so the d-pawn can move. It also frees d3 for a pawn.",
+  "b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7 Bb5+ c6 Bd3 O-O O-O Nbd7 Be2 b6": "Black prepares ...Bb7 and the ...c5 break.",
+  "b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7 Bb5+ c6 Bd3 O-O O-O Nbd7 Be2 b6 d4": "White takes space in the center. The pawn on d4 blocks the b2 bishop's diagonal, but White gets a solid center and c4 is coming.",
+  "b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7 Bb5+ c6 Bd3 O-O O-O Nbd7 Be2 b6 d4 Bb7": "Black's bishop reaches the long diagonal, aiming at e4 and g2.",
+  "b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7 Bb5+ c6 Bd3 O-O O-O Nbd7 Be2 b6 d4 Bb7 Nbd2": "White develops the last piece. White will play c4 or Ne5, with a small but safe edge.",
+  "b3 d5 Bb2 c5": "Black takes space and attacks d4. White answers with a solid structure of e3 and Nf3.",
+  "b3 d5 Bb2 c5 e3": "White controls d4 and opens the bishop on f1. Black cannot easily hit d4 now.",
+  "b3 d5 Bb2 c5 e3 Nc6": "Black develops and adds pressure on d4.",
+  "b3 d5 Bb2 c5 e3 Nc6 Nf3": "White develops. The knight eyes e5 and d4.",
+  "b3 d5 Bb2 c5 e3 Nc6 Nf3 Nf6": "Black develops and prepares ...e6. The bishop on b2 stares at the knight on f6.",
+  "b3 d5 Bb2 c5 e3 Nc6 Nf3 Nf6 Bb5": "The bishop attacks the knight on c6. If it trades, Black's pawns get doubled.",
+  "b3 d5 Bb2 c5 e3 Nc6 Nf3 Nf6 Bb5 Bd7": "Black unpins the knight and prepares to castle.",
+  "b3 d5 Bb2 c5 e3 Nc6 Nf3 Nf6 Bb5 Bd7 O-O": "White castles. Bxc6 Bxc6 Ne5 is a typical idea now.",
+  "b3 d5 Bb2 c5 e3 Nc6 Nf3 Nf6 Bb5 Bd7 O-O e6": "Black strengthens the center and prepares ...Be7 and castling.",
+  "b3 d5 Bb2 c5 e3 Nc6 Nf3 Nf6 Bb5 Bd7 O-O e6 Be2": "The bishop retreats to e2 to keep it safe and keep the pieces flexible. Next come d3 and Nbd2.",
+  "b3 d5 Bb2 c5 e3 Nc6 Nf3 Nf6 Bb5 Bd7 O-O e6 Be2 Be7": "Black develops the last piece. Black will castle next.",
+  "b3 d5 Bb2 c5 e3 Nc6 Nf3 Nf6 Bb5 Bd7 O-O e6 Be2 Be7 d3": "A solid move: d3 supports e4 and prepares Nbd2. White builds the center slowly.",
+  "b3 Nf6": "Black develops and controls e4, so White cannot take the center with e4 easily. Both sides develop.",
+  "b3 Nf6 Bb2": "The bishop eyes the knight on f6. If Black blocks with ...e6, nothing is hanging, and ...g6 may follow.",
+  "b3 Nf6 Bb2 g6": "Black fianchettoes, which means the bishop goes to g7 behind the g6 pawn. It will fight for the long diagonal.",
+  "b3 Nf6 Bb2 g6 e3": "White opens the bishop on f1 and supports d4. The bishop on b2 is ready to take on f6 if it helps.",
+  "b3 Nf6 Bb2 g6 e3 Bg7": "Black's bishop mirrors White's, so both bishops aim along the long diagonals. Black will castle next.",
+  "b3 Nf6 Bb2 g6 e3 Bg7 Nf3": "White develops and keeps the center solid. The knight covers d4 and e5.",
+  "b3 Nf6 Bb2 g6 e3 Bg7 Nf3 O-O": "Black castles, tucking the king behind the fianchetto bishop.",
+  "b3 Nf6 Bb2 g6 e3 Bg7 Nf3 O-O Be2": "White prepares to castle and keeps the bishop safe.",
+  "b3 Nf6 Bb2 g6 e3 Bg7 Nf3 O-O Be2 d6": "Black prepares ...e5 and ...Nbd7. Black takes a firm hold on e5.",
+  "b3 Nf6 Bb2 g6 e3 Bg7 Nf3 O-O Be2 d6 O-O": "White castles. Both sides are developed and the game is balanced.",
+  "b3 Nf6 Bb2 g6 e3 Bg7 Nf3 O-O Be2 d6 O-O Nbd7": "Black prepares ...e5. The knight on d7 supports e5 and c5.",
+  "b3 Nf6 Bb2 g6 e3 Bg7 Nf3 O-O Be2 d6 O-O Nbd7 d3": "White supports e4 and keeps a flexible position. c4 and Nbd2 can come next.",
+  "b3 d5 Bb2 Bf5": "Black develops the bishop outside the pawns, hoping to hit the c2 pawn. The queen guards c2, so there is no threat.",
+  "b3 d5 Bb2 Bf5 e3": "White opens the bishop on f1. If Black ever takes ...Bxc2, the queen simply recaptures, so c2 is safe.",
+  "b3 d5 Bb2 Bf5 e3 e6": "Black makes room for the dark bishop and solidifies the center.",
+  "b3 d5 Bb2 Bf5 e3 e6 Nf3": "White develops and prepares Be2 and castling.",
+  "b3 d5 Bb2 Bf5 e3 e6 Nf3 Nf6": "Black develops and prepares to castle.",
+  "b3 d5 Bb2 Bf5 e3 e6 Nf3 Nf6 Be2": "White prepares to castle. The bishop on e2 eyes the kingside.",
+  "b3 d5 Bb2 Bf5 e3 e6 Nf3 Nf6 Be2 Be7": "Black prepares to castle too.",
+  "b3 d5 Bb2 Bf5 e3 e6 Nf3 Nf6 Be2 Be7 O-O": "White castles. All the pieces are developed.",
+  "b3 d5 Bb2 Bf5 e3 e6 Nf3 Nf6 Be2 Be7 O-O O-O": "Black castles. Now the fight is over who controls e5 and e4.",
+  "b3 d5 Bb2 Bf5 e3 e6 Nf3 Nf6 Be2 Be7 O-O O-O d3": "White supports e4 and e5 and keeps a flexible position. c4 or Nbd2 comes next.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Bxc6+": "White trades the bishop for the knight with check. It looks like it removes a defender of e5, but the bishop on d6 still guards it.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Bxc6+ bxc6": "Black recaptures and the pawn on e5 still has the bishop on d6 behind it.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Bxc6+ bxc6 Bxe5": "White grabs e5, a mistake. Black's bishop takes it back, and White has given up a bishop for a pawn."
+ },
+ "plans": {
+  "summary": "White puts the bishop on b2 to eye e5 and g7 along the long diagonal and builds a flexible center with e3, Nf3 and often Bb5. Black takes the center with ...e5 or ...d5, or plays an Indian setup. White uses pressure on e5, then breaks with f4, c4 or d4 when the time is right.",
+  "bullets": [
+   "Play b3, Bb2 and e3 first. The bishop on b2 is your key piece, so keep its diagonal open.",
+   "Against ...e5, add pressure with Bb5, Nf3 and f4. e5 has to stay defended all the time.",
+   "If Black unpins with ...Bd7, check whether e5 has lost its defenders.",
+   "Against ...d5 with ...Nf6 and ...e6, play Nf3, Bb5+ and Bd3 or Be2, then castle and use c4 or d4.",
+   "Don't trade your b2 bishop for a knight too early. It is stronger than Black's pieces on that diagonal.",
+   "Against ...g6, aim for d4 or c4 and watch the long diagonal after the bishops face each other.",
+   "Break the center with f4, c4 or d4 only when your pieces are ready."
+  ],
+  "structures": [
+   {
+    "name": "Pressure on e5",
+    "m": "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4",
+    "text": "White attacks e5 with Bb2, f4 and later Nf3, while Black defends with Nc6, Bd6 and the queen. The side that wins the fight for e5 gets a big edge."
+   },
+   {
+    "name": "Queen bishop on the long diagonal",
+    "m": "b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7 Bb5+ c6 Bd3 O-O O-O",
+    "text": "White keeps a small but healthy edge, with a solid pawn on e3 and the bishop on b2 aimed at the kingside. The break d4 or c4 comes when ready."
+   }
+  ]
+ },
+ "traps": [
+  {
+   "n": "The greedy Bxe5",
+   "m": "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Bxc6+ bxc6 Bxe5",
+   "who": "them",
+   "lesson": "After ...Bd6 the pawn on e5 is guarded twice. Trading on c6 does not remove the bishop that still guards it, so Bxe5 simply loses a bishop to ...Bxe5."
+  }
+ ]
+}

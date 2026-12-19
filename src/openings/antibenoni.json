@@ -1,0 +1,137 @@
+{
+ "id": "antibenoni",
+ "name": "Against the Benoni (Old and Modern)",
+ "side": "white",
+ "level": "Intermediate",
+ "style": "Positional",
+ "idea": "Push d5 and build a big center with c4, Nc3 and e4. Black gets counterplay on the queenside, but you have space, a solid pawn center, and easy plans.",
+ "family": "Benoni Defense",
+ "eco": [
+  "A43-A44",
+  "A60-A79"
+ ],
+ "lichess": [
+  "Benoni Defense",
+  "Benoni Defense: Benoni-Indian Defense",
+  "Benoni Defense: Old Benoni",
+  "Benoni Defense: Semi-Benoni",
+  "Benoni Defense: Czech Benoni Defense",
+  "Benoni Defense: Classical Variation"
+ ],
+ "lines": [
+  {
+   "id": "antibenoni-modern",
+   "n": "Modern Benoni: ...e6 and ...exd5",
+   "m": "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 Na6 f3 Nc7 a4 b6 Nc4",
+   "end": "Play Nc4, a4 and Bf4 and keep e4 protected. Your space lets you trade pieces and grind Black down."
+  },
+  {
+   "id": "antibenoni-old",
+   "n": "Old Benoni: 2...d6 3.e4",
+   "m": "d4 c5 d5 d6 e4 g6 Nc3 Bg7 Bd3 Nf6 Nge2 O-O O-O Nbd7 Ng3",
+   "end": "Prepare f4 with Ng3, then push f4 and attack in the center. Keep d5 guarded so Black cannot break with ...b5 and ...e6 easily."
+  },
+  {
+   "id": "antibenoni-semi",
+   "n": "2...e5 3.e4",
+   "m": "d4 c5 d5 e5 e4 d6 Nc3 Nf6 Bd3 g6 Nge2 Bg7 O-O O-O f3",
+   "end": "Play f3, Be3 and Qd2. Prepare c4 and b4 at the right moment and use your space edge."
+  },
+  {
+   "id": "antibenoni-benko",
+   "n": "Benko-style pawn offer: 3...b5",
+   "m": "d4 c5 d5 Nf6 c4 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3",
+   "end": "Finish development, keep the extra pawn if safe, and don't panic: just play solid chess against the early attack."
+  }
+ ],
+ "notes": {
+  "d4": "White takes the center with the d-pawn, opening lines for the queen and the dark-squared bishop.",
+  "d4 c5": "Black attacks d4 from the side. If you take on c5, Black gets the pawn back quickly, so most players here want a different plan.",
+  "d4 c5 d5": "You gain space and fight for a closed center: the pawn on d5 cramps Black's pieces and takes e6 and c6 away from them. You will build with c4, Nc3 and e4.",
+  "d4 c5 d5 Nf6": "Black develops and hits e4 and d5. The knight is the most natural piece, and soon Black will play ...e6 to break up your d5 pawn.",
+  "d4 c5 d5 Nf6 c4": "Back up the d5 pawn and take more space. With pawns on c4 and d5 you control the center and cramp Black's bishop on c8.",
+  "d4 c5 d5 Nf6 c4 e6": "Black challenges d5. This leads to the Benoni: Black will swap the e-pawn for your d5 pawn and get play on the queenside.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3": "Develop and guard d5 once more. If Black takes ...exd5 you recapture with the c-pawn and keep a space advantage.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5": "Black takes the pawn. Your d5 pawn is now doubly attacked, so recapture at once.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5": "You recapture with the c-pawn so that your pawn stays on d5 and your e-pawn is free to advance to e4.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6": "Black blocks the diagonal and solidifies c5. Black plans ...g6, ...Bg7 and ...O-O, then queenside play with ...b5.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4": "You take the center with a strong pawn duo on d5 and e4. White has more space, but must watch Black's counterplay on the e-file and the b-file.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6": "Black prepares the fianchetto: the bishop on g7 will press along the long diagonal against your queenside and center.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3": "Develop the knight and guard e5 and d4.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7": "Black's bishop aims at your queenside along the long diagonal. It also guards the dark squares near Black's king.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2": "Get the bishop ready to castle. It guards the kingside and keeps your pieces flexible.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O": "Black castles. The king is safe, and play turns to ...Re8, ...Na6 and ...b5.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O": "Castle to safety. Now your plan is Nd2, Nc4 and f3 or a4 to stop ...b5.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8": "The rook pressures the e4 pawn. White needs to keep e4 protected.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2": "The knight leaves f3 and heads for c4, from where it hits d6. It also guards e4.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 Na6": "Black's knight heads for c7 to support ...b5 and guard d5.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 Na6 f3": "Strengthen e4 and give your pieces room. Your pawn center is now rock solid.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 Na6 f3 Nc7": "The knight eyes d5 and prepares ...b5. It's a standard Benoni piece placement.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 Na6 f3 Nc7 a4": "Stop ...b5 before it starts. This is one of White's main ideas: control b5 and keep Black's queenside quiet.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 Na6 f3 Nc7 a4 b6": "Black prepares ...Bb7 to add pressure on d5 and e4, but the b6 pawn can become a target for your knight.",
+  "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 Na6 f3 Nc7 a4 b6 Nc4": "The knight lands on c4, attacking b6 and d6. You keep the space advantage and Black has no easy break.",
+  "d4 c5 d5 d6": "Black blocks the center and plans ...g6, ...Bg7 and ...Nf6. This is the Old Benoni, where the pawn on d5 becomes a big space grab.",
+  "d4 c5 d5 d6 e4": "Take the whole center: pawns on d5 and e4 give you lots of room. You don't need c4 yet, and the c-pawn can stay home for now.",
+  "d4 c5 d5 d6 e4 g6": "Black prepares to fianchetto the bishop, aiming at your center and queenside.",
+  "d4 c5 d5 d6 e4 g6 Nc3": "Develop and guard e4 and d5. The knight is a natural piece before anything else.",
+  "d4 c5 d5 d6 e4 g6 Nc3 Bg7": "Black's bishop now hits your knight on c3 along the long diagonal.",
+  "d4 c5 d5 d6 e4 g6 Nc3 Bg7 Bd3": "The bishop guards e4 and gets ready to castle. It also stays out of the way of your c-pawn.",
+  "d4 c5 d5 d6 e4 g6 Nc3 Bg7 Bd3 Nf6": "Black hits both e4 and d5. You need to guard both at once.",
+  "d4 c5 d5 d6 e4 g6 Nc3 Bg7 Bd3 Nf6 Nge2": "Develop with a solid structure: the knight guards c3 and d4 without blocking the c-pawn.",
+  "d4 c5 d5 d6 e4 g6 Nc3 Bg7 Bd3 Nf6 Nge2 O-O": "Black castles to get the king safe before opening the position.",
+  "d4 c5 d5 d6 e4 g6 Nc3 Bg7 Bd3 Nf6 Nge2 O-O O-O": "Castle to safety. Now your plan is f3 or Ng3 and play on the kingside with f4.",
+  "d4 c5 d5 d6 e4 g6 Nc3 Bg7 Bd3 Nf6 Nge2 O-O O-O Nbd7": "Black develops and prepares ...Nb6 to hit d5 and ...e6 to challenge the center.",
+  "d4 c5 d5 d6 e4 g6 Nc3 Bg7 Bd3 Nf6 Nge2 O-O O-O Nbd7 Ng3": "The knight heads to its best square. From g3 it supports e4 and f5 and prepares f4 without leaving e4 weak. Pushing f4 right away would give Black the ...Nb6 shot.",
+  "d4 c5 d5 e5": "Black stakes a claim in the center and keeps the pawn chain. This avoids Benoni fights but leaves Black cramped.",
+  "d4 c5 d5 e5 e4": "The e-pawn joins the d-pawn. Now you hold the center and take away f5 and d4 from Black's pieces.",
+  "d4 c5 d5 e5 e4 d6": "Black guards e5 and builds a solid, if passive, pawn chain.",
+  "d4 c5 d5 e5 e4 d6 Nc3": "Develop the knight and protect e4. It also guards d5.",
+  "d4 c5 d5 e5 e4 d6 Nc3 Nf6": "Black hits e4 and d5 and develops.",
+  "d4 c5 d5 e5 e4 d6 Nc3 Nf6 Bd3": "The bishop guards e4 and prepares a kingside setup. It stays flexible while c4 is still possible.",
+  "d4 c5 d5 e5 e4 d6 Nc3 Nf6 Bd3 g6": "Black prepares the fianchetto.",
+  "d4 c5 d5 e5 e4 d6 Nc3 Nf6 Bd3 g6 Nge2": "Develop with a solid structure: the knight guards c3 and d4 without blocking the c-pawn.",
+  "d4 c5 d5 e5 e4 d6 Nc3 Nf6 Bd3 g6 Nge2 Bg7": "The bishop takes the long diagonal, aiming at the dark squares around your king.",
+  "d4 c5 d5 e5 e4 d6 Nc3 Nf6 Bd3 g6 Nge2 Bg7 O-O": "Castle. Your king is safe, so you can play on both wings.",
+  "d4 c5 d5 e5 e4 d6 Nc3 Nf6 Bd3 g6 Nge2 Bg7 O-O O-O": "Black castles too. Both kings are safe now, and the fight is about who breaks open the center first.",
+  "d4 c5 d5 e5 e4 d6 Nc3 Nf6 Bd3 g6 Nge2 Bg7 O-O O-O f3": "Back up e4 and prepare Be3 and Qd2. You keep a solid center and a space edge.",
+  "d4 c5 d5 Nf6 c4 b5": "A pawn offer in the style of the Benko Gambit. Black gives a pawn for open lines and fast play on the queenside.",
+  "d4 c5 d5 Nf6 c4 b5 cxb5": "Accept the pawn. You are a clean pawn up. Develop calmly and give the pawn back only if it helps you.",
+  "d4 c5 d5 Nf6 c4 b5 cxb5 a6": "Black offers a second pawn to open the a-file and b-file for the rooks.",
+  "d4 c5 d5 Nf6 c4 b5 cxb5 a6 bxa6": "Take it. You are two pawns up for now, so you can afford to return one later and consolidate.",
+  "d4 c5 d5 Nf6 c4 b5 cxb5 a6 bxa6 Bxa6": "Black recaptures with the bishop, which eyes your e2 pawn and the f1 square, so castling gets awkward.",
+  "d4 c5 d5 Nf6 c4 b5 cxb5 a6 bxa6 Bxa6 Nc3": "Develop and guard e4 and d5. You are a pawn up, so the job now is to finish development and stay safe.",
+  "d4 c5 d5 Nf6 c4 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6": "Black guards e5 and prepares ...g6 and ...Bg7.",
+  "d4 c5 d5 Nf6 c4 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4": "Take the center with a strong pawn pair on d5 and e4. Black's bishop wants to trade on f1, so be ready to recapture with the king.",
+  "d4 c5 d5 Nf6 c4 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1": "Black trades off your light-squared bishop at once, so you can't castle normally.",
+  "d4 c5 d5 Nf6 c4 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1": "You recapture and lose castling rights but get a safe king on f1 behind a solid center. A king on f1 is fine when the queens stay on the board and the center is closed.",
+  "d4 c5 d5 Nf6 c4 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6": "Black prepares the fianchetto and long-term pressure on the queenside.",
+  "d4 c5 d5 Nf6 c4 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3": "You prepare Kg2 to tuck the king away safely and keep the extra pawn. Then bring the knight to e2 and finish developing.",
+  "d4 c5 d5 d6 e4 g6 Nc3 Bg7 Bd3 Nf6 Nge2 O-O O-O Nxe4 Nxe4": "You win a knight for one pawn. Black has no quick way to take anything back, so the extra piece decides the game.",
+  "d4 c5 d5 d6 e4 g6 Nc3 Bg7 Bd3 Nf6 Nge2 O-O O-O Nxe4": "Black takes the pawn on e4, but it was guarded twice. Take with a defender and count what Black gets back."
+ },
+ "plans": {
+  "summary": "You grab space with d5, c4 and e4. Black's counterplay comes from ...b5 on the queenside and ...Re8 pressure on e4. Keep your center solid, develop your pieces, and neutralize the break.",
+  "bullets": [
+   "Play d5, then c4, Nc3, e4: a big pawn center that cramps Black.",
+   "Guard e4 with Nd2, Be2 or f3 so Black's pieces cannot attack it.",
+   "Stop ...b5 with a4. If Black plays ...b5 anyway, take it and give the pawn back when it helps you.",
+   "Put knights on c4 and e3 or g3: these squares watch d6, b6 and the kingside.",
+   "Don't rush f4. First finish development, then break when your pieces are ready."
+  ],
+  "structures": [
+   {
+    "name": "Modern Benoni: pawns on d5 and e4",
+    "m": "d4 c5 d5 Nf6 c4 e6 Nc3 exd5 cxd5 d6 e4 g6",
+    "text": "White has a space edge and a passed d-pawn later on. Black's pieces strike on the queenside with ...b5 and the e-file. Keep e4 solid and don't allow ...Nxe4."
+   }
+  ]
+ },
+ "traps": [
+  {
+   "n": "Don't grab e4 with the knight",
+   "m": "d4 c5 d5 d6 e4 g6 Nc3 Bg7 Bd3 Nf6 Nge2 O-O O-O Nxe4 Nxe4",
+   "who": "you",
+   "lesson": "After O-O, ...Nxe4 looks like a free pawn, but e4 has two defenders, the knight on c3 and the bishop on d3. Nxe4 wins a knight for a pawn."
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "id": "antikid",
+ "name": "Against the King's Indian",
+ "side": "white",
+ "level": "Advanced",
+ "style": "Attacking",
+ "idea": "Meet the King's Indian with the Sämisch: f3 makes e4 rock solid, Be3 and Qd2 aim at Black's king, and long castling with a pawn storm gives a clear plan. The Classical with 7.O-O is a quieter backup.",
+ "family": "King's Indian Defense",
+ "eco": [
+  "E70-E99"
+ ],
+ "lichess": [
+  "King's Indian Defense"
+ ],
+ "lines": [
+  {
+   "id": "antikid-saemisch-nh5",
+   "n": "Sämisch: 6...e5 7.d5 Nh5",
+   "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O Nd7 exf5 gxf5 Nge2 f4 Bf2 b6 Rg1 Nc5 Bxc5 bxc5 Ne4",
+   "end": "Your knight on e4 is a monster: Black's pawns cannot chase it. Follow with N2c3 or g3 to open the g-file, and aim at the weak c5 and d6 pawns. The engine gives White a clear edge."
+  },
+  {
+   "id": "antikid-saemisch-c6",
+   "n": "Sämisch: 6...e5 7.d5 c6",
+   "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5 Na6 g4 h5 g5 Nd7 Nh3 Ndc5 Nf2",
+   "end": "Play h4 and Be2, then decide where your king goes, and use your extra space. Black's queenside play is slow, and the engine likes White by about a pawn."
+  },
+  {
+   "id": "antikid-saemisch-c5",
+   "n": "Sämisch: 6...c5 (Benoni style)",
+   "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 e6 Be2 exd5 cxd5 a6 a4 h5 O-O",
+   "end": "Play Qd2, then Rb1 or Rf2, and later f4 to kick the e5 knight. Keep the a4 pawn in place so ...b5 stays hard. The engine gives White a small edge."
+  },
+  {
+   "id": "antikid-saemisch-panno",
+   "n": "Sämisch: 6...Nc6 (Panno)",
+   "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Nge2 a6 Qd2 Rb8 Nc1 e5 d5 Nd4 Nb3 Nxb3 axb3",
+   "end": "Plan Be2 and short castling, or g4 and h4 if Black's king looks weak. Your space and solid center give White a pleasant game."
+  },
+  {
+   "id": "antikid-saemisch-nbd7",
+   "n": "Sämisch: 6...Nbd7",
+   "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nbd7 Qd2 c5 Nge2 a6 dxc5 dxc5 Nf4 e6 h4 b6 O-O-O Bb7 Nd3",
+   "end": "Push h5 to open the h-file, pressure c5 and the d-file, and keep e4 safe. White's attack is faster here, and the engine agrees."
+  },
+  {
+   "id": "antikid-classical-bayonet",
+   "n": "Classical: 7.O-O and the Bayonet 9.b4",
+   "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Nh5 Re1 f5 Ng5 Nf6 Bf3 c6 Bb2",
+   "end": "Answer ...cxd5 with cxd5, then use the c-file and the e6 square for the knight. The engine sees it as balanced, so play for the queenside squares."
+  },
+  {
+   "id": "antikid-classical-exd4",
+   "n": "Classical: 7...exd4",
+   "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Re8 f3 c6 Kh1 d5 cxd5 cxd5 Bg5 Nc6 Bb5",
+   "end": "Black's d5 pawn is isolated: it has no pawns on either side. Trade pieces that defend it, then win it or blockade it. The engine gives White a pleasant edge."
+  }
+ ],
+ "notes": {
+  "d4": "Start with the queen's pawn. Against 1...Nf6 we play c4, Nc3 and e4 to build the big center the King's Indian invites.",
+  "d4 Nf6": "Black's flexible knight move. It stops e4 for now, so we prepare it with c4 and Nc3.",
+  "d4 Nf6 c4": "Grab more space on the queenside. With c4 and d4 in place, e4 comes soon.",
+  "d4 Nf6 c4 g6": "Black prepares to fianchetto: the bishop goes to g7, behind the g-pawn, to aim at our center.",
+  "d4 Nf6 c4 g6 Nc3": "Develop and prepare e4. If Black plays ...d5 now, that is the Grünfeld, a different opening.",
+  "d4 Nf6 c4 g6 Nc3 Bg7": "The bishop takes the long diagonal. Black lets us build a center and plans to attack it later.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4": "Build the big center with pawns on c4, d4 and e4. This is what the King's Indian dares us to do.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6": "Black stops e4-e5 for now and prepares ...e5 or ...c5. Now we choose our system.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3": "The Sämisch. The f3 pawn makes e4 rock solid and stops ...Ng4 and ...Bg4. Next come Be3, Qd2 and often long castling with a kingside attack.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O": "Black castles on the kingside, exactly where our pawns may attack later.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3": "Develop the bishop. With Qd2 next, we can play Bh6 to trade off Black's best piece, the g7 bishop.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5": "The classical answer: Black hits d4 right away. Closing the center with d5 gives us a clear plan.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5": "Close the center and grab space. With the center locked, we can castle long and attack on the kingside.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5": "Black frees the f-pawn for ...f5 and opens the d8-h4 diagonal for ...Qh4+. Answer calmly with Qd2.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2": "The queen guards f2 along the second rank and prepares long castling. The queen and bishop also eye h6.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5": "Black's main break, hitting e4 and opening the f-file.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O": "Castle long. Our king is safe on the queenside, and our kingside pawns are free to attack.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O Nd7": "Black develops the last knight, heading for c5 or f6.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O Nd7 exf5": "Take on f5. This frees the e4 square for our knights and opens lines toward Black's king.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O Nd7 exf5 gxf5": "Black recaptures toward the center with the g-pawn, which leaves the g-file half open.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O Nd7 exf5 gxf5 Nge2": "Develop the knight. From g3 it could hit the f5 pawn and the h5 knight.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O Nd7 exf5 gxf5 Nge2 f4": "Black gains space and attacks the e3 bishop.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O Nd7 exf5 gxf5 Nge2 f4 Bf2": "Keep the bishop. From f2 it eyes a7 and the c5 square.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O Nd7 exf5 gxf5 Nge2 f4 Bf2 b6": "Black prepares ...Nc5 with a pawn behind it.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O Nd7 exf5 gxf5 Nge2 f4 Bf2 b6 Rg1": "The rook gets ready for g3 or g4 to open the g-file toward Black's king.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O Nd7 exf5 gxf5 Nge2 f4 Bf2 b6 Rg1 Nc5": "The knight lands on c5, where it hits e4 and d3.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O Nd7 exf5 gxf5 Nge2 f4 Bf2 b6 Rg1 Nc5 Bxc5": "Trade the bishop for the strong knight. Black's pawns end up doubled on the c-file.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O Nd7 exf5 gxf5 Nge2 f4 Bf2 b6 Rg1 Nc5 Bxc5 bxc5": "Black recaptures and now has doubled c-pawns on c7 and c5.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O Nd7 exf5 gxf5 Nge2 f4 Bf2 b6 Rg1 Nc5 Bxc5 bxc5 Ne4": "The knight lands on e4 and hits c5 and d6. Black's pawns can no longer attack it, so it is an outpost.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6": "Black hits d5 to open the c-file, a plan aimed at our king if we castle long.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2": "Develop the queen as usual. We keep the option of castling either way.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5": "Black opens the c-file, hoping to use it against our king later.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5": "Recapture with the c-pawn to keep the d5 wedge, which cramps Black's pieces.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5 Na6": "The knight heads for c5, its best square in this structure.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5 Na6 g4": "Start the kingside storm. The g-pawn will push on to g5 to kick the f6 knight.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5 Na6 g4 h5": "Black tries to slow the storm by hitting g4.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5 Na6 g4 h5 g5": "Push past it. The pawn attacks the f6 knight, which has to retreat.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5 Na6 g4 h5 g5 Nd7": "The knight retreats to d7, where it heads for c5.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5 Na6 g4 h5 g5 Nd7 Nh3": "The knight heads for f2, where it will guard e4 and g4.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5 Na6 g4 h5 g5 Nd7 Nh3 Ndc5": "Both Black knights now aim at c5 and e4.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5 Na6 g4 h5 g5 Nd7 Nh3 Ndc5 Nf2": "The knight lands on f2, guarding e4 and g4. White's position is solid and full of space.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5": "A Benoni-style strike. Black hits d4 and is willing to give a pawn if we take it.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2": "Develop and keep it simple. We will answer ...Nc6 with d5 and get a Benoni structure with our f3 pawn solid.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6": "Black adds pressure on d4.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5": "Gain space and kick the knight away from c6.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5": "The knight attacks f3 and c4. Right now c4 has no defender.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3": "The knight moves out of the bishop's way, so the f1 bishop now protects c4. On g3 it also eyes f5 and h5.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 e6": "Black hits d5, aiming to open the e-file.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 e6 Be2": "Develop and get ready to castle short. The bishop also keeps c4 protected.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 e6 Be2 exd5": "Black trades pawns in the center to open the e-file.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 e6 Be2 exd5 cxd5": "Recapture with the c-pawn. This is a Benoni structure: our d5 pawn cramps Black, and Black has the extra queenside pawn.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 e6 Be2 exd5 cxd5 a6": "Black prepares ...b5 to use the queenside pawns.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 e6 Be2 exd5 cxd5 a6 a4": "Stop ...b5. In Benoni structures this is a key move: Black's queenside play slows right down.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 e6 Be2 exd5 cxd5 a6 a4 h5": "Black hopes to push ...h4 and chase the g3 knight.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 e6 Be2 exd5 cxd5 a6 a4 h5 O-O": "Castle and get the king safe. If ...h4 comes, the knight can step back and return later.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6": "The Panno setup: ...Nc6, ...a6 and ...Rb8, then ...b5 to open the queenside.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Nge2": "Develop the knight. From e2 it can go to c1 and b3 to slow ...b5.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Nge2 a6": "Black prepares ...Rb8 and ...b5.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Nge2 a6 Qd2": "The standard Sämisch move. It connects our pieces and prepares Bh6 or long castling.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Nge2 a6 Qd2 Rb8": "Black puts the rook behind the b-pawn for ...b5.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Nge2 a6 Qd2 Rb8 Nc1": "The knight reroutes to b3, where it covers c5, a5 and d4.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Nge2 a6 Qd2 Rb8 Nc1 e5": "Black switches to the central strike while our knight is on c1.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Nge2 a6 Qd2 Rb8 Nc1 e5 d5": "Close the center with tempo: the knight on c6 must move.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Nge2 a6 Qd2 Rb8 Nc1 e5 d5 Nd4": "The knight jumps to d4, a nice central square. We will trade it off.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Nge2 a6 Qd2 Rb8 Nc1 e5 d5 Nd4 Nb3": "Challenge the d4 knight right away.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Nge2 a6 Qd2 Rb8 Nc1 e5 d5 Nd4 Nb3 Nxb3": "Black trades the knight before it can be taken on d4.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Nge2 a6 Qd2 Rb8 Nc1 e5 d5 Nd4 Nb3 Nxb3 axb3": "Take back with the a-pawn. Our rook gets the half-open a-file, and the b3 pawn supports c4.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nbd7": "A flexible move: Black keeps ...e5 and ...c5 in reserve.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nbd7 Qd2": "Develop the queen with the usual Sämisch setup.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nbd7 Qd2 c5": "Black strikes at d4 from the side.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nbd7 Qd2 c5 Nge2": "Develop and keep the tension. We will take on c5 when it suits us.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nbd7 Qd2 c5 Nge2 a6": "Black prepares ...b5 to grab queenside space and hit c4.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nbd7 Qd2 c5 Nge2 a6 dxc5": "Trade on c5 to open the d-file. With our queen on d2, the file points at Black's position.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nbd7 Qd2 c5 Nge2 a6 dxc5 dxc5": "Black takes back with the d-pawn, so the d-file is now open.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nbd7 Qd2 c5 Nge2 a6 dxc5 dxc5 Nf4": "The knight heads for d5 or d3, and it eyes g6.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nbd7 Qd2 c5 Nge2 a6 dxc5 dxc5 Nf4 e6": "Black covers d5 so our knight cannot land there.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nbd7 Qd2 c5 Nge2 a6 dxc5 dxc5 Nf4 e6 h4": "Start the kingside attack. The h-pawn will push to h5 to open the h-file.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nbd7 Qd2 c5 Nge2 a6 dxc5 dxc5 Nf4 e6 h4 b6": "Black prepares ...Bb7 to hit e4.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nbd7 Qd2 c5 Nge2 a6 dxc5 dxc5 Nf4 e6 h4 b6 O-O-O": "Castle long and line up the rook on the open d-file.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nbd7 Qd2 c5 Nge2 a6 dxc5 dxc5 Nf4 e6 h4 b6 O-O-O Bb7": "Black's bishop takes the long diagonal and adds pressure on e4.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nbd7 Qd2 c5 Nge2 a6 dxc5 dxc5 Nf4 e6 h4 b6 O-O-O Bb7 Nd3": "The knight hits the c5 pawn and keeps an eye on e5 and f4.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3": "The Classical: simple development with Nf3, Be2 and castling. Use it when you want a quieter game than the Sämisch.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O": "Black castles and waits for us to commit.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2": "Finish kingside development so we can castle.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5": "Black's main move, hitting d4.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O": "Castle and keep the tension. If Black takes on d4, we recapture with the knight.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6": "Black adds pressure on d4.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5": "Close the center with tempo. Now we play on the queenside and Black plays on the kingside.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7": "The knight heads to the kingside to join Black's attack.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4": "The Bayonet Attack: start the queenside race at once. b5 and c5 come next.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Nh5": "Black frees the f-pawn and eyes f4.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Nh5 Re1": "Make room for Bf1, so a knight on f4 will not hit a loose bishop on e2.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Nh5 Re1 f5": "Black's kingside break, hitting e4 and starting the race.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Nh5 Re1 f5 Ng5": "The knight eyes e6, a square Black's pawns no longer guard after ...f5, and h7.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Nh5 Re1 f5 Ng5 Nf6": "Black brings the knight back to cover h7.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Nh5 Re1 f5 Ng5 Nf6 Bf3": "The bishop guards e4 and h5, keeping Black's knight out of h5.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Nh5 Re1 f5 Ng5 Nf6 Bf3 c6": "Black hits d5 to get some queenside play too.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Nh5 Re1 f5 Ng5 Nf6 Bf3 c6 Bb2": "Develop the last minor piece and support the center. If ...cxd5, recapture with the c-pawn to open the c-file for our rooks.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4": "Black gives up the center to open the long diagonal for the g7 bishop. The pawn also hits our c3 knight.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4": "Recapture with the knight. We keep a nice space advantage.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Re8": "Black attacks the e4 pawn.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Re8 f3": "Protect e4 with a pawn. Our center is solid, and Black's pieces have fewer targets.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Re8 f3 c6": "Black prepares ...d5 to break in the center.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Re8 f3 c6 Kh1": "A useful safety move: the king leaves the g1-a7 diagonal before the center opens.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Re8 f3 c6 Kh1 d5": "Black breaks in the center.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Re8 f3 c6 Kh1 d5 cxd5": "Take the pawn. Black must recapture, and the d-pawn may end up alone.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Re8 f3 c6 Kh1 d5 cxd5 cxd5": "Black recaptures with the c-pawn, so the d5 pawn now has no pawn neighbors.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Re8 f3 c6 Kh1 d5 cxd5 cxd5 Bg5": "The bishop attacks the f6 knight, which defends d5.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Re8 f3 c6 Kh1 d5 cxd5 cxd5 Bg5 Nc6": "Black attacks our d4 knight.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Re8 f3 c6 Kh1 d5 cxd5 cxd5 Bg5 Nc6 Bb5": "Pin the c6 knight to the e8 rook, and keep the pressure on d5.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Nxe4": "Black hopes for a trick: take e4, then win the d4 knight with the bishop.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Nxe4 Nxe4": "Take the knight. Black planned ...Bxd4 to get the piece back.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Nxe4 Nxe4 Bxd4": "Black takes the knight, but our queen guards d4.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Nxe4 Nxe4 Bxd4 Qxd4": "The queen takes back. Black gave a knight and a bishop for a knight and a pawn, so we are a piece up for a pawn.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 Nxc4": "Black grabs the c4 pawn, forgetting that the f1 bishop now guards it.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 Nxc4 Bxc4": "The bishop takes the knight. We win a piece for a pawn."
+ },
+ "plans": {
+  "summary": "We take the big center and keep it. Against ...e5 we close with d5 and attack the side where Black's king lives; against ...c5 we get a Benoni structure and stop ...b5 with a4; against the Panno we meet ...b5 with calm queenside moves.",
+  "bullets": [
+   "Why the Sämisch: f3 makes e4 rock solid and stops ...Ng4 and ...Bg4, so many of Black's usual tricks are gone. The plan is the same in most lines: Be3 and Qd2, then long castling with g4 and h4, or Bh6 to trade Black's g7 bishop.",
+   "When Black plays ...e5, close the center with d5. Then attack with g4, h4 and the g-file, and use e4 for a knight if the f-pawns trade.",
+   "When Black plays ...c5, you get a Benoni structure. Play a4 to stop ...b5, castle, and later f4 to kick a knight from e5.",
+   "Against ...c6 and ...cxd5, recapture with the c-pawn to keep the d5 wedge, and watch the c-file if your king is on the queenside.",
+   "In the Classical (5.Nf3 and 7.O-O), play on the queenside with b4 and c5, and answer ...f5 with moves like Ng5 and Bf3 that fight for e6 and e4."
+  ],
+  "structures": [
+   {
+    "name": "Sämisch closed center",
+    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5",
+    "text": "Our pawns on d5, e4 and f3 form a wall. Black's pieces have little room, so we can castle long and push g4 and h4. Black's counterplay comes from ...f5 or ...c6 and ...cxd5."
+   },
+   {
+    "name": "Benoni structure",
+    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 e6 Be2 exd5 cxd5",
+    "text": "Our d5 pawn cramps Black, and Black has the extra queenside pawn. Stop ...b5 with a4, keep e4 protected, and later play f4 to push the e5 knight away."
+   }
+  ]
+ },
+ "traps": [
+  {
+   "n": "The ...Nxe4 trick that fails",
+   "who": "you",
+   "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O exd4 Nxd4 Nxe4 Nxe4 Bxd4 Qxd4",
+   "lesson": "In the Classical after 7...exd4 8.Nxd4, the trick ...Nxe4 Nxe4 Bxd4 does not work, because your queen guards the d4 knight. Take the knight and Black is a piece down."
+  },
+  {
+   "n": "Hands off c4 after Ng3",
+   "who": "you",
+   "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 Nxc4 Bxc4",
+   "lesson": "After 9.Ng3 in the 6...c5 line, the f1 bishop guards c4. If Black's knight grabs the pawn, take it with the bishop and you are a piece up."
+  }
+ ]
+}

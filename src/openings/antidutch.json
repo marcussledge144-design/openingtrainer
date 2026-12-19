@@ -1,0 +1,149 @@
+{
+ "id": "antidutch",
+ "name": "Against the Dutch (Fianchetto)",
+ "side": "white",
+ "level": "Intermediate",
+ "style": "Positional",
+ "idea": "Meet the Dutch with g3 and Bg2, develop calmly and castle. The bishop on g2 watches the center, and you get a safe, simple game against the Stonewall, Classical and Leningrad setups.",
+ "family": "Dutch Defense",
+ "eco": [
+  "A81-A99"
+ ],
+ "lichess": [
+  "Dutch Defense",
+  "Dutch Defense: Fianchetto Attack",
+  "Dutch Defense: Fianchetto Variation",
+  "Dutch Defense: Leningrad Variation",
+  "Dutch Defense: Semi-Leningrad Variation",
+  "Dutch Defense: Classical Variation"
+ ],
+ "lines": [
+  {
+   "id": "antidutch-stonewall",
+   "n": "Stonewall: 5.O-O Bd6 6.c4 c6",
+   "m": "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Nc3 O-O Qc2 Qe8 Bg5 Nbd7 e3",
+   "end": "Aim for Ne5 and a break with e4 or cxd5. Your knight on e5 is hard to dislodge and Black's bishop on c8 is bad."
+  },
+  {
+   "id": "antidutch-classical",
+   "n": "Classical: ...Be7 and ...Qe8",
+   "m": "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 h6 Bxf6 Bxf6 Rad1",
+   "end": "Play for the e4 break, put the rooks on d1 and e1, and keep the pieces active. If Black overreaches on the kingside, strike in the center."
+  },
+  {
+   "id": "antidutch-leningrad-e4",
+   "n": "Leningrad: ...Qe8 and the e4 break",
+   "m": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 Re1 a5 e4 fxe4 Nxe4 Nxe4 Rxe4",
+   "end": "Put a rook on the e-file, improve with h3 or Qe2 and look for ...Nxe4 trades. Your safe space is a lasting edge."
+  },
+  {
+   "id": "antidutch-leningrad-nc6",
+   "n": "Leningrad: ...Nc6 and 8.d5",
+   "m": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Ne5 Nxe5 dxe5 e4 f4 b4",
+   "end": "Develop with b4, Bb2 and a rook to the c-file. Your space on the queenside is more useful than Black's kingside play."
+  },
+  {
+   "id": "antidutch-leningrad-na5",
+   "n": "Leningrad: ...Nc6 and ...Na5",
+   "m": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Na5 b3 c5 Bb2",
+   "end": "Play Bb2, e4 and Re1. Black's knight on a5 is far from the kingside, so open the center."
+  }
+ ],
+ "notes": {
+  "d4": "White takes the center with the d-pawn. It opens lines for the queen and the dark-squared bishop and keeps many setups open.",
+  "d4 f5": "The Dutch Defense. Black fights for e4 with the f-pawn. It makes an unbalanced game, but it also loosens Black's own king.",
+  "d4 f5 g3": "A fianchetto setup: the bishop will go to g2 and watch the long diagonal, and the g3 pawn keeps Black's pieces away from your king.",
+  "d4 f5 g3 Nf6": "Black develops and adds a second guard to e4. The plan ...e4 gaining space is on the table if you let it happen.",
+  "d4 f5 g3 Nf6 Bg2": "Your bishop lands on its best square, aiming down the long diagonal at b7 and watching e4. Next come Nf3 and castling.",
+  "d4 f5 g3 Nf6 Bg2 e6": "Black opens the diagonal for the dark bishop and prepares ...d5 or ...Be7. This is by far the most common reply in the Dutch.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3": "Develop toward the center. The knight guards d4 and e5 and clears the way for castling. Always finish development before you attack.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5": "Black sets up the Stonewall: pawns on d5, e6 and f5, a wall that holds the center. It also leaves a hole on e5 and shuts in Black's light-squared bishop.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O": "Tuck the king behind the g2 bishop. Castle first, then fight for the center.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6": "Black's bishop eyes your g3 pawn and points toward your king. It also eyes the h2 pawn.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4": "You attack d5 and claim queenside space. Now Black has to keep d5 protected.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6": "Black adds a second guard to d5 and finishes the Stonewall wall. The price: the light-squared bishop is stuck behind its own pawns.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Nc3": "Another piece hits d5. Your knight on f3 can also jump to e5, an outpost that no Black pawn can chase away.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Nc3 O-O": "Black castles too. Both kings are safe, and the fight is about the e5 square and the light squares.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Nc3 O-O Qc2": "The queen eyes the f5 pawn and gets ready for Bg5 and Ne5. It also stays flexible for a later e4 break.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Nc3 O-O Qc2 Qe8": "Black's queen swings out toward the kingside, planning ...Qh5 or ...Qf7 to join an attack on your king.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Nc3 O-O Qc2 Qe8 Bg5": "The bishop attacks the knight on f6, Black's key defender. Trade it off and the Stonewall's grip on e4 gets weaker.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Nc3 O-O Qc2 Qe8 Bg5 Nbd7": "Black guards the f6 knight and brings the last knight into play. The center is closed and solid.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Nc3 O-O Qc2 Qe8 Bg5 Nbd7 e3": "A solid move: it guards d4 and opens the way for your rooks. If Black grabs ...dxc4, answer Bxf6 and e4 and you get a strong center in return.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7": "Black chooses the Classical setup. The bishop goes to e7, then castles and ...d6 prepares ...Qe8. It is flexible and less committal than the Stonewall.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O": "King safety first. Your king is tucked behind the g2 bishop and your rook is ready for the center.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O": "Black castles as well. Both sides are ready, and the fight now is about space and the e4 and e5 squares.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4": "You grab space and control d5, so Black's central push is harder. Now Nc3 and Qc2 are natural.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6": "Black guards e5 and prepares ...Qe8 and ...e5, the classic Dutch plan to break in the center.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3": "Develop with pressure on d5 and e4. Now the knights and the bishop all watch the center.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8": "Black's queen heads for h5 to join the kingside attack. It also frees d8 for the rook.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2": "Your queen eyes f5 and prepares Bg5. It also moves out of the way of your rooks.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5": "The queen attacks your h2 pawn and knight on f3, both well guarded. Black wants to pile up on your king, so hit back in the center.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5": "The bishop attacks the knight on f6. Black must not answer ...Ne4?, which loses a piece, as the trap below shows.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 h6": "Black asks the bishop a question. Don't retreat: you want to trade it for the knight so the dark squares around Black's king grow weaker.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 h6 Bxf6": "You trade your bishop for the knight that guards e4 and supports Black's attack. It also gives you control of the long diagonal.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 h6 Bxf6 Bxf6": "Black recaptures with the bishop and keeps the bishop pair. Its bishop on f6 now points at your d4 pawn.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 h6 Bxf6 Bxf6 Rad1": "The rook comes to the d-file to support d4 and the central break e4. Your pieces are ready to take control of the center.",
+  "d4 f5 g3 Nf6 Bg2 g6": "The Leningrad: the king's bishop will fianchetto on g7, behind the g6 pawn. Black aims at the long diagonal and the dark squares, and the plan ...e5 comes later.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3": "Develop the knight toward the center. It guards e5 and d4 and prepares castling.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7": "Black's bishop takes the long diagonal and points at your d4 pawn and queenside. It is Black's best piece in this setup.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O": "You castle first. Your king is safe and your rook is ready for the e-file.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O": "Black tucks the king away. Now the center fight begins.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4": "You take space on the queenside and control d5. White is a little ahead in space and Black must find a plan.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6": "Black supports ...e5 and ...Qe8. The Leningrad player wants to break with ...e5 and attack on the kingside.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3": "Develop and add pressure on d5 and e4. White now has a harmonious setup with space in the middle.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8": "Black's queen heads for f7 or h5 to join the attack, and the d8 square is free for a rook.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 Re1": "The rook backs up the e4 break and gets ready to use the open e-file.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 Re1 a5": "Black stops b4 and prepares ...Na6 and ...c6. A small move that keeps the queenside under control.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 Re1 a5 e4": "The big break. You challenge the f5 pawn and open the e-file for your rook, with a lead in the center.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 Re1 a5 e4 fxe4": "Black takes the pawn, opening the f-file but giving you a center to work with.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 Re1 a5 e4 fxe4 Nxe4": "Your knight lands on e4, a strong central post, and attacks the d6 pawn and the knight on f6.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 Re1 a5 e4 fxe4 Nxe4 Nxe4": "Black trades knights, relieving the pressure on the center but not solving all problems.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 Re1 a5 e4 fxe4 Nxe4 Nxe4 Rxe4": "The rook lands on e4 and eyes the e7 square. You have a small, safe edge: more space and a calm position.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6": "Black attacks your d4 pawn with the knight and prepares ...e5. This is the most active way to play the Leningrad.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5": "You push the pawn and attack the knight on c6, which has few squares to go to. It also gains space and takes e6 and c6 away from Black's pieces.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Ne5": "The knight jumps to the strong central square e5. This is Black's best reply, since the knight is safe from your pawns.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Ne5 Nxe5": "Trade off Black's best-placed piece. Black recaptures with the pawn, which opens the d-file.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Ne5 Nxe5 dxe5": "Black recaptures with the pawn and gets space on e5, but the pawn on e5 can become a target.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Ne5 Nxe5 dxe5 e4": "You hit f5 and fight for the center. The e4 pawn also supports the d5 pawn and opens the way for Re1 or Qe2.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Ne5 Nxe5 dxe5 e4 f4": "Black pushes with ...f4 to open the kingside, hitting your g3 pawn.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Ne5 Nxe5 dxe5 e4 f4 b4": "A flexible plan: expand on the queenside with b4 and c5 while the center stays closed. Your bishop on g2 stays strong.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Na5": "The knight goes to the rim to hit the c4 pawn. It's a bit far from the kingside, though.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Na5 b3": "Protect c4 and prepare Bb2. You keep your space and stay solid.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Na5 b3 c5": "Black fights for queenside space and gives the knight more room.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Na5 b3 c5 Bb2": "Your last minor piece comes out. Now you can think about e4 and keep the center under control.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 Ne4": "A natural looking move, hitting your bishop and trading pieces, but it forgets that the queen on c2 and the bishop on g5 can strike first.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 Ne4 Bxe7": "Your bishop takes the bishop on e7 and the knight on e4 can only capture on c3, so you win a piece.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 Ne4 Bxe7 Nxc3": "Black grabs the knight on c3 and attacks your queen. But the bishop on e7 still hangs.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 Ne4 Bxe7 Nxc3 bxc3": "You recapture the knight and remain a piece up, with Black's queen offside on h5."
+ },
+ "plans": {
+  "summary": "You fianchetto your bishop and castle early, then play in the center with c4 and Nc3. Black wants to attack your king with ...f5, ...e5 and ...Qh5 or ...Nxe4, so keep your pieces safe and your center solid.",
+  "bullets": [
+   "Play g3, Bg2, Nf3 and O-O before anything else. Your king is safe, and you can react to Black's setup.",
+   "Add c4 and Nc3 to hit d5 and e4. These two squares decide who controls the center.",
+   "Vs the Stonewall (pawns on d5, e6, f5, c6): aim for Ne5 and a Qc2/Bg5 setup. Black's light-squared bishop is bad.",
+   "Vs the Leningrad (...g6, ...Bg7): get the rook to e1 and break with e4, or play d5 to cramp Black's pieces.",
+   "If Black plays ...Ne4 early, trade it off with Nxe4 and watch tactics on the long diagonal."
+  ],
+  "structures": [
+   {
+    "name": "Stonewall wall (pawns d5, e6, f5, c6)",
+    "m": "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6",
+    "text": "Black has a strong, closed center. White's plan: put a knight on e5, trade the dark-squared bishops, and play cxd5 or e4 at the right moment. Black's bishop on c8 is locked behind its own pawns."
+   },
+   {
+    "name": "Leningrad with d5 (closed center)",
+    "m": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5",
+    "text": "You gain space, and Black's knight must move. Play on the queenside with b4 and c5 while Black attacks on the kingside, and keep your pieces coordinated."
+   }
+  ]
+ },
+ "traps": [
+  {
+   "n": "Ne4 grabs air: Bxe7 wins a piece",
+   "m": "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 Ne4 Bxe7 Nxc3 bxc3",
+   "who": "you",
+   "lesson": "If Black plays ...Ne4 against Bg5 while the queen sits on h5, answer Bxe7 and win a piece. Check each time that your bishop on g5 is protected."
+  }
+ ]
+}

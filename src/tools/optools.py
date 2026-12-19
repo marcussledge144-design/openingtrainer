@@ -254,9 +254,11 @@ def check_course(c, inline, names, line_ids, eng_depth=None, eng=None, quiet=Fal
         if (len(sans) % 2 == 0) != (c['side'] == 'black') and len(sans) > 0:
             E('line %s must end on the learner\'s move (%s), it has %d plies' % (lid, c['side'], len(sans)))
         for k in range(1, len(sans) + 1): prefixes.add(' '.join(sans[:k]))
+    tparsed = []
     for t in c['traps']:
         sans, err = parse_line(t.get('m', ''))
         if err: E('trap %r: %s' % (t.get('n'), err)); continue
+        tparsed.append((t, sans))
         if not t.get('lesson') or len(t['lesson']) < 40: E('trap %r needs a "lesson" sentence' % t.get('n'))
         if t.get('who') not in ('you', 'them'): E('trap %r: who must be "you" (you spring it) or "them" (avoid it)' % t.get('n'))
         for k in range(1, len(sans) + 1): prefixes.add(' '.join(sans[:k]))
@@ -295,6 +297,10 @@ def check_course(c, inline, names, line_ids, eng_depth=None, eng=None, quiet=Fal
     # engine
     if eng_depth and eng and not errs:
         done = {}
+        orig = {}
+        if ex:
+            for i, ol in enumerate(ex['lines']):
+                if i < len(c['lines']): orig[c['lines'][i]['id']] = len(parse_line(ol['m'])[0] or [])
         for l in c['lines']:
             sans = parsed.get(l['id']); b = chess.Board()
             if not sans: continue
@@ -307,7 +313,9 @@ def check_course(c, inline, names, line_ids, eng_depth=None, eng=None, quiet=Fal
                     cp1, _, _ = eng.an(b2, eng_depth)
                     loss = (cp0 - cp1) if learner == 'w' else (cp1 - cp0)
                     done[key] = loss
-                    if loss > 70 and not l.get('gambit'):
+                    if loss > 70 and k < orig.get(l['id'], 0):
+                        W('%s ply %d %s loses %d cp but is an original move that cannot change; the note should name the better move (%s)' % (l['id'], k + 1, s, loss, best))
+                    elif loss > 70 and not l.get('gambit'):
                         E('%s ply %d %s loses %d centipawns at depth %d (best %s). Fix it, or mark the line "gambit": true and say so in the note.' % (l['id'], k + 1, s, loss, eng_depth, best))
                     elif loss > 70:
                         W('%s ply %d %s loses %d cp (gambit line, allowed)' % (l['id'], k + 1, s, loss))
@@ -317,6 +325,17 @@ def check_course(c, inline, names, line_ids, eng_depth=None, eng=None, quiet=Fal
             if mine < -120 and not l.get('gambit'):
                 E('%s ends at %+d for the learner (depth %d); the learner should not be clearly worse at the end' % (l['id'], mine, eng_depth))
             if not quiet: print('   %-28s %2d plies, end eval %+d for %s' % (l['id'], len(sans), mine, c['side']))
+        for t, sans in tparsed:
+            b = chess.Board()
+            for s in sans: b.push(b.parse_san(s))
+            if b.is_checkmate(): cpe = -100000 if b.turn == chess.WHITE else 100000
+            else: cpe, _, _ = eng.an(b, eng_depth)
+            mine = cpe if learner == 'w' else -cpe
+            if t.get('who') == 'you' and mine < 120:
+                E('trap %r ends at %+d for you; a trap you spring must win material or the game (at least +120, a clean pawn or more). Extend it to the win, or drop it' % (t.get('n'), mine))
+            if t.get('who') == 'them' and mine > -120:
+                E('trap %r ends at %+d for you; a trap to avoid must show you really losing (-120 or worse). Extend it to the punishment, or drop it' % (t.get('n'), mine))
+            if not quiet: print('   trap %-23s ends %+d for you (%s)' % (t.get('n', '')[:23], mine, t.get('who')))
     return errs, warns
 
 def cmd_check(args):

@@ -1,0 +1,160 @@
+{
+ "id": "closedsicilian",
+ "name": "Sicilian: Closed (2.Nc3)",
+ "side": "white",
+ "level": "Intermediate",
+ "style": "Positional",
+ "idea": "Skip the sharp Sicilian theory: play Nc3, g3 and Bg2, build with d3 and f4, then use your space for a slow kingside attack. You get a solid game and Black has to know what to do.",
+ "family": "Sicilian Defense",
+ "eco": [
+  "B23",
+  "B24",
+  "B25",
+  "B26"
+ ],
+ "lichess": [
+  "Sicilian Defense: Closed",
+  "Sicilian Defense: Closed, Fianchetto Variation",
+  "Sicilian Defense: Closed, Traditional",
+  "Sicilian Defense: Closed, Smyslov Variation"
+ ],
+ "lines": [
+  {
+   "id": "closedsicilian-g6-f4",
+   "n": "...g6 with f4 and Nf3",
+   "m": "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7 O-O O-O Be3 Nd4 Bf2",
+   "end": "Keep the pieces behind the pawns: play Qd2, Rae1 and h3 or g4 to push on the kingside. Trade the d4 knight to remove Black's best piece."
+  },
+  {
+   "id": "closedsicilian-g6-be3",
+   "n": "...g6 with Be3 and Qd2",
+   "m": "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Be3 Nf6 h3 Rb8 a4 a6 Nge2 O-O Qd2",
+   "end": "Play Bh6 to trade the strong g7 bishop, then castle and use f4. Keep an eye on ...b5, which you can meet with a pawn on a4."
+  },
+  {
+   "id": "closedsicilian-g6-nf6",
+   "n": "...g6 and ...Nf6",
+   "m": "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 Nf6 Nge2 O-O O-O d6 f4 Rb8 h3",
+   "end": "Play Be3 and Qd2, then g4 and f5 on the kingside. Black will push ...b5, so keep a4 and the knight on c3 flexible."
+  },
+  {
+   "id": "closedsicilian-e5",
+   "n": "3...e5: f4 against ...d6",
+   "m": "e4 c5 Nc3 Nc6 g3 e5 Bg2 d6 d3 g6 f4 Bg7 Nf3 Nge7 O-O O-O Be3",
+   "end": "Play Qd2 and Rae1, and decide when to take on e5 or push f5. Your knight can land on d5 when it is safe."
+  },
+  {
+   "id": "closedsicilian-e6",
+   "n": "3...e6 and ...d5",
+   "m": "e4 c5 Nc3 Nc6 g3 e6 Bg2 Nf6 d3 d5 exd5 exd5 Nf3 Be7 O-O",
+   "end": "Play Bg5 or Bf4 and Re1 on the open e-file, and watch the d4 square. The position is level and easy to play."
+  },
+  {
+   "id": "closedsicilian-nf6",
+   "n": "3...Nf6",
+   "m": "e4 c5 Nc3 Nc6 g3 Nf6 Bg2 e6 Nge2 d5 exd5 exd5 d4",
+   "end": "Take on c5 if it helps and play Bf4 or Bg5. The center is open, so castle quickly and use your pieces."
+  }
+ ],
+ "notes": {
+  "e4": "White takes the center and opens lines for the queen and the f1 bishop.",
+  "e4 c5": "The Sicilian Defense: Black fights for d4 with a side pawn, so the game will not be symmetrical.",
+  "e4 c5 Nc3": "You develop a knight and keep the d-pawn at home. This is the Closed Sicilian, a calm setup with a long-term plan.",
+  "e4 c5 Nc3 Nc6": "Black develops a knight and eyes d4. It is the most common reply and controls the center.",
+  "e4 c5 Nc3 Nc6 g3": "You prepare to fianchetto the bishop (put it on g2 behind the g3 pawn), where it eyes Black's queenside. The setup is solid.",
+  "e4 c5 Nc3 Nc6 g3 g6": "Black copies you and fianchettoes the dark bishop too. The long diagonal will matter for both sides.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2": "Your bishop goes to g2 and looks at Black's c6 knight and the queenside along the long diagonal.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7": "Black's bishop on g7 eyes your knight on c3 and the b2 pawn.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3": "A solid move that protects e4 and gives your c1 bishop room. You also keep f4 ready for the kingside.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6": "Black supports the center and prepares to develop. This is the standard setup against the Closed Sicilian.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4": "You take space on the kingside with f4. The pawns on e4 and f4 cramp Black, and you will bring the knight to f3.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6": "Black prepares ...d5 and opens the f8 side. The pawn on e6 also guards d5.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3": "You develop the knight and guard the e5 and h4 squares. Castling comes next.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7": "Black develops the second knight, where it supports ...d5 and ...Nd4.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7 O-O": "You castle and your king is safe. The f-pawn and rook are now ready for the kingside attack.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7 O-O O-O": "Black castles and the king is safe. Both sides have finished developing.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7 O-O O-O Be3": "The bishop heads to e3 to guard d4 and prepare Qd2. You have a flexible setup with many plans.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7 O-O O-O Be3 Nd4": "Black's knight jumps to d4 and attacks your knight on f3. You can trade it off.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7 O-O O-O Be3 Nd4 Bf2": "The bishop retreats to f2, out of the way of the d4 knight's jumps. If Black trades on f3, you retake with the queen or rook and your kingside play goes on.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Be3": "You develop the bishop to e3, guarding d4 and heading for Qd2 and Bh6. This is the second main setup against ...g6.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Be3 Nf6": "Black develops the knight and eyes your e4 pawn. Be careful about ...Ng4, which hits the bishop on e3.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Be3 Nf6 h3": "You stop ...Ng4 and give the bishop on e3 a retreat on h2. It is a useful waiting move that keeps your setup flexible.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Be3 Nf6 h3 Rb8": "Black prepares ...b5, the Sicilian queenside space grab. The rook behind the pawn will help the push.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Be3 Nf6 h3 Rb8 a4": "The a-pawn makes ...b5 harder to play, because you can answer it with axb5. It slows Black's queenside space grab.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Be3 Nf6 h3 Rb8 a4 a6": "Black prepares ...b5 anyway. The pawn on a6 gives the b-pawn support.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Be3 Nf6 h3 Rb8 a4 a6 Nge2": "You develop the knight, free the f-pawn and protect the d4 square. The knight on e2 also guards g3 and c3.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Be3 Nf6 h3 Rb8 a4 a6 Nge2 O-O": "Black castles and the king is safe. Both sides have reached the standard Closed Sicilian structure.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Be3 Nf6 h3 Rb8 a4 a6 Nge2 O-O Qd2": "The queen supports Bh6, which would trade Black's strong bishop on g7. You also connect your rooks.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 Nf6": "Black develops the knight and eyes your e4 pawn. It also keeps the d-pawn flexible.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 Nf6 Nge2": "You develop the knight to e2, which supports your center and frees the f-pawn. It also guards g3 and c3.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 Nf6 Nge2 O-O": "Black castles and the king is safe. Now ...d5 or ...d6 will come next.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 Nf6 Nge2 O-O O-O": "You castle and your king is safe. Your pieces are developed and ready for f4 or Be3.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 Nf6 Nge2 O-O O-O d6": "Black supports the center and prepares ...Rb8 and ...b5. It is the usual plan in this structure.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 Nf6 Nge2 O-O O-O d6 f4": "You take space on the kingside. The pawn on f4 supports e5 and prepares the plan of Be3 and Qd2.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 Nf6 Nge2 O-O O-O d6 f4 Rb8": "Black prepares ...b5 with the rook behind the pawn. This is the main queenside plan.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 Nf6 Nge2 O-O O-O d6 f4 Rb8 h3": "A waiting move that gives your king breathing room and stops ...Bg4. It prepares g4 and f5 later.",
+  "e4 c5 Nc3 Nc6 g3 e5": "Black takes space in the center with the e-pawn. This leaves the d5 square weak, and your knight would like to land there.",
+  "e4 c5 Nc3 Nc6 g3 e5 Bg2": "Your bishop goes to g2 and eyes the queenside. The d5 square is a good outpost for your knight.",
+  "e4 c5 Nc3 Nc6 g3 e5 Bg2 d6": "Black supports the e5 pawn and opens the c8 bishop. It is a common setup against the Closed Sicilian.",
+  "e4 c5 Nc3 Nc6 g3 e5 Bg2 d6 d3": "A solid move that protects e4 and gives your bishop on c1 room. You also prepare f4 to attack e5.",
+  "e4 c5 Nc3 Nc6 g3 e5 Bg2 d6 d3 g6": "Black prepares a fianchetto with the bishop on g7. It also keeps the d6 pawn strong.",
+  "e4 c5 Nc3 Nc6 g3 e5 Bg2 d6 d3 g6 f4": "You attack the center with f4, and the pawn on e5 is now under pressure. You also get ready to open the f-file.",
+  "e4 c5 Nc3 Nc6 g3 e5 Bg2 d6 d3 g6 f4 Bg7": "Black develops the bishop and supports e5. The bishop eyes your queenside along the long diagonal.",
+  "e4 c5 Nc3 Nc6 g3 e5 Bg2 d6 d3 g6 f4 Bg7 Nf3": "You develop the knight and defend e5 and h4. The knight also eyes d5 and g5.",
+  "e4 c5 Nc3 Nc6 g3 e5 Bg2 d6 d3 g6 f4 Bg7 Nf3 Nge7": "Black brings the knight to e7, where it supports ...d5 and ...f5 ideas.",
+  "e4 c5 Nc3 Nc6 g3 e5 Bg2 d6 d3 g6 f4 Bg7 Nf3 Nge7 O-O": "You castle and your king is safe. The f-pawn and rook are ready to join the attack.",
+  "e4 c5 Nc3 Nc6 g3 e5 Bg2 d6 d3 g6 f4 Bg7 Nf3 Nge7 O-O O-O": "Black castles and the king is safe. Now ...exf4 or ...f5 are the main breaks.",
+  "e4 c5 Nc3 Nc6 g3 e5 Bg2 d6 d3 g6 f4 Bg7 Nf3 Nge7 O-O O-O Be3": "The bishop heads to e3 to guard d4 and support the center. Your pieces are well placed for f5.",
+  "e4 c5 Nc3 Nc6 g3 e6": "Black prepares ...d5 and a solid French-style setup. The pawn on e6 also gives the dark bishop room.",
+  "e4 c5 Nc3 Nc6 g3 e6 Bg2": "You develop your bishop to g2 and prepare to castle. It aims at the queenside along the long diagonal.",
+  "e4 c5 Nc3 Nc6 g3 e6 Bg2 Nf6": "Black develops the knight and eyes your e4 pawn. The pawn is protected by the knight on c3.",
+  "e4 c5 Nc3 Nc6 g3 e6 Bg2 Nf6 d3": "A solid move that protects e4 and gives the c1 bishop room. It also prepares f4 or Be3 ideas.",
+  "e4 c5 Nc3 Nc6 g3 e6 Bg2 Nf6 d3 d5": "Black strikes in the center and attacks your e4 pawn. This is the natural break in this structure.",
+  "e4 c5 Nc3 Nc6 g3 e6 Bg2 Nf6 d3 d5 exd5": "You take the pawn and open the e-file. Black must recapture or lose material.",
+  "e4 c5 Nc3 Nc6 g3 e6 Bg2 Nf6 d3 d5 exd5 exd5": "Black recaptures with the pawn. The pawn on d5 fights for e4 and c4, and the e-file is open for both sides.",
+  "e4 c5 Nc3 Nc6 g3 e6 Bg2 Nf6 d3 d5 exd5 exd5 Nf3": "You develop the knight and prepare to castle. It also eyes d4 and e5.",
+  "e4 c5 Nc3 Nc6 g3 e6 Bg2 Nf6 d3 d5 exd5 exd5 Nf3 Be7": "Black develops the bishop and prepares to castle. The bishop guards c5 and the e-file.",
+  "e4 c5 Nc3 Nc6 g3 e6 Bg2 Nf6 d3 d5 exd5 exd5 Nf3 Be7 O-O": "You castle and your king is safe. Your bishop on g2 aims at the queenside, and your rook can use the e-file.",
+  "e4 c5 Nc3 Nc6 g3 Nf6": "Black attacks your e4 pawn at once. Knights on f6 and c6 both eye the center.",
+  "e4 c5 Nc3 Nc6 g3 Nf6 Bg2": "You develop the bishop. The e4 pawn is protected by the knight on c3, so Black's attack is not yet dangerous.",
+  "e4 c5 Nc3 Nc6 g3 Nf6 Bg2 e6": "Black prepares ...d5 and protects the center. It also opens the bishop on f8.",
+  "e4 c5 Nc3 Nc6 g3 Nf6 Bg2 e6 Nge2": "You develop the knight to e2. It supports the center and also keeps d4 as an option.",
+  "e4 c5 Nc3 Nc6 g3 Nf6 Bg2 e6 Nge2 d5": "Black strikes in the center and attacks the e4 pawn.",
+  "e4 c5 Nc3 Nc6 g3 Nf6 Bg2 e6 Nge2 d5 exd5": "You take the pawn and open the e-file. Black has to recapture.",
+  "e4 c5 Nc3 Nc6 g3 Nf6 Bg2 e6 Nge2 d5 exd5 exd5": "Black recaptures with the pawn and has a solid center.",
+  "e4 c5 Nc3 Nc6 g3 Nf6 Bg2 e6 Nge2 d5 exd5 exd5 d4": "You strike in the center. The d4 pawn attacks the c5 pawn and opens the diagonal for your bishop.",
+  "e4 c5 Nc3 Nc6 g3 Nf6 Bg2 Nxe4": "Black grabs the e4 pawn, but it was protected by the knight on c3.",
+  "e4 c5 Nc3 Nc6 g3 Nf6 Bg2 Nxe4 Nxe4": "You capture the knight, and Black cannot recapture. You have won a knight for a pawn."
+ },
+ "plans": {
+  "summary": "You build a solid setup with Nc3, g3, Bg2 and d3, then use f4, Nf3 and Be3 for a slow kingside attack. Black wants to break with ...d5 and ...b5 and use the long diagonal.",
+  "bullets": [
+   "Play Nc3, g3, Bg2 and d3 in a flexible order, then castle short.",
+   "Use f4 to take space and prepare Nf3, Be3 and Qd2.",
+   "After Qd2 and Bh6, you can trade Black's strong g7 bishop.",
+   "Meet ...b5 with a4 or by trading knights, and keep your king safe.",
+   "Against ...e5, aim for f4 and use d5 as an outpost for your knight.",
+   "When the position opens, use your bishop on g2 on the long diagonal."
+  ],
+  "structures": [
+   {
+    "name": "Closed Sicilian chain",
+    "m": "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7 O-O O-O",
+    "text": "Your pawns on d3, e4, f4 and g3 form a wall that cramps Black. You have space for a kingside attack, and Black plays for ...d5 or ...b5."
+   },
+   {
+    "name": "Maroczy-style center vs ...e5",
+    "m": "e4 c5 Nc3 Nc6 g3 e5 Bg2 d6 d3 g6 f4",
+    "text": "Black has pawns on e5 and d6, and the d5 square is a hole. Your knight can sit on d5, but Black can open the game with ...exf4."
+   }
+  ]
+ },
+ "traps": [
+  {
+   "n": "Grabbing e4",
+   "m": "e4 c5 Nc3 Nc6 g3 Nf6 Bg2 Nxe4 Nxe4",
+   "who": "you",
+   "lesson": "Black's knight can take e4 but your knight on c3 protects it. After Nxe4, Black cannot recapture and is down a knight for a pawn."
+  }
+ ]
+}

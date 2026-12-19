@@ -1,0 +1,231 @@
+{
+ "id": "fourknights",
+ "name": "Four Knights and Three Knights",
+ "side": "white",
+ "level": "Beginner",
+ "style": "Classical",
+ "idea": "Develop both knights to f3 and c3, then pick a clear plan: open the center with d4 (Scotch Four Knights) or pin the knight with Bb5 (Spanish Four Knights). Simple, sound moves that avoid heavy theory.",
+ "family": "Four Knights Game",
+ "eco": [
+  "C46",
+  "C47",
+  "C48",
+  "C49"
+ ],
+ "lichess": [
+  "Four Knights Game",
+  "Four Knights Game: Scotch Variation",
+  "Four Knights Game: Scotch Variation Accepted",
+  "Four Knights Game: Scotch Variation Accepted, Main Line",
+  "Four Knights Game: Spanish Variation",
+  "Four Knights Game: Spanish Variation, Rubinstein Variation",
+  "Four Knights Game: Spanish Variation, Classical Variation",
+  "Four Knights Game: Spanish Variation, Symmetrical Variation",
+  "Three Knights Opening",
+  "Three Knights Opening: Steinitz Defense"
+ ],
+ "lines": [
+  {
+   "id": "fourknights-scotch-nxd4",
+   "n": "4.d4 exd4 5.Nxd4 Nxd4 6.Qxd4",
+   "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bg5 Be7 O-O-O O-O f3 Be6 Bf4",
+   "end": "Add pressure on d6 with Rd2, Rhd1 and e5 at the right time. Keep your king safe on c1 and avoid rushing the kingside pawns."
+  },
+  {
+   "id": "fourknights-scotch-bb4",
+   "n": "5...Bb4 6.Nxc6 bxc6 7.Bd3",
+   "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 O-O O-O d5 exd5 cxd5 Bg5",
+   "end": "Aim at the weak a7 and d5 pawns. Bring the rooks to e1 and b1, and keep the pin on f6 to hold Black back."
+  },
+  {
+   "id": "fourknights-scotch-bc5",
+   "n": "5...Bc5 6.Nxc6 bxc6 7.Bd3",
+   "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3 d5 Bf4 O-O O-O h6 Qf3",
+   "end": "Keep your pawn structure healthy, trade Black's active pieces, and hit the c6 pawn with Na4 or Qf3."
+  },
+  {
+   "id": "fourknights-scotch-be3",
+   "n": "5...Bc5 6.Be3 Bxd4 7.Bxd4",
+   "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Be3 Bxd4 Bxd4 O-O Be2 d6 Qd3",
+   "end": "Castle long, bring the rooks to d1 and e1, and use the bishop on d4. Your pieces are active and your structure is healthy."
+  },
+  {
+   "id": "fourknights-spanish-bb4",
+   "n": "4.Bb5 Bb4 5.O-O O-O 6.d3 d6 7.Bg5",
+   "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 h6 Bh4 a6 Bxc6",
+   "end": "Play Nd2-f1-g3 or Re1 and d4. Your bishop pair compensates for the doubled c-pawns, and Black's knights are short of squares."
+  },
+  {
+   "id": "fourknights-spanish-nd4",
+   "n": "4.Bb5 Nd4 5.Nxd4 exd4 6.e5",
+   "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2",
+   "end": "Trade queens if you can, then develop with Be3, Bf4 or Bc4 and castle. Fix the c3 pawn and use your open d-file."
+  },
+  {
+   "id": "fourknights-spanish-d6",
+   "n": "4.Bb5 d6 5.d4 exd4 6.Nxd4",
+   "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 d6 d4 exd4 Nxd4 Bd7 Bxc6 bxc6 Qf3",
+   "end": "Castle, bring the rooks to e1 and d1, and attack the weak c6 and c7 pawns. Black's bishop pair is gone and so are its pawn chances."
+  },
+  {
+   "id": "fourknights-three-bxd4",
+   "n": "3...Bc5 4.Nxe5 Nxe5 5.d4 Bxd4 6.Qxd4",
+   "m": "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bxd4 Qxd4 d6 Bf4 f6 Be3 Bd7 f4",
+   "end": "Castle long, use the open center and attack the black king. Black's pieces are tied up defending e5."
+  },
+  {
+   "id": "fourknights-three-bd6",
+   "n": "5...Bd6 6.dxe5 Bxe5 7.Bd3",
+   "m": "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5 Bd3 d6 O-O Qh4 f4",
+   "end": "Use the pawn on f4 and Nd5 to gain space. Keep the king safe and watch the dark squares around it."
+  },
+  {
+   "id": "fourknights-three-bxf2",
+   "n": "3...Bc5 4.Nxe5 Bxf2+ 5.Kxf2 Nxe5",
+   "m": "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Bxf2+ Kxf2 Nxe5 d4 Ng6 h4 Nxh4 Qh5 Ng6 Bg5",
+   "end": "Bring the king back to safety with Qe2 or Rf1, then use your center and open lines. Do not rush; the extra development is yours."
+  }
+ ],
+ "notes": {
+  "e4": "White takes the center and opens lines for the queen and bishop.",
+  "e4 e5": "Black takes the center too and the game starts symmetrically.",
+  "e4 e5 Nf3": "The knight attacks e5 and heads toward castling. Every developing move should do two jobs, and this one does.",
+  "e4 e5 Nf3 Nc6": "Black defends e5 with a knight, the most natural move.",
+  "e4 e5 Nf3 Nc6 Nc3": "White develops the second knight and protects the e4 pawn. This sets up the Four Knights and the Three Knights games, two calm ways to build a strong center.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6": "Black develops the other knight and hits e4, giving the Four Knights Game. White now has two good plans: 4.d4 to open the center, or 4.Bb5 to pin the knight on c6.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4": "The Scotch Four Knights: White opens the center at once. If Black takes, White recaptures with the knight and has active pieces.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4": "Black takes the pawn and opens the center, which White will reopen.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4": "White takes back with the knight, centralizing it and attacking the knight on c6.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4": "Black trades knights, but this lets White's queen take over the center. The engine prefers 5...Bb4 or 5...Bc5.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4": "White recaptures with the queen, which hits the knight on f6 and the pawns on a7 and d7. The queen is safe here.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4 d6": "Black defends d7 and opens the bishop on c8.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bg5": "The bishop and queen both attack the knight on f6, which is pinned against the queen.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bg5 Be7": "Black breaks the pin and defends the knight.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bg5 Be7 O-O-O": "White castles long, with the rook landing on d1 behind the queen. Both rooks will join the center.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bg5 Be7 O-O-O O-O": "Black castles to safety and connects the rooks, so the fight in the center can start.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bg5 Be7 O-O-O O-O f3": "White protects e4 and prepares to attack on the kingside.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bg5 Be7 O-O-O O-O f3 Be6": "Black develops the bishop and eyes the a2 pawn.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bg5 Be7 O-O-O O-O f3 Be6 Bf4": "The bishop attacks the d6 pawn. White has more space and active pieces.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4": "Black pins the knight on c3 to the king and prepares to damage White's pawns.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6": "White takes first, attacking the bishop on b4, the pawn on a7 and the queen.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6": "Black recaptures with the pawn, which doubles the c-pawns but opens the b-file.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3": "The bishop eyes the kingside, protects e4 and prepares to castle.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 O-O": "Black castles to safety and connects the rooks, so the fight in the center can start.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 O-O O-O": "White castles too. The pin on c3 is not dangerous because the king is safe.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 O-O O-O d5": "Black hits e4 and tries to free the position.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 O-O O-O d5 exd5": "White takes, which opens the e-file.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 O-O O-O d5 exd5 cxd5": "Black recaptures with the pawn, but the doubled pawns are gone and the d5 pawn is now isolated.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 O-O O-O d5 exd5 cxd5 Bg5": "The bishop pins the knight on f6 and keeps pressure on the position. The engine rates it nearly equal.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5": "Black attacks the knight on d4 and eyes the pawn on f2.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Nxc6": "White trades knights before the bishop can take the d4 knight, and the knight hits the queen and a7.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6": "Black recaptures with the pawn, which gives Black doubled c-pawns.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3": "The bishop protects e4 and aims at the kingside.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3 d5": "Black hits e4 and opens the center.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3 d5 Bf4": "The bishop develops and attacks c7. It also keeps an eye on the kingside.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3 d5 Bf4 O-O": "Black castles to safety and connects the rooks, so the fight in the center can start.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3 d5 Bf4 O-O O-O": "White castles, bringing the king to safety and the rook toward the center.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3 d5 Bf4 O-O O-O h6": "Black gives the king luft and stops Bg5, but it is slow.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3 d5 Bf4 O-O O-O h6 Qf3": "The queen develops and protects e4. White has a slight edge with a healthy structure.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Be3": "White defends the knight and offers a trade. White keeps the better pieces.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Be3 Bxd4": "Black trades its bishop for the knight.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Be3 Bxd4 Bxd4": "White recaptures with the bishop, which is now strong in the center and attacks the knight on f6.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Be3 Bxd4 Bxd4 O-O": "Black castles to safety and connects the rooks, so the fight in the center can start.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Be3 Bxd4 Bxd4 O-O Be2": "White develops and prepares to castle.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Be3 Bxd4 Bxd4 O-O Be2 d6": "Black opens the bishop and defends against e5.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Be3 Bxd4 Bxd4 O-O Be2 d6 Qd3": "The queen gets off the first rank and connects with the bishop on d4. White will castle long with a pleasant edge.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5": "The Spanish Four Knights: the bishop attacks the knight on c6, which protects e5, so White also threatens Nxe5.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4": "Black copies White and pins the knight on c3.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O": "White castles to finish development before the fight starts.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O": "Black castles too, so both kings are safe and the pins stay in place.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3": "White protects e4 and opens the bishop on c1.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6": "Black protects e5 and opens the bishop on c8.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5": "White pins the knight on f6 and adds pressure.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3": "Black takes the knight to double White's pawns.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3": "White recaptures with the pawn, which doubles the c-pawns but opens the b-file and keeps the two bishops.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 h6": "Black asks the bishop on g5 what it wants.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 h6 Bh4": "White keeps the pin and the bishop pair.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 h6 Bh4 a6": "Black attacks the bishop on b5.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 h6 Bh4 a6 Bxc6": "White takes the knight, hitting the b7 pawn and ruining Black's pawns after the recapture.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4": "The Rubinstein Countergambit: the knight jumps to d4, attacking the bishop on b5, the knight on f3 and the pawn on c2.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4": "White takes the knight, which is the simplest answer. 5.Ba4 is worse because it gives Black an easy game.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4": "Black attacks the knight on c3 with the pawn.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5": "White counterattacks the knight on f6, which can no longer return home safely.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3": "Black takes the knight and attacks b2 and d2.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6": "White takes the knight, with a pawn on f6 hitting g7.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6": "Black recaptures and the queen attacks f2.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3": "White takes the pawn on c3. The d-file opens but the position is balanced.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+": "Black checks and attacks the bishop on b5, which is undefended, plus c3 and h2.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2": "White blocks and attacks the queen, also guarding the bishop on b5.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 d6": "Black defends e5 solidly, but White can open the center at once.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 d6 d4": "White breaks in the center and attacks e5.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 d6 d4 exd4": "Black takes the pawn on d4, which opens the center for both sides.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 d6 d4 exd4 Nxd4": "White recaptures with the knight and attacks the knight on c6.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 d6 d4 exd4 Nxd4 Bd7": "Black unpins the knight by defending it with the bishop.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 d6 d4 exd4 Nxd4 Bd7 Bxc6": "White takes the knight, attacking b7 and d7.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 d6 d4 exd4 Nxd4 Bd7 Bxc6 bxc6": "Black recaptures with the pawn and gets doubled pawns.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 d6 d4 exd4 Nxd4 Bd7 Bxc6 bxc6 Qf3": "The queen attacks the knight on f6 and protects e4. White has the better structure.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5": "Black eyes f2, the weak point beside White's king. White can answer by taking on e5, because the knight on c6 is only defended once.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5": "White takes the pawn on e5. The knight attacks c6 and f7, and Black has to decide how to recapture.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5": "Black takes the knight, but White has a strong pawn move now.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4": "The pawn attacks both the bishop on c5 and the knight on e5. Black must find a good answer, like ...Bxd4 or ...Bd6, or lose a piece.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bxd4": "Black takes the pawn, which is the most common reply.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bxd4 Qxd4": "White takes the bishop, and the queen attacks the knight on e5.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bxd4 Qxd4 d6": "Black defends the knight.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bxd4 Qxd4 d6 Bf4": "The bishop attacks e5 again.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bxd4 Qxd4 d6 Bf4 f6": "Black defends e5 again, which weakens the kingside.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bxd4 Qxd4 d6 Bf4 f6 Be3": "The bishop retreats and keeps the pressure.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bxd4 Qxd4 d6 Bf4 f6 Be3 Bd7": "Black develops the bishop and prepares to castle queenside.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bxd4 Qxd4 d6 Bf4 f6 Be3 Bd7 f4": "The pawn kicks the knight on e5 and gains space. White has a clear edge.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bb6": "Black saves the bishop but forgets the knight on e5, which stays attacked by the d4 pawn.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bb6 dxe5": "White takes the knight and wins a whole piece. The engine rates it as clearly winning for White.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bd6": "Black saves the bishop and defends the knight on e5 with it at the same time. This is the safe answer.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5": "White takes the knight and attacks the bishop.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5": "Black retakes the pawn, so material is even, and the bishop stands strongly on e5.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5 Bd3": "White develops the bishop and protects e4.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5 Bd3 d6": "Black defends the bishop on e5 with a pawn and opens the bishop on c8.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5 Bd3 d6 O-O": "White castles to safety, connecting the rooks and taking the king out of the way.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5 Bd3 d6 O-O Qh4": "The queen attacks f2, h2 and e4.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5 Bd3 d6 O-O Qh4 f4": "The pawn attacks the bishop on e5. White gains space and keeps a small edge.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Bxf2+": "Black sacrifices the bishop for a pawn to drag the king out. It is a trick, not a sound plan.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Bxf2+ Kxf2": "The king takes the bishop. The king is out, but Black has no strong follow-up.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Bxf2+ Kxf2 Nxe5": "Black takes the knight, so material is even, but White's king is exposed.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Bxf2+ Kxf2 Nxe5 d4": "The pawn attacks the knight on e5 and gives White a big center.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Bxf2+ Kxf2 Nxe5 d4 Ng6": "The knight retreats to g6 and eyes the kingside, but it has very few squares there.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Bxf2+ Kxf2 Nxe5 d4 Ng6 h4": "White threatens h5 to trap the knight on g6.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Bxf2+ Kxf2 Nxe5 d4 Ng6 h4 Nxh4": "Black takes the pawn on h4, which also dodges the trap on g6 but loses time.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Bxf2+ Kxf2 Nxe5 d4 Ng6 h4 Nxh4 Qh5": "The queen attacks the knight on h4 and the f7 pawn.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Bxf2+ Kxf2 Nxe5 d4 Ng6 h4 Nxh4 Qh5 Ng6": "The knight goes back to g6 to defend f7.",
+  "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Bxf2+ Kxf2 Nxe5 d4 Ng6 h4 Nxh4 Qh5 Ng6 Bg5": "The bishop attacks the queen on d8, and White keeps the initiative."
+ },
+ "traps": [
+  {
+   "n": "5...Bb6? 6.dxe5",
+   "m": "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bb6 dxe5",
+   "who": "you",
+   "lesson": "The pawn on d4 forks the bishop and knight. If Black retreats the bishop with ...Bb6 and leaves the knight, dxe5 wins a whole piece."
+  }
+ ],
+ "plans": {
+  "summary": "White develops both knights, then picks a plan. With 4.d4, White opens the center and tries to use better development. With 4.Bb5, White pins the knight and keeps a solid, easy position. Against 3...Bc5, White takes e5 and forks with d4.",
+  "bullets": [
+   "Develop knights to f3 and c3, then castle early.",
+   "With 4.d4, take back with the knight on d4 and trade the knight on c6.",
+   "With 4.Bb5, castle, play d3 and pin with Bg5, then double Black's pawns with Bxc6.",
+   "Answer 4...Nd4 with 5.Nxd4 exd4 6.e5, a simple fix for the Rubinstein.",
+   "Against 3...Bc5, take 4.Nxe5 and fork with 5.d4.",
+   "Keep your king safe and use the bishop pair."
+  ],
+  "structures": [
+   {
+    "name": "Scotch Four Knights with doubled c-pawns",
+    "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3",
+    "text": "After Nxc6 bxc6, Black has doubled c-pawns and a weak pawn on a7 and c6. White has the better structure and aims at those pawns with rooks and bishops."
+   },
+   {
+    "name": "Spanish symmetrical pin",
+    "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5",
+    "text": "Both sides have pinned a knight. White keeps the bishop pair after Bxc3 bxc3 and the pawns on c3 and c2 give a solid center. Black must handle the pin on f6."
+   }
+  ]
+ }
+}

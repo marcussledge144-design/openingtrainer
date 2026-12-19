@@ -1,0 +1,207 @@
+{
+ "id": "torre",
+ "name": "Torre Attack",
+ "side": "white",
+ "level": "Beginner",
+ "style": "System",
+ "idea": "Play d4, Nf3 and Bg5 to pin Black's knight, then build with e3, Nbd2, c3 and Bd3. Later push e4 or put a knight on e5.",
+ "family": "Torre Attack",
+ "eco": [
+  "A46",
+  "A48",
+  "D03"
+ ],
+ "lichess": [
+  "Queen's Pawn Game: Torre Attack",
+  "Torre Attack: Classical Defense",
+  "Torre Attack: Fianchetto Defense",
+  "Queen's Pawn Game: Torre Attack, Grünfeld Variation",
+  "Indian Defense: Knights Variation"
+ ],
+ "lines": [
+  {
+   "id": "torre-classical",
+   "n": "Classical: 3...Be7",
+   "m": "d4 Nf6 Nf3 e6 Bg5 Be7 e3 O-O Bd3 c5 c3 b6 Nbd2 Bb7 O-O d5 Ne5",
+   "end": "Play f4, Qf3 or Qh5 to build a kingside attack. If Black trades on e5, take back with the d-pawn and push toward Black's king."
+  },
+  {
+   "id": "torre-qgd",
+   "n": "vs 3...d5",
+   "m": "d4 Nf6 Nf3 e6 Bg5 d5 e3 Be7 Nbd2 O-O Bd3 c5 c3 Nbd7 O-O Qc7 e4",
+   "end": "After ...dxe4 Nxe4, your pieces are very active. Use the open e-file with Re1 and keep the d3 bishop pointed at h7."
+  },
+  {
+   "id": "torre-c5-qb6",
+   "n": "vs ...c5 and ...Qb6 (b2 pawn)",
+   "m": "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2 Bd3 Qc3 O-O d5 Bxf6 gxf6 Rb1",
+   "end": "Play Rb3 to chase the queen, then c4 to open more lines. You have a big lead in development for the pawn, and Black's king has no safe home."
+  },
+  {
+   "id": "torre-kid",
+   "n": "Fianchetto: ...g6 and ...d6",
+   "m": "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O c3 d6 e4 Nbd7 Be2 e5 O-O h6 Bh4 Re8 Qc2",
+   "end": "Play Rfe1 or Rad1 and keep your center solid. If Black plays ...g5, drop the bishop to g3, and answer ...exd4 with cxd4 to keep a big center."
+  },
+  {
+   "id": "torre-grunfeld",
+   "n": "Fianchetto: ...g6 and ...d5",
+   "m": "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 d5 e3 O-O Bd3 c5 c3 Nbd7 O-O Qb6 Qb3",
+   "end": "After a queen trade on b3 or b6, take back toward the center and use the open a-file. If Black keeps queens on, play Re1 and e4."
+  },
+  {
+   "id": "torre-d5",
+   "n": "vs 2...d5 and ...e6",
+   "m": "d4 Nf6 Nf3 d5 Bg5 e6 e3 c5 Nbd2 Nc6 c3 Be7 Bd3 O-O O-O b6 Ne5",
+   "end": "Trade on c6 or keep the knight on e5 and add f4. With Bxf6 at the right time you can break Black's kingside defense."
+  },
+  {
+   "id": "torre-ne4",
+   "n": "vs 2...d5 3.Bg5 Ne4",
+   "m": "d4 Nf6 Nf3 d5 Bg5 Ne4 Bf4 c5 e3 Nc6 Nbd2 Bg4 Be2 Nxd2 Qxd2 e6 c3",
+   "end": "Castle short, then play dxc5 or Ne5 when it helps. The position is calm and level, with an easy plan for you."
+  }
+ ],
+ "notes": {
+  "d4": "Start with the queen's pawn. The Torre Attack is a simple system built around Nf3 and Bg5.",
+  "d4 Nf6": "Black develops the knight and controls e4.",
+  "d4 Nf6 Nf3": "Develop the knight first. It controls e5 and keeps your plans flexible.",
+  "d4 Nf6 Nf3 e6": "Black opens the f8 bishop and keeps ...d5 or ...b6 in mind.",
+  "d4 Nf6 Nf3 e6 Bg5": "The Torre move. The bishop pins the f6 knight to Black's queen.",
+  "d4 Nf6 Nf3 e6 Bg5 Be7": "Black breaks the pin by putting the bishop on e7. This is the Classical Defense.",
+  "d4 Nf6 Nf3 e6 Bg5 Be7 e3": "Support d4 and open the f1 bishop so you can castle soon.",
+  "d4 Nf6 Nf3 e6 Bg5 Be7 e3 O-O": "Black castles and gets the king to safety.",
+  "d4 Nf6 Nf3 e6 Bg5 Be7 e3 O-O Bd3": "Develop the bishop toward Black's king, aiming at h7.",
+  "d4 Nf6 Nf3 e6 Bg5 Be7 e3 O-O Bd3 c5": "Black hits d4, the main counterattack against the Torre.",
+  "d4 Nf6 Nf3 e6 Bg5 Be7 e3 O-O Bd3 c5 c3": "Support d4 with a pawn so your center stays solid.",
+  "d4 Nf6 Nf3 e6 Bg5 Be7 e3 O-O Bd3 c5 c3 b6": "Black prepares ...Bb7 or ...Ba6 to develop the last bishop.",
+  "d4 Nf6 Nf3 e6 Bg5 Be7 e3 O-O Bd3 c5 c3 b6 Nbd2": "Develop the knight to d2, where it supports e4 and keeps c3 for the pawn.",
+  "d4 Nf6 Nf3 e6 Bg5 Be7 e3 O-O Bd3 c5 c3 b6 Nbd2 Bb7": "The bishop goes to the long diagonal and eyes your f3 knight.",
+  "d4 Nf6 Nf3 e6 Bg5 Be7 e3 O-O Bd3 c5 c3 b6 Nbd2 Bb7 O-O": "Castle your king to safety. All your pieces are ready for action.",
+  "d4 Nf6 Nf3 e6 Bg5 Be7 e3 O-O Bd3 c5 c3 b6 Nbd2 Bb7 O-O d5": "Black claims the center with the d-pawn.",
+  "d4 Nf6 Nf3 e6 Bg5 Be7 e3 O-O Bd3 c5 c3 b6 Nbd2 Bb7 O-O d5 Ne5": "The knight jumps to e5, a strong outpost now that Black's d-pawn has moved past it.",
+  "d4 Nf6 Nf3 e6 Bg5 d5": "Black puts a pawn on d5, a Queen's Gambit Declined style setup.",
+  "d4 Nf6 Nf3 e6 Bg5 d5 e3": "Support d4 and open the f1 bishop so you can castle soon.",
+  "d4 Nf6 Nf3 e6 Bg5 d5 e3 Be7": "Black breaks the pin by developing the bishop to e7.",
+  "d4 Nf6 Nf3 e6 Bg5 d5 e3 Be7 Nbd2": "Develop the knight to d2, where it supports e4 and leaves c3 for the pawn.",
+  "d4 Nf6 Nf3 e6 Bg5 d5 e3 Be7 Nbd2 O-O": "Black castles and gets the king to safety.",
+  "d4 Nf6 Nf3 e6 Bg5 d5 e3 Be7 Nbd2 O-O Bd3": "Aim the bishop at h7. Playing c3 first was just as good.",
+  "d4 Nf6 Nf3 e6 Bg5 d5 e3 Be7 Nbd2 O-O Bd3 c5": "Black hits d4, the main counterattack against your center.",
+  "d4 Nf6 Nf3 e6 Bg5 d5 e3 Be7 Nbd2 O-O Bd3 c5 c3": "Support d4 with a pawn so your center stays solid.",
+  "d4 Nf6 Nf3 e6 Bg5 d5 e3 Be7 Nbd2 O-O Bd3 c5 c3 Nbd7": "Black develops the last knight, which supports f6 and the ...e5 break.",
+  "d4 Nf6 Nf3 e6 Bg5 d5 e3 Be7 Nbd2 O-O Bd3 c5 c3 Nbd7 O-O": "Castle your king to safety. Ne5 was also a good idea here.",
+  "d4 Nf6 Nf3 e6 Bg5 d5 e3 Be7 Nbd2 O-O Bd3 c5 c3 Nbd7 O-O Qc7": "Black lines up the queen on the diagonal toward your h2 pawn.",
+  "d4 Nf6 Nf3 e6 Bg5 d5 e3 Be7 Nbd2 O-O Bd3 c5 c3 Nbd7 O-O Qc7 e4": "Open the center with e4 now that all your pieces are out.",
+  "d4 Nf6 Nf3 e6 Bg5 c5": "Black hits d4 at once and gets ready for ...Qb6 to hit b2.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3": "Support d4 and open the f1 bishop so you can castle soon.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6": "Black attacks your b2 pawn, which the g5 bishop no longer guards.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2": "Develop and offer the b2 pawn. If Black takes it, you gain lots of time chasing the queen.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2": "Black grabs the pawn, and the queen is now far from home. ...d5 was safer.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2 Bd3": "Develop the bishop and get ready to castle. Your lead in development grows.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2 Bd3 Qc3": "The queen hits your a1 rook, d2 knight and d4 pawn, but it is in danger out there.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2 Bd3 Qc3 O-O": "Castle. Your rook leaves a1, and your king is safe while Black's queen is on your side of the board.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2 Bd3 Qc3 O-O d5": "Black supports the center and opens the c8 bishop.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2 Bd3 Qc3 O-O d5 Bxf6": "Take the knight. Black's kingside pawns get split, and the knight can't defend anymore.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2 Bd3 Qc3 O-O d5 Bxf6 gxf6": "Black recaptures and is left with doubled f-pawns and an open king.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2 Bd3 Qc3 O-O d5 Bxf6 gxf6 Rb1": "The rook takes the open b-file and hits b7. Rb3 next will chase the queen.",
+  "d4 Nf6 Nf3 g6": "Black plans ...Bg7, a fianchetto (the bishop goes behind the g-pawn). This is the Fianchetto Defense.",
+  "d4 Nf6 Nf3 g6 Bg5": "Develop the bishop to g5 anyway. Your plan is c3 and e4 to build a big center.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7": "The bishop lands on the long diagonal and aims at your d4 pawn.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2": "Develop the knight to d2, so c3 can support d4 and e4 can come later.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O": "Black castles behind the fianchetto pawns.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O c3": "Support d4 and blunt the g7 bishop on the long diagonal.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O c3 d6": "Black prepares ...e5 to fight for the center.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O c3 d6 e4": "Grab the center with e4. Your pawns on c3, d4 and e4 give you lots of space.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O c3 d6 e4 Nbd7": "Black develops the knight and supports ...e5.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O c3 d6 e4 Nbd7 Be2": "Develop the bishop and get ready to castle. h3 first was a bit more precise.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O c3 d6 e4 Nbd7 Be2 e5": "Black strikes at your center with the e-pawn.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O c3 d6 e4 Nbd7 Be2 e5 O-O": "Castle your king to safety before the center opens.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O c3 d6 e4 Nbd7 Be2 e5 O-O h6": "Black asks your bishop to decide: take on f6 or step back.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O c3 d6 e4 Nbd7 Be2 e5 O-O h6 Bh4": "Keep the pin by stepping back to h4 instead of trading.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O c3 d6 e4 Nbd7 Be2 e5 O-O h6 Bh4 Re8": "Black puts the rook on the e-file, behind the e5 pawn.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O c3 d6 e4 Nbd7 Be2 e5 O-O h6 Bh4 Re8 Qc2": "Protect e4 and connect your rooks. Next comes Rfe1 or Rad1.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 d5": "Black puts a pawn on d5 instead of ...d6, a Grünfeld style setup.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 d5 e3": "Support d4 and open the f1 bishop for a calm, solid setup.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 d5 e3 O-O": "Black castles and gets the king to safety.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 d5 e3 O-O Bd3": "Develop the bishop to d3. Be2 is also good and keeps the bishop safer.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 d5 e3 O-O Bd3 c5": "Black hits d4, the most active plan in this setup.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 d5 e3 O-O Bd3 c5 c3": "Support d4 with a pawn, making a solid triangle on c3, d4 and e3.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 d5 e3 O-O Bd3 c5 c3 Nbd7": "Black develops the last knight and gets ready for ...e5 later.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 d5 e3 O-O Bd3 c5 c3 Nbd7 O-O": "Castle your king to safety before the center opens.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 d5 e3 O-O Bd3 c5 c3 Nbd7 O-O Qb6": "Black's queen hits your b2 pawn, which the g5 bishop no longer guards.",
+  "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 d5 e3 O-O Bd3 c5 c3 Nbd7 O-O Qb6 Qb3": "Offer a queen trade and guard b2. Qc2 was also good here.",
+  "d4 Nf6 Nf3 d5": "Black claims the center with the d-pawn.",
+  "d4 Nf6 Nf3 d5 Bg5": "Play the Torre bishop to g5 against ...d5 too. It pins the f6 knight to the queen.",
+  "d4 Nf6 Nf3 d5 Bg5 e6": "Black opens the f8 bishop and supports d5.",
+  "d4 Nf6 Nf3 d5 Bg5 e6 e3": "Support d4 and open the f1 bishop so you can castle soon.",
+  "d4 Nf6 Nf3 d5 Bg5 e6 e3 c5": "Black hits d4, the main counterattack against your center.",
+  "d4 Nf6 Nf3 d5 Bg5 e6 e3 c5 Nbd2": "Develop the knight to d2, keeping c3 free for your pawn.",
+  "d4 Nf6 Nf3 d5 Bg5 e6 e3 c5 Nbd2 Nc6": "Black develops the knight and adds pressure on d4.",
+  "d4 Nf6 Nf3 d5 Bg5 e6 e3 c5 Nbd2 Nc6 c3": "Support d4 with c3, so the center holds.",
+  "d4 Nf6 Nf3 d5 Bg5 e6 e3 c5 Nbd2 Nc6 c3 Be7": "Black breaks the pin and gets ready to castle.",
+  "d4 Nf6 Nf3 d5 Bg5 e6 e3 c5 Nbd2 Nc6 c3 Be7 Bd3": "Aim the bishop at h7, where Black's king will castle.",
+  "d4 Nf6 Nf3 d5 Bg5 e6 e3 c5 Nbd2 Nc6 c3 Be7 Bd3 O-O": "Black castles and gets the king to safety.",
+  "d4 Nf6 Nf3 d5 Bg5 e6 e3 c5 Nbd2 Nc6 c3 Be7 Bd3 O-O O-O": "Castle your king too, and both sides are ready for the middlegame.",
+  "d4 Nf6 Nf3 d5 Bg5 e6 e3 c5 Nbd2 Nc6 c3 Be7 Bd3 O-O O-O b6": "Black prepares ...Bb7, but this leaves the c6 knight without a defender.",
+  "d4 Nf6 Nf3 d5 Bg5 e6 e3 c5 Nbd2 Nc6 c3 Be7 Bd3 O-O O-O b6 Ne5": "Jump to e5 and hit the undefended c6 knight. A trade on e5 gives you a strong pawn there.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4": "Black's knight jumps to e4 and attacks your g5 bishop.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4 Bf4": "Step back to f4, the safe square. On h4 the bishop can get trapped by ...g5 and ...h5.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4 Bf4 c5": "Black hits your d4 pawn right away with the c-pawn.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4 Bf4 c5 e3": "Support d4 and open the f1 bishop. Taking on c5 was also good.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4 Bf4 c5 e3 Nc6": "Black develops the knight and adds pressure on d4.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4 Bf4 c5 e3 Nc6 Nbd2": "Challenge the e4 knight with your own knight.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4 Bf4 c5 e3 Nc6 Nbd2 Bg4": "Black pins your f3 knight to your queen.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4 Bf4 c5 e3 Nc6 Nbd2 Bg4 Be2": "Break the pin with the bishop and get ready to castle.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4 Bf4 c5 e3 Nc6 Nbd2 Bg4 Be2 Nxd2": "Black trades knights on d2 before you can take on e4.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4 Bf4 c5 e3 Nc6 Nbd2 Bg4 Be2 Nxd2 Qxd2": "Recapture with the queen, which also connects your pieces.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4 Bf4 c5 e3 Nc6 Nbd2 Bg4 Be2 Nxd2 Qxd2 e6": "Black opens the f8 bishop and supports d5.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4 Bf4 c5 e3 Nc6 Nbd2 Bg4 Be2 Nxd2 Qxd2 e6 c3": "Support d4 with a pawn and keep everything solid. h3 was also good.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4 Bh4": "Stepping back to h4 looks fine, but it lets Black chase the bishop with pawns.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4 Bh4 g5": "Black kicks the bishop with the g-pawn. Taking it with Nxg5 was the right answer.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4 Bh4 g5 Bg3": "Retreating again is the mistake. Now the bishop has very few squares left.",
+  "d4 Nf6 Nf3 d5 Bg5 Ne4 Bh4 g5 Bg3 h5": "Black threatens ...h4 to trap the bishop on g3. You are already in big trouble.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2 Bd3 Qc3 O-O cxd4": "Black grabs another pawn instead of developing. The queen is still stuck on c3.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2 Bd3 Qc3 O-O cxd4 Bxf6": "Take the knight first, so Black's kingside pawns get split.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2 Bd3 Qc3 O-O cxd4 Bxf6 gxf6": "Black recaptures, and the f6 pawn has no defender.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2 Bd3 Qc3 O-O cxd4 Bxf6 gxf6 Ne4": "The knight jumps to e4, hitting the queen on c3 and the f6 pawn.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2 Bd3 Qc3 O-O cxd4 Bxf6 gxf6 Ne4 Qa5": "The queen escapes to a5, far from Black's king.",
+  "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2 Bd3 Qc3 O-O cxd4 Bxf6 gxf6 Ne4 Qa5 Nxf6+": "Take on f6 with check. Black's king is stuck in the middle, and your pieces pour in."
+ },
+ "plans": {
+  "summary": "The Torre is a calm system you can play against almost anything after 1...Nf6. The bishop on g5 pins the f6 knight, your pawns sit on c3, d4 and e3, and your knights go to f3 and d2. Once you have castled, push e4 to open the center or jump to e5 with a knight.",
+  "bullets": [
+   "Setup: Nf3, Bg5, e3, Nbd2, c3, Bd3 and O-O. The knight goes to d2 so the c-pawn can come to c3.",
+   "If Black plays ...h6, you can take on f6 or keep the pin with Bh4. Both are fine.",
+   "Your g5 bishop no longer guards b2, so watch for ...c5 and ...Qb6. Nbd2 or Qb3 or Qc1 deal with it.",
+   "The main break is e4. Prepare it with Nbd2, Bd3 and sometimes Qe2 or Re1.",
+   "Ne5 is a great square once Black has played ...d5, often followed by f4 for a kingside attack.",
+   "Against ...g6, aim for c3 and e4 to build a big center while your c3 pawn blunts the g7 bishop."
+  ],
+  "structures": [
+   {
+    "name": "The Torre triangle",
+    "m": "d4 Nf6 Nf3 e6 Bg5 d5 e3 Be7 Nbd2 O-O Bd3 c5 c3",
+    "text": "Your pawns on c3, d4 and e3 form a solid triangle. Black can't easily attack d4, and your pieces sit behind it ready for e4 or Ne5."
+   },
+   {
+    "name": "Big center against ...g6",
+    "m": "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O c3 d6 e4",
+    "text": "With pawns on c3, d4 and e4 you have lots of space. The c3 pawn blunts Black's g7 bishop, and Black has to break with ...e5 or ...c5."
+   }
+  ]
+ },
+ "traps": [
+  {
+   "n": "The bishop trapped on g3",
+   "m": "d4 Nf6 Nf3 d5 Bg5 Ne4 Bh4 g5 Bg3 h5",
+   "who": "them",
+   "lesson": "Against an early ...Ne4, drop the bishop back to f4. If it goes to h4 and Black plays ...g5, take the pawn with Nxg5 instead of retreating to g3, where ...h5 and ...h4 trap it."
+  },
+  {
+   "n": "Grabbing more with ...cxd4",
+   "m": "d4 Nf6 Nf3 e6 Bg5 c5 e3 Qb6 Nbd2 Qxb2 Bd3 Qc3 O-O cxd4 Bxf6 gxf6 Ne4 Qa5 Nxf6+",
+   "who": "you",
+   "lesson": "After ...Qxb2 and ...Qc3, Black's queen is far from home. If Black grabs another pawn with ...cxd4, take on f6 and play Ne4 to hit the queen, then Nxf6+ breaks in."
+  }
+ ]
+}

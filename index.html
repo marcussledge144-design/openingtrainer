@@ -6821,7 +6821,7 @@ if(window.__OT_TEST){var __sh={statsOpen:function(){statsOpen()},statsSeed:funct
    Source: src/openings/<id>.json, compiled by src/tools/optools.py build (docs/OPENINGS-AUTHORING.md).
    Test hooks (window.__OT_TEST): __p.opCatalog() promise; __p.opState(); __p.opNote(); __p.opExtras(); __p.opShow("t0"|"s0");
    __p.opPlayable(). */
-var OPV="da39a3ee",OPX={p:null,ok:false,has:{},c:{},cp:{},back:null};
+var OPV="944df3a1",OPX={p:null,ok:false,has:{},c:{},cp:{},back:null};
 function opFetch(u){return fetch(u+"?v="+OPV).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})}
 function opMerge(cat){
   Object.keys(cat.ext||{}).forEach(function(id){var o=OPENINGS.filter(function(x){return x.id===id})[0],e=cat.ext[id];if(!o)return;OPX.has[id]=1;
