@@ -6887,6 +6887,10 @@ function opRenderList(){var grid=$("#openGrid"),qi=$("#q");if(!grid||!qi)return;
   var list=OPENINGS.filter(function(o){return (!s||o.side===s)&&(!l||o.level===l)&&(!q||(o.name+" "+o.style+" "+o.idea+" "+(o.family||"")+" "+(o.eco||[]).join(" ")+" "+(o.lichess||[]).join(" ")+" "+o.lines.map(function(x){return x.n}).join(" ")).toLowerCase().indexOf(q)>=0)});
   if(!OPX.ok||!list.length){grid.classList.remove("op-grouped");return}
   var rank={Beginner:0,Intermediate:1,Advanced:2},h="";
+  if(q){var top=list.filter(function(o){return (o.name+" "+(o.family||"")).toLowerCase().indexOf(q)>=0});
+    if(top.length&&top.length<list.length){top.sort(function(a,b){var sa=a.name.toLowerCase().indexOf(q)===0?1:0,sb=b.name.toLowerCase().indexOf(q)===0?1:0;return sb-sa||(b.pop||0)-(a.pop||0)});
+      h+='<h2 class="op-side">Best matches <small>'+top.length+'</small></h2><div class="grid">'+top.map(opCard).join("")+'</div>';
+      list=list.filter(function(o){return top.indexOf(o)<0});if(list.length)h+='<h2 class="op-side">Also mentions it</h2>'}}
   [["white","Openings as White"],["black","Defenses as Black"]].forEach(function(sd){
     var L=list.filter(function(o){return o.side===sd[0]});if(!L.length)return;
     var fams={};L.forEach(function(o){var f=o.family||o.name;(fams[f]=fams[f]||[]).push(o)});
