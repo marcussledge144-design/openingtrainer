@@ -212,7 +212,7 @@
   "f4 d5 Nf3 c5": "Black fights for d4 right away. The pawn on c5 also makes room for the knight on c6.",
   "f4 d5 Nf3 c5 e3": "White guards d4 and opens the bishop on f1. Black can't easily hit the d4 square now.",
   "f4 d5 Nf3 c5 e3 Nc6": "Black adds pressure on d4 and prepares ...e6 and ...Nf6.",
-  "f4 d5 Nf3 c5 e3 Nc6 b3": "White puts the bishop on the long diagonal, where it will cover e5 and press on the center.",
+  "f4 d5 Nf3 c5 e3 Nc6 b3": "White prepares to put the bishop on the long diagonal, where it will cover e5 and press on the center.",
   "f4 d5 Nf3 c5 e3 Nc6 b3 Nf6": "Black develops. Black's pieces now point at d4 and e4.",
   "f4 d5 Nf3 c5 e3 Nc6 b3 Nf6 Bb2": "The bishop eyes the knight on f6. White also has Ne5 in mind to challenge the knight on c6.",
   "f4 d5 Nf3 c5 e3 Nc6 b3 Nf6 Bb2 e6": "Black opens the bishop on f8 and guards d5. The cost: the bishop on c8 stays shut in, which is Black's main problem here.",

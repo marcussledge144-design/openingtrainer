@@ -219,7 +219,7 @@
   "e4 c6 d4 d5 e5 Bf5 f4 e6 Nf3 c5 c3": "White supports d4 with the c-pawn, so it is defended by a pawn.",
   "e4 c6 d4 d5 e5 Bf5 g4 Be4 f3 Bg6 h4": "White threatens h4-h5 to trap the bishop on g6.",
   "e4 c6 d4 d5 e5 Bf5 h4 e6 g4 Be4 f3": "The pawn attacks the bishop again. It has no safe square, so Black loses a piece for a pawn.",
-  "e4 c6 d4 d5 e5 Bf5 h4 h5 Bd3 Bxd3 Qxd3": "White recaptures with the queen, which now eyes the h7 pawn.",
+  "e4 c6 d4 d5 e5 Bf5 h4 h5 Bd3 Bxd3 Qxd3": "White recaptures with the queen, which now eyes g6 and the light squares around your king.",
   "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3": "White adds a second attacker on d5 and develops.",
   "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Nf3 c5": "Black strikes at d4, the base of White's pawn chain.",
   "e4 c6 d4 d5 e5 Bf5 Nc3 e6 Nf3 c5 Bb5+ Nd7": "The knight blocks and also puts pressure on e5.",

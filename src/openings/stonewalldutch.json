@@ -436,7 +436,7 @@
   "d4 f5 h3 Nf6 Nf3 e6 e3": "The solid move frees the bishop.",
   "d4 f5 h3 Nf6 Nf3 e6 e3 d5": "Take the center with ...d5 and begin building the wall.",
   "d4 f5 h3 Nf6 Nf3 e6 e3 d5 Bd3": "The bishop hits f5, which e6 guards.",
-  "d4 f5 h3 Nf6 Nf3 e6 e3 d5 Bd3 Bd6": "Develop the bishop and eye the h2 pawn.",
+  "d4 f5 h3 Nf6 Nf3 e6 e3 d5 Bd3 Bd6": "Develop the bishop. It aims down the diagonal toward g3 and h2.",
   "d4 f5 h3 Nf6 Nf3 e6 e3 d5 Bd3 Bd6 O-O": "White castles, so finish your own development too.",
   "d4 f5 h3 Nf6 Nf3 e6 e3 d5 Bd3 Bd6 O-O O-O": "You castle and your king is safe behind the pawns.",
   "d4 f5 h3 Nf6 Nf3 e6 e3 d5 Bd3 Bd6 O-O O-O c4": "White hits d5 with the c-pawn, so keep that pawn well supported.",

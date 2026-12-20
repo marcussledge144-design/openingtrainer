@@ -375,7 +375,7 @@
   "e4 c5 Bc4 e6 d3 a6 Bb3 d5 Qe2 Nf6 e5": "White chases the knight and gains space.",
   "e4 c5 Bc4 e6 d3 a6 Bb3 d5 Qe2 Nf6 e5 Nfd7": "The knight retreats and attacks e5. Chip away at it with ...Nc6 or ...f6.",
   "e4 c5 d4 cxd4 Nf3": "White tries to win back the d4 pawn with the knight, which is the Morphy Gambit setup.",
-  "e4 c5 d4 cxd4 Nf3 e6": "Develop the bishop and prepare ...Nf6 and ...d5.",
+  "e4 c5 d4 cxd4 Nf3 e6": "Open the f8 bishop and prepare ...Nf6 and ...d5.",
   "e4 c5 d4 cxd4 Nf3 e6 Nxd4": "White regains the pawn and the knight eyes e6.",
   "e4 c5 d4 cxd4 Nf3 e6 Nxd4 a6": "The Kan move. It stops Bb5 and Nb5.",
   "e4 c5 d4 cxd4 Nf3 e6 Nxd4 a6 Nc3": "White develops the knight.",

@@ -410,7 +410,7 @@
   "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 a6 Bc4 e6 O-O Nge7": "Black develops the knight and prepares to castle. Bg5 pins down the knight.",
   "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 a6 Bc4 e6 O-O Nge7 Bg5": "Attacks the knight on e7 and tries to trade off a defender. Black will break the pin with ...f6.",
   "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 a6 Bc4 e6 O-O Nge7 Bg5 f6": "Black attacks the bishop on g5, which is attacked by a cheaper piece. Retreat it to e3.",
-  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 a6 Bc4 e6 O-O Nge7 Bg5 f6 Be3": "The bishop retreats to a good square and eyes the a7 pawn and the d4 square.",
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 a6 Bc4 e6 O-O Nge7 Bg5 f6 Be3": "The bishop drops back to e3, where it eyes b6 and the d4 square.",
   "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 a6 Bc4 e6 O-O Nge7 Bg5 f6 Be3 b5": "Black gains space and attacks the bishop on c4, which has no defender. Retreat it to b3.",
   "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 a6 Bc4 e6 O-O Nge7 Bg5 f6 Be3 b5 Bb3": "Keeps the bishop on the diagonal toward e6. Black will try to trade it with ...Na5.",
   "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 a6 Bc4 e6 O-O Nge7 Bg5 f6 Be3 b5 Bb3 Na5": "Black attacks your bishop on b3 with the knight. Jump to d4 to hit b5 and e6.",
