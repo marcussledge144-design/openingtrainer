@@ -13,7 +13,7 @@ Read `PRODUCT.md` (product and audience) and `DESIGN.md` (visual system, "The cl
 - `docs/RELEASES.md`: release checklist, release log, rollback plan. `docs/adr/`: short decision records.
 - `docs/HISTORY.md`: every product decision and why, what each numbered prompt built, what's still to do.
 - `docs/WORKING-WITH-MARCUS.md`: how Marcus likes to work.
-- `docs/prompts/`: the full text of numbered prompts (13 done, 14 next).
+- `docs/prompts/`: the full text of numbered prompts.
 
 ## Gotchas
 - Edit `src/template.html`, never `index.html` (it's generated). Rebuild with `python3 src/build.py`.
@@ -54,7 +54,7 @@ python3 tests/smoke.py          # full app check: 4 configs (390/1280 x light/da
 python3 tests/p13u.py           # plays every Learn mini-game, a camp check and the badge
 ```
 Smoke must report 0 blockers / 0 majors / 0 minors before deploying (`--strict` exits non-zero otherwise). GitHub Actions runs smoke, `tests/migrate.py` and `tests/p19.py --quick` on every push: wait for a green run on the branch before pushing to `main`. Smoke's paywall step uses `__p.onbAfter()` / `__t.unlockApp()` because the trial intro is a hard paywall.
-Deploy = commit and push to `main`; add `?v=N` to the site URL to dodge the cache (last given: ?v=31).
+Deploy = commit and push to `main`; add `?v=N` to the site URL to dodge the cache (last given: ?v=32).
 
 ## Learn data model (Prompt 13)
 - `curriculum.js`: `TIERS` (Trailhead 0–400, Foothills 400–700, Base Camp 700–1000, The Ridge 1000–1300, High Camp 1300–1700, Summit 1700+), `LEVELS2` (20 levels, 140 lessons; each `{lv, tier, name, topic, lessons}`), `GAMES` (positions for mini-games).

@@ -21,6 +21,7 @@ ChessSplits ships by pushing to `main`. Cloudflare (Worker `chesssplits` with st
 | 29 | Dec 19 | `5cae4cd` | 110 engine-checked trap lines in 11 courses |
 | 30 | Dec 20 | `c35b80c` | CI on every push; damaged saves no longer crash the page; 54 opening notes fixed; README, rollback plan, decision records |
 | 31 | Dec 20 | `a956e82` | Test-mode note on the Pro card hides by itself once the Stripe links are live |
+| 32 | Dec 20 | `208970c` | My repertoire (Prompt 18); privacy page names Cloudflare and marcus@chesssplits.com; terms and paywall copy drafts in docs/drafts |
 
 Waiting for approval (not on `main`): Prompt 18 My repertoire (branch `prompt-18-repertoire`); launch drafts: terms, paywall copy, privacy fixes (branch `launch-drafts`).
 
