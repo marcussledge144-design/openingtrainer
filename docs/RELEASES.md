@@ -19,8 +19,9 @@ ChessSplits ships by pushing to `main`. Cloudflare (Worker `chesssplits` with st
 | 27 | Dec 18 | `65b970d` | Prompt 17: stats from your games |
 | 28 | Dec 19 | `e028965` | Prompt 19: 100 opening courses, 2,165 lines, a note on every move |
 | 29 | Dec 19 | `5cae4cd` | 110 engine-checked trap lines in 11 courses |
+| 30 | Dec 20 | (this merge) | CI on every push; damaged saves no longer crash the page; 54 opening notes fixed; README, rollback plan, decision records |
 
-Waiting for approval (not on `main`): Prompt 18 My repertoire (branch `prompt-18-repertoire`); Prompt 14 Phase 5 CI, save hardening and docs (branch `prompt-14-phase5`).
+Waiting for approval (not on `main`): Prompt 18 My repertoire (branch `prompt-18-repertoire`); launch drafts: terms, paywall copy, privacy fixes (branch `launch-drafts`).
 
 ## Rollback plan
 
