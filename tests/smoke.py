@@ -479,4 +479,4 @@ if __name__ == "__main__":
     print("BUGS", cnt)
     for b in bugs:
         if b["sev"] != "minor": print(b["sev"].upper(), b["config"], b["flow"], "-", b["msg"])
-    sys.exit(1 if cnt["blocker"] or cnt["major"] else 0)
+    sys.exit(1 if cnt["blocker"] or cnt["major"] or ("--strict" in sys.argv and cnt["minor"]) else 0)  # --strict: deploy rule is 0/0/0
