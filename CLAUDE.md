@@ -63,4 +63,4 @@ Deploy = commit and push to `main`; add `?v=N` to the site URL to dodge the cach
 - Camp checks: 12 mixed positions per tier, pass = ceil(80%). They run through the old level-check module, which hands off to `window.__campDone`.
 
 ## Still to do
-- Prompt 14 (drafted, not run). Stripe live mode. Sign in with Apple. App Store build (Marcus has an Apple developer account but no Mac). Spanish and other languages. Then marketing.
+- Prompt 14 Phases 6–7 (marketing, videos). Stripe live mode (swap all four checkout links at once; the test-mode note then hides itself). Sign in with Apple. App Store build (Marcus has an Apple developer account but no Mac). Spanish and other languages. Then marketing.
