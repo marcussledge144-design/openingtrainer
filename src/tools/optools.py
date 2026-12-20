@@ -262,7 +262,7 @@ def check_course(c, inline, names, line_ids, eng_depth=None, eng=None, quiet=Fal
         if not t.get('lesson') or len(t['lesson']) < 40: E('trap %r needs a "lesson" sentence' % t.get('n'))
         if t.get('who') not in ('you', 'them'): E('trap %r: who must be "you" (you spring it) or "them" (avoid it)' % t.get('n'))
         for k in range(1, len(sans) + 1): prefixes.add(' '.join(sans[:k]))
-    if not (1 <= len(c['traps']) <= 4): E('give 1-4 traps')
+    if not (1 <= len(c['traps']) <= 30): E('give 1-30 traps')
     notes = c['notes']
     missing = sorted((p for p in prefixes if p not in notes), key=lambda x: (len(x.split()), x))
     if missing:

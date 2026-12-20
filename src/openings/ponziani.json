@@ -249,7 +249,75 @@
   "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Bc5 dxc6 Bxf2+ Ke2 Bb6 Qd5 Nf2": "Nf2 attacks your rook on h1. Move the rook and keep up the attack with tempo.",
   "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Bc5 dxc6 Bxf2+ Ke2 Bb6 Qd5 Nf2 Rg1": "Rg1 saves the rook and attacks the knight on f2. Black will castle.",
   "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Bc5 dxc6 Bxf2+ Ke2 Bb6 Qd5 Nf2 Rg1 O-O": "Black castles and prepares to attack. Take b7 and threaten the rook on a8.",
-  "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Bc5 dxc6 Bxf2+ Ke2 Bb6 Qd5 Nf2 Rg1 O-O cxb7": "cxb7 attacks the rook on a8 and the bishop on c8. You have active pieces and good chances."
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Bc5 dxc6 Bxf2+ Ke2 Bb6 Qd5 Nf2 Rg1 O-O cxb7": "cxb7 attacks the rook on a8 and the bishop on c8. You have active pieces and good chances.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 d6": "Natural, since it attacks the knight on e5. But it opens the diagonal to the king, and a check is coming.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 d6 Bb5+": "Check. Black has to block, and every block costs something.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 d6 Bb5+ c6": "The pawn blocks and hits your bishop, but it lets you open the c-file and the d-file with a capture.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 d6 Bb5+ c6 dxc6": "You take the pawn, and Black's b-pawn will recapture and attack your bishop again.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 d6 Bb5+ c6 dxc6 bxc6": "Black recaptures and attacks your bishop on b5, which looks like it untangles everything.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 d6 Bb5+ c6 dxc6 bxc6 Nxc6": "The knight takes the pawn and forks the queen on d8 and the knight on e7. Black cannot save both.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 d6 Bb5+ c6 dxc6 bxc6 Nxc6 Qb6": "Black moves the queen away and attacks the bishop, but the king is left uncovered.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 d6 Bb5+ c6 dxc6 bxc6 Nxc6 Qb6 Nd4+": "A discovered check from the bishop on b5. You are ahead by a piece and Black is still tied up.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Nxd4": "Natural, since the pawn on d4 looks loose. But your knight on f3 and your queen on d1 both guard it.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Nxd4 Nxd4": "You take the knight with the knight, and the new knight on d4 is guarded by your queen.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Nxd4 Nxd4 Bxd4": "Black takes the knight with the bishop, but the bishop has no protection on d4.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Nxd4 Nxd4 Bxd4 Qxd4": "Your queen takes the bishop, so you have won a whole piece and attack g7 and a7.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Bb4+ Nc3 Nxd4": "Natural, since it grabs the pawn that blocked your queen. But d4 is guarded by both your knight and your queen.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Bb4+ Nc3 Nxd4 Nxd4": "You win a knight. Black's best try is to take on c3 with check.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Bb4+ Nc3 Nxd4 Nxd4 Bxc3+": "Black takes your knight with check to get something back.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Bb4+ Nc3 Nxd4 Nxd4 Bxc3+ bxc3": "The b-pawn takes the bishop. You are a piece up and Black has nothing for it.",
+  "e4 e5 Nf3 Nc6 c3 d6 d4 Bg4": "The bishop pins your knight on f3 to the queen. It is annoying, but not dangerous yet.",
+  "e4 e5 Nf3 Nc6 c3 d6 d4 Bg4 Be2": "You add a defender to f3, so the pin loses its sting. The bishop also gets ready to castle with o-o.",
+  "e4 e5 Nf3 Nc6 c3 d6 d4 Bg4 Be2 exd4": "Black takes a pawn and opens the e-file, so you recapture right away.",
+  "e4 e5 Nf3 Nc6 c3 d6 d4 Bg4 Be2 exd4 cxd4": "You take back with the pawn. Now d4 is guarded twice, by the queen and the knight.",
+  "e4 e5 Nf3 Nc6 c3 d6 d4 Bg4 Be2 exd4 cxd4 Nxd4": "Natural, since it takes a pawn and attacks your bishop on e2 with a knight. But d4 was guarded twice.",
+  "e4 e5 Nf3 Nc6 c3 d6 d4 Bg4 Be2 exd4 cxd4 Nxd4 Nxd4": "You take the knight with your knight. Black's last chance is to take your bishop on e2.",
+  "e4 e5 Nf3 Nc6 c3 d6 d4 Bg4 Be2 exd4 cxd4 Nxd4 Nxd4 Bxe2": "Black takes your bishop and attacks your queen, hoping to even things up.",
+  "e4 e5 Nf3 Nc6 c3 d6 d4 Bg4 Be2 exd4 cxd4 Nxd4 Nxd4 Bxe2 Qxe2": "Your queen takes the bishop. You have won a clean knight.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Qd5": "Black attacks the knight on e5 and the pawn on a2. It looks active, but the queen is exposed on d5.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Qd5 Nxc6": "You take the knight on c6. Black should recapture with the b-pawn, not the queen.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Qd5 Nxc6 Qxc6": "Natural, since the queen takes a piece. But now the queen sits on the same diagonal as the king on e8.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Qd5 Nxc6 Qxc6 Bb5": "The pin. The bishop attacks the queen, and the king stands behind it.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Qd5 Nxc6 Qxc6 Bb5 Bd7": "Black blocks the pin with the bishop, but the queen is still lost.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Qd5 Nxc6 Qxc6 Bb5 Bd7 Bxc6": "You take the queen with the bishop. Black will take back with the other bishop.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Qd5 Nxc6 Qxc6 Bb5 Bd7 Bxc6 Bxc6": "Black takes your bishop and hits your queen on a4.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Qd5 Nxc6 Qxc6 Bb5 Bd7 Bxc6 Bxc6 Qd1": "Your queen steps back. You have won a queen for a bishop and are far ahead.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 f6 Bb5": "Your bishop pins the knight on c6 to the king. Now every capture on d5 or c6 gets stronger.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 f6 Bb5 Bd6": "Natural, since it develops a bishop. But it ignores the pinned knight, and exd5 comes next.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 f6 Bb5 Bd6 exd5": "You take the pawn on d5 and attack the pinned knight on c6. It cannot move without the king being in check.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 f6 Bb5 Bd6 exd5 a6": "Black attacks your bishop on b5, hoping to trade.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 f6 Bb5 Bd6 exd5 a6 dxc6": "You take the knight on c6 with the pawn. Black cannot recapture the pawn without losing something.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 f6 Bb5 Bd6 exd5 a6 dxc6 axb5": "Black takes your bishop, but that opens the file and leaves the rook on a8 hanging.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 f6 Bb5 Bd6 exd5 a6 dxc6 axb5 Qxa8": "Your queen takes the rook on a8. You are up a rook and a knight for a bishop.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Bd7": "Natural, since it unpins the knight on c6. But the knight on e5 attacks d7 and Black's e4 pawn is loose.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Bd7 Nxd7": "You take the bishop. Black will recapture with the queen.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Bd7 Nxd7 Qxd7": "Black takes back with the queen. Now your queen can take the pawn on e4 with check.",
+  "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Bd7 Nxd7 Qxd7 Qxe4+": "Your queen takes on e4 with check, wins back the pawn, and attacks the knight on c6. You are better.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 Nxc3": "Natural, since it takes a pawn and attacks your queen. But your knight on b1 can take it.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 Nxc3 Nxc3": "You take the knight with the knight, so your queen is safe. Black has lost a piece for a pawn.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 Nxe5": "A gambit: you give up a knight for a pawn, but the next moves win the piece back.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 Nxe5 Nxe5": "Black takes your knight on e5, but your next move attacks two pieces.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 Nxe5 Nxe5 d4": "This pawn attacks both the bishop on c5 and the knight on e5.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 Nxe5 Nxe5 d4 Bd6": "The bishop retreats and still guards the knight on e5.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5": "You take the knight with the pawn, so material is level again. The pawn attacks the bishop on d6.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5": "Black takes the pawn on e5 with the bishop.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5 f4": "The pawn attacks the bishop on e5. It must move.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5 f4 Bxc3+": "Natural, since it gives check and takes a pawn. But the bishop is lost for it.",
+  "e4 e5 Nf3 Nc6 c3 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5 f4 Bxc3+ bxc3": "You take the bishop with the pawn and have won a clean piece.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Nd5 cxd4 Bb4+ Nc3": "Natural, since it develops a knight and blocks the check. But the knight on c3 is pinned to the king, and the knight on d5 attacks it.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Nd5 cxd4 Bb4+ Nc3 Nxc3": "Black takes your pinned knight, and your queen is now attacked.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Nd5 cxd4 Bb4+ Nc3 Nxc3 bxc3": "You take the knight back, but the pawn structure on the queenside breaks.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Nd5 cxd4 Bb4+ Nc3 Nxc3 bxc3 Bxc3+": "Check, and the bishop on c3 also attacks your rook on a1.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Nd5 cxd4 Bb4+ Nc3 Nxc3 bxc3 Bxc3+ Bd2": "You block the check and attack the bishop, but it takes the rook first.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Nd5 cxd4 Bb4+ Nc3 Nxc3 bxc3 Bxc3+ Bd2 Bxa1": "The bishop takes your rook on a1. Black has won the exchange and a pawn.",
+  "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Nd5 cxd4 Bb4+ Nc3 Nxc3 bxc3 Bxc3+ Bd2 Bxa1 Qxa1": "You take the bishop, but you are down a pawn and the exchange. Playing 7.Bd2 avoids all of this.",
+  "e4 e5 Nf3 Nc6 c3 f5 d4 fxe4 Ng5": "Natural, since it attacks the pawn on e4 and eyes h7 and f7. But the knight can get stuck on g5.",
+  "e4 e5 Nf3 Nc6 c3 f5 d4 fxe4 Ng5 d5": "Black protects the pawn on e4 and opens the diagonal for the bishop. Your knight now has no good retreat.",
+  "e4 e5 Nf3 Nc6 c3 f5 d4 fxe4 Ng5 d5 f3": "You attack the pawn on e4 again, but now the knight on g5 has no way back.",
+  "e4 e5 Nf3 Nc6 c3 f5 d4 fxe4 Ng5 d5 f3 h6": "Black attacks the stranded knight. It has no safe square.",
+  "e4 e5 Nf3 Nc6 c3 f5 d4 fxe4 Ng5 d5 f3 h6 Nxe4": "You take the pawn on e4, hoping to give the knight a purpose, but it gets captured.",
+  "e4 e5 Nf3 Nc6 c3 f5 d4 fxe4 Ng5 d5 f3 h6 Nxe4 dxe4": "Black takes the knight with the pawn and is a piece up for a pawn.",
+  "e4 e5 Nf3 Nc6 c3 f5 d4 fxe4 Ng5 d5 f3 h6 Nxe4 dxe4 fxe4": "You take the pawn, but you have lost a knight for two pawns."
  },
  "plans": {
   "summary": "White builds a big pawn center with c3 and d4. Black must fight it right away, usually with ...Nf6 or ...d5, and White must keep e4 safe while its pieces come out.",
@@ -280,6 +348,72 @@
    "m": "e4 e5 Nf3 Nc6 c3 d5 Qa4 Bd7 Nxe5 Nxe5",
    "who": "them",
    "lesson": "Qa4 only works while the knight on c6 is pinned. After ...Bd7 the pin is gone, so Nxe5 just loses a knight. Play exd5 instead."
+  },
+  {
+   "n": "3...Nf6 4.d4 Nxe4 5.d5 Ne7 6.Nxe5 d6?: Bb5+ wins the knight",
+   "m": "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 d6 Bb5+ c6 dxc6 bxc6 Nxc6 Qb6 Nd4+",
+   "who": "you",
+   "lesson": "After 6.Nxe5 Black's knight on e4 has no support. 6...d6? kicks the knight but 7.Bb5+ c6 8.dxc6 bxc6 9.Nxc6 forks the queen and the knight on e7, so Black loses a piece."
+  },
+  {
+   "n": "3...Bc5 4.d4 exd4 5.cxd4 Nxd4?: a bishop falls",
+   "m": "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Nxd4 Nxd4 Bxd4 Qxd4",
+   "who": "you",
+   "lesson": "After 4.d4 exd4 5.cxd4 the pawn on d4 looks free, but it is guarded twice. 5...Nxd4? 6.Nxd4 Bxd4 7.Qxd4 leaves White a full piece ahead."
+  },
+  {
+   "n": "5...Bb4+ 6.Nc3 Nxd4? 7.Nxd4 Bxc3+ 8.bxc3: two pieces for one",
+   "m": "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Bb4+ Nc3 Nxd4 Nxd4 Bxc3+ bxc3",
+   "who": "you",
+   "lesson": "Blocking the check with 6.Nc3 sets a small trap. 6...Nxd4? 7.Nxd4 Bxc3+ 8.bxc3 and Black has lost a knight and a bishop for a knight and a pawn."
+  },
+  {
+   "n": "3...d6 4.d4 Bg4 5.Be2 exd4 6.cxd4 Nxd4? loses a piece",
+   "m": "e4 e5 Nf3 Nc6 c3 d6 d4 Bg4 Be2 exd4 cxd4 Nxd4 Nxd4 Bxe2 Qxe2",
+   "who": "you",
+   "lesson": "After 6.cxd4 the d4 pawn is guarded by both your queen and your knight. 6...Nxd4? 7.Nxd4 Bxe2 8.Qxe2 and you have won a clean knight."
+  },
+  {
+   "n": "4...dxe4 5.Nxe5 Qd5? 6.Nxc6 Qxc6? 7.Bb5 traps the queen",
+   "m": "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Qd5 Nxc6 Qxc6 Bb5 Bd7 Bxc6 Bxc6 Qd1",
+   "who": "you",
+   "lesson": "In the Countergambit, 5...Qd5? and 6.Nxc6 Qxc6?? run into 7.Bb5. The queen is pinned to the king, so after 7...Bd7 8.Bxc6 Bxc6 you win the queen for a bishop."
+  },
+  {
+   "n": "4...f6 5.Bb5 Bd6? 6.exd5: the knight on c6 falls",
+   "m": "e4 e5 Nf3 Nc6 c3 d5 Qa4 f6 Bb5 Bd6 exd5 a6 dxc6 axb5 Qxa8",
+   "who": "you",
+   "lesson": "With 4...f6 Black leaves the knight on c6 pinned twice. 5...Bd6? 6.exd5 a6 7.dxc6 axb5 8.Qxa8 wins a rook and the knight."
+  },
+  {
+   "n": "5.Nxe5 Bd7? 6.Nxd7 Qxd7 7.Qxe4+: pawn and a pin",
+   "m": "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Bd7 Nxd7 Qxd7 Qxe4+",
+   "who": "you",
+   "lesson": "After 5.Nxe5 the natural 5...Bd7? loses the pin on c6 for nothing. 6.Nxd7 Qxd7 7.Qxe4+ regains the pawn with check and White is a pawn up with the better position."
+  },
+  {
+   "n": "6.Nxe5 Nxc3? 7.Nxc3: a knight for a pawn",
+   "m": "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 Nxc3 Nxc3",
+   "who": "you",
+   "lesson": "Capturing on c3 attacks your queen, so it looks forcing. But your own knight on b1 simply recaptures with 7.Nxc3, and Black has lost a piece for a pawn."
+  },
+  {
+   "n": "4.Nxe5 Nxe5 5.d4 Bd6 6.dxe5 Bxe5 7.f4 Bxc3+? 8.bxc3",
+   "m": "e4 e5 Nf3 Nc6 c3 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5 f4 Bxc3+ bxc3",
+   "who": "you",
+   "lesson": "The Ponziani Gambit trick: Nxe5 and d4 win the knight back with an attack. After 7.f4 the check 7...Bxc3+? 8.bxc3 only loses the bishop."
+  },
+  {
+   "n": "7.Nc3? Nxc3 8.bxc3: the c3 pawn falls with check",
+   "m": "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Nd5 cxd4 Bb4+ Nc3 Nxc3 bxc3 Bxc3+ Bd2 Bxa1 Qxa1",
+   "who": "them",
+   "lesson": "Do not block the check with 7.Nc3? Nxc3 8.bxc3 Bxc3+ 9.Bd2 Bxa1 10.Qxa1 and you have given up a rook for a bishop. Play 7.Bd2 instead."
+  },
+  {
+   "n": "5.Ng5? d5 6.f3 h6: the knight is trapped",
+   "m": "e4 e5 Nf3 Nc6 c3 f5 d4 fxe4 Ng5 d5 f3 h6 Nxe4 dxe4 fxe4",
+   "who": "them",
+   "lesson": "After 3...f5 4.d4 fxe4, the knight jump 5.Ng5? is met by 5...d5, which keeps the e4 pawn. After 6.f3 h6 the knight has no safe square, so you must give it up for two pawns. Take on e5 with 5.Nxe5 instead."
   }
  ]
 }

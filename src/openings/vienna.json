@@ -453,7 +453,83 @@
   "e4 e5 Nc3 Nc6 Bc4 Bb4 Nf3 d6 Nd5 Nf6 Nxb4 Nxb4": "Black takes back on b4 with the knight, which now eyes c2 and a2.",
   "e4 e5 Nc3 Nc6 Bc4 Bb4 Nf3 d6 Nd5 Nf6 Nxb4 Nxb4 c3": "The pawn attacks the knight on b4, which has to retreat.",
   "e4 e5 Nc3 Nc6 Bc4 Bb4 Nf3 d6 Nd5 Nf6 Nxb4 Nxb4 c3 Nc6": "The knight goes back to c6. Black has few pieces developed and you have a solid center.",
-  "e4 e5 Nc3 Nc6 Bc4 Bb4 Nf3 d6 Nd5 Nf6 Nxb4 Nxb4 c3 Nc6 d3": "This supports e4 and opens your bishop. You have a small edge with the bishop pair."
+  "e4 e5 Nc3 Nc6 Bc4 Bb4 Nf3 d6 Nd5 Nf6 Nxb4 Nxb4 c3 Nc6 d3": "This supports e4 and opens your bishop. You have a small edge with the bishop pair.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nc6": "Natural, since it develops and guards e5, but it forgets f7. The queen on h5 and the bishop on c4 both aim at that pawn.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nc6 Qxf7#": "Checkmate. The bishop guards the queen on f7, and the king has no square: d8 and f8 hold its own pieces and e7 is covered.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 g6": "Natural, since it hits the queen, but it opens the long diagonal from e5 to the rook on h8.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 g6 Qxe5+": "The queen takes the loose e5 pawn with check. From e5 it also attacks the rook on h8, the knight on e4 and the c7 pawn.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 g6 Qxe5+ Qe7": "Blocking with the queen saves the king for now, but the rook on h8 is still hanging to the white queen.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 g6 Qxe5+ Qe7 Qxh8": "The queen wins the rook. Black can take on c3 with check, but White stays well ahead.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nf5": "It looks like a developing move, but it does nothing for f7, which the queen on h5 and the bishop on b3 both attack.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nf5 Qxf7#": "Checkmate. The bishop on b3 guards the queen, and the king has no squares.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 Qe7": "Natural, since it guards f7 against Qxf7, but it forgets c7. The knight on b5 already attacks that pawn.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 Qe7 Nxc7+": "A royal fork: the knight checks the king and attacks the rook on a8.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 Qe7 Nxc7+ Kd8": "The king has to move. Going next to the knight only attacks it, and White takes the rook first.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 Qe7 Nxc7+ Kd8 Nxa8": "White wins the rook. The knight on a8 may be trapped later, but White is clearly ahead.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng4": "It attacks the e5 pawn and h2, but nothing guards the knight on g4 and the queen on d1 sees it.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng4 Qxg4": "The queen takes the knight for free. It also hits the f4 and g7 pawns.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng4 Qxg4 d6": "Black attacks e5 to win a pawn back, but a whole knight is already gone.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng4 Qxg4 d6 Qxf4": "The queen takes the f4 pawn and eyes f7. White is a full knight ahead.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Ne4": "Natural, since it tries to trade White's knight, but nothing guards the knight on e4 and White simply takes it.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Ne4 Nxe4": "White wins a clean knight. Black's only compensation so far is the pawn on f4.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Ne4 Nxe4 d6": "Black attacks e5 to win some material back, but White can afford to give that pawn.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Ne4 Nxe4 d6 exd6": "White takes the pawn on d6, so the black bishop cannot take a pawn for free there.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Ne4 Nxe4 d6 exd6 Bxd6": "Black recaptures and has some pawns for the piece, but White is still a full knight ahead.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Nh5": "It attacks the f4 pawn and avoids the e5 pawn, but nothing protects the knight on h5.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Nh5 Qxh5": "The queen takes the knight along the diagonal. White is a whole piece ahead.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Nd5": "It attacks the knight on c3 and looks active, but it lets White trade and open lines against the queen.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Nd5 Nxd5": "White takes the knight, and the knight on d5 now attacks the black queen and the c7 pawn.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Nd5 Nxd5 Qxe5": "Natural, since it takes a pawn and escapes the attack, but the white queen stands on the same open e-file.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Nd5 Nxd5 Qxe5 Qxe5+": "White takes the queen with check along the e-file. Nothing can recapture.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Nd5 Nxd5 Qxe5 Qxe5+ Kd8": "The king steps aside, but Black is down a whole queen.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Nd5 Nxd5 Qxe5 Qxe5+ Kd8 Qxc7+": "The queen takes the c7 pawn with check, and the knight on d5 guards it.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Nd5 Nxd5 Qxe5 Qxe5+ Kd8 Qxc7+ Ke8": "The king has only one square left.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Nd5 Nxd5 Qxe5 Qxe5+ Kd8 Qxc7+ Ke8 Qxc8#": "Checkmate. The queen takes the bishop on c8, and the knight on d5 covers e7, so the king cannot escape.",
+  "e4 e5 Nc3 Bc5 Nf3 Bxf2+": "A tempting sacrifice that drags the king out, but Black has no pieces ready to follow it up.",
+  "e4 e5 Nc3 Bc5 Nf3 Bxf2+ Kxf2": "White just takes the bishop. The king is a little exposed, but Black has nothing to attack it with.",
+  "e4 e5 Nc3 Bc5 Nf3 Bxf2+ Kxf2 Nf6": "Black attacks e4, but White can defend it easily and stays a piece ahead.",
+  "e4 e5 Nc3 Bc5 Nf3 Bxf2+ Kxf2 Nf6 d3": "Solid. The pawn guards e4 and opens the c1 bishop, and White is a clean piece up for a pawn.",
+  "e4 e5 Nc3 Bc5 Nf3 Qf6": "Natural, since it hits f3 and f2, but it leaves the queen open to being chased and weakens c7 and e5.",
+  "e4 e5 Nc3 Bc5 Nf3 Qf6 Nd5": "The knight attacks the queen and the c7 pawn at once.",
+  "e4 e5 Nc3 Bc5 Nf3 Qf6 Nd5 Qd8": "The queen has to retreat, and the e5 pawn is left without a defender.",
+  "e4 e5 Nc3 Bc5 Nf3 Qf6 Nd5 Qd8 Nxe5": "White wins a pawn. The knight on e5 attacks d7 and f7.",
+  "e4 e5 Nc3 Bc5 Nf3 Qf6 Nd5 Qd8 Nxe5 d6": "Black kicks the knight, hoping to win a tempo, but the knight has a good square.",
+  "e4 e5 Nc3 Bc5 Nf3 Qf6 Nd5 Qd8 Nxe5 d6 Nc4": "The knight steps back with an extra pawn and attacks the d6 pawn.",
+  "e4 e5 Nc3 Nf6 f4 Bc5": "Natural, since it develops and eyes f2, but it ignores the e5 pawn and the f6 knight.",
+  "e4 e5 Nc3 Nf6 f4 Bc5 fxe5": "White takes a pawn, and the pawn on e5 attacks the f6 knight.",
+  "e4 e5 Nc3 Nf6 f4 Bc5 fxe5 Ng8": "The knight retreats to avoid the pawn. White is a pawn up and has a big center.",
+  "e4 e5 Nc3 Nf6 f4 Bc5 fxe5 Ng8 d4": "The pawn attacks the bishop and builds an even larger center.",
+  "e4 e5 Nc3 Nf6 f4 Bc5 fxe5 Ng8 d4 Bb4": "The bishop pins the knight on c3 to the king, since the d2 square is empty.",
+  "e4 e5 Nc3 Nf6 f4 Bc5 fxe5 Ng8 d4 Bb4 Qh5": "The queen attacks f7 and h7 and keeps the pressure on.",
+  "e4 e5 Nc3 Nf6 f4 Bc5 fxe5 Ng8 d4 Bb4 Qh5 g6": "The pawn hits the queen, but White is still far ahead.",
+  "e4 e5 Nc3 Nf6 f4 Bb4": "It pressures the c3 knight, but it does not deal with the f4 pawn, and 4.fxe5 comes with a gain of time.",
+  "e4 e5 Nc3 Nf6 f4 Bb4 fxe5": "White takes a pawn, and the pawn on e5 attacks the f6 knight.",
+  "e4 e5 Nc3 Nf6 f4 Bb4 fxe5 Bxc3": "Black takes the knight to remove a defender and weaken White's pawns.",
+  "e4 e5 Nc3 Nf6 f4 Bb4 fxe5 Bxc3 dxc3": "White recaptures with the pawn, which opens the d-file and keeps the center.",
+  "e4 e5 Nc3 Nf6 f4 Bb4 fxe5 Bxc3 dxc3 Ng8": "The knight has to retreat, losing time. White has the bishop pair and an extra pawn.",
+  "e4 e5 Nc3 Nf6 f4 Bb4 fxe5 Bxc3 dxc3 Ng8 Qg4": "The queen attacks g7 and d7, and White keeps the extra pawn.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 Bc5": "Natural, since it develops and eyes g1, but it walks into a pawn push that gains time.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 Bc5 d4": "The pawn attacks the bishop and builds a strong center.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 Bc5 d4 Bb4": "The bishop pins the knight on c3 to the king, since the d2 square is empty.",
+  "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 Bc5 d4 Bb4 Bxf4": "White takes back the f4 pawn with an active bishop and has a big center.",
+  "e4 e5 Nc3 Nc6 f4": "The Vienna Gambit. White threatens fxe5 to open the f-file and bring the king's bishop and queen into play.",
+  "e4 e5 Nc3 Nc6 f4 Nf6": "Natural development, and it attacks e4, but it leaves the e5 pawn to be taken with a gain of time.",
+  "e4 e5 Nc3 Nc6 f4 Nf6 fxe5": "White takes a pawn, and the pawn attacks the f6 knight.",
+  "e4 e5 Nc3 Nc6 f4 Nf6 fxe5 Nxe5": "The knight takes back on e5, but White can attack it right away.",
+  "e4 e5 Nc3 Nc6 f4 Nf6 fxe5 Nxe5 d4": "The pawn attacks the knight and takes the center.",
+  "e4 e5 Nc3 Nc6 f4 Nf6 fxe5 Nxe5 d4 Ng6": "The knight goes to g6 to avoid the pawn, but it is still short of squares.",
+  "e4 e5 Nc3 Nc6 f4 Nf6 fxe5 Nxe5 d4 Ng6 e5": "The pawn attacks the f6 knight again.",
+  "e4 e5 Nc3 Nc6 f4 Nf6 fxe5 Nxe5 d4 Ng6 e5 Ng8": "The knight has to go all the way back. White has a big center and is ahead in development.",
+  "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 d5": "Natural, since it strikes at the center and attacks the bishop, but the pawn is not protected enough.",
+  "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 d5 Nxd5": "White takes the pawn, and the knight attacks the knight on f6 and the c7 pawn.",
+  "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 d5 Nxd5 Na5": "Black attacks the bishop to win time.",
+  "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 d5 Nxd5 Na5 Ne3": "The knight retreats from d5 and guards the bishop on c4.",
+  "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 d5 Nxd5 Na5 Ne3 Bc5": "Black attacks the knight on e3.",
+  "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 d5 Nxd5 Na5 Ne3 Bc5 Bb3": "The bishop steps back, still aiming at f7, and White keeps its extra pawn.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 g6": "Natural, since it attacks the queen, but it opens the long diagonal and leaves the e5 pawn loose.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 g6 Qxe5+": "The queen takes the pawn with check and attacks the rook on h8.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 g6 Qxe5+ Be7": "Black blocks with the bishop, but the diagonal to the rook is still open.",
+  "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 g6 Qxe5+ Be7 Qxh8+": "The queen takes the rook. White is far ahead in material."
  },
  "plans": {
   "summary": "White plays Nc3 to keep the f-pawn free for an early f4. Against ...Nf6 you play the Vienna Gambit and fight for e5; against ...Nc6 you use Bc4 with a quick Qg4 or a solid d3 setup with f4 later. Black wants ...d5 to hit back in the center.",
@@ -501,6 +577,102 @@
    "m": "e4 e5 Nc3 Nc6 Bc4 Bc5 Qg4 Qf6 Nd5 Qxf2+ Kd1 d6 Qxg7",
    "who": "you",
    "lesson": "After 4.Qg4 Qf6 5.Nd5, the black queen is chased and c7 and g7 are both weak. If Black grabs f2 with check and later plays ...d6, Qxg7 wins the h8 rook."
+  },
+  {
+   "n": "4...Nc6? 5.Qxf7#",
+   "m": "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nc6 Qxf7#",
+   "who": "you",
+   "lesson": "After 3...Nxe4 4.Qh5, developing the knight to c6 forgets f7. The queen and bishop both hit it, so 5.Qxf7 is checkmate."
+  },
+  {
+   "n": "4...g6? 5.Qxe5+: the rook falls",
+   "m": "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 g6 Qxe5+ Qe7 Qxh8",
+   "who": "you",
+   "lesson": "Attacking the queen with ...g6 opens the long diagonal. 5.Qxe5+ wins a pawn with check, and after the block 6.Qxh8 takes the rook."
+  },
+  {
+   "n": "5...Nf5? 6.Qxf7#",
+   "m": "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nf5 Qxf7#",
+   "who": "you",
+   "lesson": "After 4...Nd6 5.Bb3, the queen and bishop both aim at f7. Moving the knight to f5 does not guard it, so 6.Qxf7 is checkmate."
+  },
+  {
+   "n": "6...Qe7? 7.Nxc7+: a fork wins the rook",
+   "m": "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 Qe7 Nxc7+ Kd8 Nxa8",
+   "who": "you",
+   "lesson": "6.Nb5 threatens Nxc7+ and Qxf7. Putting the queen on e7 guards f7 but not c7, so 7.Nxc7+ forks the king and the rook and 8.Nxa8 wins it."
+  },
+  {
+   "n": "4...Ng4? 5.Qxg4: the knight just hangs",
+   "m": "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng4 Qxg4 d6 Qxf4",
+   "who": "you",
+   "lesson": "After 4.e5 the knight must move, and ...Ng4 looks active, but the white queen takes it for free on g4. Then 6.Qxf4 wins the pawn back too."
+  },
+  {
+   "n": "4...Ne4? 5.Nxe4: a piece for a pawn",
+   "m": "e4 e5 Nc3 Nf6 f4 exf4 e5 Ne4 Nxe4 d6 exd6 Bxd6",
+   "who": "you",
+   "lesson": "The knight jumps to e4 hoping to trade, but 5.Nxe4 simply wins it. Black's ...d6 and ...Bxd6 get a pawn back, but White is a full piece ahead."
+  },
+  {
+   "n": "4...Nh5? 5.Qxh5: the knight has no guard",
+   "m": "e4 e5 Nc3 Nf6 f4 exf4 e5 Nh5 Qxh5",
+   "who": "you",
+   "lesson": "After 4.e5 the knight goes to h5, but nothing protects it. The queen on d1 sees h5 along the diagonal, so 5.Qxh5 wins a whole piece."
+  },
+  {
+   "n": "6...Qxe5? 7.Qxe5+: mate follows",
+   "m": "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Nd5 Nxd5 Qxe5 Qxe5+ Kd8 Qxc7+ Ke8 Qxc8#",
+   "who": "you",
+   "lesson": "After 6.Nxd5 the black queen grabs the e5 pawn, but the e-file is open. 7.Qxe5+ wins the queen with check and the attack ends in mate on c8."
+  },
+  {
+   "n": "3...Bxf2+? 4.Kxf2: a bishop for a pawn",
+   "m": "e4 e5 Nc3 Bc5 Nf3 Bxf2+ Kxf2 Nf6 d3",
+   "who": "you",
+   "lesson": "The bishop sacrifice on f2 looks tempting, but White's king simply takes it. Black has no attack, and White is a clean piece up for a pawn."
+  },
+  {
+   "n": "3...Qf6? 4.Nd5: the queen is chased away",
+   "m": "e4 e5 Nc3 Bc5 Nf3 Qf6 Nd5 Qd8 Nxe5 d6 Nc4",
+   "who": "you",
+   "lesson": "The early queen move hits f2 but leaves c7 and e5 weak. 4.Nd5 attacks the queen, and after it retreats 5.Nxe5 wins a pawn with a strong knight."
+  },
+  {
+   "n": "3...Bc5? 4.fxe5: the knight is attacked",
+   "m": "e4 e5 Nc3 Nf6 f4 Bc5 fxe5 Ng8 d4 Bb4 Qh5 g6",
+   "who": "you",
+   "lesson": "Ignoring the f4 pawn is a mistake. 4.fxe5 attacks the f6 knight, so ...Ng8 loses time, and 5.d4 then hits the bishop, leaving White a pawn up with a big center."
+  },
+  {
+   "n": "3...Bb4? 4.fxe5: the knight is attacked",
+   "m": "e4 e5 Nc3 Nf6 f4 Bb4 fxe5 Bxc3 dxc3 Ng8 Qg4",
+   "who": "you",
+   "lesson": "Pinning the knight does not stop 4.fxe5, which attacks the f6 knight. After ...Bxc3 5.dxc3 the knight must retreat to g8, and 6.Qg4 hits g7. White keeps the extra pawn and the bishop pair."
+  },
+  {
+   "n": "5...Bc5? 6.d4: the bishop is chased",
+   "m": "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 Bc5 d4 Bb4 Bxf4",
+   "who": "you",
+   "lesson": "After the knight has retreated, ...Bc5 walks into 6.d4. The bishop must move again, and White takes back the f4 pawn with a strong center."
+  },
+  {
+   "n": "3...Nf6? 4.fxe5: the knight is kicked back",
+   "m": "e4 e5 Nc3 Nc6 f4 Nf6 fxe5 Nxe5 d4 Ng6 e5 Ng8",
+   "who": "you",
+   "lesson": "Developing the knight to f6 right away loses a pawn after 4.fxe5. 5.d4 and 6.e5 then push the knights back, and White has a big center."
+  },
+  {
+   "n": "4...d5? 5.Nxd5: a free pawn",
+   "m": "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 d5 Nxd5 Na5 Ne3 Bc5 Bb3",
+   "who": "you",
+   "lesson": "Hitting the center with ...d5 looks natural, but the pawn is not protected enough. 5.Nxd5 wins it, and after ...Na5 White keeps the bishop with 7.Bb3."
+  },
+  {
+   "n": "5...g6? 6.Qxe5+: the rook falls",
+   "m": "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 g6 Qxe5+ Be7 Qxh8+",
+   "who": "you",
+   "lesson": "Chasing the queen with ...g6 opens the long diagonal. 6.Qxe5+ wins a pawn with check, and after the block White takes the rook on h8."
   }
  ]
 }

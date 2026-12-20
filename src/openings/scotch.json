@@ -372,7 +372,41 @@
   "e4 e5 Nf3 Nc6 d4 Nxd4 Nxd4 exd4 Qxd4 Qf6 e5 Qb6 Qxb6 axb6 Nc3": "Develop the knight. Black's doubled pawns are a long-term weakness.",
   "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 b6 Nc3 Ne7 Bf4": "The bishop develops with a hit on c7 and gets ready to meet ...Ng6 with a retreat. It also keeps ...Nc6 from gaining time on your queen.",
   "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 b6 Nc3 Ne7 Bf4 Ng6": "The knight attacks your bishop on f4 and heads for a good square. Black's queenside is slow after ...b6.",
-  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 b6 Nc3 Ne7 Bf4 Ng6 Bg3": "The bishop retreats to g3 and stays on the diagonal, keeping the pressure on c7. Castle queenside next and keep your lead in space."
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 b6 Nc3 Ne7 Bf4 Ng6 Bg3": "The bishop retreats to g3 and stays on the diagonal, keeping the pressure on c7. Castle queenside next and keep your lead in space.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3": "The bishop defends the knight on d4 and attacks the bishop on c5.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Nf6": "It develops and attacks e4, but it leaves the c5 bishop with no defender.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Nf6 Nxc6": "White takes the knight, which also attacks the queen on d8.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Nf6 Nxc6 bxc6": "Black recaptures, but the c5 bishop is still undefended.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Nf6 Nxc6 bxc6 Bxc5": "White wins the bishop for free.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Nf6 Nxc6 bxc6 Bxc5 Nxe4": "Black wins the e4 pawn back and attacks the bishop on c5.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Nf6 Nxc6 bxc6 Bxc5 Nxe4 Be3": "White retreats the bishop and stays a piece ahead.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bc4": "White attacks f7 and develops the bishop.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Be7": "It develops, but it leaves g7 with nothing to guard it, and the queen on d4 sees it.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Be7 Qxg7": "The queen takes g7 and attacks the undefended rook on h8.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Be7 Qxg7 Be6": "Black attacks the bishop on c4, hoping to trade it off.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Be7 Qxg7 Be6 Bxe6": "White takes the bishop on e6 and keeps the extra pawn from g7.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Be7 Qxg7 Be6 Bxe6 fxe6": "Black recaptures, but the rook on h8 is still attacked.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Be7 Qxg7 Be6 Bxe6 fxe6 Qxh8": "White takes the rook and Black's king and knight are loose.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Bxf2+": "A sacrifice that hopes to expose the king, but Black has nothing to follow up with.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Bxf2+ Kxf2": "White takes the bishop and the king is safe enough.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Bxf2+ Kxf2 bxc6": "Black takes the knight back, but is a bishop down for a pawn.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Bxf2+ Kxf2 bxc6 Kg1": "The king goes home and White keeps the extra piece.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Nge7": "It develops a piece, but it forgets that the c5 bishop needs a defender.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Nge7 Nxc6": "White takes the knight, attacking the queen and the e7 knight.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Nge7 Nxc6 Nxc6": "Black recaptures with the knight, but the knight cannot protect the bishop.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Nge7 Nxc6 Nxc6 Bxc5": "White takes the free bishop.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Bd3": "Natural, but the bishop blocks the d-file, so the queen no longer guards the d4 knight.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Bd3 Nxd4": "Black takes the knight. White cannot get it back.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Bd3 Nxd4 e5": "White attacks the knight on f6, but is a piece down.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Bd3 Nxd4 e5 Ng8": "The knight retreats and Black stays ahead.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Be3": "It offers a trade of bishops, which is usually fine, but not here.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Be3 Bxe3": "Black takes the bishop, forcing White to recapture with the f-pawn.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Be3 Bxe3 fxe3": "White recaptures, which opens the f-file and weakens the king.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Be3 Bxe3 fxe3 Qh4+": "Check along the open diagonal that also attacks the e4 pawn.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Be3 Bxe3 fxe3 Qh4+ Kd2": "The king has to step aside and the e4 pawn is loose.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Be3 Bxe3 fxe3 Qh4+ Kd2 Nf6": "The knight attacks the e4 pawn, which is attacked twice.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Be3 Bxe3 fxe3 Qh4+ Kd2 Nf6 Nc3": "White defends, but there are not enough defenders.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Be3 Bxe3 fxe3 Qh4+ Kd2 Nf6 Nc3 Nxe4+": "Black takes the pawn with check."
  },
  "plans": {
   "summary": "You open the center at once with d4, bring your pieces out fast, and play against Black's weakened pawns. Black wants quick development and pressure on your e4 pawn.",
@@ -402,6 +436,42 @@
    "m": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 Nf6 e5 Nh5 g4 Qh4 Be3",
    "who": "you",
    "lesson": "A knight on h5 has few squares when your e5 pawn covers f6. Attack it with g4, but guard your own loose pieces first, then take the knight."
+  },
+  {
+   "n": "5...Nf6? 6.Nxc6: the c5 bishop falls",
+   "m": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Nf6 Nxc6 bxc6 Bxc5 Nxe4 Be3",
+   "who": "you",
+   "lesson": "After 5.Be3 the c5 bishop is attacked and has no defender. 5...Nf6? ignores that, so 6.Nxc6 bxc6 7.Bxc5 wins the bishop. Black gets the e4 pawn back, but White is a piece up."
+  },
+  {
+   "n": "6...Be7? 7.Qxg7: the queen takes the pawn and attacks the rook",
+   "m": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Be7 Qxg7 Be6 Bxe6 fxe6 Qxh8",
+   "who": "you",
+   "lesson": "Once the bishop leaves f8, the g7 pawn is guarded by nothing. After 6...Be7? 7.Qxg7 attacks the rook on h8, and 7...Be6 8.Bxe6 fxe6 9.Qxh8 wins it."
+  },
+  {
+   "n": "5...Bxf2+? 6.Kxf2: the bishop sacrifice does not work",
+   "m": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Bxf2+ Kxf2 bxc6 Kg1",
+   "who": "you",
+   "lesson": "After 5.Nxc6, 5...Bxf2+ is a sacrifice with no follow up. 6.Kxf2 bxc6 7.Kg1 and White is a bishop up for a pawn, with the king safe again."
+  },
+  {
+   "n": "5...Nge7? 6.Nxc6: the bishop on c5 hangs",
+   "m": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Nge7 Nxc6 Nxc6 Bxc5",
+   "who": "you",
+   "lesson": "With 5...Nge7? Black loses the c5 bishop. 6.Nxc6 Nxc6 7.Bxc5 wins it for free, since Black's knight on c6 cannot take back on c5."
+  },
+  {
+   "n": "5.Bd3? Nxd4: the bishop blocks the queen's guard",
+   "m": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Bd3 Nxd4 e5 Ng8",
+   "who": "them",
+   "lesson": "Developing 5.Bd3? blocks the d-file, so the queen no longer guards the d4 knight. Black plays 5...Nxd4 and wins a piece. Guard e4 with 5.Nc3 first."
+  },
+  {
+   "n": "6.Be3? Bxe3 7.fxe3: the e4 pawn falls to Qh4+",
+   "m": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Be3 Bxe3 fxe3 Qh4+ Kd2 Nf6 Nc3 Nxe4+",
+   "who": "them",
+   "lesson": "After 5.Nxc6 bxc6, offering a bishop trade with 6.Be3? looks normal. But 7.fxe3 opens the f-file and 7...Qh4+ forks the king and the e4 pawn, so White loses a pawn. Play 6.Bd3 first."
   }
  ]
 }

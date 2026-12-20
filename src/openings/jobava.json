@@ -332,7 +332,40 @@
   "d4 d5 Nc3 e6 Bf4 a6 e4 Nf6 e5 Nfd7": "Black retreats and hits e5. Support it by developing.",
   "d4 d5 Nc3 e6 Bf4 a6 e4 Nf6 e5 Nfd7 Nce2": "Nce2 supports d4 and prepares Ng3. The knight on c3 was blocking the c-pawn.",
   "d4 d5 Nc3 e6 Bf4 a6 e4 Nf6 e5 Nfd7 Nce2 c5": "Black strikes at d4. Support it with c3.",
-  "d4 d5 Nc3 e6 Bf4 a6 e4 Nf6 e5 Nfd7 Nce2 c5 c3": "c3 supports d4 and gives the queen the a4 square. You keep a solid space advantage."
+  "d4 d5 Nc3 e6 Bf4 a6 e4 Nf6 e5 Nfd7 Nce2 c5 c3": "c3 supports d4 and gives the queen the a4 square. You keep a solid space advantage.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 Rb8": "Black wants to protect c7 or free the rook, but the b8 square is exactly where the bishop on f4 can land. This lets the bishop take c7 with tempo.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 Rb8 Bxc7": "The bishop takes a pawn and attacks the queen on d8 and the rook on b8 at once. Black cannot save both.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 Rb8 Bxc7 Qd7": "The queen steps aside and attacks the bishop, but the rook on b8 is still hanging to it.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 Rb8 Bxc7 Qd7 Bxb8": "The bishop takes the rook, winning the exchange plus a pawn. Even if the knight retakes, you are well ahead.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 Bf5": "Natural development, and the bishop eyes c2, but it forgets that c7 is only guarded by the queen. Your knight and bishop both aim at c7.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 Bf5 Nxc7+": "The knight takes c7 with check and also attacks the rook on a8. Taking back with the queen would run into Bxc7.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 Bf5 Nxc7+ Kd7": "The king steps up to attack the knight, but the rook on a8 still hangs.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 Bf5 Nxc7+ Kd7 Nxa8": "The knight grabs the rook and a pawn. Black may trap it later, but you are a full exchange up already.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 e5 dxe5 Nxe5": "It looks natural to win the pawn back with the knight, but this knight has no defender. The bishop on f4 already attacks it.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 e5 dxe5 Nxe5 Bxe5": "The bishop takes the loose knight for free and now also hits the knight on f6 and the pawn on c7.",
+  "d4 d5 Nc3 Nf6 Bf4 e6 e3 Nh5": "Natural, because the knight attacks your bishop. But e3 just opened the long diagonal from the queen on d1 to h5, and nothing guards this knight.",
+  "d4 d5 Nc3 Nf6 Bf4 e6 e3 Nh5 Qxh5": "The queen takes the knight for free and now eyes d5, f7 and h7. Black cannot chase it away easily.",
+  "d4 d5 Nc3 Nf6 Bf4 Bf5 e3 Bxc2": "The pawn on c2 looks loose, but the queen on d1 guards it. The bishop grabbed a pawn and now sits attacked by the queen.",
+  "d4 d5 Nc3 Nf6 Bf4 Bf5 e3 Bxc2 Qxc2": "The queen takes the bishop, winning a whole piece for one pawn.",
+  "d4 d5 Nc3 Nc6 Bf4 Nxd4": "The knight takes a pawn, and it looks safe. But your queen on d1 attacks d4 down an open file, and Black's d5 pawn stops the black queen from helping.",
+  "d4 d5 Nc3 Nc6 Bf4 Nxd4 Qxd4": "The queen takes the knight and Black cannot recapture, because the d5 pawn blocks the d-file. You win a piece for a pawn.",
+  "d4 d5 Nc3 Nf6 Bf4 e6 Bxc7": "The bishop takes a pawn, and it looks free. But the black queen on d8 guards c7, so you are just giving up a bishop for a pawn.",
+  "d4 d5 Nc3 Nf6 Bf4 e6 Bxc7 Qxc7": "The queen takes the bishop, and you have lost a whole piece for one pawn. Count who guards a pawn before taking it.",
+  "d4 d5 Nc3 Nf6 Nxd5": "The knight takes a pawn, but your own d4 pawn stands in front of the queen, so nothing protects the knight on d5.",
+  "d4 d5 Nc3 Nf6 Nxd5 Nxd5": "Black simply takes the knight. You are down a piece for a pawn, with no way to take it back.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 e5 Nxc7+": "The knight takes c7 with check, hoping Bxc7 follows. But the new pawn on e5 blocks the bishop's diagonal, so c7 is not protected.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 e5 Nxc7+ Qxc7": "The queen takes the knight and the bishop cannot recapture, because the e5 pawn is in the way. You lost a piece for a pawn.",
+  "d4 d5 Nc3 Nf6 Bf4 e6 Nb5 Na6 Nxc7+": "This looks like the fork, but Black has the knight on a6 as a second guard, so the c7 pawn is guarded twice.",
+  "d4 d5 Nc3 Nf6 Bf4 e6 Nb5 Na6 Nxc7+ Nxc7": "The knight on a6 takes it. You gave up a knight for a pawn, and the bishop cannot save it.",
+  "d4 d5 Nc3 Nf6 e4": "A bold try to take the center, but Black can simply take the pawn. The knight on c3 now blocks your c-pawn and has to be careful.",
+  "d4 d5 Nc3 Nf6 e4 dxe4": "Black takes the pawn. Retaking on e4 with the knight looks natural, but check what guards that square before you do it.",
+  "d4 d5 Nc3 Nf6 e4 dxe4 Nxe4": "Retaking with the knight is natural, but Black's knight on f6 attacks it and nothing guards it. Better is Bf4 or f3.",
+  "d4 d5 Nc3 Nf6 e4 dxe4 Nxe4 Nxe4": "The knight takes your knight and you cannot recapture. You are a full piece down for a pawn.",
+  "d4 d5 Nc3 Bf5 f3 Nf6 g4 Bxg4": "The pawn on g4 attacks the bishop, and taking it looks like a free pawn. But it takes the bishop into a recapture.",
+  "d4 d5 Nc3 Bf5 f3 Nf6 g4 Bxg4 fxg4": "The f-pawn takes the bishop. Black has won a pawn but lost a whole piece.",
+  "d4 d5 Nc3 Bf5 f3 Nf6 g4 Bxg4 fxg4 Nxg4": "Black wins a second pawn and hits h2, but you are up a bishop for two pawns and can chase the knight with h3 and e4.",
+  "d4 d5 Nc3 Nf6 Bf4 g6 Qd2 Bg7 Bh6 O-O e3": "Looks like natural development, but the pawn on e3 shuts the queen's diagonal, so the bishop on h6 is no longer protected.",
+  "d4 d5 Nc3 Nf6 Bf4 g6 Qd2 Bg7 Bh6 O-O e3 Bxh6": "Black takes the bishop for free, and your queen cannot recapture because the pawn on e3 blocks the way."
  },
  "plans": {
   "summary": "You put the knight on c3 and the bishop on f4 before the pawns, aiming both at c7. The Nb5 jump forces Black to spend time on defense. Later you choose between a quiet London setup with e3 and Bd3 and an aggressive plan with f3, g4, h4 and castling long.",
@@ -375,6 +408,84 @@
    "m": "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 e6 Nxc7+ Qxc7 Bxc7",
    "who": "you",
    "lesson": "When your knight is on b5 and bishop on f4, c7 is attacked twice. If Black forgets about it, Nxc7+ forks the king and rook, and after ...Qxc7 Bxc7 you win the queen for a knight."
+  },
+  {
+   "n": "4...Rb8? 5.Bxc7: queen and rook are forked",
+   "m": "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 Rb8 Bxc7 Qd7 Bxb8",
+   "who": "you",
+   "lesson": "After 4.Nb5 the c6 knight is pinned to nothing, but 4...Rb8 steps onto the b8 square the bishop reaches. 5.Bxc7 wins a pawn and attacks queen and rook at once, so 5...Qd7 6.Bxb8 wins the exchange."
+  },
+  {
+   "n": "4...Bf5? 5.Nxc7+: the fork wins a rook",
+   "m": "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 Bf5 Nxc7+ Kd7 Nxa8",
+   "who": "you",
+   "lesson": "Developing the bishop forgets c7. 5.Nxc7+ forks the king and the a8 rook; taking with the queen runs into 6.Bxc7, so 5...Kd7 6.Nxa8 wins a whole rook."
+  },
+  {
+   "n": "5...Nxe5? 6.Bxe5: the knight falls",
+   "m": "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 e5 dxe5 Nxe5 Bxe5",
+   "who": "you",
+   "lesson": "After 4...e5 5.dxe5, retaking with the knight looks natural. But the knight on e5 has no defender, so 6.Bxe5 simply wins a piece."
+  },
+  {
+   "n": "4.e3 Nh5? 5.Qxh5: e3 opened the queen's diagonal",
+   "m": "d4 d5 Nc3 Nf6 Bf4 e6 e3 Nh5 Qxh5",
+   "who": "you",
+   "lesson": "Attacking the bishop with ...Nh5 is natural, but once e3 is played the queen on d1 sees h5 through the open diagonal. 5.Qxh5 wins the knight for free."
+  },
+  {
+   "n": "4...Bxc2? 5.Qxc2: the pawn is guarded",
+   "m": "d4 d5 Nc3 Nf6 Bf4 Bf5 e3 Bxc2 Qxc2",
+   "who": "you",
+   "lesson": "The c2 pawn looks loose after e3, but the queen on d1 guards it. 4...Bxc2 5.Qxc2 costs Black a bishop for a pawn."
+  },
+  {
+   "n": "3...Nxd4? 4.Qxd4: the pawn is guarded",
+   "m": "d4 d5 Nc3 Nc6 Bf4 Nxd4 Qxd4",
+   "who": "you",
+   "lesson": "Taking the d4 pawn is tempting, since the bishop moved away from the d-file. But the black d5 pawn blocks the queen from recapturing, so 4.Qxd4 wins the knight for a pawn."
+  },
+  {
+   "n": "4.Bxc7? Qxc7: the pawn is guarded",
+   "m": "d4 d5 Nc3 Nf6 Bf4 e6 Bxc7 Qxc7",
+   "who": "them",
+   "lesson": "Grabbing c7 looks free because the bishop attacks it. But the queen guards that pawn, so 4.Bxc7 Qxc7 just loses your bishop for a pawn. Count the defenders first."
+  },
+  {
+   "n": "3.Nxd5? Nxd5: the d4 pawn blocks your queen",
+   "m": "d4 d5 Nc3 Nf6 Nxd5 Nxd5",
+   "who": "them",
+   "lesson": "The d5 pawn seems to hang to the knight, but your own d4 pawn stands in front of the queen. 3.Nxd5 Nxd5 loses a knight for a pawn."
+  },
+  {
+   "n": "5.Nxc7+? Qxc7: ...e5 closed the bishop's path",
+   "m": "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 e5 Nxc7+ Qxc7",
+   "who": "them",
+   "lesson": "After 4.Nb5 e5, the pawn blocks the bishop's diagonal to c7. 5.Nxc7+ Qxc7 can no longer be answered by Bxc7, so you lost a knight for a pawn. Take the e5 pawn or retreat instead."
+  },
+  {
+   "n": "5.Nxc7+? Nxc7: the fork is not a fork",
+   "m": "d4 d5 Nc3 Nf6 Bf4 e6 Nb5 Na6 Nxc7+ Nxc7",
+   "who": "them",
+   "lesson": "With the knight on a6, c7 is guarded twice. 5.Nxc7+ Nxc7 and the knight is simply lost for a pawn. Play 5.e3 and keep the pressure instead."
+  },
+  {
+   "n": "4.Nxe4? Nxe4: nothing recaptures",
+   "m": "d4 d5 Nc3 Nf6 e4 dxe4 Nxe4 Nxe4",
+   "who": "them",
+   "lesson": "After 3.e4 dxe4, retaking with the knight looks natural. But nothing protects the e4 knight, so 4.Nxe4 Nxe4 wins a piece for Black."
+  },
+  {
+   "n": "5...Bxg4? 6.fxg4 Nxg4: the g-pawn is bait",
+   "m": "d4 d5 Nc3 Bf5 f3 Nf6 g4 Bxg4 fxg4 Nxg4",
+   "who": "you",
+   "lesson": "The g4 pawn attacks the bishop, and taking it looks like a free pawn. But 6.fxg4 simply wins the bishop, and 6...Nxg4 only gets two pawns back for a whole piece."
+  },
+  {
+   "n": "6.e3? Bxh6: the pawn blocks your queen",
+   "m": "d4 d5 Nc3 Nf6 Bf4 g6 Qd2 Bg7 Bh6 O-O e3 Bxh6",
+   "who": "them",
+   "lesson": "The bishop on h6 is protected only by the queen on d2 along the diagonal. 6.e3 looks like natural development but shuts that diagonal, so 6...Bxh6 wins a piece."
   }
  ]
 }

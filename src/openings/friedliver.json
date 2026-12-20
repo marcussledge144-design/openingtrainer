@@ -368,7 +368,41 @@
   "e4 e5 Nf3 Nc6 Bc4 d6 c3 Bg4 Qb3 Qd7": "Black defends f7 but leaves b7 hanging.",
   "e4 e5 Nf3 Nc6 Bc4 d6 c3 Bg4 Qb3 Qd7 Qxb7": "Take the pawn and make a threat.",
   "e4 e5 Nf3 Nc6 Bc4 d6 c3 Bg4 Qb3 Qd7 Qxb7 Rb8": "Attacks your queen and the b2 pawn.",
-  "e4 e5 Nf3 Nc6 Bc4 d6 c3 Bg4 Qb3 Qd7 Qxb7 Rb8 Qa6": "The queen steps back and keeps your extra pawn. Stay active and develop quickly."
+  "e4 e5 Nf3 Nc6 Bc4 d6 c3 Bg4 Qb3 Qd7 Qxb7 Rb8 Qa6": "The queen steps back and keeps your extra pawn. Stay active and develop quickly.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 h6": "Natural, since it kicks the knight, but it leaves f7 hanging to a fork. Your own bishop on c4 stops the king from ever taking back.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 h6 Nxf7": "The knight takes f7 and attacks the queen and the rook on h8. The king cannot capture because your bishop on c4 guards f7.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 h6 Nxf7 Qe7": "Black saves the queen but the rook on h8 is still hanging, and the knight on f7 is protected by the bishop.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 h6 Nxf7 Qe7 Nxh8": "You win the rook. The knight on h8 is a little stuck, but you are up the exchange and a pawn with a strong attack.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 Bxd5 Qe7": "Natural, since it protects the king and the e-file, but it allows a bishop check that also attacks the rook on a8.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 Bxd5 Qe7 Bxc6+": "The bishop takes the knight with check, and bxc6 is forced. The pawn recapture opens the long diagonal for your queen.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 Bxd5 Qe7 Bxc6+ bxc6": "The b-pawn takes, and the c6 pawn is now undefended. Your queen on f3 attacks it with check.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 Bxd5 Qe7 Bxc6+ bxc6 Qxc6+": "The queen takes the pawn with check and forks the king with the rook on a8.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 Bxd5 Qe7 Bxc6+ bxc6 Qxc6+ Qd7": "Black blocks with the queen. Taking on a8 still wins the rook, because the rook is unprotected.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 Bxd5 Qe7 Bxc6+ bxc6 Qxc6+ Qd7 Qxa8": "You win the rook and stay a whole rook up with Black's king stuck in the center.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Qe7": "Natural, since the queen eyes f7, but with the knight and bishop both aiming at f7 she is overworked.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Qe7 Bxf7+": "The bishop takes f7 with check. If Black takes with the queen, the knight takes back and wins her.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Qe7 Bxf7+ Kd8": "The king has to go to d8, losing castling. White is a pawn up and Black's king is in the open.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Qe7 Bxf7+ Kd8 Bb3": "The bishop retreats safely to keep the pawn. Black's king cannot castle and White has an easy lead.",
+  "e4 e5 Nf3 Nc6 Bc4 h6 d4 Nxd4": "Natural, since the knight takes a pawn and the e5 pawn guards it, but that guard can be removed.",
+  "e4 e5 Nf3 Nc6 Bc4 h6 d4 Nxd4 Nxe5": "The knight takes the pawn that guarded d4. Now the Nd4 is attacked by the queen and Nxf7 is threatened.",
+  "e4 e5 Nf3 Nc6 Bc4 h6 d4 Nxd4 Nxe5 Qe7": "Black attacks the knight, but the knight on d4 is still loose, and the queen takes it for free.",
+  "e4 e5 Nf3 Nc6 Bc4 h6 d4 Nxd4 Nxe5 Qe7 Qxd4": "You win the knight for a pawn. You are a piece up with a big lead.",
+  "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O Bc5": "Natural, since it develops and eyes f2, but it leaves f7 only guarded by the king.",
+  "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O Bc5 Bxf7+": "The bishop takes f7 with check. You win a pawn and force the king off its castling square.",
+  "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O Bc5 Bxf7+ Kf8": "The king takes f7 is impossible, so it steps to f8. Black has lost the right to castle.",
+  "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O Bc5 Bxf7+ Kf8 Bb3": "The bishop retreats and keeps the pawn. Black cannot castle and White is clearly ahead.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Qd7": "Natural, since it hits the knight on f7, but it forgets the rook on h8 and the knight can simply go there.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Qd7 Nxh8": "You win the rook. The knight on h8 may be trapped later, but you are way ahead in material.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 Ng5": "Natural, since it attacks f7, but the queen on d8 sees the knight along the diagonal now that the e7 pawn is gone.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 Ng5 Qxg5": "The queen takes the knight and White has nothing to show for it. You have lost a whole piece.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Bxf7+": "A tempting sacrifice, but without a knight on g5 there is no follow-up. Black can simply take the bishop.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Bxf7+ Kxf7": "Black takes the bishop and the king is exposed, but White has no real attack and has given up a piece.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Bxf7+ Kxf7 Nxe4": "You win the knight back, but d5 is coming with a tempo on your knight.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Bxf7+ Kxf7 Nxe4 d5": "The pawn hits the knight, and the knight has to move again. Black is gaining time and space in the center.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Bxf7+ Kxf7 Nxe4 d5 Ng3": "The knight retreats, but it is not very safe on g3 and Black has more pawns in the center.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Bxf7+ Kxf7 Nxe4 d5 Ng3 e4": "The pawn attacks the knight on f3 and your pieces are being driven back. Black has a clear edge.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3": "Black has a good reply here: the knight on f6 can take the pawn on e4, and the pin on e4 does not hold.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4": "The knight takes the pawn, and White cannot take it back easily. The mistake comes next, when White sacrifices on f7 for nothing."
  },
  "plans": {
   "summary": "You hit f7 with knight and bishop on move four. If Black takes back on d5 with the knight, you get a huge attack. Good defenders play 5...Na5 instead, so learn to keep your extra pawn there too.",
@@ -411,6 +445,54 @@
    "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Nxf7 Bxf2+ Kxf2 Nxe4+ Ke3 Qh4 g3 Nxg3 Nxh8 Qf4+ Kd3 Qd4#",
    "who": "them",
    "lesson": "Against the Traxler, take on f7 with the bishop. If you grab with the knight, keep your king near home and never take the h8 rook while your king is under fire."
+  },
+  {
+   "n": "4...h6? 5.Nxf7: the fork wins a rook",
+   "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 h6 Nxf7 Qe7 Nxh8",
+   "who": "you",
+   "lesson": "After 4.Ng5, 4...h6? tries to kick the knight, but 5.Nxf7 forks the queen and the rook on h8. The king cannot take because your bishop on c4 guards f7, so you win the exchange and more."
+  },
+  {
+   "n": "8...Qe7? 9.Bxc6+: the rook on a8 falls",
+   "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 Bxd5 Qe7 Bxc6+ bxc6 Qxc6+ Qd7 Qxa8",
+   "who": "you",
+   "lesson": "In the main Fried Liver after 8.Bxd5, 8...Qe7? walks into 9.Bxc6+ bxc6 10.Qxc6+. The queen forks the king and the rook, so Black gives up the rook on a8 and the game."
+  },
+  {
+   "n": "4...Qe7? 5.Bxf7+ Kd8: the king is stuck",
+   "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Qe7 Bxf7+ Kd8 Bb3",
+   "who": "you",
+   "lesson": "4...Qe7? looks like it defends f7, but 5.Bxf7+ wins the pawn, and 5...Qxf7 6.Nxf7 wins the queen. After 5...Kd8 Black has lost the right to castle and is a pawn down."
+  },
+  {
+   "n": "4.d4 Nxd4? 5.Nxe5: the knight is now loose",
+   "m": "e4 e5 Nf3 Nc6 Bc4 h6 d4 Nxd4 Nxe5 Qe7 Qxd4",
+   "who": "you",
+   "lesson": "After 3...h6 4.d4, taking with 4...Nxd4? is natural, but 5.Nxe5 removes the pawn that guarded the knight and also threatens Nxf7. After 5...Qe7 6.Qxd4 you are a full piece up."
+  },
+  {
+   "n": "5...Bc5? 6.Bxf7+ Kf8 7.Bb3: the king loses castling",
+   "m": "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O Bc5 Bxf7+ Kf8 Bb3",
+   "who": "you",
+   "lesson": "After 3...Nd4 4.Nxd4 exd4 5.O-O, 5...Bc5? drops the f7 pawn to 6.Bxf7+. The king on f8 cannot castle, and you keep the pawn and a lead in development."
+  },
+  {
+   "n": "6...Qd7? 7.Nxh8: the knight wins a rook",
+   "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Qd7 Nxh8",
+   "who": "you",
+   "lesson": "After 6.Nxf7, 6...Qd7? tries to avoid taking the knight, but 7.Nxh8 simply wins the rook. The knight may be stuck there for a while, yet you are a whole rook ahead."
+  },
+  {
+   "n": "4.Ng5? Qxg5: the knight hangs",
+   "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 Ng5 Qxg5",
+   "who": "them",
+   "lesson": "Against 3...Bc5, 4.Ng5? looks like the usual attack on f7, but the e7 pawn has already moved. The queen takes it with 4...Qxg5, and you lose a whole knight for nothing."
+  },
+  {
+   "n": "5.Bxf7+? Kxf7 6.Nxe4 d5: the king hunt fails",
+   "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Bxf7+ Kxf7 Nxe4 d5 Ng3 e4",
+   "who": "them",
+   "lesson": "After 4.Nc3 Nxe4, 5.Bxf7+? tries a Fried Liver style sacrifice, but there is no knight on g5 to join the attack. Black gets the bishop and a big center, and your pieces get pushed back."
   }
  ]
 }

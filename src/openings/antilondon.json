@@ -343,7 +343,50 @@
   "d4 Nf6 Bf4 c5 e3 cxd4 exd4 d5 Nf3": "White develops the knight, which protects d4 and eyes e5, a key square for both sides.",
   "d4 Nf6 Bf4 c5 e3 cxd4 exd4 d5 Nf3 Nc6": "Hit d4 and develop with tempo. White now needs to defend that pawn, so you gain time.",
   "d4 Nf6 Bf4 c5 e3 cxd4 exd4 d5 Nf3 Nc6 c3": "Support d4 with the pawn, but this blocks the knight from c3. Your bishop can come to f5.",
-  "d4 Nf6 Bf4 c5 e3 cxd4 exd4 d5 Nf3 Nc6 c3 Bf5 Qb3": "Attack b7 and d5 with the queen, so you have to defend both pawns."
+  "d4 Nf6 Bf4 c5 e3 cxd4 exd4 d5 Nf3 Nc6 c3 Bf5 Qb3": "Attack b7 and d5 with the queen, so you have to defend both pawns.",
+  "d4 d5 Nc3 Nf6 Bf4 c5 Nb5": "This looks like a threat to a7 and c7, but the knight is far from home with no support. A queen check is coming.",
+  "d4 d5 Nc3 Nf6 Bf4 c5 Nb5 Qa5+": "Check, and the queen also attacks the knight on b5. White cannot save both the king and the knight.",
+  "d4 d5 Nc3 Nf6 Bf4 c5 Nb5 Qa5+ Bd2": "White blocks the check and hits your queen, hoping to trade. But the knight on b5 is still hanging.",
+  "d4 d5 Nc3 Nf6 Bf4 c5 Nb5 Qa5+ Bd2 Qxb5": "You take the knight for free. White cannot recapture, so you are a full piece up with a healthy position.",
+  "d4 d5 Bf4 Nf6 e3 c5 Nf3": "White's knight covers d4 and e5 and prepares Nbd2. Nothing is hanging, so you can keep building with ...Nc6.",
+  "d4 d5 Bf4 Nf6 e3 c5 Nf3 Nc6": "Your knight adds a second attacker on d4 and prepares to meet the center with ...cxd4 and ...Qb6.",
+  "d4 d5 Bf4 Nf6 e3 c5 Nf3 Nc6 Nbd2": "White guards the knight on f3 and the e4 square. The b2 pawn has no defender, which gives you ...Qb6 ideas.",
+  "d4 d5 Bf4 Nf6 e3 c5 Nf3 Nc6 Nbd2 cxd4": "You trade a flank pawn for a central one and open the c-file. White must recapture, and your queen can head for b6.",
+  "d4 d5 Bf4 Nf6 e3 c5 Nf3 Nc6 Nbd2 cxd4 exd4": "White recaptures and keeps a pawn on d4, but the b2 pawn is still undefended.",
+  "d4 d5 Bf4 Nf6 e3 c5 Nf3 Nc6 Nbd2 cxd4 exd4 Qb6": "Your queen hits b2 and d4 at once. It also eyes b5, a square White's bishop might want.",
+  "d4 d5 Bf4 Nf6 e3 c5 Nf3 Nc6 Nbd2 cxd4 exd4 Qb6 Bb5": "White attacks your knight on c6, hoping to double your pawns. But the bishop on b5 has no defender and your queen attacks it.",
+  "d4 d5 Bf4 Nf6 e3 c5 Nf3 Nc6 Nbd2 cxd4 exd4 Qb6 Bb5 Qxb5": "You take the bishop for free. The queen on b5 also hits b2, so White is down a piece with more trouble to come.",
+  "d4 d5 Bf4 Nf6 e3 e6": "A solid reply that supports d5 and opens the f8 bishop. You will challenge the London bishop with ...Bd6.",
+  "d4 d5 Bf4 Nf6 e3 e6 Nf3": "White's knight covers e5 and d4 and keeps the London setup flexible. You can go ahead with ...Bd6.",
+  "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6": "Challenge the London bishop. If White trades, you recapture and get a comfortable position with no weaknesses.",
+  "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bxd6": "White takes first, a normal trade. You can recapture and keep a healthy pawn structure.",
+  "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bxd6 Qxd6": "Recapture with the queen, which keeps your pawns intact. The queen also eyes the h2 pawn along the diagonal.",
+  "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bxd6 Qxd6 Bd3": "White's bishop now eyes h7, which can tempt a bishop sacrifice. Your knight on f6 guards h7, so it is only a bluff.",
+  "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bxd6 Qxd6 Bd3 O-O": "Castle to safety. Your king stands next to h7, but with your knight on f6 guarding it, the Greek gift will not work.",
+  "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bxd6 Qxd6 Bd3 O-O Bxh7+": "A famous trick, but there is no follow-up here. White has no queen on h5 or knight on g5 ready, so this just gives away a bishop.",
+  "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bxd6 Qxd6 Bd3 O-O Bxh7+ Nxh7": "Take the bishop. You are a piece up for a pawn and your king is safe, so White's attack is empty.",
+  "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 Qe7 Bxh7+": "A Greek gift without enough support: White's queen is nowhere near h5. Black can simply take the bishop.",
+  "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 Qe7 Bxh7+ Nxh7": "Your knight takes the bishop. You are a piece up for a pawn, and the knight can return to f6 later.",
+  "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 Qe7 Bxh7+ Nxh7 Ng5": "White hopes to attack your knight and king, but the knight on g5 has no support from the queen or the bishop.",
+  "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 Qe7 Bxh7+ Nxh7 Ng5 Nxg5": "Take the knight. You are now up a bishop and a knight for a pawn, and White has no attack left.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6": "Your knight hits d4 and adds a developing piece. You are also ready for ...e5 to strike at the London bishop.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5": "White's knight attacks c7, which only your queen guards, and a7. This threatens Nxc7+ with a fork of king and rook, so deal with it.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 Bf5": "Natural development, but it ignores the threat on c7. The move needed here was ...e5, which attacks the bishop on f4.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 Bf5 Nxc7+": "The fork: the knight checks your king and attacks the rook on a8. Taking with the queen loses to Bxc7.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 Bf5 Nxc7+ Kd7": "The king steps up and attacks the knight, but the rook on a8 cannot be saved. ...Qxc7 would lose to Bxc7.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 Bf5 Nxc7+ Kd7 Nxa8": "White has won the exchange and a pawn. The knight on a8 is awkward, but Black is clearly worse.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 e6": "A natural pawn move, but it does nothing about the threat on c7. The knight on b5 is about to fork your king and rook.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 e6 Nxc7+": "The knight forks the king and the rook on a8. Taking with the queen loses to Bxc7, so the king must move.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 e6 Nxc7+ Ke7": "This avoids losing the queen, but the rook on a8 is left hanging and your king is exposed on e7.",
+  "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 e6 Nxc7+ Ke7 Nxa8": "White wins the exchange and a pawn, and Black's king is stuck in the center. Check c7 before you develop.",
+  "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 Nh5": "It looks active: the knight hits the bishop on f4 and wants to trade it. But the knight on h5 has no protection.",
+  "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 Nh5 Qxh5": "White's queen takes the knight along the open d1 to h5 diagonal. Black is down a full piece with no compensation.",
+  "d4 d5 Bf4 c5": "Hit the d4 pawn and open the diagonal for your queen. Your queen can come to b6 next to attack b2.",
+  "d4 d5 Bf4 c5 e3": "White supports d4 and frees the f1 bishop. But the b2 pawn is left without a defender.",
+  "d4 d5 Bf4 c5 e3 Qb6": "Your queen attacks b2, which has no defender. White must defend it or let you win a pawn.",
+  "d4 d5 Bf4 c5 e3 Qb6 Nc3": "White develops and attacks d5, leaving b2 as bait. The pawn looks free, but taking it is dangerous.",
+  "d4 d5 Bf4 c5 e3 Qb6 Nc3 Qxb2": "A greedy grab that pulls the queen far from the center. Your d5 pawn is left to the knight and your queen may get stuck.",
+  "d4 d5 Bf4 c5 e3 Qb6 Nc3 Qxb2 Nxd5": "The knight takes d5, escapes the queen, and threatens Nc7+ forking king and rook. Black is in trouble."
  },
  "plans": {
   "summary": "White wants a safe pyramid of pawns on c3, d4 and e3, with the bishop on f4 and often an attack on your king later. You hit the pyramid early with ...c5, use the queen on b6 against the b2 pawn the bishop left behind, and develop your light-squared bishop before playing ...e6.",
@@ -387,6 +430,54 @@
    "m": "d4 Nf6 Bf4 c5 e3 Qb6 Nc3 cxd4 exd4 a6 Nf3 Qxb2 Na4 Qb4+ Bd2 Qxa4",
    "who": "you",
    "lesson": "After you grab b2 and the knight hits your queen from a4, ...Qb4+ attacks the king and the knight together. Only c3 saves White; Bd2 loses the knight."
+  },
+  {
+   "n": "4.Nb5? Qa5+: the knight has nowhere to go",
+   "m": "d4 d5 Nc3 Nf6 Bf4 c5 Nb5 Qa5+ Bd2 Qxb5",
+   "who": "you",
+   "lesson": "Against ...c5, 4.Nb5 looks like it hits c7, but 4...Qa5+ checks the king and attacks the knight at once. After 5.Bd2 Qxb5 you are a full piece up. Look for this check whenever a white knight jumps to b5."
+  },
+  {
+   "n": "7.Bb5? Qxb5: the pin that isn't",
+   "m": "d4 d5 Bf4 Nf6 e3 c5 Nf3 Nc6 Nbd2 cxd4 exd4 Qb6 Bb5 Qxb5",
+   "who": "you",
+   "lesson": "After ...Qb6, White's 7.Bb5 tries to pin your knight on c6, but your queen already attacks b5 and nothing guards the bishop. 7...Qxb5 simply wins a piece."
+  },
+  {
+   "n": "7.Bxh7+? Nxh7: a Greek gift with no follow-up",
+   "m": "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bxd6 Qxd6 Bd3 O-O Bxh7+ Nxh7",
+   "who": "you",
+   "lesson": "The bishop sacrifice on h7 only works when the knight on f6 is gone or pinned. Here 7...Nxh7 takes the bishop for free and White has no attack, so you finish a piece up for a pawn."
+  },
+  {
+   "n": "9.Bxh7+? Nxh7 10.Ng5 Nxg5: the gift fails again",
+   "m": "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 Qe7 Bxh7+ Nxh7 Ng5 Nxg5",
+   "who": "you",
+   "lesson": "With your queen on e7 and the bishop on d6 watching g3, 9.Bxh7+ has no real threats behind it. After 9...Nxh7 10.Ng5 Nxg5 you have won a bishop and a knight for a pawn."
+  },
+  {
+   "n": "4...Bf5? 5.Nxc7+: the fork on c7",
+   "m": "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 Bf5 Nxc7+ Kd7 Nxa8",
+   "who": "them",
+   "lesson": "After 3.Bf4 Nc6 4.Nb5, the knight attacks c7, which only your queen guards. 4...Bf5 develops and ignores that, so 5.Nxc7+ forks king and rook and wins the exchange after 5...Kd7 6.Nxa8. Deal with the threat to c7 before you develop."
+  },
+  {
+   "n": "4...e6? 5.Nxc7+: another fork on c7",
+   "m": "d4 d5 Nc3 Nf6 Bf4 Nc6 Nb5 e6 Nxc7+ Ke7 Nxa8",
+   "who": "them",
+   "lesson": "Black's ...e6 opens the queen's diagonal but still leaves c7 unguarded. 5.Nxc7+ forks king and rook, and 5...Qxc7 is no better because 6.Bxc7 wins the queen. After 5...Ke7 6.Nxa8 White is up the exchange and more."
+  },
+  {
+   "n": "5...Nh5? 6.Qxh5: the queen sees h5",
+   "m": "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 Nh5 Qxh5",
+   "who": "them",
+   "lesson": "Hitting the bishop with ...Nh5 only works when White's queen cannot reach h5. Here the knight on f3 has not been played, so the diagonal from d1 is open and 6.Qxh5 wins a piece."
+  },
+  {
+   "n": "4...Qxb2? 5.Nxd5: the pawn is poisoned",
+   "m": "d4 d5 Bf4 c5 e3 Qb6 Nc3 Qxb2 Nxd5",
+   "who": "them",
+   "lesson": "After ...Qb6 and Nc3 the b2 pawn looks free, but 4...Qxb2? 5.Nxd5 attacks c7 and leaves your queen offside, with Rb1 and Bxc7 coming. Defend b7 and ...e6 first."
   }
  ]
 }

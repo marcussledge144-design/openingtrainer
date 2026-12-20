@@ -189,7 +189,34 @@
   "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ c3 Qxf4 e3": "White attacks your queen. Move it with a threat.",
   "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ c3 Qxf4 e3 Qf5": "Attacks the knights on b1 and f3 and the pawn on e5. The queen is safe on f5.",
   "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ c3 Qxf4 e3 Qf5 Qd5": "White's queen hits c6, d7 and f7. Trade queens to defuse the threats.",
-  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ c3 Qxf4 e3 Qf5 Qd5 Qe6": "Offers a queen trade. You are a piece up, so trading queens makes the win easy."
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ c3 Qxf4 e3 Qf5 Qd5 Qe6": "Offers a queen trade. You are a piece up, so trading queens makes the win easy.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Qd2 Qxb2 Qc3": "Natural, since it hits the queen and a1, but the queen on c3 can be pinned against the king by a bishop move.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Qd2 Qxb2 Qc3 Bb4": "The bishop pins the queen to the king and the rook on a1 hangs too. White cannot keep both, so you win at least a queen.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Qd2": "Natural, since it protects the bishop and tries to hold things together, but it leaves the rook and the first rank loose.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Qd2 Bxc3": "You take the bishop and attack the queen. Nxc3 is White's only decent reply, and you still win the rook with Qxa1+.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Qd2 Bxc3 Qxc3": "Natural, but the queen leaves the first rank and the king is left with no cover on c1.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Qd2 Bxc3 Qxc3 Qc1#": "Checkmate. The queen checks along the first rank, and the king has no escape square with its own pieces in the way.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Nbd2": "Natural, since it blocks the check, but it leaves the bishop on f4 with no protection at all.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Nbd2 Qxf4": "The bishop was undefended, so you just take it. You are a full piece up with a safe queen.",
+  "d4 e5 dxe5 Nc6 Bf4 g5 Bxg5": "Natural, since it grabs a pawn and attacks the queen, but the queen on d8 simply takes the bishop first.",
+  "d4 e5 dxe5 Nc6 Bf4 g5 Bxg5 Qxg5": "Your queen takes the bishop for free. You are a piece up for a pawn.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Qd5 f6 Qxc6": "Natural-looking, since the queen takes a knight, but the d7 pawn guards c6, so the queen is simply lost.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Qd5 f6 Qxc6 dxc6": "The pawn takes the queen. White gave up a queen for a knight and the position is lost.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Bxb4": "Natural, since it removes the pinning bishop, but it does nothing about the hanging rook on a1.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Bxb4 Nxb4": "Your knight recaptures and attacks a2 and c2. The rook on a1 still hangs to your queen, so you are far ahead.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Nc3 Qxf4 e3": "Natural, since it attacks your queen, but White gives up the chance for Nd5 and just loses time.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Nc3 Qxf4 e3 Qh6": "The queen retreats safely, attacks h2 and e3, and you keep the extra bishop with an easy position.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Nc3 Qxe5": "Natural, since it grabs the e5 pawn, but the knight on f3 guards it and your queen is attacked by a cheaper piece.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Nc3 Qxe5 Nxe5": "The knight takes your queen. You will win a knight back, but you are way down in material.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Nc3 Qxe5 Nxe5 Nxe5": "You win a knight for the queen, but White is up a lot of material and you are lost.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3 Qxc3": "Natural, since it takes a knight for free, but the queen on c3 is attacked by the bishop on d2.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3 Qxc3 Bxc3": "The bishop takes your queen. A knight is not worth a queen and you are lost.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e3 Qb4+": "Natural, since the check worked in other lines, but with e3 played the queen has little to attack here.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e3 Qb4+ Nc3": "White blocks and develops with tempo, and now your queen on b4 must move again.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e3 Qb4+ Nc3 Qc5": "Natural, since it keeps an eye on c3 and e3, but it leaves the queen in the way of a coming knight jump.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 e3 Qb4+ Nc3 Qc5 Nd5": "The knight threatens Nxc7+ forking the king and rook. White leads in development and you are in trouble.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Nc3 Qxb2": "Natural, since it wins a pawn and attacks a1 and c3, but it ignores the free bishop on f4.",
+  "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Nc3 Qxb2 Bd2": "The bishop protects the knight and prepares Rb1. Your queen is chased around, and you missed Qxf4, which won a bishop."
  },
  "traps": [
   {
@@ -197,6 +224,78 @@
    "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Bd2 Qxa1",
    "who": "you",
    "lesson": "After 4.Bf4 Qb4+ 5.Bd2 Qxb2 6.Bc3? Bb4, White's rook on a1 hangs because the knight on b1 blocks the queen. Black wins at least a rook."
+  },
+  {
+   "n": "5.Qd2? Qxb2 6.Qc3? Bb4: the queen is trapped",
+   "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Qd2 Qxb2 Qc3 Bb4",
+   "who": "you",
+   "lesson": "After 4.Bf4 Qb4+ 5.Qd2? Qxb2, the queen cannot leave the b2 pawn alone. 6.Qc3? Bb4 pins the queen to the king, and the rook on a1 hangs too, so White loses the queen."
+  },
+  {
+   "n": "7.Qd2? Bxc3 8.Qxc3?? Qc1#: back-rank mate",
+   "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Qd2 Bxc3 Qxc3 Qc1#",
+   "who": "you",
+   "lesson": "Once White's rook is trapped, any slip loses fast. After 7.Qd2? Bxc3 White must recapture with the knight. 8.Qxc3?? lets your queen jump to c1 with mate."
+  },
+  {
+   "n": "5.Nbd2? Qxf4: the bishop hangs",
+   "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Nbd2 Qxf4",
+   "who": "you",
+   "lesson": "After 4.Bf4 Qb4+, blocking with 5.Nbd2? leaves the bishop on f4 undefended. Take it for free with 5...Qxf4 and you are a piece up."
+  },
+  {
+   "n": "5.c3? Qxf4: the same mistake with a pawn",
+   "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ c3 Qxf4",
+   "who": "you",
+   "lesson": "5.c3? attacks your queen, so it looks natural, but it forgets the bishop on f4. Capture 5...Qxf4 and you win a piece for nothing."
+  },
+  {
+   "n": "3.Bf4 g5 4.Bxg5? Qxg5: the bishop is lost",
+   "m": "d4 e5 dxe5 Nc6 Bf4 g5 Bxg5 Qxg5",
+   "who": "you",
+   "lesson": "After 3.Bf4 g5!, White's bishop is attacked. 4.Bxg5? grabs a pawn, but your queen on d8 sees g5 along the diagonal, so 4...Qxg5 wins the bishop."
+  },
+  {
+   "n": "4.Qd5 f6 5.Qxc6?? dxc6: the queen for a knight",
+   "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 Qd5 f6 Qxc6 dxc6",
+   "who": "you",
+   "lesson": "After 4.Qd5 f6, White's queen is a bit stuck. 5.Qxc6?? takes a knight that is defended by the d7 pawn, so after 5...dxc6 White has given up a queen for a knight."
+  },
+  {
+   "n": "7.Bxb4? Nxb4: the rook on a1 still hangs",
+   "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Bxb4 Nxb4",
+   "who": "you",
+   "lesson": "In the main trap, 7.Bxb4? takes your bishop but does not save the rook. 7...Nxb4 threatens both Qxa1 and ...Nc2+, and White cannot stop everything."
+  },
+  {
+   "n": "5.Nc3 Qxf4 6.e3? Qh6: a clean extra bishop",
+   "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Nc3 Qxf4 e3 Qh6",
+   "who": "you",
+   "lesson": "After 5.Nc3 Qxf4, White needs 6.Nd5 to make trouble. 6.e3? attacks your queen but lets it retreat to h6 safely, and you stay a bishop up."
+  },
+  {
+   "n": "4.Nc3 Qxe5?? 5.Nxe5: the queen is lost",
+   "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 Nc3 Qxe5 Nxe5 Nxe5",
+   "who": "them",
+   "lesson": "After 4.Nc3 the e5 pawn looks free for your queen. But it is guarded by the knight on f3, so 4...Qxe5?? 5.Nxe5 wins your queen for a knight. Develop with 4...Nxe5 instead."
+  },
+  {
+   "n": "6.Nc3 Qxc3? 7.Bxc3: the queen for a knight",
+   "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3 Qxc3 Bxc3",
+   "who": "them",
+   "lesson": "After 6.Nc3, taking the knight with 6...Qxc3? is greedy. The bishop on d2 recaptures and you lose your queen for a knight. Play 6...Bb4 and fight on."
+  },
+  {
+   "n": "4.e3 Qb4+? 5.Nc3 Qc5 6.Nd5: your queen runs out of safe squares",
+   "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 e3 Qb4+ Nc3 Qc5 Nd5",
+   "who": "them",
+   "lesson": "After 4.e3, the check 4...Qb4+? only helps White develop with 5.Nc3. Your queen is pushed around and 6.Nd5 threatens Nxc7+, a fork of king and rook. Recapture on e5 instead."
+  },
+  {
+   "n": "5.Nc3 Qxb2? 6.Bd2: the queen has to give itself up",
+   "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Nc3 Qxb2 Bd2",
+   "who": "them",
+   "lesson": "After 5.Nc3, grabbing 5...Qxb2? is the mistake. 6.Bd2 threatens the knight and rook-queen tricks, and your queen has no safe squares left. Take 5...Qxf4 instead."
   }
  ]
 }

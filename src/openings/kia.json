@@ -457,7 +457,25 @@
   "e4 e5 Nf3 Nc6 g3 Nf6 Bg2 Nxe4 O-O Bc5": "Black adds the bishop to the attack on f2.",
   "e4 e5 Nf3 Nc6 g3 Nf6 Bg2 Nxe4 O-O Bc5 Qe2": "The queen attacks the loose knight on e4 and guards f2.",
   "e4 e5 Nf3 Nc6 g3 Nf6 Bg2 Nxe4 O-O Bc5 Qe2 Nf6": "The knight retreats and the e5 pawn is now loose.",
-  "e4 e5 Nf3 Nc6 g3 Nf6 Bg2 Nxe4 O-O Bc5 Qe2 Nf6 Nxe5": "Win the pawn back. The knight attacks c6 and f7 and material is level."
+  "e4 e5 Nf3 Nc6 g3 Nf6 Bg2 Nxe4 O-O Bc5 Qe2 Nf6 Nxe5": "Win the pawn back. The knight attacks c6 and f7 and material is level.",
+  "e4 e6 d3 d5 Nd2 Nf6 Ngf3 Bd6": "Natural development, but the bishop and the knight on f6 now stand on squares your e-pawn can attack.",
+  "e4 e6 d3 d5 Nd2 Nf6 Ngf3 Bd6 e5": "The pawn push attacks the bishop on d6 and the knight on f6 at the same time. Black can only save one.",
+  "e4 e6 d3 d5 Nd2 Nf6 Ngf3 Bd6 e5 Bxe5": "Black takes the pawn with the bishop, but your knight on f3 simply recaptures on e5, and the bishop has nowhere to hide.",
+  "e4 e6 d3 d5 Nd2 Nf6 Ngf3 Bd6 e5 Bxe5 Nxe5": "The knight takes the bishop, so you have won a piece for a pawn and still have a healthy center.",
+  "Nf3 d5 g3 Bf5 Bg2 Bxc2": "The c2 pawn looks unprotected, so this seems like a free pawn. But the queen on d1 guards it.",
+  "Nf3 d5 g3 Bf5 Bg2 Bxc2 Qxc2": "The queen takes the bishop, winning a whole piece for a pawn. Your bishop on g2 also hits d5.",
+  "Nf3 d5 g3 Bf5 Bg2 e6 O-O Nf6 d3 Bxd3": "The pawn on d3 looks loose because the bishop attacks it. But your queen guards it, and so does the c-pawn.",
+  "Nf3 d5 g3 Bf5 Bg2 e6 O-O Nf6 d3 Bxd3 Qxd3": "The queen takes the bishop for free. You can also retake with the c-pawn, but the queen keeps the structure intact.",
+  "Nf3 d5 g3 g6 Bg2 Bg7 O-O Bxb2": "The long diagonal points at b2, so taking the pawn feels natural. But the bishop on c1 guards that square.",
+  "Nf3 d5 g3 g6 Bg2 Bg7 O-O Bxb2 Bxb2": "Your bishop takes the black bishop. Black has lost a whole piece for one pawn.",
+  "e4 e5 Nf3 Nc6 g3 Bc5 Bg2 d6 O-O Bxf2+": "This looks like a typical sacrifice against the king, but Black has nothing to follow it up with.",
+  "e4 e5 Nf3 Nc6 g3 Bc5 Bg2 d6 O-O Bxf2+ Rxf2": "The rook simply takes the bishop. Black gave up a piece for a pawn and has no attack, so you are clearly better.",
+  "e4 c6 d3 d5 Nd2 Bg4": "Developing the bishop is natural, but with the e-pawn moved, the queen on d1 sees g4 along the diagonal.",
+  "e4 c6 d3 d5 Nd2 Bg4 Qxg4": "The queen takes the bishop for free. Always check whether a diagonal toward your queen has opened.",
+  "Nf3 d5 g3 g6 Bg2 Bg7 b3": "This looks like normal queenside development, but moving the b-pawn opens the long diagonal from g7 to your rook on a1.",
+  "Nf3 d5 g3 g6 Bg2 Bg7 b3 Bxa1": "The bishop takes the rook for free, and your queen cannot take back because the bishop on c1 is in the way.",
+  "Nf3 d5 g3 e5 Ng5": "The knight jumps forward toward f7 and h7, which looks active. But once the e-pawn has moved, the black queen on d8 sees g5.",
+  "Nf3 d5 g3 e5 Ng5 Qxg5": "The queen takes the knight for free. Play 4.Nxe5 instead, which is the book move."
  },
  "traps": [
   {
@@ -465,6 +483,54 @@
    "m": "Nf3 d5 g3 Nf6 Bg2 Nc6 O-O e5 d3 e4 dxe4 dxe4 Qxd8+ Nxd8 Ng5",
    "who": "you",
    "lesson": "If Black pushes ...e4 with the center still open, trade pawns, trade queens with check and attack the pawn with a knight and your fianchetto bishop. The pawn cannot be defended."
+  },
+  {
+   "n": "4...Bd6? 5.e5: a pawn fork",
+   "m": "e4 e6 d3 d5 Nd2 Nf6 Ngf3 Bd6 e5 Bxe5 Nxe5",
+   "who": "you",
+   "lesson": "Bd6 looks active but puts bishop and knight on squares the e-pawn attacks. 5.e5 hits both, and after 5...Bxe5 6.Nxe5 you have won a piece for a pawn."
+  },
+  {
+   "n": "3...Bxc2? 4.Qxc2: the pawn is guarded",
+   "m": "Nf3 d5 g3 Bf5 Bg2 Bxc2 Qxc2",
+   "who": "you",
+   "lesson": "The c2 pawn looks free, but the queen on d1 guards it. 3...Bxc2 4.Qxc2 wins a bishop for a pawn."
+  },
+  {
+   "n": "5...Bxd3? 6.Qxd3: the pawn is guarded",
+   "m": "Nf3 d5 g3 Bf5 Bg2 e6 O-O Nf6 d3 Bxd3 Qxd3",
+   "who": "you",
+   "lesson": "The d3 pawn looks hanging to the bishop, but the queen and the c-pawn both guard it. 5...Bxd3 6.Qxd3 wins a bishop for a pawn."
+  },
+  {
+   "n": "4...Bxb2? 5.Bxb2: the pawn is guarded",
+   "m": "Nf3 d5 g3 g6 Bg2 Bg7 O-O Bxb2 Bxb2",
+   "who": "you",
+   "lesson": "The long diagonal points at b2, and taking the pawn feels free. But your bishop on c1 guards b2, so 4...Bxb2 5.Bxb2 wins a bishop for a pawn."
+  },
+  {
+   "n": "5...Bxf2+? 6.Rxf2: the sacrifice fails",
+   "m": "e4 e5 Nf3 Nc6 g3 Bc5 Bg2 d6 O-O Bxf2+ Rxf2",
+   "who": "you",
+   "lesson": "Bxf2+ looks like a strong shot against the king. But the rook on f1 simply recaptures, and Black has nothing else attacking, so 6.Rxf2 wins a bishop for a pawn."
+  },
+  {
+   "n": "3...Bg4? 4.Qxg4: the queen sees g4",
+   "m": "e4 c6 d3 d5 Nd2 Bg4 Qxg4",
+   "who": "you",
+   "lesson": "After the e-pawn moves, the queen on d1 looks down the diagonal to g4. Developing the bishop there with ...Bg4 simply hangs it to 4.Qxg4."
+  },
+  {
+   "n": "4.b3? Bxa1: the long diagonal opens",
+   "m": "Nf3 d5 g3 g6 Bg2 Bg7 b3 Bxa1",
+   "who": "them",
+   "lesson": "b3 looks like a normal fianchetto move, but the bishop on g7 already eyes the long diagonal. Once the b2 pawn moves, 4...Bxa1 wins the rook, and the c1 bishop blocks your queen from recapturing."
+  },
+  {
+   "n": "4.Ng5? Qxg5: the queen sees g5",
+   "m": "Nf3 d5 g3 e5 Ng5 Qxg5",
+   "who": "them",
+   "lesson": "Pushing the knight toward h7 and f7 looks active, but with the e-pawn gone from e7, the black queen on d8 already attacks g5. 4.Ng5 Qxg5 just loses a knight."
   }
  ],
  "plans": {
