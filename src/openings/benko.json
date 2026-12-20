@@ -297,7 +297,7 @@
   "d4 Nf6 c4 c5 d5 b5 e4 Nxe4 cxb5": "White takes the b5 pawn and opens the c-file. Black can respond with ...a6.",
   "d4 Nf6 c4 c5 d5 b5 e4 Nxe4 cxb5 a6": "Attack the pawn on b5 and open the a-file. Black has a good game.",
   "d4 Nf6 c4 c5 d5 b5 e4 Nxe4 cxb5 a6 a4": "Defend b5 with a pawn move. White needs to hold the extra pawn.",
-  "d4 Nf6 c4 c5 d5 b5 e4 Nxe4 cxb5 a6 a4 g6": "Develop the bishop on the long diagonal. Black has a nice setup.",
+  "d4 Nf6 c4 c5 d5 b5 e4 Nxe4 cxb5 a6 a4 g6": "Prepare to put the bishop on the long diagonal. Black has a nice setup.",
   "d4 Nf6 c4 c5 d5 b5 e4 Nxe4 cxb5 a6 a4 g6 Ra3": "The rook moves to a3 to protect the pawn on a4 and join the center.",
   "d4 Nf6 c4 c5 d5 b5 e4 Nxe4 cxb5 a6 a4 g6 Ra3 Bg7": "Take the long diagonal. The bishop attacks b2.",
   "d4 Nf6 c4 c5 d5 b5 e4 Nxe4 cxb5 a6 a4 g6 Ra3 Bg7 Nc3": "Develop and attack the knight on e4.",
@@ -333,7 +333,7 @@
   "d4 Nf6 c4 c5 d5 b5 g4 Nxg4 cxb5 d6 a4": "Defend the pawn on b5. White keeps the extra pawn.",
   "d4 Nf6 c4 c5 d5 b5 g4 Nxg4 cxb5 d6 a4 a6": "Attack the pawn on b5 again. Black opens the a-file.",
   "d4 Nf6 c4 c5 d5 b5 g4 Nxg4 cxb5 d6 a4 a6 e4": "White strengthens the center.",
-  "d4 Nf6 c4 c5 d5 b5 g4 Nxg4 cxb5 d6 a4 a6 e4 g6": "Develop the bishop on the long diagonal. Black has a good position."
+  "d4 Nf6 c4 c5 d5 b5 g4 Nxg4 cxb5 d6 a4 a6 e4 g6": "Prepare to put the bishop on the long diagonal. Black has a good position."
  },
  "traps": [
   {

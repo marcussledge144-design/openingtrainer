@@ -819,7 +819,7 @@
   "e4 e5 Nf3 Nc6 Bb5 Bc5 O-O a6 Bxc6 dxc6 Nxe5 Ba7 a4": "Take space on the queenside and give the knight a safe square.",
   "e4 e5 Nf3 Nc6 Bb5 Bc5 O-O a6 Bxc6 dxc6 Nxe5 Ba7 a4 Ne7": "Black develops the knight to e7.",
   "e4 e5 Nf3 Nc6 Bb5 Bc5 O-O a6 Bxc6 dxc6 Nxe5 Ba7 a4 Ne7 d3": "Support the pawn on e4 and open the bishop on c1.",
-  "e4 e5 Nf3 Nc6 Bb5 Bc5 O-O a6 Bxc6 dxc6 Nxe5 Ba7 a4 Ne7 d3 Be6": "Black develops the bishop and attacks the pawn on a2.",
+  "e4 e5 Nf3 Nc6 Bb5 Bc5 O-O a6 Bxc6 dxc6 Nxe5 Ba7 a4 Ne7 d3 Be6": "Black develops the bishop to e6, where it covers d5 and c4.",
   "e4 e5 Nf3 Nc6 Bb5 Bc5 O-O a6 Bxc6 dxc6 Nxe5 Ba7 a4 Ne7 d3 Be6 Nc3": "Develop the knight to c3. You are a pawn up with a solid position.",
   "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bg4": "Black pins the knight on f3. It is a Steinitz Defense with the bishop out early.",
   "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bg4 d5": "Gain space and attack the knight on c6 with the pawn.",

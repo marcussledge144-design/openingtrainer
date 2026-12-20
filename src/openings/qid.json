@@ -342,7 +342,7 @@
   "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 Qb3 Nc6 Nbd2 Na5 Qa4 Bb7 Bg2 c5 Rb1 Be7": "We develop and prepare to castle. The bishop stays safe.",
   "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 Qb3 Nc6 Nbd2 Na5 Qa4 Bb7 Bg2 c5 Rb1 Be7 O-O": "White castles, so the king is safe. We can now castle too.",
   "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 Qb3 Nc6 Nbd2 Na5 Qa4 Bb7 Bg2 c5 Rb1 Be7 O-O O-O": "We castle and are ready for ...Rc8. The knights are active.",
-  "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O b3": "White puts the bishop on b2 to hit d4 and support the center. This is the Euwe Variation, a quiet approach.",
+  "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O b3": "White prepares to put the bishop on b2 to hit d4 and support the center. This is the Euwe Variation, a quiet approach.",
   "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O b3 c5": "We attack the d4 pawn and open the c-file. The pawn on c5 also frees the bishop on b7.",
   "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O b3 c5 Bb2": "The bishop supports the pawn on d4 and the long diagonal. White waits and keeps options.",
   "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O b3 c5 Bb2 d5": "We attack the pawn on c4 and take the center. This is the typical equalizing move.",
@@ -373,7 +373,7 @@
   "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O d5 exd5 Nh4 Ne4 cxd5 Nd6": "The knight retreats to d6 where it is safe. It attacks c4 and b5.",
   "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O d5 exd5 Nh4 Ne4 cxd5 Nd6 Nf3": "White retreats the knight. The knight on f3 protects d4 and eyes the center.",
   "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O d5 exd5 Nh4 Ne4 cxd5 Nd6 Nf3 Bf6": "We attack b2 and keep a good game. The bishop covers the long diagonal.",
-  "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O d5 exd5 Nh4 Ne4 cxd5 Nd6 Nf3 Bf6 Nd4": "White centralizes the knight and blocks our bishop. It also attacks the pawn on c6.",
+  "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O d5 exd5 Nh4 Ne4 cxd5 Nd6 Nf3 Bf6 Nd4": "White centralizes the knight and blocks our bishop. It also eyes c6 and e6.",
   "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O d5 exd5 Nh4 Ne4 cxd5 Nd6 Nf3 Bf6 Nd4 c5": "We attack the knight on d4. It must move. The pawn on c5 gives our bishop a clear diagonal.",
   "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O Re1 a5 d5 exd5 Nh4 Bb4": "We attack the rook on e1 and gain a tempo. The bishop on b4 also eyes the e1 to a5 diagonal."
  },

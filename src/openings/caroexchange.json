@@ -517,7 +517,7 @@
   "e4 c6 c4 d5 cxd5 cxd5 exd5 Qxd5 Nc3": "White develops with an attack on the queen.",
   "e4 c6 c4 d5 cxd5 cxd5 exd5 Qxd5 Nc3 Qd8": "The queen retreats to its home square and eyes the d2 pawn.",
   "e4 c6 c4 d5 cxd5 cxd5 exd5 Qxd5 Nc3 Qd8 Nf3": "White develops and keeps a lead in development.",
-  "e4 c6 c4 d5 cxd5 cxd5 exd5 Qxd5 Nc3 Qd8 Nf3 Nf6": "The knight develops and attacks the pawn on d5. Black is a little behind in development but safe.",
+  "e4 c6 c4 d5 cxd5 cxd5 exd5 Qxd5 Nc3 Qd8 Nf3 Nf6": "The knight develops and covers d5 and e4. Black is a little behind in development but safe.",
   "e4 c6 c4 d5 cxd5 cxd5 exd5 Qxd5 Nc3 Qd8 Nf3 Nf6 d4": "White takes the center with the d-pawn. Black should keep developing and prepare to challenge it.",
   "e4 c6 c4 d5 cxd5 cxd5 exd5 Qxd5 Nc3 Qd8 Nf3 Nf6 d4 e6": "The pawn blocks the bishop's diagonal and opens the bishop on f8. Black is solid if a bit passive.",
   "e4 c6 Nf3 d5 e5 Bg4 h3 Bxf3": "Taking the knight now, before White plays g4, gives up the bishop for a knight but wins time. White's queen must recapture.",

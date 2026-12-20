@@ -254,7 +254,7 @@
   "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4 Qxd4 c5 Qd5 Be6 Qc6+ Bd7 Qd5 c4": "The pawn attacks the bishop on b3, and the bishop has no safe square. White can only take two pawns for it.",
   "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d3": "White keeps e4 and Nf3 hits your e5 pawn, so defend it with ...f6.",
   "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d3 f6": "Support the e5 pawn and open f7 for your bishop.",
-  "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d3 f6 Be3": "White develops the bishop and eyes the a7 pawn and the c5 square.",
+  "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d3 f6 Be3": "White develops the bishop and eyes c5.",
   "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d3 f6 Be3 c5": "Put the pawn on c5, which stops Bc5 and gives your queen and bishop room.",
   "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d3 f6 Be3 c5 Nfd2": "The knight heads for c4 to pressure e5 and the d6 square.",
   "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d3 f6 Be3 c5 Nfd2 Be6": "Develop the bishop. It eyes the a2 pawn.",

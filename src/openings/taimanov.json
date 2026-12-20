@@ -716,7 +716,7 @@
   "e4 c5 a3": "The pawn on a3 wastes a tempo. Develop and use your free move.",
   "e4 c5 a3 Nc6": "Develop and hit d4. The knight also eyes b4 and e5, which White has weakened with a3.",
   "e4 c5 a3 Nc6 Nf3": "White develops and covers e5. Nothing is threatened.",
-  "e4 c5 a3 Nc6 Nf3 e6": "Take the pawn and open the c-file. Your pieces are active and White wasted a move on a3.",
+  "e4 c5 a3 Nc6 Nf3 e6": "Support d5 and open the f8 bishop. White's a3 was a slow move.",
   "e4 c5 a3 Nc6 Nf3 e6 d4": "White strikes in the center.",
   "e4 c5 a3 Nc6 Nf3 e6 d4 cxd4": "Take the pawn. Open the c-file for your rook.",
   "e4 c5 a3 Nc6 Nf3 e6 d4 cxd4 Nxd4": "Retake and hit e4. Your knight on c6 is attacked, so you can defend it.",

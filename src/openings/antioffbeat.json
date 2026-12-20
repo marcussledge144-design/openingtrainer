@@ -125,7 +125,7 @@
  "notes": {
   "e4": "Take the center and open lines for your queen and bishop. Against every odd reply the plan is the same: pawns on e4 and d4, bishop to d3, knight to f3, then castle.",
   "e4 b6": "The Owen Defense: Black wants the bishop on b7 hitting e4 down the long diagonal. It is rare and a bit slow, so take the center.",
-  "e4 b6 d4": "Take a second central pawn. A center of two pawns is hard for the bishop on b7 to attack.",
+  "e4 b6 d4": "Put a second pawn in the center. A center of two pawns is hard for the bishop on b7 to attack.",
   "e4 b6 d4 Bb7": "The bishop attacks the e4 pawn, which has no defender yet.",
   "e4 b6 d4 Bb7 Bd3": "Defend e4 while developing. The bishop also eyes the kingside and h7.",
   "e4 b6 d4 Bb7 Bd3 e6": "Black opens the bishop on f8 and supports a later ...d5. This is a solid way to play.",
@@ -352,7 +352,7 @@
   "e4 b6 d4 Ba6 Bxa6": "Take the bishop. Black will recapture with the knight.",
   "e4 b6 d4 Ba6 Bxa6 Nxa6": "Black recaptures. White has a big center and the knight on a6 is on the edge.",
   "e4 b6 d4 Ba6 Bxa6 Nxa6 Nf3": "Develop the knight. Keep developing with c4 and Nc3.",
-  "e4 b6 d4 Ba6 Bxa6 Nxa6 Nf3 g6": "Black develops the bishop to g7. Keep building the center.",
+  "e4 b6 d4 Ba6 Bxa6 Nxa6 Nf3 g6": "Black prepares to put the bishop on g7. Keep building the center.",
   "e4 b6 d4 Ba6 Bxa6 Nxa6 Nf3 g6 c4": "Take more space in the center. The knight on a6 is out of play.",
   "e4 b6 d4 Ba6 Bxa6 Nxa6 Nf3 g6 c4 Bg7": "The bishop eyes the pawn on d4 and the long diagonal. It is defended, so keep developing.",
   "e4 b6 d4 Ba6 Bxa6 Nxa6 Nf3 g6 c4 Bg7 Nc3": "Develop the knight and support the center. All your pieces are active.",

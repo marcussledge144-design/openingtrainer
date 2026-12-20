@@ -437,7 +437,7 @@
   "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nge7 Na3 Bd7 O-O Nf5 Nc2": "White defends the pawn on d4 with the knight.",
   "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nge7 Na3 Bd7 O-O Nf5 Nc2 Rc8": "The rook takes the c-file and eyes c2.",
   "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nge7 Na3 Bd7 O-O Nf5 Nc2 Rc8 Bd3": "White develops the bishop and eyes h7 and your knight on f5.",
-  "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nge7 Na3 Bd7 O-O Nf5 Nc2 Rc8 Bd3 Nb4": "The knight jumps to b4 and attacks the pawn on c2 and the bishop on d3.",
+  "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nge7 Na3 Bd7 O-O Nf5 Nc2 Rc8 Bd3 Nb4": "The knight jumps to b4 and attacks the knight on c2 and the bishop on d3.",
   "e4 e6 d4 d5 e5 c5 c3 Nc6 Be3": "White protects d4 with the bishop and develops, and keeps the other pieces flexible.",
   "e4 e6 d4 d5 e5 c5 c3 Nc6 Be3 Qb6": "The queen attacks d4 and b2, which White has to keep protected.",
   "e4 e6 d4 d5 e5 c5 c3 Nc6 Be3 Qb6 Qd2": "White defends d4 and b2 with the queen.",

@@ -469,7 +469,7 @@
   "e4 d6 f4": "White plays an aggressive f4. The pawn move weakens the king, so stick to your plan and fight for the center.",
   "e4 d6 f4 e5": "Strike at the f4 pawn, which has no support yet. It can capture the pawn or support its own.",
   "e4 d6 f4 e5 d3": "White protects the pawn and keeps e4 solid.",
-  "e4 d6 f4 e5 d3 g6": "Develop the bishop to g7. The pawn structure is open, so you want your pieces active.",
+  "e4 d6 f4 e5 d3 g6": "Prepare to put the bishop on g7. The pawn structure is open, so you want your pieces active.",
   "e4 d6 f4 e5 d3 g6 fxe5": "White takes on e5, which opens the f-file.",
   "e4 d6 f4 e5 d3 g6 fxe5 dxe5": "Recapture with the d-pawn. It attacks f3 and f2 along the file and keeps your center.",
   "e4 d6 f4 e5 d3 g6 fxe5 dxe5 Nf3": "White develops the knight and attacks the e5 pawn.",

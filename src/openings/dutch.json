@@ -347,7 +347,7 @@
   "d4 f5 Bf4 Nf6 e3 g6 Nf3 Bg7 Be2 O-O O-O d6 h3 Nc6 c4 Ne4 Nbd2 e5 dxe5 dxe5 Bxe5 Nxe5 Nxe5": "White recaptures, but now the d2 knight has lost its partner.",
   "d4 f5 Bf4 Nf6 e3 g6 Nf3 Bg7 Be2 O-O O-O d6 h3 Nc6 c4 Ne4 Nbd2 e5 dxe5 dxe5 Bxe5 Nxe5 Nxe5 Nxd2": "Take the d2 knight. Your knight attacks the f1 rook, and White's knight on e5 is hanging to your bishop and queen.",
   "d4 f5 e3 Nf6 Nf3": "White develops the knight and covers e5 and d4.",
-  "d4 f5 e3 Nf6 Nf3 g6": "Puts the bishop on the long diagonal for a Leningrad setup.",
+  "d4 f5 e3 Nf6 Nf3 g6": "Prepare to put the bishop on the long diagonal for a Leningrad setup.",
   "d4 f5 e3 Nf6 Nf3 g6 Be2": "Quiet development that prepares castling.",
   "d4 f5 e3 Nf6 Nf3 g6 Be2 Bg7": "The bishop aims at d4 and the center.",
   "d4 f5 e3 Nf6 Nf3 g6 Be2 Bg7 O-O": "White castles safely and gets ready to claim space with c4.",
