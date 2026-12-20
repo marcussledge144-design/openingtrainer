@@ -9,7 +9,8 @@ Read `PRODUCT.md` (product and audience) and `DESIGN.md` (visual system, "The cl
 - `docs/DATA.md`: every saved setting (`ot_*` localStorage keys), data files, puzzle formats.
 - `docs/LEARN.md`: the 20-level Learn mountain, lesson kinds, stars, camp checks.
 - `docs/BACKEND.md`: Supabase tables, policies, edge functions (source in `supabase/functions/`), Stripe setup, known security gaps.
-- `docs/TESTING.md`: build, test hooks, smoke suite, what the tests work around.
+- `docs/TESTING.md`: build, test hooks, smoke suite, CI, what the tests work around.
+- `docs/RELEASES.md`: release checklist, release log, rollback plan. `docs/adr/`: short decision records.
 - `docs/HISTORY.md`: every product decision and why, what each numbered prompt built, what's still to do.
 - `docs/WORKING-WITH-MARCUS.md`: how Marcus likes to work.
 - `docs/prompts/`: the full text of numbered prompts (13 done, 14 next).
@@ -52,7 +53,7 @@ python3 -m http.server 8765     # serve the repo root
 python3 tests/smoke.py          # full app check: 4 configs (390/1280 x light/dark); --quick, --only=phone-light, --flows=name
 python3 tests/p13u.py           # plays every Learn mini-game, a camp check and the badge
 ```
-Smoke must report 0 blockers / 0 majors / 0 minors before deploying. Smoke's paywall step uses `__p.onbAfter()` / `__t.unlockApp()` because the trial intro is a hard paywall.
+Smoke must report 0 blockers / 0 majors / 0 minors before deploying (`--strict` exits non-zero otherwise). GitHub Actions runs smoke, `tests/migrate.py` and `tests/p19.py --quick` on every push: wait for a green run on the branch before pushing to `main`. Smoke's paywall step uses `__p.onbAfter()` / `__t.unlockApp()` because the trial intro is a hard paywall.
 Deploy = commit and push to `main`; add `?v=N` to the site URL to dodge the cache (last given: ?v=29).
 
 ## Learn data model (Prompt 13)

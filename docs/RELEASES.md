@@ -1,0 +1,45 @@
+# Releases and rollback
+
+ChessSplits ships by pushing to `main`. Cloudflare (Worker `chesssplits` with static assets) deploys every push to `main` in about 75 seconds. The app page is always re-checked, so a deploy reaches everyone on their next visit. `?v=N` on the URL is only a way to dodge a stale cache when checking a deploy by hand.
+
+## Release checklist
+1. Work on a branch, never straight on `main`.
+2. `python3 src/build.py`, commit the rebuilt `index.html` with the `src/` change (CI fails if they don't match).
+3. Push the branch and wait for the green **Tests** run on GitHub (smoke strict 0/0/0, old saves, opening catalog). Run the feature's own test locally too (`tests/p18.py`, `p13u.py`, ...).
+4. Marcus approves anything that changes what members see, money, the trial, or the database.
+5. Merge to `main` and push. Check the live site with the next `?v=N`, then add a row below and update CLAUDE.md's "last given".
+
+## Release log
+
+| ?v | Date | Commit on main | What shipped |
+|---|---|---|---|
+| 22 | Dec 17 | (before log) | Learn mountain (Prompt 13) |
+| 25 | Dec 18 | `dbb4237` | Hosting moved to chesssplits.com (Cloudflare); includes Prompt 14 Phases 1–4 (`8f9ec97`: cleanup, security fixes, error reports) |
+| 26 | Dec 18 | `a2ec2f8` | Prompt 16: play endgames out against the engine |
+| 27 | Dec 18 | `65b970d` | Prompt 17: stats from your games |
+| 28 | Dec 19 | `e028965` | Prompt 19: 100 opening courses, 2,165 lines, a note on every move |
+| 29 | Dec 19 | `5cae4cd` | 110 engine-checked trap lines in 11 courses |
+
+Waiting for approval (not on `main`): Prompt 18 My repertoire (branch `prompt-18-repertoire`); Prompt 14 Phase 5 CI, save hardening and docs (branch `prompt-14-phase5`).
+
+## Rollback plan
+
+**When:** the live site shows a blank page, a crash on load, broken sign-in or checkout, or lost progress. (Client errors also land in the Supabase `client_errors` table, so check it first to see how many people are hit.)
+
+**App or data files (everything served from the repo):** revert, don't rewrite history.
+```
+git checkout main && git pull
+git revert --no-edit <bad commit>      # or a range: git revert --no-edit <first>^..<last>
+python3 src/build.py                   # only if the revert touched src/
+git commit -am "Rebuild after revert"  # only if build.py changed index.html
+git push origin main
+```
+Cloudflare redeploys in about 75 seconds. Open `https://chesssplits.com/?v=<next>` and check Home, one lesson, one opening and the paywall. Never `git push --force` on `main`.
+
+**Faster, while a revert is prepared:** in the Cloudflare dashboard (Workers & Pages, `chesssplits`, Deployments) roll back to the previous deployment. This changes nothing in git, so follow it with the revert above or the next push will redeploy the bad version.
+
+**Members' saved progress:** progress lives in each browser's localStorage and in Supabase `progress`. A code rollback doesn't touch it. A release that changed the shape of an `ot_*` key must keep reading the old shape (see DATA.md), so rolling back the code is safe as long as the new code never deleted the old key. `tests/migrate.py` checks old saves load.
+
+**Database or edge functions:** these do not roll back with git. Migrations need a reverse migration written and applied (Marcus approves). Edge functions: redeploy the previous source from `supabase/functions/`. Nightly snapshots are described in the `supabase-free-plan` skill.
+
+**Stripe:** never roll back by editing prices or products. Ask Marcus.
