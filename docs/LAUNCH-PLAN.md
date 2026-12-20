@@ -15,19 +15,19 @@ These are Marcus's decisions. Don't reverse them without asking.
 - Lead message: "a coach and a plan, not just puzzles". Show the plain-words blunder explanations as proof.
 
 ## Before launch (web checklist)
-1. Prompt 16: play endgames out against the engine (also fixes "Play from here" stranding people on Home).
-2. Prompt 17: stats from your games (accuracy by phase, results by opening, time trouble).
-3. Prompt 18: my repertoire (own lines, from games and courses, spaced repetition, PGN import/export).
-4. Free skills test with no card and no account; result shows level and weekly plan, then "Start your free week" creates the account and asks for the card together.
+1. **Done.** Prompt 16: play endgames out against the engine (also fixes "Play from here" stranding people on Home).
+2. **Done.** Prompt 17: stats from your games (accuracy by phase, results by opening, time trouble).
+3. **Done (?v=32).** Prompt 18: my repertoire (own lines, from games and courses, spaced repetition, PGN import/export).
+4. **Done (?v=33).** Free skills test with no card and no account; result shows level and weekly plan, then "Start your free week" creates the account and asks for the card together.
 5. New paywall and first screen copy (friendly coach), drafted by Claude, approved by Marcus before it goes live.
 6. terms.html drafted by Claude, approved by Marcus. Covers the subscription, trial, refund rule, account deletion, "as is" engine and puzzle data.
-7. Refund rule in plain words on the paywall and in the terms: full refund if asked within 7 days of any charge.
-8. "Continue with Google" button above the email option (Google provider already on in Supabase).
-9. Support address marcus@chesssplits.com shown in the app and on the paywall. Claude drafts replies in Gmail; Marcus sends; reply within 2 days.
+7. **Paywall part done (?v=33); terms part waits on item 6.** Refund rule in plain words on the paywall and in the terms: full refund if asked within 7 days of any charge.
+8. **Done.** "Continue with Google" button above the email option (Google provider already on in Supabase).
+9. **Done (?v=33): on the trial screen, the Pro card and the account box.** Support address marcus@chesssplits.com shown in the app and on the paywall. Claude drafts replies in Gmail; Marcus sends; reply within 2 days.
 10. Stripe: live mode (Marcus activates: business and bank details), Stripe managed payments stays on, sell as a sole proprietor (consider an LLC once revenue is steady; check with an accountant), live Payment Links redirect to chesssplits.com, trial-ending reminder email 3 days before the first charge, customer portal link switched to live.
 11. At the switch: delete test subscription data (show Marcus the list first), keep Marcus's account with free Pro.
 12. Full test pass and one real $4 purchase Marcus refunds to himself.
-13. TikTok Business account made now with marcus@chesssplits.com (code arrives in the easychessapplication Gmail via Cloudflare forwarding) and warmed up 3–7 days.
+13. **Done (Dec 19).** TikTok Business account made now with marcus@chesssplits.com (code arrives in the easychessapplication Gmail via Cloudflare forwarding) and warmed up 3–7 days.
 
 ## iPhone app (starts after the web launch)
 - Apple In-App Purchase through RevenueCat (feeds Supabase `profiles.pro`); Stripe stays on the web. Add a US link-out later only if Apple's fee stays at zero.

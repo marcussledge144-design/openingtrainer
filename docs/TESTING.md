@@ -11,6 +11,7 @@ python3 tests/p13u.py         # Learn mini-games, camp check, badge
 python3 tests/p13t.py         # 20 levels, 6+ lessons each, every pool >= need, migration
 python3 tests/p17data.py 8765 # game summaries and skill shape from imported games
 python3 tests/migrate.py 8765 # old-shape saves migrate once and keep progress; a broken save (bad JSON, wrong types) does not crash
+python3 tests/launch.py 8765  # free skills test with no card, results show level + weekly plan + Start your free week; refund rule and support address on the paywall; yearly default
 python3 tests/p18.py 8765     # My repertoire: board editor, branch, rename, delete/undo, 3 clean runs, due dates, practice-all branching, PGN round trip, 200-line cap, games, course untouched
 python3 tests/p19.py 8765     # opening catalog: every course opens, a note on every move, plans, traps, play it out, old progress kept (--quick for a sample)
 python3 src/tools/optools.py check --all   # opening course sources (add --engine 16 for the engine check)
@@ -40,4 +41,4 @@ Can't be checked from a cloud sandbox (the site is often blocked there). After p
 
 
 ## CI (GitHub Actions, `.github/workflows/tests.yml`)
-Every push and pull request: build, check the committed `index.html` matches the build, then `smoke.py --strict` (fails on any blocker, major or minor), `migrate.py`, `p19.py --quick`. About 7 minutes. On failure the report and screenshots are attached to the run as `test-report`. Cloudflare deploys `main` on its own, so CI does not block a deploy: wait for a green run on the branch before pushing to `main`.
+Every push and pull request: build, check the committed `index.html` matches the build, then `smoke.py --strict` (fails on any blocker, major or minor), `migrate.py`, `launch.py`, `p19.py --quick`. About 7 minutes. On failure the report and screenshots are attached to the run as `test-report`. Cloudflare deploys `main` on its own, so CI does not block a deploy: wait for a green run on the branch before pushing to `main`.

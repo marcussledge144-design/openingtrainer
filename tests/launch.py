@@ -1,0 +1,63 @@
+"""Launch checklist items 4, 7 and 9 (Dec 20).
+Run: python3 tests/launch.py [port]   (needs test.html and a server on the port, default 8765)
+
+  4. A new visitor who picks the skills test in onboarding takes it with no paywall, no account and no card;
+     the results show a starting level, the weekly plan and "Start your free week", which opens the trial screen.
+     Leaving the results brings the paywall back. The trial screen links to the free test.
+  7/9. The trial screen shows the 7-day refund rule and marcus@chesssplits.com; yearly is selected by default.
+"""
+import sys
+from playwright.sync_api import sync_playwright
+
+PORT = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1].isdigit() else "8765"
+URL = "http://127.0.0.1:%s/test.html" % PORT
+fails = []
+
+
+def check(name, ok, info=""):
+    print(("PASS " if ok else "FAIL ") + name, "" if ok else info)
+    if not ok:
+        fails.append(name)
+
+
+ONB = """async()=>{for(let i=0;i<20;i++){const o=document.getElementById('onb');if(!o||o.hidden)return i;
+ const bs=[...o.querySelectorAll('[data-ob]')].filter(b=>b.offsetParent);
+ const p=bs.find(b=>b.dataset.ob==='diag:yes')||bs.find(b=>b.dataset.ob==='finish')||bs.find(b=>/none|nouser/.test(b.dataset.ob))
+   ||bs.find(b=>!/back|skip|signin|have|find|sty:/.test(b.dataset.ob));if(!p)return -1;p.click();await new Promise(r=>setTimeout(r,300))}return -2}"""
+
+with sync_playwright() as pw:
+    br = pw.chromium.launch()
+    pg = br.new_page(viewport={"width": 390, "height": 844})
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.goto(URL); pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(1500)
+    pg.evaluate(ONB); pg.wait_for_timeout(2500)
+    st = pg.evaluate("({ft:__ft(),setup:document.getElementById('setup').hidden,crumb:document.getElementById('bCrumb').textContent})")
+    check("onboarding goes to the free test, no paywall", st["ft"] == "test" and st["setup"] and "Skills test" in st["crumb"], st)
+    pg.evaluate("""async()=>{for(let i=0;i<24;i++){__p.diagResult(i%3!==0);await new Promise(r=>setTimeout(r,30));if(i<23)__p.diagNext()}
+      await new Promise(r=>setTimeout(r,200));document.getElementById('bDiagNext').click()}"""); pg.wait_for_timeout(2500)
+    r = pg.evaluate("""(()=>{const b=document.getElementById('skillsBody');return {ft:__ft(),skills:!document.getElementById('tab-skills').hidden,
+      cta:b.querySelectorAll('[data-ftgo]').length,plan:!!b.querySelector('#weekPlan'),level:!!b.querySelector('.sk-start'),
+      btn:(b.querySelector('[data-ftgo]')||{}).textContent,setup:document.getElementById('setup').hidden}})()""")
+    check("results: level, weekly plan, Start your free week", r["skills"] and r["plan"] and r["level"] and r["cta"] == 2 and r["btn"] == "Start your free week" and r["setup"], r)
+    pg.click("[data-ftgo]"); pg.wait_for_timeout(500)
+    t = pg.evaluate("""(()=>{const s=document.getElementById('setup');return {shown:!s.hidden,start:!!s.querySelector('#tiStart'),
+      year:!!s.querySelector('[data-tp=year].on'),foot:(s.querySelector('.ti-foot')||{}).textContent||'',free:(s.querySelector('#tiFree')||{}).textContent||''}})()""")
+    check("button opens the trial screen", t["shown"] and t["start"], t)
+    check("yearly selected by default", t["year"], t)
+    check("refund rule and support address on the trial screen", "7 days" in t["foot"] and "marcus@chesssplits.com" in t["foot"], t)
+    check("trial screen links back to the results", "results" in t["free"], t)
+    pg.click("#tiFree"); pg.wait_for_timeout(1500)
+    check("results open again without a card", pg.evaluate("!document.getElementById('tab-skills').hidden&&document.getElementById('setup').hidden"))
+    pg.click("#homeBtn"); pg.wait_for_timeout(600)
+    check("leaving the results brings the paywall back", pg.evaluate("!document.getElementById('setup').hidden&&!!document.getElementById('tiStart')"))
+    pg.evaluate("localStorage.removeItem('ot_diag')"); pg.reload(); pg.wait_for_timeout(2000)
+    f = pg.evaluate("(document.getElementById('tiFree')||{}).textContent||''")
+    check("returning visitor sees the free test link", "free skills test" in f, f)
+    pg.click("#tiFree"); pg.wait_for_timeout(2500)
+    check("free test link starts the test", pg.evaluate("__ft()==='test'&&document.getElementById('setup').hidden"))
+    check("no page errors", not errs, errs)
+    br.close()
+
+print("FAILS:", fails)
+sys.exit(1 if fails else 0)

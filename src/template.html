@@ -1028,6 +1028,7 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
         <div class="codebox" id="codeBox" hidden><div class="code" style="margin:0 0 4px"><input class="in" id="creatorCode" placeholder="Creator code" aria-label="Creator code" aria-describedby="codeMsg"><button class="btn" id="applyCode">Apply</button></div></div>
         <div id="codeMsg" class="note" aria-live="polite" style="margin:0 0 10px"></div>
         <button class="btn primary" id="startTrial" style="width:100%">Start free trial</button>
+        <p class="ti-foot" style="text-align:left">Full refund if you ask within 7 days of any charge. Questions? <a href="mailto:marcus@chesssplits.com">marcus@chesssplits.com</a></p>
         <div class="note"><span id="demoNote">Test mode: checkout is a Stripe test page. Use card 4242 4242 4242 4242; no real money moves.</span></div>
       </div>
     </div>
@@ -3219,7 +3220,7 @@ function openSetup(first){
 }
 /* first run: free trial offer comes before setup */
 function openTrialIntro(){
-  var box=$("#setup"),plan="month",codeOpen=false,codeErr="";TRIAL_SHOWN=true;
+  var box=$("#setup"),plan="year",codeOpen=false,codeErr="";TRIAL_SHOWN=true;
   function draw(){
     var fp=firstPay(plan),full=plan==="year"?35:4;
     box.innerHTML='<div class="box sbox"><h2 id="trialH">Start your '+trialDays()+'-day free trial</h2>'
@@ -3233,7 +3234,9 @@ function openTrialIntro(){
       :(codeOpen?'<div class="row" style="margin:0 0 6px"><input class="in" id="tiCode" placeholder="Creator code" aria-label="Creator code" aria-describedby="tiCodeMsg" autocapitalize="characters" style="flex:1"'+(codeErr?' aria-invalid="true"':'')+'><button class="btn" id="tiApply">Apply</button></div><p id="tiCodeMsg" aria-live="polite" style="font-size:13px;margin:0 0 10px;color:var(--bad)">'+esc(codeErr)+'</p>'
         :'<button class="linkbtn" id="tiCodeOpen" style="text-align:left;margin:0 0 4px;padding:8px 0">Have a creator code?</button>'))
     +'<button class="btn primary" id="tiStart" style="width:100%">Start '+trialDays()+'-day free trial</button>'
-    +'<button class="linkbtn" id="tiSignin">Already subscribed? Sign in</button></div>';
+    +'<button class="linkbtn" id="tiSignin">Already subscribed? Sign in</button>'
+    +(diagLast()?'<button class="linkbtn" id="tiFree">See your skills test results</button>':'<button class="linkbtn" id="tiFree">Not sure yet? Take the free skills test first (about 8 minutes, no card)</button>')
+    +'<p class="ti-foot">Full refund if you ask within 7 days of any charge. Questions? <a href="mailto:marcus@chesssplits.com">marcus@chesssplits.com</a></p></div>';
   }
   draw();modalOpen(box,"Free trial");
   box.ontouchstart=box.ontouchend=null;
@@ -3243,6 +3246,7 @@ function openTrialIntro(){
     if(e.target.id==="tiCodeOpen"){codeOpen=true;draw();var i=$("#tiCode");if(i)i.focus();return}
     if(e.target.id==="tiApply"){var v=($("#tiCode").value||"").trim().toUpperCase();if(CREATOR_CODES[v]){state.code=v;store.set("ot_code",v);codeErr="";if(typeof drawPlan==="function")drawPlan()}else if(v){codeErr="We don't recognize “"+v+"”. Check the spelling, or continue without a code."}draw();if(codeErr){var i2=$("#tiCode");if(i2){i2.value=v;i2.focus()}}return}
     if(e.target.id==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}goCheckout(plan,function(){var t=document.getElementById("tiStart");if(t)t.click()})}
+    else if(e.target.id==="tiFree"){freeTest()}
     else if(e.target.id==="tiSignin"){acctOpen("Welcome back",async function(){await proPull();if(state.pro){location.reload()}else{acctOpen("No subscription on this account",null,"Start your free trial below, or sign in with the email you subscribed with.")}},"Sign in with the email you subscribed with.")}
   };
   box.onkeydown=function(e){if(e.key==="Enter"&&e.target.id==="tiCode"){e.preventDefault();var a=$("#tiApply");if(a)a.click()}};
@@ -3354,7 +3358,7 @@ function acctDraw(){var b=$("#acct"),s=sess(),h,msg='<p class="amsg'+(ACCT.err?'
      +msg+'<button class="btn primary" data-acct="verify" style="width:100%;margin-top:10px">Sign in</button>'
      +'<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-acct="back" style="flex:1">Different email</button><button class="btn" data-acct="send" style="flex:1">New code</button></div>';
   }
-  h+='<p style="margin:14px 0 0;font-size:12px;text-align:center"><a href="privacy.html" target="_blank" rel="noopener" style="color:var(--mute)">Privacy policy</a></p>';
+  h+='<p style="margin:14px 0 0;font-size:12px;text-align:center"><a href="privacy.html" target="_blank" rel="noopener" style="color:var(--mute)">Privacy policy</a> · <a class="mailto" href="mailto:marcus@chesssplits.com" style="color:var(--mute)">marcus@chesssplits.com</a></p>';
   b.innerHTML='<div class="box sbox"><button class="closex" data-acct="x" aria-label="Close">✕</button>'+h+'</div>'}
 document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var d=$("#acct");if(!d||d.hidden)return;var t=e.target;if(t&&t.id==="acEmail"){e.preventDefault();var b=d.querySelector('[data-acct=send]');if(b)b.click()}if(t&&t.id==="acCode"){e.preventDefault();var v=d.querySelector('[data-acct=verify]');if(v)v.click()}});
 document.addEventListener("click",async function(e){
@@ -3490,7 +3494,7 @@ function obFinish(){
   applySetup();renderStarter();renderList();try{if(T.game)renderBoard()}catch(x){}
   var step=obFirstStep();obClose();
   var go=function(){if(step.go==="home"){showTab("home");return}doStep(step.go)};
-  if(!state.pro){ONB_AFTER=go;$("#setup").classList.add("ob-full");openTrialIntro()}else go();
+  if(!state.pro){if(step.go==="diag"){freeTest();return}ONB_AFTER=go;$("#setup").classList.add("ob-full");openTrialIntro()}else go();
 }
 document.addEventListener("click",async function(e){
   var b=e.target.closest("#onb [data-ob]");if(!b)return;var v=b.dataset.ob;
@@ -4450,6 +4454,26 @@ var homeRender13=homeRender;homeRender=function(){homeRender13.apply(this,argume
 function openSkills(from){openSkillsBase(from);var d=diagLast(),el=$("#skillsBody");if(!d||!el||el.querySelector(".sk-start"))return;var lv=lvFromR(d.overall),Lv=levels()[lv-1];
   var list=el.querySelector(".sk-list");if(list)list.insertAdjacentHTML("beforebegin",'<div class="sk-start"><p>Recommended starting point in Learn: <b>'+esc(Lv.name)+'</b> ('+esc(Lv.topic)+').</p><button class="btn" type="button" data-node="'+lv+',0">Start at '+esc(Lv.name)+'</button></div>')}
 
+
+/* ===== Launch checklist item 4: free skills test before the card =====
+   Not-yet-members can take the skills test with no account and no card. They see their skill profile,
+   starting level and weekly plan, then "Start your free week" opens the trial screen (account, then card).
+   FREE_TEST: false | "test" (taking it) | "done" (looking at results). Leaving those screens brings the paywall back. */
+var FREE_TEST=false;
+function freeTest(){var st=$("#setup");st.classList.remove("ob-full");if(!st.hidden)modalClose(st);
+  if(diagLast()){FREE_TEST="done";openSkills("home")}else{FREE_TEST="test";openDiag("home")}}
+function freeCTA(){if(!FREE_TEST||state.pro)return;var el=$("#skillsBody");if(!el||el.querySelector(".ft-cta"))return;
+  var wk=trialDays()===7?"week":"two weeks",btn='<button class="btn primary" type="button" data-ftgo>Start your free '+wk+'</button>';
+  el.insertAdjacentHTML("afterbegin",'<div class="ft-cta"><h2>Your plan is ready</h2><p>Start your free '+wk+' to follow it: lessons from your starting level, puzzles aimed at your weakest skills, and reviews of your own games.</p>'+btn+'<p class="ti-foot">No charge for '+trialDays()+' days. Cancel anytime.</p></div>');
+  var plan="";try{plan=planCardHTML()}catch(e){}
+  el.insertAdjacentHTML("beforeend",plan+'<div class="ft-cta ft-end">'+btn+'</div>');
+  el.querySelectorAll(".sk-start button,[data-plango],#weekPlan input").forEach(function(b){b.disabled=true})}
+showTab=(function(o){return function(t){if(FREE_TEST&&!state.pro){var ok=t==="skills"||(t==="basics"&&FREE_TEST==="test");if(!ok){FREE_TEST=false;o(t);lockApp();return}}return o(t)}})(showTab);
+diagFinish=(function(o){return function(){if(FREE_TEST)FREE_TEST="done";return o()}})(diagFinish);
+openSkills=(function(o){return function(from){o(from);freeCTA()}})(openSkills);
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-ftgo]")){FREE_TEST=false;lockApp()}});
+if(window.__OT_TEST)window.__ft=function(){return FREE_TEST};
+
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
    PL.endg = {kind:"win"|"hold", ctx:"lesson"|"practice", id?, name?, note?}. Results: win / hold / loss.
@@ -5304,6 +5328,9 @@ textarea,input.in,.moves,.gr-evbar span,.tmr{font-family:"Rubik",system-ui,sans-
 .wp{margin-top:12px;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
 .wp-h,.wp-th{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .wp h2{font:600 18px "Rubik";margin:0}.wp h3{font:600 15px "Rubik";margin:16px 0 0}.wp-h span,.wp-th span{font:400 13.5px "Rubik";color:var(--mute)}
+
+.ft-cta{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 16px;background:var(--panel)}.ft-cta h2{margin:0 0 6px;font-size:18px}.ft-cta p{margin:0 0 10px;color:var(--mute);font-size:14px;line-height:1.45}.ft-cta .btn{width:100%}.ft-end{margin-top:16px}
+.ti-foot{font-size:12px;color:var(--mute);text-align:center;margin:10px 0 0;line-height:1.5}.ti-foot a,a.mailto{color:inherit;display:inline-block;padding:12px 2px;margin:-12px 0}
 .wp-why{font:400 13.5px/1.4 "Rubik";color:var(--mute);margin:4px 0 10px}
 .wp-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px}.wp-bar i{display:block;height:100%}
 .wp-leg{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;font:400 13px "Rubik"}

@@ -2,6 +2,7 @@
 # Builds index.html and test.html from src/, serves the repo root, then runs:
 #   smoke.py   the whole app in 4 configs (phone/desktop x light/dark); fails on any blocker or major bug
 #   migrate.py old-shape and broken saves still load and keep progress
+#   launch.py  free skills test before the card, refund rule and support address on the paywall
 #   p19.py     opening catalog, sampled (--quick): courses open, notes on every move, plans, traps, old progress kept
 # If it fails, the report and screenshots are attached to the run as "test-report".
 # Deploys are not blocked by this check (Cloudflare deploys main on its own), so look at the result before pushing to main.
@@ -46,6 +47,8 @@ jobs:
         run: python tests/p19.py 8765 --quick
       - name: Old saved progress still loads
         run: python tests/migrate.py 8765
+      - name: Free skills test before the card
+        run: python tests/launch.py 8765
       - name: Keep the report
         if: failure()
         uses: actions/upload-artifact@v4
