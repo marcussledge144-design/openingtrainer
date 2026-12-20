@@ -1122,6 +1122,9 @@ var STRIPE={
   creatorMonthly:"https://buy.stripe.com/test_8x200caPCaNVbdNdfN3AY02",  // TEST MODE: $4/month, 14-day trial (creator codes)
   creatorYearly:"https://buy.stripe.com/test_6oU14gbTG1dl5Tt7Vt3AY03"    // TEST MODE: $35/year, 14-day trial (creator codes)
 };
+// Test-mode Stripe links contain "/test_". Once the live links are pasted above, the test-card note and demo wording hide by themselves.
+var STRIPE_TEST=/\/test_/.test([STRIPE.monthly,STRIPE.yearly,STRIPE.creatorMonthly,STRIPE.creatorYearly].join(" "));
+(function(){var n=document.getElementById("demoNote");if(n&&!STRIPE_TEST)n.parentNode.hidden=true})();
 var CREATOR_CODES={"CHESS10":{text:"14-day free trial + 20% off your first payment",pack:"classics",by:"Demo creator"}}; // each code is also a Stripe promotion code
 function codeOK(){return !!(state.code&&CREATOR_CODES[state.code])}
 function trialDays(){return codeOK()?14:7}
@@ -2562,7 +2565,7 @@ function drawMyPlan(){
   el.setAttribute("aria-live","polite");el.innerHTML='<b>Your subscription: Pro · '+price+'</b><div style="color:var(--mute);margin-top:4px">'+status+'</div>'
    +(yr&&!s.cancelled?'<div class="row"><span>Auto-renew yearly</span><button class="switch'+(s.renew?" on":"")+'" id="renewSw" role="switch" aria-checked="'+(!!s.renew)+'" aria-label="Auto-renew yearly"></button></div>':'')
    +(s.cancelled?'<div class="row"><span style="color:var(--mute);font-size:13px">Changed your mind?</span><button class="btn primary" id="undoCancel">Keep my plan</button></div>':'<div class="row"><span style="color:var(--mute);font-size:12px">'+(yr?'Turning off renewal keeps Pro until the date above.':'Cancel and you stop paying from next month.')+'</span><button class="btn" id="cancelPlan">Cancel plan</button></div>')
-   +(STRIPE.portal&&s.stripe?'<div class="row"><span style="color:var(--mute);font-size:12px">Cancel, turn off renewal, change card or get receipts in the secure Stripe portal.</span><a class="btn primary" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a></div>':'<div style="color:var(--mute);font-size:11px;margin-top:8px">Demo: changes are saved on this device only. No real charges.</div>');
+   +(STRIPE.portal&&s.stripe?'<div class="row"><span style="color:var(--mute);font-size:12px">Cancel, turn off renewal, change card or get receipts in the secure Stripe portal.</span><a class="btn primary" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a></div>':(STRIPE_TEST?'<div style="color:var(--mute);font-size:11px;margin-top:8px">Demo: changes are saved on this device only. No real charges.</div>':''));
 }
 document.addEventListener("click",function(e){var s=store.get("ot_sub",null);if(!s)return;
   if(e.target.id==="renewSw"){s.renew=!s.renew;store.set("ot_sub",s);drawMyPlan()}

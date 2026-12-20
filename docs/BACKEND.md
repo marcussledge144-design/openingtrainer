@@ -17,7 +17,7 @@ Nothing secret is in this repo. Secrets live only in the Supabase and Stripe das
 - To redeploy a function after editing it here: `supabase functions deploy <name> --no-verify-jwt` (Supabase CLI, logged in by Marcus), or the Supabase MCP `deploy_edge_function`.
 
 ## Stripe
-- **Still in test mode.** `var STRIPE={...}` near the top of the main script holds Payment Links: `monthly` ($4/mo, 7-day trial), `yearly` ($35/yr, 7-day trial), `creatorMonthly` / `creatorYearly` (14-day trial), and `portal` (customer portal login). Going live = Marcus creates live Payment Links and a live webhook endpoint, then the URLs here are swapped. Never put secret keys in the page.
+- **Still in test mode.** `var STRIPE={...}` near the top of the main script holds Payment Links: `monthly` ($4/mo, 7-day trial), `yearly` ($35/yr, 7-day trial), `creatorMonthly` / `creatorYearly` (14-day trial), and `portal` (customer portal login). Going live = Marcus creates live Payment Links and a live webhook endpoint, then the URLs here are swapped. Never put secret keys in the page. While any link contains `/test_`, `STRIPE_TEST` is true and the Pro card shows the "Test mode... 4242" note (`#demoNote`) and the "Demo: no real charges" line; once all four checkout links are live ones, both hide by themselves. Swap all four at once.
 - Checkout needs an account first (`goCheckout`), so the payment is tied to a Supabase user (`client_reference_id`).
 - Creator codes: `CREATOR_CODES` in the page (demo `CHESS10`). Each code must also exist as a Stripe promotion code (20% off first payment). Creator payouts (30/35/40%) are not automated yet.
 - After checkout the app sets `ot_paidat` and polls `proPull` at 4s, 12s and 30s until the webhook has set `pro`.
