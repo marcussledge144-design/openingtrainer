@@ -36,6 +36,8 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_pchunk` | position within each rated-puzzle shard per band |
 | `ot_puz` | daily/famous puzzle results |
 | `ot_prog`, `ot_course` | opening lines learned; course progress |
+| `ot_rep` | Prompt 18 repertoire `{w:{lines:[{id,n,m,src,at}]},b:{...}}`: id = stable 6-char id (never an index), n = name, m = SAN moves, src = user/course/explorer/game/pgn, at = day number added. Max 200 lines per color |
+| `ot_repp` | repertoire progress `{lineId:{s,b,d,miss}}`: Leitner box b (0 new, 1 to 5), s = clean runs in a row while new (3 learns it), d = due day number, miss = total misses. Reviews after 1, 3, 7, 14, 30 days; a miss sends the line to box 1 |
 | `ot_conv` | "convert it" list (won positions you let slip, replayed vs full strength) |
 | `ot_habits`, `ot_blunders`, `ot_bres` | mistake habits per game; blunder training cards; blunder results log (last 300) |
 | `ot_retry` | stats for "retry the key moment" in review |

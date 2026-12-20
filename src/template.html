@@ -235,6 +235,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
   <h1 class="pg-title">Practice</h1>
   <p style="color:var(--mute);margin:0 0 14px;font-size:15px">Pick an opening and practice the first moves. Each move comes with a short reason why.</p>
   <div class="lsnote" id="openNote" hidden></div>
+  <button class="card rp-entry" id="rpEntry" type="button"><h3>My repertoire</h3><p id="rpEntrySub">Save the lines you actually play and drill them with spaced review.</p></button>
   <div class="grid" id="starter"></div>
   <div class="more">
     <details id="allOpen"><summary>Browse all openings</summary>
@@ -340,6 +341,61 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 .lines button{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:13px}
 .lines button.on{border-color:var(--accent);color:var(--accent)}
 </style>
+<!-- MY REPERTOIRE (Prompt 18) -->
+<style>
+.rp-sum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 14px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.rp-sum .btns{margin:0}
+.rp-empty{color:var(--mute);font-size:15px;margin:12px 0 14px}
+#rpCol{display:inline-flex;margin:4px 0 2px}
+#rpMoves{line-height:2;font-size:15px}
+#rpMoves .num{color:var(--mute);margin-right:2px}
+.rp-ply{background:none;border:0;color:var(--text);font:inherit;padding:2px 4px;border-radius:6px;cursor:pointer;min-height:32px}
+.rp-ply.on{background:var(--panel2);font-weight:700}
+.rp-hint{color:var(--mute)}
+.rp-note{min-height:20px;font-size:14px;color:var(--mute);margin:6px 0 0}
+.rp-note button{background:none;border:0;color:var(--text);text-decoration:underline;font:inherit;cursor:pointer;padding:4px 6px;min-height:32px}
+.rp-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.rp-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 240px}
+.rp-mv,.rp-st{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.rp-due{color:var(--accent);font-weight:500}
+.rp-acts{display:flex;gap:6px;flex-wrap:wrap}
+.rp-acts .btn,.rp-g .btn{padding:7px 12px;font-size:14px;min-height:38px}
+.rp-ren{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rp-ren .in{max-width:280px}
+.rp-flag{display:inline-flex;gap:6px;align-items:flex-start}.rp-flag .ic{flex:0 0 auto;width:16px;height:16px;margin-top:2px}
+.rp-g{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.rp-g span{flex:1 1 260px}
+#rpPgnTxt{min-height:140px;font-size:13px;line-height:1.4;margin-top:8px}
+#rpPgn summary{cursor:pointer;font-weight:500;padding:8px 0}
+.rp-entry{width:100%;margin:0 0 14px}
+@media (max-width:760px){#tab-rep .tr-wrap .side{padding-bottom:14px}#tab-rep .tr-wrap .side>.msg,#tab-rep .tr-wrap .side>.btns{order:0}#tab-rep .tr-wrap .side>.btns{position:static;margin:0;padding:0;border-top:0;background:none;flex-wrap:wrap}}
+#trLines .linkbtn.rp-addc{display:inline;width:auto;margin:6px 0 0;padding:6px 0;color:var(--accent)}
+</style>
+<section id="tab-rep" hidden>
+  <h1 class="pg-title">My repertoire</h1>
+  <p style="color:var(--mute);margin:0 0 10px;font-size:15px">Save the lines you actually play and drill them. New lines need 3 clean runs in a row, then they come back for review after 1, 3, 7, 14 and 30 days.</p>
+  <div class="seg" id="rpCol" role="group" aria-label="Color"><button data-c="w" class="on">White</button><button data-c="b">Black</button></div>
+  <div id="rpDue"></div>
+  <div class="tr-wrap">
+    <div><div class="board" id="rpboard" aria-label="Repertoire board"></div><p class="tip">Play the moves for both sides. Tap any move in the list to go back and branch from there.</p></div>
+    <div class="side">
+      <div class="msg" id="rpInfo" role="status" aria-live="polite"></div>
+      <div id="rpMoves"></div>
+      <div class="lines chips" id="rpKids"></div>
+      <div class="btns" id="rpBtns"></div>
+      <p class="rp-note" id="rpNote" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <h2 class="sec-title">Your lines <small class="num" id="rpCount">0</small></h2>
+  <div id="rpList"></div>
+  <div id="rpGames"></div>
+  <details id="rpPgn"><summary>Import or export PGN</summary>
+    <p style="color:var(--mute);font-size:14px;margin:4px 0 0">Paste PGN from a Lichess study or another app. Every variation becomes a line for the color above. Export copies your lines out the same way.</p>
+    <textarea id="rpPgnTxt" maxlength="100000" spellcheck="false" aria-label="PGN text"></textarea>
+    <div class="btns"><button class="btn" id="rpImp">Import</button><button class="btn" id="rpExp">Export</button><button class="btn" id="rpCopy">Copy</button></div>
+    <p class="rp-note" id="rpPgnNote" role="status" aria-live="polite"></p>
+  </details>
+</section>
+
 <section id="trainer" class="trainer">
   <button class="back" id="trBack">← All openings</button>
   <div class="tr-wrap">
@@ -3463,7 +3519,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.
 /* ---------- drag and drop on every board (tap-to-move keeps working) ---------- */
 // Works by replaying the board's own taps: press = tap the piece, release on another square = tap that square.
 (function(){
-  var D=null,SWALLOW=0,SWSQ=null,BOARDS="#board,#xboard,#pboard,#bboard,#rboard.rt,#yboard";
+  var D=null,SWALLOW=0,SWSQ=null,BOARDS="#board,#xboard,#pboard,#bboard,#rboard.rt,#yboard,#rpboard";
   function sqAt(board,x,y){var el=document.elementFromPoint(x,y);var s=el&&el.closest&&el.closest(".sq");return s&&board.contains(s)?s:null}
   function tap(board,sq){var s=board.querySelector('.sq[data-sq="'+sq+'"]');if(s)s.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))}
   function endGhost(){if(!D)return;if(D.ghost)D.ghost.remove();var src=D.board.querySelector('.sq[data-sq="'+D.from+'"] .pc');if(src)src.style.opacity="";
@@ -4770,6 +4826,317 @@ if(window.__OT_TEST){var __oh={opCatalog:function(){return opCatalog()},opState:
   var __pd19=Object.getOwnPropertyDescriptor(window,"__p");
   if(__pd19&&__pd19.set){Object.defineProperty(window,"__p",{configurable:true,get:__pd19.get,set:function(v){__pd19.set.call(window,v);Object.assign(__pd19.get.call(window),__oh)}});Object.assign(window.__p,__oh)}}
 /* ---------- end Prompt 19 ---------- */
+/* ---------- Prompt 18: My repertoire ----------
+   ot_rep  = {w:{lines:[{id,n,m,src,at}]}, b:{lines:[...]}}. id = stable 6-char id (never an index), n = name, m = SAN moves,
+     src = "user"|"course"|"explorer"|"game"|"pgn", at = day number it was added. At most RP_CAP lines per color.
+   ot_repp = {lineId:{s,b,d,miss}}. b = Leitner box (0 new, 1-5), s = clean runs in a row while new, d = due day, miss = misses.
+     New lines need 3 clean runs in a row (the course rule), then come back after 1, 3, 7, 14, 30 days; a miss sends a line to box 1.
+   Drilling reuses the trainer: T.o = {_rep:"w"|"b", lines:[{id,n,m}]}. While T.o._rep is set, the wrappers below route runStep,
+   finishLine, drawCourse, renderLines, courseTry, autoOpp, tryMove, noteFor and learnStep; course keys (ot_prog, ot_course,
+   ot_pb) are never written. RPD = drill session {c, mode:"auto"|"all"|"one", q:[{id,k:"due"|"new"|"one"}], item}.
+   Test hooks (window.__OT_TEST): __p.rpAdd(c,moves,name) __p.rpState() __p.rpRename(c,id,n) __p.rpDelete(c,id) __p.rpUndo()
+   __p.rpOpen(c,mode,id) __p.rpShow(c) __p.rpDayOff(n) __p.rpImport(txt,c) __p.rpExport(c) __p.rpPlay(sans) __p.rpSaveBoard()
+   __p.rpLeft(c) __p.rpSugs(c) __p.rpDrillInfo(). */
+var RP_CAP=200,RP_IV=[0,1,3,7,14,30],RP_MAXPLY=60,RP_DAYOFF=0;
+var RP={c:"w",g:null,seq:[],sel:null,last:null,undo:null,tok:0,noteT:0},RPD=null;
+function rpDay(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)+RP_DAYOFF}
+function rpAll(){var r=store.get("ot_rep",null);if(!r||typeof r!=="object")r={};["w","b"].forEach(function(c){if(!r[c]||!Array.isArray(r[c].lines))r[c]={lines:[]}});return r}
+function rpLines(c){return rpAll()[c].lines}
+function rpProg(){var p=store.get("ot_repp",{});return p&&typeof p==="object"?p:{}}
+function rpP(id){var p=rpProg()[id];return p?{s:p.s||0,b:p.b||0,d:p.d||0,miss:p.miss||0}:{s:0,b:0,d:0,miss:0}}
+function rpSetP(id,v){var p=rpProg();if(v)p[id]=v;else delete p[id];store.set("ot_repp",p)}
+function rpSaveAll(r){store.set("ot_rep",r);rpChanged()}
+function rpChanged(){try{if(!$("#tab-rep").hidden)rpRender()}catch(e){}try{rpHomeRow();rpEntry()}catch(e){}}
+function rpNewId(){var r=rpAll(),ids={},id;["w","b"].forEach(function(c){r[c].lines.forEach(function(l){ids[l.id]=1})});
+  do{id=Math.random().toString(36).slice(2,8)}while(ids[id]||id.length<6);return id}
+function rpCol(c){return c==="w"?"White":"Black"}
+/* moves: array or "1.e4 e5 2.Nf3" -> {sans, err}; only legal moves, at most RP_MAXPLY */
+function rpClean(moves){
+  var t=Array.isArray(moves)?moves:String(moves||"").replace(/\b0-0-0\b/g,"O-O-O").replace(/\b0-0\b/g,"O-O").replace(/\d+\.(\.\.)?/g," ").trim().split(/\s+/);
+  var g=new Chess(),out=[];
+  for(var i=0;i<t.length&&out.length<RP_MAXPLY;i++){var x=String(t[i]||"").replace(/[!?]+$/,"");if(!x)continue;var m=null;try{m=g.move(x,{sloppy:true})}catch(e){m=null}
+    if(!m)return {sans:out,err:"Move "+(out.length+1)+" isn't legal there."};out.push(m.san)}
+  return {sans:out,err:null}}
+function rpName(sans){if(!BOOK)return "";var g=new Chess(),nm="";for(var i=0;i<sans.length;i++){if(!g.move(sans[i]))break;var n=BOOK.name[bkKey(g.fen())];if(n)nm=n}return nm}
+function rpTrim(s,n){s=String(s||"").trim();if(s.length<=n)return s;var c=s.slice(0,n-1),i=c.lastIndexOf(" ");return (i>n*0.6?c.slice(0,i):c).replace(/[,:;\s]+$/,"")+"…"}
+function rpDefName(c,sans){var base=rpTrim(rpName(sans)||"Line from 1."+sans[0]+(sans[1]?" "+sans[1]:""),54),ls=rpLines(c),n=base,k=2;
+  while(ls.some(function(l){return l.n===n}))n=base+" ("+(k++)+")";return n}
+function rpAdd(c,moves,n,src){
+  if(c!=="w"&&c!=="b")return {ok:false,msg:"Pick White or Black first."};
+  var cl=rpClean(moves),s=cl.sans;
+  if(s.length<2)return {ok:false,msg:cl.err||"Play at least one move for each side first."};
+  var r=rpAll(),ls=r[c].lines,m=s.join(" ");
+  for(var i=0;i<ls.length;i++){var lm=ls[i].m;
+    if(lm===m)return {ok:false,dup:true,id:ls[i].id,msg:"That line is already in your repertoire ("+ls[i].n+")."};
+    if(lm.indexOf(m+" ")===0)return {ok:false,dup:true,id:ls[i].id,msg:"That's already part of "+ls[i].n+"."};
+    if(m.indexOf(lm+" ")===0){ls[i].m=m;rpSaveAll(r);return {ok:true,ext:true,id:ls[i].id,msg:"Extended "+ls[i].n+"."}}}
+  if(ls.length>=RP_CAP)return {ok:false,cap:true,msg:"You have "+RP_CAP+" "+rpCol(c)+" lines, the most we keep. Delete one you no longer play to make room."};
+  var id=rpNewId(),name=rpTrim(n,60)||rpDefName(c,s);
+  ls.push({id:id,n:name,m:m,src:src||"user",at:rpDay()});rpSaveAll(r);
+  if(!BOOK&&!String(n||"").trim()){var dn=name;try{bookLoad().then(function(){var nn=rpDefName(c,s);if(nn.indexOf("Line from ")!==0){var r2=rpAll(),l2=r2[c].lines.filter(function(x){return x.id===id})[0];if(l2&&l2.n===dn){l2.n=nn;rpSaveAll(r2)}}}).catch(function(){})}catch(e){}}
+  return {ok:true,id:id,cut:!!cl.err,msg:"Saved to your "+rpCol(c)+" repertoire: "+name+"."+(cl.err?" It stops at move "+Math.ceil(s.length/2)+" because the next move wasn't legal.":"")}}
+function rpFind(c,id){return rpLines(c).filter(function(l){return l.id===id})[0]||null}
+function rpRename(c,id,n){n=String(n||"").trim().slice(0,60);if(!n)return false;var r=rpAll(),l=r[c].lines.filter(function(x){return x.id===id})[0];if(!l)return false;l.n=n;rpSaveAll(r);return true}
+function rpDelete(c,id){var r=rpAll(),ls=r[c].lines,i=ls.map(function(x){return x.id}).indexOf(id);if(i<0)return false;
+  RP.undo={c:c,i:i,l:ls[i],p:rpProg()[id]||null};ls.splice(i,1);rpSetP(id,null);rpSaveAll(r);return true}
+function rpUndo(){var u=RP.undo;if(!u)return false;var r=rpAll(),ls=r[u.c].lines;if(ls.length>=RP_CAP||ls.some(function(l){return l.id===u.l.id}))return false;
+  ls.splice(Math.min(u.i,ls.length),0,u.l);if(u.p)rpSetP(u.l.id,u.p);RP.undo=null;rpSaveAll(r);return true}
+/* spaced repetition */
+function rpGrade(id,clean){var p=rpP(id),t=rpDay(),ev;
+  if(p.b===0){if(clean){p.s++;if(p.s>=3){p.b=1;p.d=t+RP_IV[1];p.s=0;ev="learned"}else ev="clean"}else{p.s=0;p.miss++;ev="reset"}}
+  else if(clean){if(p.d<=t){p.b=Math.min(5,p.b+1);p.d=t+RP_IV[p.b];ev="up"}else ev="early"}
+  else{p.b=1;p.d=t+RP_IV[1];p.miss++;ev="down"}
+  rpSetP(id,p);return {p:p,ev:ev}}
+function rpDueIds(c){var t=rpDay(),pr=rpProg();return rpLines(c).filter(function(l){var p=pr[l.id];return p&&p.b>=1&&p.d<=t}).sort(function(a,b){return pr[a.id].d-pr[b.id].d}).map(function(l){return l.id})}
+function rpNewIds(c){var pr=rpProg();return rpLines(c).filter(function(l){var p=pr[l.id];return !p||!p.b}).map(function(l){return l.id})}
+function rpCounts(){var o={due:0,nw:0,lines:0};["w","b"].forEach(function(c){o.due+=rpDueIds(c).length;o.nw+=rpNewIds(c).length;o.lines+=rpLines(c).length});return o}
+function rpStatus(id){var p=rpP(id),t=rpDay();if(!p.b)return p.s?'New · <span class="num">'+p.s+'</span> of 3 clean runs':'New';if(p.d<=t)return '<span class="rp-due">Due today</span>';
+  var n=p.d-t;return 'Next review in <span class="num">'+n+'</span> day'+(n>1?'s':'')}
+/* cut a game or course line where it leaves the opening book (keeping that move), or at move 12 */
+function rpCut(sans){var n=Math.min(sans.length,24);if(!BOOK)return sans.slice(0,Math.min(n,12));var c=new Chess(),be=0;
+  for(var i=0;i<n;i++){if(!c.move(sans[i]))break;if(BOOK.pos[bkKey(c.fen())])be=i+1;else break}
+  return sans.slice(0,Math.min(n,Math.max(be+1,6)))}
+function movesPlain(t){return t.map(function(s,i){return (i%2===0?(i/2+1)+".":"")+castle(s)}).join(" ")}
+
+/* ---------- drill: the trainer with your lines ---------- */
+function rpPseudo(c){return {_rep:c,id:"rep-"+c,name:"My repertoire: "+rpCol(c),side:c==="w"?"white":"black",level:"Your lines",style:"Spaced review",
+  idea:"Your own lines. The computer plays the replies you prepared.",lines:rpLines(c).map(function(l){return {id:l.id,n:l.n,m:l.m}})}}
+function rpIdx(id){if(!T.o||!T.o._rep)return -1;for(var i=0;i<T.o.lines.length;i++)if(T.o.lines[i].id===id)return i;return -1}
+function rpHideTabs(){["home","basics","openings","puzzles","explorer","leaks","goal","play","skills","rep"].forEach(function(n){var el=$("#tab-"+n);if(el)el.hidden=true})}
+function rpOpen(c,mode,target){
+  if(!rpLines(c).length){rpShow(c);return false}
+  mode=mode||"auto";RPD={c:c,mode:mode,item:null,q:[]};
+  if(mode==="auto")RPD.q=rpDueIds(c).map(function(id){return {id:id,k:"due"}}).concat(rpNewIds(c).map(function(id){return {id:id,k:"new"}}));
+  else if(mode==="one"&&target)RPD.q=[{id:target,k:rpP(target).b?"one":"new"}];
+  T.o=rpPseudo(c);T.li=0;T.mode="drill";T.pos=null;T.free=false;T.peek=false;T.review=false;C.steps=[];C.i=0;C.streak=0;C.bag=[];stopAuto();syncMode();
+  rpHideTabs();$("#trainer").classList.add("on");$("#homeBtn").hidden=false;
+  $("#trBack").textContent="← My repertoire";
+  $("#trTitle").textContent=T.o.name;
+  $("#trTags").innerHTML='<span class="tag '+c+'">You play '+rpCol(c)+'</span><span class="tag">Your lines</span>';
+  $("#trIdea").textContent="Your own lines with spaced review. New lines need 3 clean runs in a row, then come back after 1, 3, 7, 14 and 30 days.";
+  var mo=$("#trMore");if(mo)mo.innerHTML="";
+  rpPrefetch(c);renderLines();runStep();try{window.scrollTo(0,0)}catch(e){}
+  return true}
+function rpPickStart(){var c=[],tot=0;T.o.lines.forEach(function(l,i){var w=rpW(l.id);c.push({i:i,w:w});tot+=w});var r=Math.random()*tot;
+  for(var k=0;k<c.length;k++){r-=c[k].w;if(r<=0)return c[k].i}return 0}
+function rpW(id){var p=rpP(id);return 1+2*Math.min(p.miss,5)+(p.b===0?2:0)+(p.b>=1&&p.d<=rpDay()?3:0)}
+function rpRepick(){var pre=T.toks.slice(0,T.ply).join(" "),cand=[],tot=0;
+  T.o.lines.forEach(function(l,i){var t=l.m.split(" ");if(t.length>T.ply&&(T.ply===0||l.m.indexOf(pre+" ")===0)){var w=rpW(l.id);cand.push({i:i,w:w});tot+=w}});
+  if(!cand.length)return;var r=Math.random()*tot;for(var k=0;k<cand.length;k++){r-=cand[k].w;if(r<=0){T.li=cand[k].i;break}}
+  T.toks=T.o.lines[T.li].m.split(/\s+/)}
+function rpStep(){
+  T.free=false;T.peek=false;
+  if(!T.o.lines.length){rpLeaveTo(RPD.c);return}
+  if(RPD.mode==="all"){RPD.item={k:"all"};T.mode="drill";T.li=rpPickStart();syncMode();renderLines();drawCourse();loadLine();boardIntoView("#board");
+    setMsg("<b>Practice all lines.</b> The computer picks among the replies you prepared, more often the lines you miss."+(T.game.turn()===T.userColor?" Your move.":""));return}
+  if(!RPD.item||RPD.item.done){RPD.item=null;while(RPD.q.length&&!RPD.item){var it0=RPD.q.shift();if(rpIdx(it0.id)>=0)RPD.item=it0}}
+  if(!RPD.item){rpAllDone();return}
+  var it=RPD.item;T.li=rpIdx(it.id);
+  if(it.k==="new"&&!it.watched){T.mode="learn";syncMode();renderLines();drawCourse();loadLine();boardIntoView("#board");
+    setMsg("<b>New line: "+esc(T.o.lines[T.li].n)+".</b> Use <b>Next</b> to step through it, then choose <b>Your turn</b> and play it from memory.");return}
+  T.mode="drill";syncMode();renderLines();drawCourse();loadLine();boardIntoView("#board");
+  if(it.k==="due"||it.k==="one")setMsg("<b>"+(it.k==="due"?"Review":"Drill")+": "+esc(T.o.lines[T.li].n)+".</b> Play your moves from memory."+(T.game.turn()===T.userColor?" Your move.":""))}
+function rpLeft0(){return RPD?RPD.q.filter(function(x){return rpIdx(x.id)>=0}).length:0}
+function rpNextBtn(){var n=rpLeft0();return '<button class="btn primary" id="rpNext">'+(n?'Continue (<span class="num">'+n+'</span> left)':'Continue')+'</button>'}
+function rpAllDone(){var c=RPD.c;RPD.item=null;T.li=Math.max(0,Math.min(T.li,T.o.lines.length-1));T.mode="learn";syncMode();loadLine();drawCourse();
+  setMsg("<b>All caught up.</b> Nothing else is due for "+rpCol(c)+" today. Practice every line for extra reps, or add more lines.","ok");
+  $("#trBtns").innerHTML='<button class="btn primary" id="rpAll">Practice all lines</button><button class="btn" id="rpEdit">Edit my lines</button>'}
+function rpFinish(){
+  setTimeout(function(){sfx("good")},150);T.busy=true;
+  var l=T.o.lines[T.li],clean=T.mist===0,it=RPD.item||{k:"all"},g=rpGrade(l.id,clean),p=g.p,h,b;
+  var when=function(){var n=p.d-rpDay();return n<=1?"tomorrow":"in "+n+" days"};
+  if(it.k==="new"){
+    if(g.ev==="learned"){it.done=true;h="<b>Line learned: 3 clean runs in a row.</b> "+esc(l.n)+" comes back for review "+when()+".";b=rpNextBtn()}
+    else{h=clean?"<b>Clean run! "+p.s+" of 3.</b> Play it again from the start.":"That run had a mistake or help, so the count starts over (0 of 3). Play it again from the start.";
+      b='<button class="btn primary" id="rpAgain">Play it again ('+p.s+' of 3)</button><button class="btn" id="bWatch">Watch again</button>'}}
+  else if(it.k==="due"||it.k==="one"){it.done=true;if(it.id&&it.id!==l.id&&it.k==="due"&&RPD)RPD.q.push({id:it.id,k:"due"});
+    h=clean?(g.ev==="up"?"<b>Remembered.</b> "+esc(l.n)+" comes back "+when()+".":g.ev==="learned"?"<b>Line learned.</b> First review "+when()+".":"<b>Clean run.</b> "+esc(l.n)+" isn't due yet, so its review date stays the same.")
+      :"<b>That one slipped.</b> "+esc(l.n)+" comes back tomorrow so it sticks.";b=rpNextBtn()}
+  else{h=clean?"<b>Clean run:</b> "+esc(l.n)+".":"<b>Line finished</b> with help "+T.mist+" time"+(T.mist>1?"s":"")+". This line will come up more often.";
+    b='<button class="btn primary" id="rpAgain">Another line</button>'}
+  setMsg(h,clean||g.ev==="learned"?"ok":"");$("#trBtns").innerHTML=b+'<button class="btn" id="rpEdit">Edit my lines</button>';drawCourse();rpChanged()}
+function rpPanel(){var el=$("#trCourse");el.classList.remove("won");$("#trMode").style.display="none";
+  var c=RPD?RPD.c:T.o._rep,du=rpDueIds(c).length,nw=rpNewIds(c).length,it=RPD&&RPD.item,l=T.o.lines[T.li],head;
+  if(RPD&&RPD.mode==="all")head="Practice all lines";else if(!it)head="All caught up";else if(it.k==="new")head="New line: "+(l?l.n:"");else head=(it.k==="due"?"Review: ":"Drill: ")+(l?l.n:"");
+  var dots="";if(it&&it.k==="new"&&l){var s=rpP(l.id).s;dots='<span class="dots" role="img" aria-label="'+s+' of 3 clean runs">'+[0,1,2].map(function(k){return '<i class="'+(k<s?"on":"")+'"></i>'}).join("")+'</span>'}
+  el.innerHTML='<div class="chead"><b>'+esc(head)+'</b></div>'+dots+'<small style="color:var(--mute);display:block;margin-top:4px"><span class="num">'+du+'</span> due · <span class="num">'+nw+'</span> new · <span class="num">'+T.o.lines.length+'</span> lines</small>'}
+function rpLeaveTo(c){stopAuto();T.busy=false;T.pos=null;$("#trainer").classList.remove("on");rpShow(c)}
+function rpPrefetch(c){try{bookLoad().catch(function(){})}catch(e){}
+  opCatalog().then(function(){var side=c==="w"?"white":"black",mine=rpLines(c).map(function(l){return l.m.split(" ")}),sc={};
+    OPENINGS.forEach(function(o){if(o.side!==side||!OPX.has[o.id])return;var best=0;
+      o.lines.forEach(function(ol){var a=ol.m.split(" ");mine.forEach(function(b){var k=0;while(k<a.length&&k<b.length&&a[k]===b[k])k++;if(k>best)best=k})});if(best>=4)sc[o.id]=best});
+    Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]}).slice(0,6).forEach(function(id){opContent(id)})}).catch(function(){})}
+function rpPosNote(ply){var nm=rpName(T.toks.slice(0,ply));return nm?"This is the "+nm+".":"A move from your own repertoire."}
+/* wrappers: only act while a repertoire drill is open */
+var runStep18=runStep;runStep=function(){if(T.o&&T.o._rep&&RPD)return rpStep();return runStep18.apply(this,arguments)};
+var finishLine18=finishLine;finishLine=function(){if(T.o&&T.o._rep&&RPD)return rpFinish();return finishLine18.apply(this,arguments)};
+var drawCourse18=drawCourse;drawCourse=function(won){if(T.o&&T.o._rep)return rpPanel();return drawCourse18.apply(this,arguments)};
+var courseTry18=courseTry;courseTry=function(){if(T.o&&T.o._rep){T.peek=false;if(RPD&&RPD.item)RPD.item.watched=true;T.mode="drill";syncMode();loadLine();drawCourse();return}return courseTry18.apply(this,arguments)};
+var autoOpp18=autoOpp;autoOpp=function(){if(T.o&&T.o._rep&&RPD&&RPD.mode==="all"&&!T.pos&&T.mode==="drill"&&T.game&&T.game.turn()!==T.userColor&&T.ply<T.toks.length)rpRepick();return autoOpp18.apply(this,arguments)};
+var tryMove18=tryMove;tryMove=function(mv){
+  if(T.o&&T.o._rep&&!T.pos&&T.toks&&mv&&ms(mv.san)!==ms(T.toks[T.ply]||"")){var pre=T.toks.slice(0,T.ply).join(" ");
+    for(var i=0;i<T.o.lines.length;i++){var t=T.o.lines[i].m.split(/\s+/);if(t.length>T.ply&&t.slice(0,T.ply).join(" ")===pre&&ms(t[T.ply])===ms(mv.san)){T.li=i;T.toks=t;break}}}
+  return tryMove18.apply(this,arguments)};
+var noteFor18=noteFor;noteFor=function(ply){if(!(T.o&&T.o._rep))return noteFor18(ply);if(!(ply>0)||!T.toks)return "";
+  var k=T.toks.slice(0,ply).join(" "),ids=Object.keys(OPX.c);for(var i=0;i<ids.length;i++){var c=OPX.c[ids[i]];if(c&&c.notes&&c.notes[k])return c.notes[k]}return ""};
+var learnStep18=learnStep;learnStep=function(d){learnStep18(d);if(!(T.o&&T.o._rep)||T.ply<1||noteFor(T.ply))return;
+  setMsg("<b>"+esc(plyName(T.ply,T.toks[T.ply-1]))+"</b>"+whyHtml(rpPosNote(T.ply)));
+  if(T.ply===T.toks.length)setMsg($("#trMsg").innerHTML+"<span class=\"why\">End of the line. Now tap <b>Your turn</b> and play it from memory.</span>","ok")};
+var opAfterLine18=opAfterLine;opAfterLine=function(){if(T.o&&T.o._rep)return;return opAfterLine18.apply(this,arguments)};
+var renderLines18=renderLines;renderLines=function(){
+  if(T.o&&T.o._rep){$("#trLines").innerHTML="";$("#trMode").style.display="none";return}
+  renderLines18.apply(this,arguments);
+  if(T.o&&!T.o._x&&T.o.lines&&T.o.lines[T.li]){var el=$("#trLines");if(el&&!el.querySelector(".rp-addc"))el.insertAdjacentHTML("beforeend",'<button class="linkbtn rp-addc" type="button" id="rpAddC">Add this line to my repertoire</button>')}};
+var openTrainer18=openTrainer;openTrainer=function(){var el=$("#tab-rep");if(el)el.hidden=true;RPD=null;var tb=$("#trBack");if(tb&&/repertoire/.test(tb.textContent))tb.textContent="← All openings";return openTrainer18.apply(this,arguments)};
+var showTab18=showTab;showTab=function(t){var el=$("#tab-rep");if(el)el.hidden=true;return showTab18.apply(this,arguments)};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("button");if(!t)return;var id=t.id;
+  if(id==="rpNext"||id==="rpAgain"){runStep()}
+  else if(id==="rpAll"){if(RPD){RPD.mode="all";RPD.item=null;runStep()}}
+  else if(id==="rpEdit"){rpLeaveTo(RPD?RPD.c:RP.c)}
+  else if(id==="rpAddC"){var o=T.o,l=o&&o.lines[T.li];if(!l)return;var c=o.side==="white"?"w":"b";
+    bookLoad().catch(function(){}).then(function(){var r=rpAdd(c,rpCut(l.m.split(" ")),(o.name+": "+l.n).slice(0,60),"course");t.textContent=r.ok?"Saved to My repertoire":r.msg;t.disabled=true})}});
+$("#trBack").addEventListener("click",function(){if(T.o&&T.o._rep){var c=T.o._rep;setTimeout(function(){rpShow(c)},0)}});
+
+/* ---------- the repertoire screen: build lines on a board ---------- */
+function rpShow(c){if(c==="w"||c==="b")RP.c=c;rpHideTabs();$("#trainer").classList.remove("on");$("#tab-rep").hidden=false;$("#homeBtn").hidden=false;
+  if(!RP.g){RP.g=new Chess();RP.seq=[]}
+  rpRender();bookLoad().then(function(){if(!$("#tab-rep").hidden)rpRender()}).catch(function(){});try{window.scrollTo(0,0)}catch(e){}}
+function rpRender(){[].forEach.call($("#rpCol").children,function(b){b.classList.toggle("on",b.dataset.c===RP.c)});rpSummary();rpEdRender();rpListRender();rpGamesRender()}
+function rpSummary(){var c=RP.c,du=rpDueIds(c).length,nw=rpNewIds(c).length,n=rpLines(c).length;
+  $("#rpDue").innerHTML=n?'<div class="rp-sum"><span><span class="num">'+du+'</span> due today · <span class="num">'+nw+'</span> new · <span class="num">'+n+'</span> of <span class="num">'+RP_CAP+'</span> lines</span><div class="btns"><button class="btn primary" id="rpStart">'+(du||nw?"Start drill":"Practice all lines")+'</button>'+(du||nw?'<button class="btn" id="rpPractice">Practice all lines</button>':'')+'</div></div>'
+    :'<p class="rp-empty">No '+rpCol(c)+' lines yet. Play moves on the board below and tap <b>Save line</b>, or add lines from any course or from the Explorer.</p>'}
+function rpEdRender(){var g=RP.g;if(!g)return;moveSound("rp",RP.last);
+  $("#rpboard").innerHTML=boardHTML(g,{flip:RP.c==="b",sel:RP.sel,last:RP.last});
+  var mv="";RP.seq.forEach(function(s,i){mv+=(i%2===0?'<span class="num">'+(i/2+1)+'.</span>':'')+'<button type="button" class="rp-ply'+(i===RP.seq.length-1?' on':'')+'" data-rpply="'+(i+1)+'">'+esc(castle(s))+'</button> '});
+  $("#rpMoves").innerHTML=RP.seq.length?'<button type="button" class="rp-ply" data-rpply="0" aria-label="Start position">Start</button> '+mv:'<span class="rp-hint">Start position.</span>';
+  $("#rpInfo").innerHTML=rpInfoHtml();
+  var pre=RP.seq.join(" "),kids={},ls=rpLines(RP.c);ls.forEach(function(l){var t=l.m.split(" ");if(t.length>RP.seq.length&&(!RP.seq.length||l.m.indexOf(pre+" ")===0))kids[t[RP.seq.length]]=(kids[t[RP.seq.length]]||0)+1});
+  var ks=Object.keys(kids);$("#rpKids").innerHTML=ks.length?'<div class="xcount" style="flex-basis:100%">Your lines continue with · the number is how many of your lines</div>'+ks.map(function(s){return '<button type="button" data-rpkid="'+esc(s)+'">'+esc(castle(s))+' <small>'+kids[s]+'</small></button>'}).join(""):"";
+  var have=RP.seq.length&&ls.some(function(l){return l.m===pre||l.m.indexOf(pre+" ")===0});
+  $("#rpBtns").innerHTML='<button class="btn lblbtn" id="rpBackMv" type="button"'+(RP.seq.length?'':' disabled')+'>'+ic("back")+'<span>Back</span></button><button class="btn" id="rpReset" type="button"'+(RP.seq.length?'':' disabled')+'>Start over</button><button class="btn'+(ls.length?'':' primary')+'" id="rpSave" type="button"'+(RP.seq.length>=2&&!have?'':' disabled')+'>'+(have?'In your lines':'Save line')+'</button>'}
+function rpInfoHtml(){var s=RP.seq;
+  if(!s.length)return '<b>Build a '+rpCol(RP.c)+' line.</b><span class="why">Play the moves for both sides, then tap <b>Save line</b>. To add a branch, tap an earlier move and play something else.</span>';
+  if(!BOOK)return '<span class="why">Loading the opening book…</span>';
+  var g=new Chess();for(var i=0;i<s.length-1;i++)g.move(s[i]);var k0=bkKey(g.fen()),last=s[s.length-1];g.move(last);
+  var nm=rpName(s),p0=BOOK.pos[k0]||{},tot=0;Object.keys(p0).forEach(function(x){tot+=p0[x]});var cnt=p0[last]||0,mine=(s.length%2===1)===(RP.c==="w");
+  var h=nm?'<b>'+esc(nm)+'</b>':'<b>Out of the opening book</b>';
+  if(cnt)h+='<span class="why">'+esc(castle(last))+' is a book move here: <span class="num">'+cnt+'</span> of <span class="num">'+tot+'</span> known variations use it.'+(tot>=6&&cnt/tot<0.1?' It\'s a rare choice.':'')+'</span>';
+  else if(tot)h+='<span class="why"><span class="rp-flag">'+ic("alert")+'<span>'+esc(castle(last))+(mine?' isn\'t in the opening book. It may still be fine, and you can keep it.':' isn\'t in the opening book, so you will rarely meet it.')+'</span></span></span>';
+  if(mine)h+='<span class="why" id="rpEng"></span>';
+  return h}
+function rpEngCheck(){var s=RP.seq.slice();if(!s.length||(s.length%2===1)!==(RP.c==="w"))return;var tok=++RP.tok,g=new Chess();for(var i=0;i<s.length-1;i++)g.move(s[i]);var f0=g.fen();g.move(s[s.length-1]);if(g.game_over())return;var f1=g.fen();
+  setTimeout(function(){if(tok!==RP.tok)return;Promise.all([engEval(f0,10,1),engEval(f1,10,1)]).then(function(r){if(tok!==RP.tok)return;var el=$("#rpEng");if(!el)return;
+    var loss=clampCp(r[0][0].cp)-clampCp(-r[1][0].cp),pw=Math.max(1,Math.round(loss/100));
+    if(loss>=150)el.innerHTML='<span class="rp-flag">'+ic("alert")+'<span>The computer thinks '+esc(castle(s[s.length-1]))+' gives away about '+pw+' pawn'+(pw>1?'s':'')+'\' worth here. You can still keep it in your line.</span></span>';
+    else if(loss>=70)el.textContent="The computer slightly prefers another move here, but this one is playable.";
+    else el.textContent="The computer is happy with this move."}).catch(function(){})},250)}
+function rpPlay(mv){if(RP.seq.length>=RP_MAXPLY){rpNote("Lines can be up to "+(RP_MAXPLY/2)+" moves long.");return}var m=RP.g.move({from:mv.from,to:mv.to,promotion:mv.promotion||"q"});if(!m)return;
+  RP.seq.push(m.san);RP.last=m;RP.sel=null;rpEdRender();rpEngCheck()}
+function rpGoto(n){var g=new Chess(),last=null;RP.seq=RP.seq.slice(0,Math.max(0,n));RP.seq.forEach(function(s){last=g.move(s)});RP.g=g;RP.last=last;RP.sel=null;RP.tok++;rpEdRender();rpEngCheck()}
+function rpLoad(sans){var cl=rpClean(sans);RP.seq=cl.sans;rpGoto(cl.sans.length)}
+function rpNote(h,undo){var el=$("#rpNote");if(!el)return;el.innerHTML=h+(undo?' <button type="button" id="rpUndoDel">Undo</button>':'');clearTimeout(RP.noteT);RP.noteT=setTimeout(function(){var e2=$("#rpNote");if(e2)e2.innerHTML=""},undo?10000:6000)}
+function rpListRender(){var c=RP.c,ls=rpLines(c),el=$("#rpList");$("#rpCount").textContent=ls.length;
+  if(!ls.length){el.innerHTML="";return}
+  el.innerHTML=ls.map(function(l){var t=l.m.split(" ");
+    return '<div class="rp-row" data-rpid="'+esc(l.id)+'"><div class="rp-main"><b class="rp-n">'+esc(l.n)+'</b><small class="rp-mv">'+esc(movesPlain(t.slice(0,16))+(t.length>16?" …":""))+'</small><small class="rp-st">'+rpStatus(l.id)+'</small></div>'+
+      '<div class="rp-acts"><button class="btn" type="button" data-rpact="drill">Drill</button><button class="btn" type="button" data-rpact="show">Show</button><button class="btn" type="button" data-rpact="ren">Rename</button><button class="btn" type="button" data-rpact="del">Delete</button></div></div>'}).join("")}
+/* games: lines you keep playing, and where you left your lines */
+function rpGameMoves(g){if(g._rpm)return g._rpm;var c=new Chess();try{if(!c.load_pgn(g.pgn))return (g._rpm=[])}catch(e){return (g._rpm=[])}return (g._rpm=c.history())}
+function rpSugs(c){var grp={},ls=rpLines(c);(GR.games||[]).slice(0,60).forEach(function(g){if(g.col!==c)return;var s=rpCut(rpGameMoves(g));if(s.length<4)return;var k=s.join(" ");(grp[k]=grp[k]||{s:s,n:0}).n++});
+  return Object.keys(grp).map(function(k){return grp[k]}).filter(function(x){var k=x.s.join(" ");return x.n>=2&&!ls.some(function(l){return l.m===k||l.m.indexOf(k+" ")===0})}).sort(function(a,b){return b.n-a.n}).slice(0,5)}
+function rpLeft(c){var ls=rpLines(c).map(function(l){return {id:l.id,t:l.m.split(" ")}}),out=[];if(!ls.length)return out;
+  (GR.games||[]).slice(0,30).forEach(function(g,gi){if(g.col!==c)return;var mv=rpGameMoves(g);if(!mv.length)return;var alive=ls,ply=0;
+    while(ply<mv.length){var nx=alive.filter(function(x){return x.t.length>ply&&x.t[ply]===mv[ply]});if(!nx.length)break;alive=nx;ply++;if(alive.some(function(x){return x.t.length<=ply}))break}
+    if(alive.some(function(x){return x.t.length<=ply})&&ply>0){out.push({g:gi,k:"done",ply:ply});return}
+    if(ply>=mv.length)return;
+    var mine=(ply%2===0)===(c==="w"),exp=[];alive.forEach(function(x){if(x.t.length>ply&&exp.indexOf(x.t[ply])<0)exp.push(x.t[ply])});
+    if(mine&&!exp.length)return;
+    var lid=null;alive.forEach(function(x){if(!lid&&x.t[ply]===exp[0])lid=x.id});
+    out.push({g:gi,k:mine?"you":"them",ply:ply,san:mv[ply],exp:exp,pre:mv.slice(0,ply+1),id:lid})});
+  return out}
+function rpGamesRender(){var el=$("#rpGames");if(!el)return;var c=RP.c;if(!(GR.games||[]).length){el.innerHTML="";return}
+  var h="",sg=rpSugs(c);
+  if(sg.length)h+='<h2 class="sec-title">From your games</h2>'+sg.map(function(x,i){return '<div class="rp-g"><span>You played this as '+rpCol(c)+' in <span class="num">'+x.n+'</span> games: '+esc(movesPlain(x.s))+'. Save it?</span><button class="btn" type="button" data-rpsug="'+i+'">Save it</button></div>'}).join("");
+  var lf=rpLeft(c),done=lf.filter(function(x){return x.k==="done"}).length,miss=lf.filter(function(x){return x.k!=="done"}).slice(0,8);
+  if(lf.length){h+='<h2 class="sec-title">Where you left your repertoire</h2>'+(done?'<p class="rp-note">You followed your lines to the end in <span class="num">'+done+'</span> recent game'+(done>1?'s':'')+'.</p>':'');
+    h+=miss.map(function(x){var g=GR.games[x.g],mvn=Math.floor(x.ply/2)+1,who=(g&&g.opp)?" vs "+esc(g.opp):"";
+      return '<div class="rp-g"><span>'+(x.k==="you"?'Move <span class="num">'+mvn+'</span>'+who+': you played <b>'+esc(castle(x.san))+'</b>, your line plays <b>'+esc(castle(x.exp[0]))+'</b>.':'Move <span class="num">'+mvn+'</span>'+who+': your opponent played <b>'+esc(castle(x.san))+'</b>. You have no line for it yet.')+'</span>'+
+        (x.k==="you"?'<button class="btn" type="button" data-rpleft="'+x.g+'" data-rpid2="'+esc(x.id||"")+'">Drill this line</button>':'<button class="btn" type="button" data-rpreply="'+x.g+'" data-rpply2="'+(x.ply+1)+'">Add a reply</button>')+'</div>'}).join("")}
+  el.innerHTML=h;RP.sg=sg}
+/* PGN */
+function rpPgnLines(txt){txt=String(txt||"").slice(0,100000).replace(/\r/g,"");var out=[];
+  txt.split(/\n(?=\[Event )/).forEach(function(gt){if(out.length>=400)return;
+    var body=gt.replace(/^\s*\[[^\]\n]*\]\s*$/gm," ").replace(/\{[^}]*\}/g," ").replace(/;[^\n]*/g," ").replace(/\$\d+/g," ").replace(/\b0-0-0\b/g,"O-O-O").replace(/\b0-0\b/g,"O-O").replace(/\d+\.(\.\.)?/g," ");
+    var toks=body.replace(/\(/g," ( ").replace(/\)/g," ) ").split(/\s+/).filter(Boolean),path=[],stack=[],moved=false;
+    var leaf=function(){if(path.length>=2&&out.length<400)out.push(path.slice())};
+    toks.forEach(function(t){
+      if(t==="("){stack.push({p:path.slice(),m:moved});path=path.slice(0,-1);moved=false}
+      else if(t===")"){if(moved)leaf();var s=stack.pop();if(s){path=s.p;moved=s.m}}
+      else if(/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t)){}
+      else{path.push(t.replace(/[!?]+$/,""));moved=true}});
+    if(moved)leaf()});
+  return out}
+function rpImport(txt,c){var ls=rpPgnLines(txt),add=0,ext=0,dup=0,bad=0,cap=0;
+  ls.forEach(function(t){var cl=rpClean(t);if(cl.err)bad++;if(cl.sans.length<2)return;var r=rpAdd(c,cl.sans,null,"pgn");if(r.ok){if(r.ext)ext++;else add++}else if(r.cap)cap++;else dup++});
+  return {lines:ls.length,added:add,extended:ext,dup:dup,bad:bad,cap:cap}}
+function rpExport(c){return rpLines(c).map(function(l){var t=l.m.split(" ");return '[Event "'+l.n.replace(/["\\\]\[]/g,"")+'"]\n[Site "ChessSplits: my '+rpCol(c)+' repertoire"]\n[Result "*"]\n\n'+t.map(function(s,i){return (i%2===0?(i/2+1)+". ":"")+s}).join(" ")+" *"}).join("\n\n")}
+/* events */
+$("#rpCol").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.dataset.c===RP.c)return;RP.c=b.dataset.c;RP.g=new Chess();RP.seq=[];RP.last=null;RP.sel=null;RP.tok++;rpRender()});
+$("#rpboard").addEventListener("click",function(e){var s=e.target.closest(".sq");if(!s||!RP.g)return;var sq=s.dataset.sq,g=RP.g,p=g.get(sq);
+  if(RP.sel&&RP.sel!==sq){var mv=g.moves({square:RP.sel,verbose:true}).filter(function(m){return m.to===sq})[0];if(mv){promoPick(g,mv,rpPlay);return}}
+  RP.sel=(p&&p.color===g.turn()&&RP.sel!==sq)?sq:null;rpEdRender()});
+$("#tab-rep").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var c=RP.c,row=b.closest("[data-rpid]"),id=row&&row.dataset.rpid;
+  if(b.dataset.rpply!=null)rpGoto(+b.dataset.rpply);
+  else if(b.dataset.rpkid){var gg=RP.g,m=gg.moves({verbose:true}).filter(function(x){return x.san===b.dataset.rpkid})[0];if(m)rpPlay(m)}
+  else if(b.id==="rpBackMv")rpGoto(RP.seq.length-1);
+  else if(b.id==="rpReset")rpGoto(0);
+  else if(b.id==="rpSave"){var r=rpAdd(c,RP.seq,null,"user");rpNote(esc(r.msg));rpRender()}
+  else if(b.id==="rpStart"){rpOpen(c,(rpDueIds(c).length||rpNewIds(c).length)?"auto":"all")}
+  else if(b.id==="rpPractice"){rpOpen(c,"all")}
+  else if(b.id==="rpUndoDel"){if(rpUndo())rpNote("Line restored.");else rpNote("That line can't be restored.")}
+  else if(b.dataset.rpact==="drill"&&id)rpOpen(c,"one",id);
+  else if(b.dataset.rpact==="show"&&id){var l=rpFind(c,id);if(l){rpLoad(l.m.split(" "));boardIntoView("#rpboard")}}
+  else if(b.dataset.rpact==="del"&&id){var l2=rpFind(c,id);if(l2&&rpDelete(c,id))rpNote("Deleted "+esc(l2.n)+".",true)}
+  else if(b.dataset.rpact==="ren"&&id){var l3=rpFind(c,id),nb=row.querySelector(".rp-n");if(!l3||!nb)return;
+    nb.outerHTML='<span class="rp-ren"><input class="in" maxlength="60" aria-label="Line name" value="'+esc(l3.n)+'"><button class="btn" type="button" data-rpact="rensave">Save</button><button class="btn" type="button" data-rpact="rencancel">Cancel</button></span>';
+    var inp=row.querySelector(".rp-ren .in");if(inp){inp.focus();inp.select()}}
+  else if(b.dataset.rpact==="rensave"&&id){var iv=row.querySelector(".rp-ren .in");if(iv&&rpRename(c,id,iv.value))rpNote("Renamed.");else rpListRender()}
+  else if(b.dataset.rpact==="rencancel")rpListRender();
+  else if(b.dataset.rpsug!=null){var sgx=(RP.sg||[])[+b.dataset.rpsug];if(sgx){var r2=rpAdd(c,sgx.s,null,"game");rpNote(esc(r2.msg))}}
+  else if(b.dataset.rpleft!=null){var lid=b.dataset.rpid2;if(lid)rpOpen(c,"one",lid)}
+  else if(b.dataset.rpreply!=null){var gm=GR.games[+b.dataset.rpreply];if(gm){rpLoad(rpGameMoves(gm).slice(0,+b.dataset.rpply2));boardIntoView("#rpboard");rpNote("Now play the reply you want and tap Save line.")}}
+  else if(b.id==="rpImp"){var tx=$("#rpPgnTxt").value;if(!tx.trim()){$("#rpPgnNote").textContent="Paste some PGN first.";return}
+    bookLoad().catch(function(){}).then(function(){var s=rpImport(tx,c);
+      $("#rpPgnNote").textContent=s.lines?"Added "+s.added+" line"+(s.added===1?"":"s")+(s.extended?", extended "+s.extended:"")+(s.dup?", "+s.dup+" already in your repertoire":"")+(s.bad?", "+s.bad+" cut short at an illegal move":"")+(s.cap?", "+s.cap+" skipped because you're at "+RP_CAP+" lines":"")+".":"No moves found in that text."})}
+  else if(b.id==="rpExp"){$("#rpPgnTxt").value=rpExport(c);$("#rpPgnNote").textContent=rpLines(c).length?"Your "+rpCol(c)+" lines are in the box. Copy them out.":"No "+rpCol(c)+" lines to export yet."}
+  else if(b.id==="rpCopy"){var ta=$("#rpPgnTxt");if(!ta.value){$("#rpPgnNote").textContent="Nothing to copy yet. Tap Export first.";return}
+    var ok=function(){$("#rpPgnNote").textContent="Copied."},no=function(){ta.select();$("#rpPgnNote").textContent="Select the text and copy it."};
+    try{navigator.clipboard.writeText(ta.value).then(ok,no)}catch(x){no()}}});
+$("#tab-rep").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.closest&&e.target.closest(".rp-ren")){e.preventDefault();var s=e.target.closest(".rp-row").querySelector('[data-rpact="rensave"]');if(s)s.click()}else if(e.key==="Escape"&&e.target.closest&&e.target.closest(".rp-ren"))rpListRender()});
+/* entry points: Practice tab card, Home row, Explorer */
+function rpEntry(){var el=$("#rpEntrySub");if(!el)return;var rc=rpCounts();el.textContent=rc.lines?rc.lines+" line"+(rc.lines>1?"s":"")+" saved · "+rc.due+" due today"+(rc.nw?" · "+rc.nw+" new":""):"Save the lines you actually play and drill them with spaced review."}
+function rpHomeRow(){var rc=rpCounts(),row=$("#repRow");if(!rc.lines){if(row)row.remove();return}
+  if(!row){var pr=document.querySelector('#homeSplits [data-go="openings"]');if(!pr)return;
+    pr.insertAdjacentHTML("afterend",'<button class="srow" id="repRow"><span class="gl">'+ic("practice")+'</span><span><b>My repertoire</b><small id="repSub"></small></span><span class="v" id="repV"></span><span class="dt"></span></button>');row=$("#repRow")}
+  $("#repSub").textContent=rc.due?"Your own lines, due for review":rc.nw?rc.nw+" new line"+(rc.nw>1?"s":"")+" to learn":"All caught up";
+  $("#repV").innerHTML='<span class="num">'+rc.due+'</span> due';$("#repV").className="v"+(rc.due?" x":"")}
+document.addEventListener("click",function(e){var r=e.target.closest&&e.target.closest("#repRow,#rpEntry");if(!r)return;
+  if(r.id==="repRow"){var c=rpDueIds("w").length?"w":rpDueIds("b").length?"b":null;if(c){rpOpen(c,"auto");return}rpShow(rpLines("w").length||!rpLines("b").length?"w":"b");return}
+  rpShow()});
+var homeRender18=homeRender;homeRender=function(){var x=homeRender18.apply(this,arguments);try{rpHomeRow()}catch(e){}return x};
+var renderStarter18=renderStarter;renderStarter=function(){var x=renderStarter18.apply(this,arguments);try{rpEntry()}catch(e){}return x};
+var xRender18=xRender;xRender=function(){var x=xRender18.apply(this,arguments);if(X.mode==="browse"&&X.seq&&X.seq.length>=2){var bt=$("#xBtns");if(bt&&!$("#rpAddX"))bt.insertAdjacentHTML("beforeend",'<button class="btn" id="rpAddX" type="button">Add to my repertoire</button>')}return x};
+document.addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest("#rpAddX")))return;var c=X.side==="b"?"b":"w",nm="";try{nm=xName()}catch(x){}
+  var r=rpAdd(c,X.seq.slice(0,24),nm,"explorer");setX(esc(r.msg)+(r.ok?' <button class="linkbtn" type="button" id="rpGoRep" style="display:inline;width:auto;margin:0;padding:4px 0">Open My repertoire</button>':''),r.ok?"ok":"")});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#rpGoRep"))rpShow(X.side==="b"?"b":"w")});
+rpEntry();try{rpHomeRow()}catch(e){}
+if(window.__OT_TEST){var __rh={rpAdd:function(c,m,n){return rpAdd(c,m,n,"user")},rpState:function(){return {rep:rpAll(),prog:rpProg(),day:rpDay(),due:{w:rpDueIds("w"),b:rpDueIds("b")},nw:{w:rpNewIds("w"),b:rpNewIds("b")},counts:rpCounts(),snap:JSON.stringify(snapLocal()).length}},
+    rpRename:rpRename,rpDelete:rpDelete,rpUndo:rpUndo,rpOpen:rpOpen,rpShow:rpShow,rpDayOff:function(n){RP_DAYOFF=n},rpImport:rpImport,rpExport:rpExport,
+    rpPlay:function(sans){rpLoad(sans);return RP.seq.slice()},rpSaveBoard:function(){var b=$("#rpSave");if(b&&!b.disabled)b.click();return $("#rpNote").textContent},rpLeft:rpLeft,rpSugs:rpSugs,
+    rpDrillInfo:function(){return {open:!!(T.o&&T.o._rep),mode:RPD&&RPD.mode,item:RPD&&RPD.item?{id:RPD.item.id,k:RPD.item.k,done:!!RPD.item.done}:null,li:T.li,line:T.o&&T.o.lines[T.li]?T.o.lines[T.li].id:null,toks:T.toks,ply:T.ply,tmode:T.mode,busy:T.busy,msg:$("#trMsg").textContent,course:$("#trCourse").textContent,prog:store.get("ot_prog",{}),courseKey:store.get("ot_course",{})}}};
+  var __pd18=Object.getOwnPropertyDescriptor(window,"__p");
+  if(__pd18&&__pd18.set){Object.defineProperty(window,"__p",{configurable:true,get:__pd18.get,set:function(v){__pd18.set.call(window,v);Object.assign(__pd18.get.call(window),__rh)}});Object.assign(window.__p,__rh)}}
+/* ---------- end Prompt 18 ---------- */
 })();
 </script>
 <style id="climb">
