@@ -1,4 +1,4 @@
-# Prompt 18: My repertoire (NOT RUN YET)
+# Prompt 18: My repertoire (BUILT Dec 20 on branch prompt-18-repertoire; waiting for Marcus to approve before it goes live)
 
 Why: club players want to drill *their own* openings, not only our courses. Chessbook charges $8/month for this; we include it. About 2–3 days. One of three pre-launch features (Prompts 16–18).
 
