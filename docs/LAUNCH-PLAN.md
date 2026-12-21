@@ -19,9 +19,9 @@ These are Marcus's decisions. Don't reverse them without asking.
 2. **Done.** Prompt 17: stats from your games (accuracy by phase, results by opening, time trouble).
 3. **Done (?v=32).** Prompt 18: my repertoire (own lines, from games and courses, spaced repetition, PGN import/export).
 4. **Done (?v=33).** Free skills test with no card and no account; result shows level and weekly plan, then "Start your free week" creates the account and asks for the card together.
-5. New paywall and first screen copy (friendly coach), drafted by Claude, approved by Marcus before it goes live.
-6. terms.html drafted by Claude, approved by Marcus. Covers the subscription, trial, refund rule, account deletion, "as is" engine and puzzle data.
-7. **Paywall part done (?v=33); terms part waits on item 6.** Refund rule in plain words on the paywall and in the terms: full refund if asked within 7 days of any charge.
+5. **Done (?v=34).** New paywall and first screen copy (friendly coach), drafted by Claude, approved by Marcus before it goes live.
+6. **Done (?v=35, Dec 21).** Marcus said "Build it now" without a legal check of sections 8, 9, 11 (his call; worth a lawyer or template service later). The trial-ending email line is left out of section 3 until item 10 builds that email. terms.html drafted by Claude, approved by Marcus. Covers the subscription, trial, refund rule, account deletion, "as is" engine and puzzle data.
+7. **Done (paywall ?v=33, terms ?v=35).** Refund rule in plain words on the paywall and in the terms: full refund if asked within 7 days of any charge.
 8. **Done.** "Continue with Google" button above the email option (Google provider already on in Supabase).
 9. **Done (?v=33): on the trial screen, the Pro card and the account box.** Support address marcus@chesssplits.com shown in the app and on the paywall. Claude drafts replies in Gmail; Marcus sends; reply within 2 days.
 10. Stripe: live mode (Marcus activates: business and bank details), Stripe managed payments stays on, sell as a sole proprietor (consider an LLC once revenue is steady; check with an accountant), live Payment Links redirect to chesssplits.com, trial-ending reminder email 3 days before the first charge, customer portal link switched to live.

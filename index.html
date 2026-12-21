@@ -1028,7 +1028,7 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
         <div class="codebox" id="codeBox" hidden><div class="code" style="margin:0 0 4px"><input class="in" id="creatorCode" placeholder="Creator code" aria-label="Creator code" aria-describedby="codeMsg"><button class="btn" id="applyCode">Apply</button></div></div>
         <div id="codeMsg" class="note" aria-live="polite" style="margin:0 0 10px"></div>
         <button class="btn primary" id="startTrial" style="width:100%">Start free trial</button>
-        <p class="ti-foot" style="text-align:left">Full refund if you ask within 7 days of any charge. Questions? <a href="mailto:marcus@chesssplits.com">marcus@chesssplits.com</a></p>
+        <p class="ti-foot" style="text-align:left">Full refund if you ask within 7 days of any charge. Questions? <a href="mailto:marcus@chesssplits.com">marcus@chesssplits.com</a> · <a class="lg" href="terms.html" target="_blank" rel="noopener">Terms</a> · <a class="lg" href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
         <div class="note"><span id="demoNote">Test mode: checkout is a Stripe test page. Use card 4242 4242 4242 4242; no real money moves.</span></div>
       </div>
     </div>
@@ -5389,9 +5389,10 @@ function openTrialIntro(){
       :(codeOpen?'<div class="row" style="margin:0 0 6px"><input class="in" id="tiCode" placeholder="Creator code" aria-label="Creator code" aria-describedby="tiCodeMsg" autocapitalize="characters" style="flex:1"'+(codeErr?' aria-invalid="true"':'')+'><button class="btn" id="tiApply">Apply</button></div><p id="tiCodeMsg" aria-live="polite" style="font-size:13px;margin:0 0 10px;color:var(--bad)">'+esc(codeErr)+'</p>'
         :'<button class="linkbtn" id="tiCodeOpen" style="text-align:left;margin:0 0 4px;padding:8px 0">Have a creator code?</button>'))
     +'<button class="btn primary" id="tiStart" style="width:100%">Start '+trialDays()+'-day free trial</button>'
+    +'<p class="ti-foot" style="margin:8px 0 0">By starting your trial you agree to the <a class="lg" href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a class="lg" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>'
     +'<button class="linkbtn" id="tiSignin">Already subscribed? Sign in</button>'
     +(diagLast()?'<button class="linkbtn" id="tiFree">See your skills test results</button>':'<button class="linkbtn" id="tiFree">Not sure yet? Take the free skills test first (about 8 minutes, no card)</button>')
-    +'<p class="ti-foot">Full refund if you ask within 7 days of any charge. Questions? <a href="mailto:marcus@chesssplits.com">marcus@chesssplits.com</a></p></div>';
+    +'<p class="ti-foot">Full refund if you ask within 7 days of any charge. Questions? <a href="mailto:marcus@chesssplits.com">marcus@chesssplits.com</a> · <a class="lg" href="terms.html" target="_blank" rel="noopener">Terms</a> · <a class="lg" href="privacy.html" target="_blank" rel="noopener">Privacy</a></p></div>';
   }
   draw();modalOpen(box,"Free trial");
   box.ontouchstart=box.ontouchend=null;
@@ -5513,7 +5514,7 @@ function acctDraw(){var b=$("#acct"),s=sess(),h,msg='<p class="amsg'+(ACCT.err?'
      +msg+'<button class="btn primary" data-acct="verify" style="width:100%;margin-top:10px">Sign in</button>'
      +'<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-acct="back" style="flex:1">Different email</button><button class="btn" data-acct="send" style="flex:1">New code</button></div>';
   }
-  h+='<p style="margin:14px 0 0;font-size:12px;text-align:center"><a href="privacy.html" target="_blank" rel="noopener" style="color:var(--mute)">Privacy policy</a> · <a class="mailto" href="mailto:marcus@chesssplits.com" style="color:var(--mute)">marcus@chesssplits.com</a></p>';
+  h+='<p style="margin:14px 0 0;font-size:12px;text-align:center"><a class="lg" href="terms.html" target="_blank" rel="noopener" style="color:var(--mute)">Terms</a> · <a class="lg" href="privacy.html" target="_blank" rel="noopener" style="color:var(--mute)">Privacy policy</a> · <a class="mailto" href="mailto:marcus@chesssplits.com" style="color:var(--mute)">marcus@chesssplits.com</a></p>';
   b.innerHTML='<div class="box sbox"><button class="closex" data-acct="x" aria-label="Close">✕</button>'+h+'</div>'}
 document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var d=$("#acct");if(!d||d.hidden)return;var t=e.target;if(t&&t.id==="acEmail"){e.preventDefault();var b=d.querySelector('[data-acct=send]');if(b)b.click()}if(t&&t.id==="acCode"){e.preventDefault();var v=d.querySelector('[data-acct=verify]');if(v)v.click()}});
 document.addEventListener("click",async function(e){
@@ -7486,7 +7487,8 @@ textarea,input.in,.moves,.gr-evbar span,.tmr{font-family:"Rubik",system-ui,sans-
 
 .ft-cta{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 16px;background:var(--panel)}.ft-cta h2{margin:0 0 6px;font-size:18px}.ft-cta p{margin:0 0 10px;color:var(--mute);font-size:14px;line-height:1.45}.ft-cta .btn{width:100%}.ft-end{margin-top:16px}
 .ti-cmp{font-size:12px;color:var(--mute);text-align:center;margin:-2px 0 10px;line-height:1.5}
-.ti-foot{font-size:12px;color:var(--mute);text-align:center;margin:10px 0 0;line-height:1.5}.ti-foot a,a.mailto{color:inherit;display:inline-block;padding:12px 2px;margin:-12px 0}
+.ti-foot{font-size:12px;color:var(--mute);text-align:center;margin:10px 0 0;line-height:1.5}.ti-foot a,a.mailto,a.lg{color:inherit;display:inline-block;padding:12px 2px;margin:-12px 0}
+a.lg{padding:12px 8px;margin:-12px -6px}
 .wp-why{font:400 13.5px/1.4 "Rubik";color:var(--mute);margin:4px 0 10px}
 .wp-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px}.wp-bar i{display:block;height:100%}
 .wp-leg{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;font:400 13px "Rubik"}

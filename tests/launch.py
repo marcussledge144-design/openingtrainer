@@ -42,10 +42,11 @@ with sync_playwright() as pw:
     check("results: level, weekly plan, Start your free week", r["skills"] and r["plan"] and r["level"] and r["cta"] == 2 and r["btn"] == "Start your free week" and r["setup"], r)
     pg.click("[data-ftgo]"); pg.wait_for_timeout(500)
     t = pg.evaluate("""(()=>{const s=document.getElementById('setup');return {shown:!s.hidden,start:!!s.querySelector('#tiStart'),
-      year:!!s.querySelector('[data-tp=year].on'),foot:(s.querySelector('.ti-foot')||{}).textContent||'',free:(s.querySelector('#tiFree')||{}).textContent||''}})()""")
+      year:!!s.querySelector('[data-tp=year].on'),foot:[...s.querySelectorAll('.ti-foot')].map(x=>x.textContent).join(' '),terms:!!s.querySelector('a[href="terms.html"]'),free:(s.querySelector('#tiFree')||{}).textContent||''}})()""")
     check("button opens the trial screen", t["shown"] and t["start"], t)
     check("yearly selected by default", t["year"], t)
     check("refund rule and support address on the trial screen", "7 days" in t["foot"] and "marcus@chesssplits.com" in t["foot"], t)
+    check("trial screen links to the terms and says starting the trial agrees to them", t["terms"] and "agree to the Terms of Service" in t["foot"], t)
     check("trial screen links back to the results", "results" in t["free"], t)
     pg.click("#tiFree"); pg.wait_for_timeout(1500)
     check("results open again without a card", pg.evaluate("!document.getElementById('tab-skills').hidden&&document.getElementById('setup').hidden"))
@@ -63,6 +64,10 @@ with sync_playwright() as pw:
       .forEach(function(p){q.value=p[0];q.dispatchEvent(new Event('input',{bubbles:true}));if(g.textContent.indexOf(p[1])<0)out.push(p[0])});
       q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));return out})()""")
     check("opening search finds loosely typed names", not bad, bad)
+    tp = br.new_page(); tp.goto(URL.replace("test.html", "terms.html"))
+    tt = tp.evaluate("document.body.innerText")
+    check("terms page loads with the owner, refund rule and law", all(k in tt for k in ["Marcus Sledge", "within 7 days of any charge", "Washington", "Effective"]) and "[CHECK]" not in tt and "[DATE]" not in tt, tt[:200])
+    tp.close()
     check("no page errors", not errs, errs)
     br.close()
 

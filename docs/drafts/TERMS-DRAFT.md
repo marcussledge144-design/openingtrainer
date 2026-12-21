@@ -1,14 +1,14 @@
 # DRAFT: Terms of Service for ChessSplits
 
-> **Not in effect.** Drafted by Claude on Dec 20, 2026 for LAUNCH-PLAN item 6. Marcus approves the wording before it becomes `terms.html`. Claude is not a lawyer: have an attorney or a legal-template service check it, especially the parts marked **[CHECK]**.
-> Fill in before publishing: **[LEGAL NAME]** (Marcus's legal name, since he sells as a sole proprietor), **[STATE]** (the state whose law applies), the effective date.
+> **Published as `terms.html` on Dec 21, 2026 (?v=35); edit terms.html, not this draft.** Drafted by Claude on Dec 20, 2026 for LAUNCH-PLAN item 6. Marcus approves the wording before it becomes `terms.html`. Claude is not a lawyer: have an attorney or a legal-template service check it, especially the parts marked **[CHECK]**.
+> Filled in Dec 20: legal name Marcus Sledge, governing law Washington. Still to set when publishing: the effective date.
 
 ---
 
 **Terms of Service**
 Effective [DATE]
 
-These terms are an agreement between you and [LEGAL NAME], who runs ChessSplits ("ChessSplits", "we", "us"). By creating an account or starting a trial you agree to them. They're written to be read, so please do.
+These terms are an agreement between you and Marcus Sledge, who runs ChessSplits ("ChessSplits", "we", "us"). By creating an account or starting a trial you agree to them. They're written to be read, so please do.
 
 ## 1. What ChessSplits is
 ChessSplits is a chess training app at chesssplits.com: lessons, puzzles, opening courses, review of your own games, and practice against a chess engine. We may add, change or remove features over time. If we remove something central to what you paid for, you can ask for a refund under section 4.
@@ -59,7 +59,7 @@ To the fullest extent the law allows, ChessSplits is not liable for indirect or 
 If we change these terms in a way that matters, we'll email you and show a notice in the app at least 14 days before the change takes effect. If you don't agree, cancel before then and ask for a refund of the unused part of your subscription.
 
 ## 11. Law and disputes **[CHECK]**
-These terms are governed by the laws of [STATE], USA, except where the law of the place you live gives you rights we can't take away. Before any formal dispute, email us: most things can be sorted out in a reply.
+These terms are governed by the laws of Washington, USA, except where the law of the place you live gives you rights we can't take away. Before any formal dispute, email us: most things can be sorted out in a reply.
 
 ## 12. Contact
 marcus@chesssplits.com. We reply within 2 business days.
