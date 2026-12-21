@@ -23,6 +23,7 @@ ChessSplits ships by pushing to `main`. Cloudflare (Worker `chesssplits` with st
 | 31 | Dec 20 | `a956e82` | Test-mode note on the Pro card hides by itself once the Stripe links are live |
 | 32 | Dec 20 | `208970c` | My repertoire (Prompt 18); privacy page names Cloudflare and marcus@chesssplits.com; terms and paywall copy drafts in docs/drafts |
 | 33 | Dec 20 | `287ad48` | Free skills test before the card; yearly selected by default; refund rule and support address on the paywall, Pro card and account box; tests/launch.py in CI |
+| 34 | Dec 20 | `1d4f4ef` | Approved paywall copy (first screen, trial subhead and first bullet, price comparison, "Your rating plan" card); opening search ignores apostrophes, word order, hyphens, accents and "defence" (Marcus: King's Indian not showing) |
 
 Waiting for approval (not on `main`): Prompt 18 My repertoire (branch `prompt-18-repertoire`); launch drafts: terms, paywall copy, privacy fixes (branch `launch-drafts`).
 
