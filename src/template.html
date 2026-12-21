@@ -1016,7 +1016,7 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
     </div>
     <div class="paywall" id="paywall">
       <div class="pwcard">
-        <h2>Pro: Rating goal planner</h2><p style="color:var(--mute);font-size:14px;margin:2px 0 6px">Included with your ChessSplits subscription.</p>
+        <h2>Your rating plan</h2><p style="color:var(--mute);font-size:14px;margin:2px 0 6px">Included in your ChessSplits membership.</p>
         <div class="plans" id="plans">
           <button class="plan on" data-plan="month"><b>Monthly</b><span class="amt">$4<span class="per">/month</span></span><small>billed every month</small><small class="tiny">&nbsp;</small></button>
           <button class="plan" data-plan="year"><span class="save">Save $13</span><b>Yearly</b><span class="amt">$35<span class="per">/year</span></span><small>billed once a year</small><small class="tiny">works out to about $2.92 a month</small></button>
@@ -1231,10 +1231,15 @@ $("#logo").addEventListener("click",function(){showTab("home")});
 
 /* ---------- opening list ---------- */
 function lineKey(o,i){return o.id+":"+i}
+/* search text: so "kings indian", "king’s indian" (phone apostrophe), "nimzo indian" and "grunfeld" all match */
+function sNorm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['\u2018\u2019`\u00b4]/g,"").replace(/[-\u2013\u2014]/g," ").replace(/defence/g,"defense").replace(/gruenfeld/g,"grunfeld").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function sHas(t,q){if(!q)return true;t=sNorm(t);if(t.indexOf(q)>=0)return true;
+  if(q.split(" ").every(function(w){return t.indexOf(w)>=0||(w.length>3&&/s$/.test(w)&&t.indexOf(w.slice(0,-1))>=0)}))return true;
+  return t.replace(/ /g,"").indexOf(q.replace(/ /g,""))>=0}
 function renderList(){
-  var q=$("#q").value.toLowerCase().trim(),s=$("#fSide").value,l=$("#fLevel").value;
+  var q=sNorm($("#q").value),s=$("#fSide").value,l=$("#fLevel").value;
   var list=OPENINGS.filter(function(o){
-    return (!s||o.side===s)&&(!l||o.level===l)&&(!q||(o.name+" "+o.style+" "+o.idea+" "+o.lines.map(function(x){return x.n}).join(" ")).toLowerCase().indexOf(q)>=0);
+    return (!s||o.side===s)&&(!l||o.level===l)&&(!q||sHas(o.name+" "+o.style+" "+o.idea+" "+o.lines.map(function(x){return x.n}).join(" "),q));
   });
   var rank={Beginner:0,Intermediate:1,Advanced:2};list=list.slice().sort(function(a,b){return rank[a.level]-rank[b.level]});
   $("#openGrid").innerHTML=list.map(function(o){
@@ -2097,8 +2102,8 @@ function initExplorer(){
 }
 function renderFams(){
   if(!X.fams)return;
-  var q=$("#xq").value.toLowerCase().trim();$("#xStart").hidden=!!q;$("#xStartH").hidden=!!q;
-  $("#xGrid").innerHTML=X.fams.filter(function(f){return !q||f.n.toLowerCase().indexOf(q)>=0}).map(function(f){
+  var q=sNorm($("#xq").value);$("#xStart").hidden=!!q;$("#xStartH").hidden=!!q;
+  $("#xGrid").innerHTML=X.fams.filter(function(f){return !q||sHas(f.n,q)}).map(function(f){
     return '<button class="card" data-fam="'+esc(f.n)+'"><h3>'+esc(f.n)+'</h3><span class="xcount">'+f.c+' variation'+(f.c>1?"s":"")+' · usually '+(famSide(f.n)==="w"?"White":"Black")+'</span></button>';
   }).join("")||'<p class="empty">No families match. <button class="linkbtn" data-clr="x" style="display:inline;width:auto;padding:0 4px;margin:0">Clear search</button></p>';
 }
@@ -3224,10 +3229,11 @@ function openTrialIntro(){
   function draw(){
     var fp=firstPay(plan),full=plan==="year"?35:4;
     box.innerHTML='<div class="box sbox"><h2 id="trialH">Start your '+trialDays()+'-day free trial</h2>'
-    +'<p style="color:var(--mute);margin:4px 0 8px">Full access to everything:</p>'
-    +'<ul style="margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.6"><li>Lessons for every level, from your first moves up</li><li>Rated puzzles and the ideas players at your rating miss most</li><li>Opening practice with a reason for every move</li><li>Review of your Lichess or Chess.com games, and drills on your own blunders</li><li>Your rating goal planner</li></ul>'
+    +'<p style="margin:4px 0 4px">Your coach for every part of your game, for less than a coffee a month.</p><p style="color:var(--mute);margin:0 0 8px;font-size:14px">Full access to everything:</p>'
+    +'<ul style="margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.6"><li>A plan for your rating, and what to do next every day</li><li>Lessons for every level, from your first moves up</li><li>Rated puzzles and the ideas players at your rating miss most</li><li>Opening practice with a reason for every move</li><li>Review of your Lichess or Chess.com games, and drills on your own blunders</li><li>Your rating goal planner</li></ul>'
     +'<div class="plans"><button class="plan'+(plan==="month"?" on":"")+'" data-tp="month" aria-pressed="'+(plan==="month")+'"><b>Monthly</b><span class="amt">$4<span class="per">/month</span></span><small>billed every month</small><small class="tiny">&nbsp;</small></button>'
     +'<button class="plan'+(plan==="year"?" on":"")+'" data-tp="year" aria-pressed="'+(plan==="year")+'"><span class="save">Save $13</span><b>Yearly</b><span class="amt">$35<span class="per">/year</span></span><small>billed once a year</small><small class="tiny">about $2.92 a month</small></button></div>'
+    +'<p class="ti-cmp">Other apps charge about $80 or more a year for unlimited game review.</p>'
     +'<div class="notricks">'+ic("check")+'<span><b>No charge for '+trialDays()+' days.</b> '+(plan==="month"?"Cancel anytime, before or after the trial ends.":"Then one charge a year. Turn off renewal anytime.")+'</span></div>'
     +'<p class="billnote">'+trialDays()+' days free, then '+(codeOK()?'<b>'+money(fp)+'</b> for your first '+(plan==="year"?"year":"month")+' (20% off), then ':'')+'<b>'+(plan==="month"?'$4 every month':'$35 a year')+'</b> plus sales tax where it applies.</p>'
     +(codeOK()?'<p style="color:var(--accent);font-size:13px;margin:-4px 0 10px;display:flex;gap:6px;align-items:center">'+ic("check")+'Code '+esc(state.code)+': '+esc(CREATOR_CODES[state.code].text)+'</p>'
@@ -3427,7 +3433,7 @@ function obDraw(){
   var bar='<div class="ob-top">'+(OB.i>0?'<button class="ob-back" data-ob="back" aria-label="Back">'+ic("back")+'</button>':'<span class="ob-back"></span>')
     +'<div class="ob-bar" role="progressbar" aria-valuemin="1" aria-valuemax="'+n+'" aria-valuenow="'+(OB.i+1)+'" aria-label="Step '+(OB.i+1)+' of '+n+'">'+steps.map(function(_,j){return '<i class="'+(j<OB.i?'done':j===OB.i?'now':'')+'"></i>'}).join("")+'</div></div>';
   if(k==="hi"){
-    body='<div class="ob-hero"><div class="logo">'+((document.querySelector(".logo-mark")||{}).outerHTML||"")+'<span class="lw">Chess<span>Splits</span></span></div><h1>Anyone can learn chess.</h1><p>Answer a few quick questions and we\'ll build your training plan. It takes about a minute.</p></div>';
+    body='<div class="ob-hero"><div class="logo">'+((document.querySelector(".logo-mark")||{}).outerHTML||"")+'<span class="lw">Chess<span>Splits</span></span></div><h1>Anyone can learn chess.</h1><p>A coach and a plan, not just puzzles. From your first move to 2000.</p><p>Answer a few questions and get your plan. About a minute.</p></div>';
     cta='<button class="btn primary ob-go" data-ob="next">Get started</button><button class="ob-link" data-ob="signin">I already have an account</button>';
   }else if(k==="site"){
     body='<h1>Do you play online?</h1><p>Connect your account and we\'ll read your real rating. Just your username, no password.</p>'
@@ -4816,13 +4822,13 @@ $("#yBack").addEventListener("click",function(e){if(!PL||PL.from!=="course")retu
 function opFamPop(a){return a.reduce(function(m,o){return Math.max(m,o.pop||0)},0)}
 function opCard(o){var d=o.lines.filter(function(_,i){return state.prog[lineKey(o,i)]}).length,eco=o.eco&&o.eco.length?o.eco[0]:"";
   return '<button class="card" data-id="'+o.id+'"><h3>'+esc(o.name)+'</h3><p>'+esc(o.idea)+'</p><div class="tags"><span class="tag '+(o.side==="white"?"w":"b")+'">You play '+(o.side==="white"?"White":"Black")+'</span><span class="tag">'+o.level+'</span>'+(eco?'<span class="tag">'+esc(eco)+'</span>':'')+'<span class="tag">'+o.lines.length+' lines</span>'+(o.pop>=2?'<span class="tag">Very common</span>':o.pop>=0.5?'<span class="tag">Common</span>':'')+'</div>'+(d?'<span class="done">✓ '+d+"/"+o.lines.length+' lines learned</span>':'')+'</button>'}
-function opRenderList(){var grid=$("#openGrid"),qi=$("#q");if(!grid||!qi)return;var q=qi.value.toLowerCase().trim(),s=$("#fSide").value,l=$("#fLevel").value;
+function opRenderList(){var grid=$("#openGrid"),qi=$("#q");if(!grid||!qi)return;var q=sNorm(qi.value),s=$("#fSide").value,l=$("#fLevel").value;
   var sum=$("#allOpen summary");if(sum)sum.textContent="Browse all "+OPENINGS.length+" openings";
-  var list=OPENINGS.filter(function(o){return (!s||o.side===s)&&(!l||o.level===l)&&(!q||(o.name+" "+o.style+" "+o.idea+" "+(o.family||"")+" "+(o.eco||[]).join(" ")+" "+(o.lichess||[]).join(" ")+" "+o.lines.map(function(x){return x.n}).join(" ")).toLowerCase().indexOf(q)>=0)});
+  var list=OPENINGS.filter(function(o){return (!s||o.side===s)&&(!l||o.level===l)&&(!q||sHas(o.name+" "+o.style+" "+o.idea+" "+(o.family||"")+" "+(o.eco||[]).join(" ")+" "+(o.lichess||[]).join(" ")+" "+o.lines.map(function(x){return x.n}).join(" "),q))});
   if(!OPX.ok||!list.length){grid.classList.remove("op-grouped");return}
   var rank={Beginner:0,Intermediate:1,Advanced:2},h="";
-  if(q){var top=list.filter(function(o){return (o.name+" "+(o.family||"")).toLowerCase().indexOf(q)>=0});
-    if(top.length&&top.length<list.length){top.sort(function(a,b){var sa=a.name.toLowerCase().indexOf(q)===0?1:0,sb=b.name.toLowerCase().indexOf(q)===0?1:0;return sb-sa||(b.pop||0)-(a.pop||0)});
+  if(q){var top=list.filter(function(o){return sHas(o.name+" "+(o.family||""),q)});
+    if(top.length&&top.length<list.length){top.sort(function(a,b){var sa=sNorm(a.name).indexOf(q)===0?1:0,sb=sNorm(b.name).indexOf(q)===0?1:0;return sb-sa||(b.pop||0)-(a.pop||0)});
       h+='<h2 class="op-side">Best matches <small>'+top.length+'</small></h2><div class="grid">'+top.map(opCard).join("")+'</div>';
       list=list.filter(function(o){return top.indexOf(o)<0});if(list.length)h+='<h2 class="op-side">Also mentions it</h2>'}}
   [["white","Openings as White"],["black","Defenses as Black"]].forEach(function(sd){
@@ -5330,6 +5336,7 @@ textarea,input.in,.moves,.gr-evbar span,.tmr{font-family:"Rubik",system-ui,sans-
 .wp h2{font:600 18px "Rubik";margin:0}.wp h3{font:600 15px "Rubik";margin:16px 0 0}.wp-h span,.wp-th span{font:400 13.5px "Rubik";color:var(--mute)}
 
 .ft-cta{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 16px;background:var(--panel)}.ft-cta h2{margin:0 0 6px;font-size:18px}.ft-cta p{margin:0 0 10px;color:var(--mute);font-size:14px;line-height:1.45}.ft-cta .btn{width:100%}.ft-end{margin-top:16px}
+.ti-cmp{font-size:12px;color:var(--mute);text-align:center;margin:-2px 0 10px;line-height:1.5}
 .ti-foot{font-size:12px;color:var(--mute);text-align:center;margin:10px 0 0;line-height:1.5}.ti-foot a,a.mailto{color:inherit;display:inline-block;padding:12px 2px;margin:-12px 0}
 .wp-why{font:400 13.5px/1.4 "Rubik";color:var(--mute);margin:4px 0 10px}
 .wp-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px}.wp-bar i{display:block;height:100%}

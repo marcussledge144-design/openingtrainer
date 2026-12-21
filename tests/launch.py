@@ -56,6 +56,13 @@ with sync_playwright() as pw:
     check("returning visitor sees the free test link", "free skills test" in f, f)
     pg.click("#tiFree"); pg.wait_for_timeout(2500)
     check("free test link starts the test", pg.evaluate("__ft()==='test'&&document.getElementById('setup').hidden"))
+    # opening search forgives apostrophes (incl. the phone's curly one), word order, hyphens, accents and "defence"
+    bad = pg.evaluate("""(()=>{var q=document.getElementById('q'),g=document.getElementById('openGrid'),out=[];
+      [["kings indian","King's Indian Defense"],["king\\u2019s indian","King's Indian Defense"],["indian king","King's Indian Defense"],
+       ["nimzo indian","Nimzo-Indian"],["carokann","Caro-Kann"],["grunfeld","Gr\\u00fcnfeld"],["dutch defence","Dutch Defense"],["najdorf sicilian","Najdorf"]]
+      .forEach(function(p){q.value=p[0];q.dispatchEvent(new Event('input',{bubbles:true}));if(g.textContent.indexOf(p[1])<0)out.push(p[0])});
+      q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));return out})()""")
+    check("opening search finds loosely typed names", not bad, bad)
     check("no page errors", not errs, errs)
     br.close()
 
