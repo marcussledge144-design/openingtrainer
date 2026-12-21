@@ -26,6 +26,7 @@ ChessSplits ships by pushing to `main`. Cloudflare (Worker `chesssplits` with st
 | 34 | Dec 20 | `1d4f4ef` | Approved paywall copy (first screen, trial subhead and first bullet, price comparison, "Your rating plan" card); opening search ignores apostrophes, word order, hyphens, accents and "defence" (Marcus: King's Indian not showing) |
 | 35 | Dec 21 | `bbd46e6` | Terms of service (terms.html) linked from the trial screen, Pro card, account box and privacy page; Prompt 20 written |
 | 36 | Dec 21 | `691e988` | Prompt 20A: buttons work on the first tap on phones (27 click handlers read the tapped label instead of the button); tests/p20.py in CI |
+| 37 | Dec 21 | `3718516` | Prompt 20B: game review on phones/tablets keeps the board pinned and the coach note right under it; tests/p20.py checks every step at 375x667 and 1280x800 |
 
 Waiting for approval (not on `main`): Prompt 18 My repertoire (branch `prompt-18-repertoire`); launch drafts: terms, paywall copy, privacy fixes (branch `launch-drafts`).
 
