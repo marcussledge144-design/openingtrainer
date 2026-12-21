@@ -12,7 +12,7 @@ python3 tests/p13t.py         # 20 levels, 6+ lessons each, every pool >= need, 
 python3 tests/p17data.py 8765 # game summaries and skill shape from imported games
 python3 tests/migrate.py 8765 # old-shape saves migrate once and keep progress; a broken save (bad JSON, wrong types) does not crash
 python3 tests/launch.py 8765  # free skills test with no card, results show level + weekly plan + Start your free week; refund rule and support address on the paywall; yearly default
-- `tests/p20.py`: Prompt 20 checks. Part A: every button works on the first tap on a touch phone (King's Indian course), and no click handler reads `e.target.id` (use `eid(e)`). Part B: in game review the board and the whole coach note are visible together at every step (375x667 and 1280x800). In CI.
+- `tests/p20.py`: Prompt 20 checks. Part A: every button works on the first tap on a touch phone (King's Indian course), and no click handler reads `e.target.id` (use `eid(e)`). Part B: in game review the board and the whole coach note are visible together at every step (375x667 and 1280x800), and the same for the lesson screen (Today's 10, at the start and after a wrong move). In CI.
 python3 tests/p18.py 8765     # My repertoire: board editor, branch, rename, delete/undo, 3 clean runs, due dates, practice-all branching, PGN round trip, 200-line cap, games, course untouched
 python3 tests/p19.py 8765     # opening catalog: every course opens, a note on every move, plans, traps, play it out, old progress kept (--quick for a sample)
 python3 src/tools/optools.py check --all   # opening course sources (add --engine 16 for the engine check)

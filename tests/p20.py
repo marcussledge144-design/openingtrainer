@@ -84,5 +84,30 @@ with sync_playwright() as pw:
         check("review %dx%d: no page errors" % (W, H), not errs, errs)
         br.close()
 
+    # Part B (lessons): Learn, puzzles, Today's 10 and blunder drills share #bLesson; check Today's 10 at the start and after a wrong move
+    LM = """async()=>{const b=document.getElementById('bboard'),n=document.querySelector('#bLesson .coach-row'),bt=document.getElementById('bBtns'),hd=document.querySelector('.top').getBoundingClientRect().bottom;
+      const btTop=()=>{const r=bt.getBoundingClientRect();return bt.offsetHeight&&r.top<innerHeight?Math.min(r.top,innerHeight):innerHeight};
+      const vis=r=>r.top>=hd-1&&r.bottom<=innerHeight+1;let rb=b.getBoundingClientRect(),rn=n.getBoundingClientRect();
+      const a={board:vis(rb),msgTop:(rn.left>=rb.right-1||rn.top>=rb.bottom-1)&&rn.top<btTop()-20,h:Math.round(rn.height)};
+      for(let k=0;k<20&&n.getBoundingClientRect().bottom>btTop()+1;k++){window.scrollBy(0,Math.min(60,n.getBoundingClientRect().bottom-btTop()+2));await new Promise(r=>setTimeout(r,30))}
+      rb=b.getBoundingClientRect();rn=n.getBoundingClientRect();a.boardAtEnd=vis(rb);a.msgEnd=rn.bottom<=btTop()+1;
+      a.ok=a.board&&a.msgTop&&a.boardAtEnd&&a.msgEnd;return a}"""
+    for W, H in ((375, 667), (1280, 800)):
+        br = pw.chromium.launch(); pg = br.new_page(viewport={"width": W, "height": H}); errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto(URL); pg.wait_for_timeout(900)
+        pg.evaluate("localStorage.clear();localStorage.setItem('ot_setup',JSON.stringify({style:'classic',level:'beginner',sound:false,theme:'light'}));"
+                    "localStorage.setItem('ot_pro','true');localStorage.setItem('ot_trialseen','1');localStorage.setItem('ot_hr','891')")
+        pg.reload(); pg.wait_for_timeout(1200)
+        pg.evaluate("__t.showTab('openings')"); pg.wait_for_timeout(300); pg.click("[data-tact=daily]"); pg.wait_for_timeout(2500)
+        res = [pg.evaluate(LM)]
+        pg.evaluate("""async()=>{const m=__p.BZ().game.moves({verbose:true})[0];document.querySelector('#bboard .sq[data-sq="'+m.from+'"]').click();
+          await new Promise(r=>setTimeout(r,80));document.querySelector('#bboard .sq[data-sq="'+m.to+'"]').click()}"""); pg.wait_for_timeout(1200)
+        res.append(pg.evaluate(LM))
+        bad = [x for x in res if not x["ok"]]
+        check("Today's 10 %dx%d: board and whole coach message visible together, start and after a move (message up to %dpx)" % (W, H, max(x["h"] for x in res)), not bad, res)
+        check("Today's 10 %dx%d: no page errors" % (W, H), not errs, errs)
+        br.close()
+
 print("FAILS:", fails)
 sys.exit(1 if fails else 0)

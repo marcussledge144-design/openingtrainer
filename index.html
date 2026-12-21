@@ -6639,6 +6639,15 @@ function grFit(){if(window.innerWidth>=1024)return;var box=$("#gReview"),n=$("#g
   var want=(top?top.offsetHeight:68)+st.offsetHeight+8,nt=n.getBoundingClientRect().top;
   if(Math.abs(nt-want)>4)window.scrollBy(0,nt-want)}
 (function(){var prev=grDraw;grDraw=function(){var r=prev.apply(this,arguments);try{grFit()}catch(e){}return r}})();
+/* Prompt 20B (lessons): when the coach message changes on a phone or tablet, scroll it to just under the pinned board
+   if it is hidden behind the bottom buttons or under the board. */
+function bFit(){if(window.innerWidth>=1024)return;var L=$("#bLesson");if(!L||L.hidden)return;
+  var n=L.querySelector(".coach-row"),st=L.querySelector(".tr-wrap>div:first-child"),bt=$("#bBtns"),top=$(".top");if(!n||!st||!n.offsetHeight)return;
+  var want=(top?top.offsetHeight:68)+st.offsetHeight+8,nt=n.getBoundingClientRect().top,
+      btTop=bt&&bt.offsetHeight&&getComputedStyle(bt).position==="sticky"?bt.getBoundingClientRect().top:window.innerHeight;
+  if(nt>btTop-40||nt<want-4)window.scrollBy(0,nt-want)}
+(function(){var m=document.getElementById("bMsg");if(!m||!window.MutationObserver)return;var q=0;
+  new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;try{bFit()}catch(e){}})}).observe(m,{childList:true,subtree:true,characterData:true})})();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
    PL.endg = {kind:"win"|"hold", ctx:"lesson"|"practice", id?, name?, note?}. Results: win / hold / loss.
@@ -7733,6 +7742,15 @@ button.st-op{cursor:pointer;min-height:48px}
   #gReview .tr-wrap>div:first-child>.tip{display:none}
   #gReview .gr-head{display:flex;flex-direction:column}
   #gReview .gr-head>#grNow{order:-1;margin-top:0}
+}
+/* Prompt 20B (lessons): Learn, puzzles, Today's 10, review drills and blunder drills share #bLesson. On phones and tablets
+   the board is pinned under the top bar and the coach message comes right after it; the buttons stay pinned at the bottom. */
+@media (max-width:1023px){
+  #bLesson .tr-wrap>div:first-child{position:sticky;top:68px;z-index:3;background:var(--bg);padding-bottom:4px}
+  #bLesson .tr-wrap .board{max-width:min(100%,46dvh)}
+  #bLesson .tr-wrap .tip{margin:4px 0 0;font-size:12px}
+  #bLesson .side>.coach-row{order:-7}
+  #bLesson .side>#bText{order:-3}
 }
 </style>
 
