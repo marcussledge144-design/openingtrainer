@@ -4483,6 +4483,13 @@ openSkills=(function(o){return function(from){o(from);freeCTA()}})(openSkills);
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-ftgo]")){FREE_TEST=false;lockApp()}});
 if(window.__OT_TEST)window.__ft=function(){return FREE_TEST};
 
+/* Prompt 20B: on phones and tablets, each step in a review scrolls so the coach note sits right under the pinned board
+   (the board is sticky under the top bar, see the max-width:1023px rules at the end of the style). */
+function grFit(){if(window.innerWidth>=1024)return;var box=$("#gReview"),n=$("#grNow");if(!box||box.hidden||!n||!GR.cur||(GR.i<1&&!GR.guide))return;
+  var st=box.querySelector(".tr-wrap>div:first-child"),top=$(".top");if(!st)return;
+  var want=(top?top.offsetHeight:68)+st.offsetHeight+8,nt=n.getBoundingClientRect().top;
+  if(Math.abs(nt-want)>4)window.scrollBy(0,nt-want)}
+(function(){var prev=grDraw;grDraw=function(){var r=prev.apply(this,arguments);try{grFit()}catch(e){}return r}})();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
    PL.endg = {kind:"win"|"hold", ctx:"lesson"|"practice", id?, name?, note?}. Results: win / hold / loss.
@@ -5569,6 +5576,15 @@ button.st-op{cursor:pointer;min-height:48px}
 .op-x b{display:block;font-weight:500}.op-x span{color:var(--mute)}.op-x .tag{color:var(--text);margin-left:0}
 .op-x .linkbtn{display:inline;width:auto;margin:4px 0 0;padding:6px 0;color:var(--accent)}
 #bOpPlay{display:inline-flex;align-items:center;gap:6px}
+/* Prompt 20B: on phones and tablets the review board stays pinned under the top bar and the coach note sits right under it,
+   so a long note never pushes the board off screen. Desktop (>=1024px) already puts the note beside the board. */
+@media (max-width:1023px){
+  #gReview .tr-wrap>div:first-child{position:sticky;top:68px;z-index:4;background:var(--bg);padding-bottom:6px;margin:0 -2px}
+  #gReview .gr-bwrap{width:min(100%,calc(44dvh + 26px));margin:0 auto}
+  #gReview .tr-wrap>div:first-child>.tip{display:none}
+  #gReview .gr-head{display:flex;flex-direction:column}
+  #gReview .gr-head>#grNow{order:-1;margin-top:0}
+}
 </style>
 
 </body>

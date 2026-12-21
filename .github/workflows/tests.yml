@@ -3,7 +3,7 @@
 #   smoke.py   the whole app in 4 configs (phone/desktop x light/dark); fails on any blocker or major bug
 #   migrate.py old-shape and broken saves still load and keep progress
 #   launch.py  free skills test before the card, refund rule and support address on the paywall
-#   p20.py     buttons work on the first tap on a phone (King's Indian course)
+#   p20.py     buttons work on the first tap on a phone; review board and coach note fit together
 #   p19.py     opening catalog, sampled (--quick): courses open, notes on every move, plans, traps, old progress kept
 # If it fails, the report and screenshots are attached to the run as "test-report".
 # Deploys are not blocked by this check (Cloudflare deploys main on its own), so look at the result before pushing to main.

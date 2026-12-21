@@ -28,7 +28,7 @@ Line numbers below are approximate (checked Dec 21). Search before editing.
 
 ---
 
-## B. Review: long notes push the board off screen
+## B. Review: long notes push the board off screen — DONE for game review Dec 21, ?v=37 (sticky board, note first, `grFit`); lessons/puzzles/blunder drills (`#bLesson`) still to do
 
 **Marcus:** "when prompts are a bit longer in review, you cannot see the whole board and the prompt at the same time."
 

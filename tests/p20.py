@@ -1,4 +1,4 @@
-"""Prompt 20 checks. Part A: every button works on the first tap on a phone.
+"""Prompt 20 checks. A: every button works on the first tap on a phone. B: review board and coach note fit on screen together.
 
 Marcus had to press "Next" many times in the King's Indian course: click handlers read
 e.target.id, so a tap on the word or icon inside a button did nothing. Now they use eid(e).
@@ -52,6 +52,37 @@ with sync_playwright() as pw:
     check("tap on the word Back goes back", k == 3, k)
     check("no page errors", not errs, errs)
     br.close()
+
+    # Part B: in game review the board and the whole coach note can be seen together (small iPhone and desktop)
+    PGN = open(os.path.join(ROOT, "tests", "sample_game.pgn")).read()
+    MEAS = """async()=>{const b=document.querySelector('#gReview .gr-bwrap'),n=document.getElementById('grNow'),hd=document.querySelector('.top').getBoundingClientRect().bottom;
+      const vis=r=>r.top>=hd-1&&r.bottom<=innerHeight+1;let rb=b.getBoundingClientRect(),rn=n.getBoundingClientRect();
+      const a={board:vis(rb),noteTop:rn.top<innerHeight-60};n.scrollIntoView({block:'end'});await new Promise(r=>setTimeout(r,60));
+      rb=b.getBoundingClientRect();rn=n.getBoundingClientRect();a.boardAtEnd=vis(rb);a.noteEnd=rn.bottom<=innerHeight+1;
+      a.ok=a.board&&a.noteTop&&a.boardAtEnd&&a.noteEnd;a.h=Math.round(rn.height);return a}"""
+    for W, H in ((375, 667), (1280, 800)):
+        br = pw.chromium.launch(); pg = br.new_page(viewport={"width": W, "height": H}); errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto(URL); pg.wait_for_timeout(1000)
+        pg.evaluate("localStorage.clear();localStorage.setItem('ot_setup',JSON.stringify({style:'classic',level:'beginner',sound:false,theme:'light'}));"
+                    "localStorage.setItem('ot_pro','true');localStorage.setItem('ot_trialseen','1')")
+        pg.reload(); pg.wait_for_timeout(1200)
+        pg.evaluate("__t.showTab('leaks')"); pg.wait_for_timeout(300)
+        pg.evaluate("(p)=>{__t.GR().games=__t.grParse(p,'marcuddi');__t.ogr(0)}", PGN)
+        pg.wait_for_function("__t.GR().cur&&__t.GR().cur.an.done", timeout=180000); pg.wait_for_timeout(400)
+        res = []
+        for i in range(pg.evaluate("__t.GR().cur.hist.length")):
+            pg.keyboard.press("ArrowRight"); pg.wait_for_timeout(120); res.append(pg.evaluate(MEAS))
+        pg.keyboard.press("Home"); pg.wait_for_timeout(200); pg.click("[data-gc=start]"); pg.wait_for_timeout(600)
+        for _ in range(6):
+            res.append(pg.evaluate(MEAS))
+            nx = pg.locator("[data-gc=next]:not([disabled])")
+            if not nx.count(): break
+            nx.first.click(); pg.wait_for_timeout(900)
+        bad = [x for x in res if not x["ok"]]
+        check("review %dx%d: board and whole note visible together at every step (%d steps, tallest note %dpx)" % (W, H, len(res), max(x["h"] for x in res)), not bad, bad[:2])
+        check("review %dx%d: no page errors" % (W, H), not errs, errs)
+        br.close()
 
 print("FAILS:", fails)
 sys.exit(1 if fails else 0)
