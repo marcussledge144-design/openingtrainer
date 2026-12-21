@@ -3352,6 +3352,8 @@ function proDeviceOK(){return signedIn()||!!window.__OT_TEST}
 var state={pro:!!store.get("ot_pro",false)&&proDeviceOK(),code:store.get("ot_code",""),prog:store.get("ot_prog",{})};
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+/* id of the control that was tapped, even when the tap lands on the label or icon inside it (Prompt 20A) */
+function eid(e){var t=e&&e.target,c=t&&t.closest&&t.closest("[id]");return c?c.id:""}
 function fkey(fen){return fen.split(" ").slice(0,3).join(" ")}
 function ms(m){return m.replace(/[+#]/g,"")}
 function castle(s){return String(s).replace(/0-0(-0)?/g,function(m){return m.replace(/0/g,"O")})}
@@ -3510,7 +3512,7 @@ function pawnHelpHTML(){var row=[["p",1],["n",3],["b",3],["r",5],["q",9]].map(fu
 function cap1(x){return x.charAt(0).toUpperCase()+x.slice(1)}
 function pawnHelp(){var d=document.getElementById("pwHelp");if(!d){d=document.createElement("div");d.id="pwHelp";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","What a pawn's worth means");document.body.appendChild(d)}
   d.innerHTML='<div class="box pw-box"><button class="closex" data-pwx aria-label="Close">✕</button><h2>What\'s a "pawn\'s worth"?</h2>'+pawnHelpHTML()+'<button class="btn primary" data-pwx style="width:100%;margin-top:6px">Got it</button></div>';d.hidden=false;var b=d.querySelector(".btn.primary");if(b)b.focus()}
-document.addEventListener("click",function(e){if(e.target.closest("[data-grh]")){e.preventDefault();var d=document.getElementById("pwHelp");pawnHelp();d=document.getElementById("pwHelp");d.querySelector(".pw-box").innerHTML='<button class="closex" data-pwx aria-label="Close">✕</button><h2>Game rating</h2><p>This is how strong your moves were in this one game, written as a rating. It shows how strong your moves were in this one game. We start from your opponent\'s rating, then add points if your accuracy beat what\'s normal at that level, or take points away if it fell short.</p><p style="color:var(--mute)">It\'s a snapshot of one game, not your real rating. A great game can land hundreds of points above it. Short games (under about 16 moves each) don\'t get one. Your real rating comes from many games.</p><button class="btn primary" data-pwx style="width:100%">Got it</button>';return}if(e.target.closest("[data-pw]")){e.preventDefault();pawnHelp();return}if(e.target.closest("[data-pwx]")||e.target.id==="pwHelp"){var d=document.getElementById("pwHelp");if(d)d.hidden=true}});
+document.addEventListener("click",function(e){if(e.target.closest("[data-grh]")){e.preventDefault();var d=document.getElementById("pwHelp");pawnHelp();d=document.getElementById("pwHelp");d.querySelector(".pw-box").innerHTML='<button class="closex" data-pwx aria-label="Close">✕</button><h2>Game rating</h2><p>This is how strong your moves were in this one game, written as a rating. It shows how strong your moves were in this one game. We start from your opponent\'s rating, then add points if your accuracy beat what\'s normal at that level, or take points away if it fell short.</p><p style="color:var(--mute)">It\'s a snapshot of one game, not your real rating. A great game can land hundreds of points above it. Short games (under about 16 moves each) don\'t get one. Your real rating comes from many games.</p><button class="btn primary" data-pwx style="width:100%">Got it</button>';return}if(e.target.closest("[data-pw]")){e.preventDefault();pawnHelp();return}if(e.target.closest("[data-pwx]")||eid(e)==="pwHelp"){var d=document.getElementById("pwHelp");if(d)d.hidden=true}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var d=document.getElementById("pwHelp");if(d&&!d.hidden)d.hidden=true}});
 /* explanations finish after the engine answers; keep the finished text if the message is redrawn */
 var EXF={},HABIT_SHOWN=0,HABIT='<span class="exdeep"><b>Habit to build:</b> before every move, ask two things. What does their last move attack? Is the piece I\'m moving, and everything it was guarding, still safe?</span>';
@@ -3596,7 +3598,7 @@ function drawCourse(won){
   var lk=s&&s.t!=="watch"&&T.mode==="drill"?"C:"+T.o.id+":"+T.li:null,lpb=lk?pbGet(lk):null;
   el.innerHTML='<div class="chead"><b>'+esc(stepLabel(s))+'</b><span class="num cnt">'+Math.min(ci+1,n)+'/'+n+'</span></div>'+dots+(lk?'<div class="timerline"><span class="num tmr" id="trTimer">0:00</span>'+(lpb?'<span class="k">PB <span class="num">'+fmtT(lpb)+'</span></span>':'<span class="k">no PB yet</span>')+'</div>':'')+'<div class="bar"><i style="width:'+pct+'%"></i></div>'+(won?'<small style="color:var(--accent);font-weight:600">Line learned. '+needFor(s)+' clean runs in a row.</small>':s&&s.t!=="watch"?'<small style="color:var(--mute)">Play it '+needFor(s)+' times in a row with no mistakes and no help.</small>':'');
 }
-document.addEventListener("click",function(e){if(e.target.id==="bCourse"){T.free=false;T.peek=false;runStep()}else if(e.target.id==="bRestartCourse"){C.i=0;C.streak=0;C.bag=[];courseSave();runStep()}else if(e.target.id==="bReviewAll"){T.review=true;C.streak=0;C.bag=[];runStep()}});
+document.addEventListener("click",function(e){if(eid(e)==="bCourse"){T.free=false;T.peek=false;runStep()}else if(eid(e)==="bRestartCourse"){C.i=0;C.streak=0;C.bag=[];courseSave();runStep()}else if(eid(e)==="bReviewAll"){T.review=true;C.streak=0;C.bag=[];runStep()}});
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
 function nextMixLine(upto){if(!C.bag.length){var b=[];for(var k=0;k<=upto;k++)b.push(k);C.bag=shuffle(b);if(C.bag[0]===T.li&&C.bag.length>1)C.bag.push(C.bag.shift())}return C.bag.shift()}
 function runStep(){
@@ -3693,7 +3695,7 @@ function drawBtns(){
   $("#trBtns").innerHTML=h;
 }
 $("#trBtns").addEventListener("click",function(e){
-  var id=e.target.id;
+  var id=eid(e);
   if(id==="bReset"){T.pos?startPosDrill(T.pos.fen,T.pos.ok,T.pos.label):loadLine()}
   else if(id==="bHint")hint();
   else if(id==="bShow")showMe();
@@ -4366,7 +4368,7 @@ $("#xChips").addEventListener("click",function(e){
   X.seq.push(b.dataset.san);X.last=m;X.sel=null;setX("Book move: <b>"+esc(b.dataset.san)+"</b>.","ok");xRender();
 });
 $("#xBtns").addEventListener("click",function(e){
-  var id=e.target.id;
+  var id=eid(e);
   if(id==="xNew"||id==="xReset")startX();
   else if(id==="xUndo"&&X.seq.length){X.game.undo();X.seq.pop();var h=X.game.history({verbose:true});X.last=h.length?h[h.length-1]:null;xRender()}
   else if(id==="xShow"&&!X.busy){
@@ -4472,7 +4474,7 @@ $("#pboard").addEventListener("click",function(e){
   pDraw();
 });
 $("#pBtns").addEventListener("click",function(e){
-  var id=e.target.id,p=P.list[P.i];if(!p)return;
+  var id=eid(e),p=P.list[P.i];if(!p)return;
   if(id==="pHint"){
     var m=P.game.moves({verbose:true}).filter(function(x){return ms(x.san)===ms(p.best)})[0];
     if(m){P.hint=m.from;pDraw();setP("Hint: move the piece on <b>"+m.from+"</b>.")}
@@ -4668,10 +4670,10 @@ function leakRow(r,idx){
   return '<div class="leak"><div style="display:flex;gap:12px;align-items:center">'+miniBoard(r.fen,r.move)+'<div><b>You played '+esc(r.move)+'</b> on move '+Math.ceil(r.ply/2)+'<br><small>'+r.n+'× · lost '+r.lost+' · usual moves here: '+r.ok.map(esc).join(", ")+'</small></div></div><button class="btn primary" data-leak="'+idx+'">Practice</button></div>';
 }
 document.addEventListener("click",function(e){var uu=e.target.closest("[data-useu]");if(uu){$("#uname").value=uu.dataset.useu;runLeaks()}});
-document.addEventListener("click",function(e){if(e.target.id!=="scanBl")return;var btn=e.target,txt=$("#pgnIn").value,u=$("#uname").value.trim().toLowerCase();btn.disabled=true;btn.textContent="Analyzing…";$("#blProg").hidden=false;
+document.addEventListener("click",function(e){if(eid(e)!=="scanBl")return;var btn=$("#scanBl"),txt=$("#pgnIn").value,u=$("#uname").value.trim().toLowerCase();btn.disabled=true;btn.textContent="Analyzing…";$("#blProg").hidden=false;
   scanBlunders(txt,u,function(d,t){$("#blProg i").style.width=Math.round(100*d/t)+"%"}).then(function(f){var all=saveBlunders(f);btn.textContent="Done";
     $("#blOut").innerHTML='<p><b>'+f.length+' blunder'+(f.length===1?'':'s')+'</b> found'+(f.length?' and saved':'')+'. You have '+all.length+' in your training deck.</p>'+(all.length?'<button class="btn primary" id="trainBl">Train my blunders</button>':'<p>No big mistakes found. Nice!</p>')}).catch(function(){btn.disabled=false;btn.textContent="Find my blunders";$("#blOut").innerHTML='<p>The analysis engine could not start in this browser.</p>'})});
-document.addEventListener("click",function(e){if(e.target.id==="trainBl")openBlunders()});
+document.addEventListener("click",function(e){if(eid(e)==="trainBl")openBlunders()});
 $("#leakOut").addEventListener("click",function(e){var b=e.target.closest("[data-leak]");if(!b)return;var r=window.__leaks[+b.dataset.leak];startPosDrill(r.fen,r.ok,"From your games")});
 function startPosDrill(fen,ok,label){
   ["home","basics","openings","puzzles","explorer","leaks","goal"].forEach(function(n){$("#tab-"+n).hidden=true});
@@ -4779,9 +4781,9 @@ function drawMyPlan(){
    +(STRIPE.portal&&s.stripe?'<div class="row"><span style="color:var(--mute);font-size:12px">Cancel, turn off renewal, change card or get receipts in the secure Stripe portal.</span><a class="btn primary" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a></div>':(STRIPE_TEST?'<div style="color:var(--mute);font-size:11px;margin-top:8px">Demo: changes are saved on this device only. No real charges.</div>':''));
 }
 document.addEventListener("click",function(e){var s=store.get("ot_sub",null);if(!s)return;
-  if(e.target.id==="renewSw"){s.renew=!s.renew;store.set("ot_sub",s);drawMyPlan()}
-  else if(e.target.id==="cancelPlan"){s.cancelled=true;s.renew=false;store.set("ot_sub",s);drawMyPlan()}
-  else if(e.target.id==="undoCancel"){s.cancelled=false;s.renew=true;store.set("ot_sub",s);drawMyPlan()}
+  if(eid(e)==="renewSw"){s.renew=!s.renew;store.set("ot_sub",s);drawMyPlan()}
+  else if(eid(e)==="cancelPlan"){s.cancelled=true;s.renew=false;store.set("ot_sub",s);drawMyPlan()}
+  else if(eid(e)==="undoCancel"){s.cancelled=false;s.renew=true;store.set("ot_sub",s);drawMyPlan()}
 });
 
 /* ---------- pawn promotion picker ---------- */
@@ -4843,7 +4845,7 @@ $("#bReview").addEventListener("click",openReview);
 $("#lvTabs").addEventListener("click",function(e){var b=e.target.closest("[data-lv]");if(!b)return;LVSEL=+b.dataset.lv;store.set("ot_lv",LVSEL);basicsList()});
 document.addEventListener("click",function(e){if(e.target.closest("#bCont")){var nx=bFirstOpen();if(nx)openLesson(nx[0],nx[1])}});
 document.addEventListener("click",function(e){if(e.target.closest("#bRated"))openRated();if(e.target.closest("#bPlace"))openPlacement();if(e.target.closest("#bMist"))openMistakes();if(e.target.closest("#bMyBl"))openBlunders()});
-document.addEventListener("click",function(e){if(e.target.id==="bToOpen"){e.preventDefault();showTab("openings")}var g2=e.target.closest("[data-go2]");if(g2)showTab(g2.dataset.go2)});
+document.addEventListener("click",function(e){if(eid(e)==="bToOpen"){e.preventDefault();showTab("openings")}var g2=e.target.closest("[data-go2]");if(g2)showTab(g2.dataset.go2)});
 /* lone-piece board for star lessons */
 function loneGame(piece,sq){
   var G={sq:sq,type:piece};
@@ -5028,7 +5030,7 @@ function pRatedPanel(){var s=g2get(),h=pHist(),seen=h.length,won=h.filter(functi
    +(seen?'<div class="gr-stats"><span><small>Solved</small><b class="num">'+won+'</b></span><span><small>Tried</small><b class="num">'+seen+'</b></span><span><small>Best run</small><b class="num">'+best+'</b></span></div>':'')
    +pDots()+'<button class="btn primary" id="pStartRated" style="width:100%;margin-top:12px">'+(seen?'Continue rated puzzles':'Start rated puzzles')+'</button></div>'}
 document.addEventListener("click",function(e){if(e.target.closest("#pStartRated")){showTab("basics");openRated("puzzles")}
-  if(e.target.id==="bRetryU"){BZ.unrated=true;BZ.done=false;BZ.missed=false;BZ.fails=0;BZ.sel=null;BZ.hint=null;BZ.last=null;LASTK.b="";puzStart()}});
+  if(eid(e)==="bRetryU"){BZ.unrated=true;BZ.done=false;BZ.missed=false;BZ.fails=0;BZ.sel=null;BZ.hint=null;BZ.last=null;LASTK.b="";puzStart()}});
 
 function puzRate(win){markSeen(BZ.cur&&BZ.cur.id);var s0=g2get(),r=s0.r,n=store.get("ot_pn",0),s1=g2upd(s0,BZ.cur.rating,win?1:0),nr=s1.r;
   store.set("ot_pg",s1);store.set("ot_prate",nr);store.set("ot_pn",n+1);store.set("ot_hr",Math.round(nr));
@@ -5202,7 +5204,7 @@ function bSolution(){var c=BZ.cur;if(c.puz){var w=c.moves[BZ.ply];return {from:w
   if(c.accept[0]==="*legal")return mv[0];
   return mv.filter(function(m){return c.accept.map(ms).indexOf(ms(m.san))>=0})[0]}
 function bOK(san,g){var c=BZ.cur;if(c.accept[0]==="*legal")return true;if(c.accept[0]==="*mate")return g.in_checkmate();return c.accept.map(ms).indexOf(ms(san))>=0}
-$("#bBtns").addEventListener("click",function(e){var id=e.target.id;
+$("#bBtns").addEventListener("click",function(e){var id=eid(e);
   if(id==="bRetry")openLesson(BZ.ci,BZ.li);
   else if(id==="bRedo"){if(BZ.cur&&BZ.cur.puz){LASTK.b="";BZ.sel=null;BZ.hint=null;BZ.last=null;puzStart();return}if(BZ.cur)BZ.queue.unshift(BZ.cur);bNextItem()}
   else if(id==="bNextItem"){clearTimeout(BZ.t);if(BZ.rated)ratedNext();else bNextItem()}
@@ -5355,15 +5357,15 @@ function openSetup(first){
     var p=e.target.closest("[data-sp]"),q=e.target.closest("[data-sb]"),b=e.target.closest("[data-lv]");
     if(p)step(PSTYLES,"style",+p.dataset.sp);
     else if(q)step(BTHEMES,"board",+q.dataset.sb);
-    else if(e.target.id==="placeChk"){sel.place=e.target.checked;return}
+    else if(eid(e)==="placeChk"){sel.place=e.target.checked;return}
     else if(b){sel.level=b.dataset.lv;draw()}
-    else if(e.target.id==="rtT"){sel.retry=!sel.retry;draw()}
-    else if(e.target.id==="ebT"){sel.evbar=!sel.evbar;draw()}
-    else if(e.target.id==="thT"){sel.theme=sel.theme==="dark"?"light":"dark";applyTheme(sel.theme);draw()}
-    else if(e.target.id==="voT"){sel.voice=!sel.voice;draw();if(sel.voice){var o=SETUP;SETUP=Object.assign({},SETUP||{},{voice:true,vname:sel.vname,vrate:sel.vrate});speak("Hi! I will read your game reviews out loud.");SETUP=o}}
-    else if(e.target.id==="sndT"){sel.sound=!sel.sound;draw();if(sel.sound){var o=SETUP;SETUP={sound:true};sfx("move");SETUP=o}}
-    else if(e.target.id==="setupX"){modalClose(box)}
-    else if(e.target.id==="setupDone"){
+    else if(eid(e)==="rtT"){sel.retry=!sel.retry;draw()}
+    else if(eid(e)==="ebT"){sel.evbar=!sel.evbar;draw()}
+    else if(eid(e)==="thT"){sel.theme=sel.theme==="dark"?"light":"dark";applyTheme(sel.theme);draw()}
+    else if(eid(e)==="voT"){sel.voice=!sel.voice;draw();if(sel.voice){var o=SETUP;SETUP=Object.assign({},SETUP||{},{voice:true,vname:sel.vname,vrate:sel.vrate});speak("Hi! I will read your game reviews out loud.");SETUP=o}}
+    else if(eid(e)==="sndT"){sel.sound=!sel.sound;draw();if(sel.sound){var o=SETUP;SETUP={sound:true};sfx("move");SETUP=o}}
+    else if(eid(e)==="setupX"){modalClose(box)}
+    else if(eid(e)==="setupDone"){
       SETUP={style:sel.style,board:sel.board,level:sel.level,sound:sel.sound,retry:sel.retry,evbar:sel.evbar,theme:sel.theme,voice:sel.voice,vname:sel.vname,vrate:sel.vrate};if(!sel.voice)voStop();try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}
       modalClose(box);if(!$("#tab-home").hidden)showTab("home");applySetup();renderStarter();renderList();
       try{if(T.game)renderBoard();if(X.game)xRender();if(P.game)pDraw()}catch(x){}
@@ -5399,11 +5401,11 @@ function openTrialIntro(){
   box.onclick=function(e){
     var p=e.target.closest("[data-tp]");
     if(p){plan=p.dataset.tp;draw();var f=box.querySelector('[data-tp="'+plan+'"]');if(f)f.focus();return}
-    if(e.target.id==="tiCodeOpen"){codeOpen=true;draw();var i=$("#tiCode");if(i)i.focus();return}
-    if(e.target.id==="tiApply"){var v=($("#tiCode").value||"").trim().toUpperCase();if(CREATOR_CODES[v]){state.code=v;store.set("ot_code",v);codeErr="";if(typeof drawPlan==="function")drawPlan()}else if(v){codeErr="We don't recognize “"+v+"”. Check the spelling, or continue without a code."}draw();if(codeErr){var i2=$("#tiCode");if(i2){i2.value=v;i2.focus()}}return}
-    if(e.target.id==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}goCheckout(plan,function(){var t=document.getElementById("tiStart");if(t)t.click()})}
-    else if(e.target.id==="tiFree"){freeTest()}
-    else if(e.target.id==="tiSignin"){acctOpen("Welcome back",async function(){await proPull();if(state.pro){location.reload()}else{acctOpen("No subscription on this account",null,"Start your free trial below, or sign in with the email you subscribed with.")}},"Sign in with the email you subscribed with.")}
+    if(eid(e)==="tiCodeOpen"){codeOpen=true;draw();var i=$("#tiCode");if(i)i.focus();return}
+    if(eid(e)==="tiApply"){var v=($("#tiCode").value||"").trim().toUpperCase();if(CREATOR_CODES[v]){state.code=v;store.set("ot_code",v);codeErr="";if(typeof drawPlan==="function")drawPlan()}else if(v){codeErr="We don't recognize “"+v+"”. Check the spelling, or continue without a code."}draw();if(codeErr){var i2=$("#tiCode");if(i2){i2.value=v;i2.focus()}}return}
+    if(eid(e)==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}goCheckout(plan,function(){var t=document.getElementById("tiStart");if(t)t.click()})}
+    else if(eid(e)==="tiFree"){freeTest()}
+    else if(eid(e)==="tiSignin"){acctOpen("Welcome back",async function(){await proPull();if(state.pro){location.reload()}else{acctOpen("No subscription on this account",null,"Start your free trial below, or sign in with the email you subscribed with.")}},"Sign in with the email you subscribed with.")}
   };
   box.onkeydown=function(e){if(e.key==="Enter"&&e.target.id==="tiCode"){e.preventDefault();var a=$("#tiApply");if(a)a.click()}};
 }
@@ -6951,7 +6953,7 @@ function opShowX(key){var b=opBase(),c=b&&OPX.c[b.id];if(!c)return;var tr=key.ch
   else setMsg("<b>Trap: "+esc(x.n)+".</b> "+esc(x.lesson)+"<span class=\"why\">Use <b>Next</b> to step through it"+(x.who==="you"?", then choose <b>Your turn</b> to play it yourself.":".")+"</span>");
   boardIntoView("#board")}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-opx]");if(b)opShowX(b.dataset.opx)});
-document.addEventListener("click",function(e){if(e.target&&e.target.id==="bCourse"&&T.o&&T.o._x)T.o=T.o._base},true);
+document.addEventListener("click",function(e){if(eid(e)==="bCourse"&&T.o&&T.o._x)T.o=T.o._base},true);
 var renderLines19=renderLines;renderLines=function(){renderLines19();if(T.o&&T.o._x)$("#trLines").innerHTML=""};
 var drawCourse19=drawCourse;drawCourse=function(won){drawCourse19(won);if(T.o&&T.o._x){var el=$("#trCourse");el.innerHTML='<div class="st">'+(T.o._x==="structure"?"Pawn structure":"Trap")+'</div>This is outside the course, so it doesn\'t change your progress. <button class="btn" id="bCourse" style="margin-top:6px">Back to the course</button>'}};
 var drawBtns19=drawBtns;drawBtns=function(){drawBtns19();if(T.o&&T.o._x&&T.o._x!=="trap"){var t=$("#bTry");if(t)t.remove();$("#trMode").style.display="none"}};

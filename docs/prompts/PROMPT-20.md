@@ -8,7 +8,7 @@ Line numbers below are approximate (checked Dec 21). Search before editing.
 
 ---
 
-## A. Buttons are finicky on mobile (highest priority)
+## A. Buttons are finicky on mobile (highest priority) — DONE Dec 21, ?v=36: click handlers read `e.target.id`, so taps on a button's label or icon did nothing; fixed with `eid(e)`, test `tests/p20.py`
 
 **Marcus:** "the buttons are also finnicky on mobile, i was having to press them many times to get to the next move when trying to learn kings indian."
 
