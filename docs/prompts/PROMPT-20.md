@@ -78,7 +78,7 @@ Test it: right-click marks, the arrow drag, a premove played after the engine's 
 
 ---
 
-## E. Intro lessons start with a full-screen tutorial
+## E. Intro lessons start with a full-screen tutorial — FORKS BUILT Dec 22 on branch overnight-dec22 (5 scenes, `INTROS.fork`, test `tests/p20e.py`), waiting for Marcus before writing pins, skewers and the rest
 
 **Marcus:** "in introductory courses it should start with a full screen tutorial. for example, when first learning forks the board should come up, a narrator or text tells you what a fork is and then shows you how it may look with different pieces."
 

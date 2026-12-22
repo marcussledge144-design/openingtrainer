@@ -6,6 +6,7 @@
 #   p20.py     buttons work on the first tap on a phone; review board and coach note fit together
 #   p20d.py    arrows, marks and premoves on the boards (mouse and phone)
 #   nav.py     tab bar, All features screen and first-time tour
+#   p20e.py    fork intro tutorial before the first fork lesson
 #   a11y.py    alt text, control names, field labels, AA contrast on main screens and static pages
 #   p19.py     opening catalog, sampled (--quick): courses open, notes on every move, plans, traps, old progress kept
 # If it fails, the report and screenshots are attached to the run as "test-report".
@@ -59,6 +60,8 @@ jobs:
         run: python tests/p20d.py 8765
       - name: Tab bar, All features and tour
         run: python tests/nav.py 8765
+      - name: Fork intro tutorial
+        run: python tests/p20e.py 8765
       - name: Accessibility spot-check
         run: python tests/a11y.py 8765
       - name: Keep the report

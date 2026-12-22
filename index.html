@@ -145,6 +145,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 <div class="setup" id="acct" hidden></div>
 <div class="onb" id="onb" hidden></div>
 <div class="onb" id="lintro" hidden></div>
+<div class="onb tut" id="tut" hidden></div>
 <div class="setup promo" id="promo" hidden></div>
 
 <main>
@@ -7049,6 +7050,57 @@ function hangAfter(g,mv){var m=g.move(mv);if(!m)return null;var out=null;
       +'<span class="plw-b"><button class="btn primary" data-plw="no">Pick another move</button><button class="btn" data-plw="go">Play it anyway</button></span>',"no")},true);
   if(window.__OT_TEST)window.__plw={hang:function(fen,from,to){return hangAfter(new Chess(fen),{from:from,to:to,promotion:"q"})}};
 })();
+/* ---------- Prompt 20E: full-screen intro tutorial before a theme's first lesson (forks first) ----------
+   Opens on top of the lesson's start card the first time a player meets the theme. Each scene sets a
+   position, plays one to three moves, then draws arrows to what is attacked. Text only (no AI voice;
+   the caption box leaves room for a recorded voice later). Back, Next, Replay, Skip, swipe, Escape.
+   Seen themes in ot_intro (list). "Watch the fork intro" stays on the lesson card afterwards. */
+var INTROS={fork:{name:"fork",title:"Forks",scenes:[
+  {fen:"r3k3/2N5/8/8/8/8/8/4K3 b - - 0 1",t:"A fork is one piece attacking two things at once.",d:"Your opponent can only save one of them, so you win the other.",arrows:[["c7","e8"],["c7","a8"]]},
+  {fen:"r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1",moves:["b5c7","e8d7","c7a8"],t:"The knight is the best forker.",d:"Nc7 checks the king and attacks the rook. The king has to move, and the knight takes the rook.",arrows:[["c7","e8"],["c7","a8"]],arrowAt:1},
+  {fen:"4k3/8/8/2n1r3/8/3P4/8/6K1 w - - 0 1",moves:["d3d4"],t:"Even a pawn can fork.",d:"d4 attacks the knight and the rook. Both are worth more than the pawn, and only one can get away.",arrows:[["d4","c5"],["d4","e5"]]},
+  {fen:"4k3/8/8/8/7b/8/8/2KQ4 w - - 0 1",moves:["d1a4"],t:"The queen forks in eight directions.",d:"Qa4 gives check and attacks the bishop on h4. After the king moves, the bishop falls.",arrows:[["a4","e8"],["a4","h4"]]},
+  {fen:"6k1/8/2q5/3N4/8/8/8/6K1 w - - 0 1",t:"Now you find one.",d:"White to move. Find the knight jump that hits the king and the queen together. Look for checks first: they must be answered.",answer:["d5e7"],arrows:[["e7","g8"],["e7","c6"]],last:true}
+]}};
+var TUT=null;
+function introTheme(L){if(!L)return null;var k=[L.theme,L.set,L.id,L.ref].join(" ");return /fork/.test(k)?"fork":null}
+function introSeen(th){return (store.get("ot_intro",[])||[]).indexOf(th)>=0}
+function introMark(th){var a=store.get("ot_intro",[])||[];if(a.indexOf(th)<0){a.push(th);store.set("ot_intro",a)}}
+function tutArrows(list){if(!list||!list.length)return "";var NS='<svg class="tut-ov" viewBox="0 0 8 8" aria-hidden="true"><defs><marker id="tutH" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0443e"/></marker></defs>';
+  list.forEach(function(a){var f=a[0],t=a[1],x1="abcdefgh".indexOf(f[0])+.5,y1=8-(+f[1])+.5,x2="abcdefgh".indexOf(t[0])+.5,y2=8-(+t[1])+.5,dx=x2-x1,dy=y2-y1,L=Math.sqrt(dx*dx+dy*dy),k=(L-.42)/L;
+    NS+='<line x1="'+x1+'" y1="'+y1+'" x2="'+(x1+dx*k)+'" y2="'+(y1+dy*k)+'" stroke="#e0443e" stroke-width=".16" stroke-linecap="round" opacity=".88" marker-end="url(#tutH)"/><circle cx="'+x2+'" cy="'+y2+'" r=".44" fill="none" stroke="#e0443e" stroke-width=".08" opacity=".88"/>'});
+  return NS+'</svg>'}
+function tutScene(){if(!TUT)return;var th=INTROS[TUT.th],sc=th.scenes[TUT.i],n=th.scenes.length,box=$("#tut");clearTimeout(TUT.tm);TUT.tok=(TUT.tok||0)+1;var tok=TUT.tok;
+  box.innerHTML='<div class="ob-wrap tut-wrap"><div class="ob-top"><span class="tut-n">'+esc(th.title)+' · '+(TUT.i+1)+' of '+n+'</span><button class="ob-link tut-skip" data-tut="skip">Skip</button></div>'
+    +'<div class="tut-body"><div class="board tut-board" id="iboard" aria-label="Example position"></div>'
+    +'<div class="tut-cap" aria-live="polite"><h1 id="tutH1" tabindex="-1">'+esc(sc.t)+'</h1><p>'+esc(sc.d)+'</p></div></div>'
+    +'<div class="ob-cta tut-cta">'+(TUT.i>0?'<button class="btn" data-tut="back">Back</button>':'')+(sc.moves?'<button class="btn" data-tut="replay">Replay</button>':sc.answer?'<button class="btn" data-tut="answer">Show the answer</button>':'')
+    +'<button class="btn primary ob-go" data-tut="next">'+(sc.last?"Start lesson":"Next")+'</button></div></div>';
+  var g=new Chess(sc.fen),bd=$("#iboard"),moves=(TUT.ans&&sc.answer)||sc.moves||[],j=0;TUT.ans=false;
+  function draw(last,arr){if(!bd)return;bd.innerHTML=boardHTML(g,{last:last})+tutArrows(arr)}
+  var showA=sc.arrowAt==null?moves.length:sc.arrowAt;
+  draw(null,moves.length||sc.answer?null:sc.arrows);
+  (function step(){if(!TUT||TUT.tok!==tok||j>=moves.length)return;TUT.tm=setTimeout(function(){if(!TUT||TUT.tok!==tok)return;var u=moves[j],m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});j++;
+    try{sfx(m&&m.captured?"capture":"move")}catch(x){}draw(m,j===showA?sc.arrows:null);if(j===showA&&j<moves.length){TUT.tm=setTimeout(step,1300);return}step()},j===0?700:900)})();
+  setTimeout(function(){var h=$("#tutH1");if(h)try{h.focus({preventScroll:true})}catch(x){}},0)}
+function introRun(th,after){var box=$("#tut");if(!box||!INTROS[th])return after&&after();TUT={th:th,i:0,after:after};box.hidden=false;box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-labelledby","tutH1");tutScene()}
+function introEnd(){if(!TUT)return;var th=TUT.th,a=TUT.after;clearTimeout(TUT.tm);TUT=null;introMark(th);var box=$("#tut");box.hidden=true;box.innerHTML="";var h=$("#liH");if(h)try{h.focus({preventScroll:true})}catch(x){}if(a)a()}
+function tutMove(d){if(!TUT)return;var n=INTROS[TUT.th].scenes.length;if(d>0&&TUT.i>=n-1)return introEnd();TUT.i=Math.max(0,Math.min(n-1,TUT.i+d));tutScene()}
+(function(){
+  var li0=lessonIntro;lessonIntro=function(L,c,ci,li,go){li0.apply(this,arguments);var th=introTheme(L);if(!th||!INTROS[th])return;
+    var body=document.querySelector("#lintro .ob-body");if(body&&!body.querySelector("[data-tutw]"))body.insertAdjacentHTML("beforeend",'<button class="ob-link tut-again" data-tutw="'+th+'">Watch the '+INTROS[th].name+' intro</button>');
+    if(!introSeen(th)&&(!window.__OT_TEST||window.__INTRO_TEST))introRun(th)};
+  document.addEventListener("click",function(e){var w=e.target.closest("[data-tutw]");if(w){e.stopPropagation();introRun(w.dataset.tutw);return}
+    var b=e.target.closest("#tut [data-tut]");if(!b||!TUT)return;var k=b.dataset.tut;
+    if(k==="skip")introEnd();else if(k==="back")tutMove(-1);else if(k==="replay")tutScene();else if(k==="answer"){TUT.ans=true;tutScene()}else tutMove(1)},true);
+  document.addEventListener("keydown",function(e){if(!TUT)return;var k=e.key;
+    if(k==="Escape"){e.preventDefault();e.stopPropagation();introEnd()}
+    else if(k==="ArrowRight"||k==="Enter"){if(k==="Enter"&&e.target.closest&&e.target.closest("#tut button"))return;e.preventDefault();e.stopPropagation();tutMove(1)}
+    else if(k==="ArrowLeft"){e.preventDefault();e.stopPropagation();tutMove(-1)}},true);
+  var sx=null;document.addEventListener("touchstart",function(e){if(TUT&&e.touches.length===1)sx=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
+  document.addEventListener("touchend",function(e){if(!TUT||!sx)return;var t=e.changedTouches[0],dx=t.clientX-sx[0],dy=t.clientY-sx[1];sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)tutMove(dx<0?1:-1)},{passive:true});
+  if(window.__OT_TEST)window.__tut={run:introRun,cur:function(){return TUT},scenes:function(th){return INTROS[th].scenes}};
+})();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
    PL.endg = {kind:"win"|"hold", ctx:"lesson"|"practice", id?, name?, note?}. Results: win / hold / loss.
@@ -8212,6 +8264,21 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #tab-vision .side .btns,#tab-sprint .side .btns{position:static}
 #spLives{letter-spacing:2px;color:var(--bad)}
 .plw-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+/* Prompt 20E: intro tutorial */
+.tut{z-index:66}
+.tut-wrap{max-width:560px}
+.tut-n{color:var(--mute);font-size:14px;flex:1}
+.tut-skip{padding:10px 4px;min-height:44px}
+.tut-body{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:4px 0 8px}
+.tut-board{width:min(100%,56vh,440px);position:relative}
+.tut-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.tut-cap{width:min(100%,440px);min-height:118px}
+.tut-cap h1{font-size:24px;line-height:1.2;margin:0 0 6px;outline:none}
+.tut-cap p{margin:0;color:var(--mute);font-size:16px;line-height:1.45}
+.tut-wrap .tut-cta{display:flex;flex-direction:row;gap:8px;align-items:stretch}
+.tut-wrap .tut-cta .btn{width:auto;margin:0}
+.tut-cta .ob-go{flex:1}
+.tut-again{display:block;margin:10px 0 0;padding:10px 0;min-height:44px}
 </style>
 
 </body>
