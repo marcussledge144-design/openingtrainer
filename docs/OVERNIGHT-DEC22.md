@@ -18,7 +18,7 @@ How to look at it before deciding: I can put it on a preview, or you can say "pu
 
 | What | Copied idea from | Keep? |
 |---|---|---|
-| **Board vision**: the coach names a square and you tap it, 30 seconds, best saved per side. Options are White, Black or both, and coordinates shown or hidden. | Chess.com Vision, Lichess Coordinates | |
+| **Board vision**: the coach names a square and you tap it, 30 seconds, best saved per side. Options are White, Black or both, and coordinates shown or hidden. A second drill, **Name it**, lights up a square and you pick its name from 4 buttons (its own best). | Chess.com Vision, Lichess Coordinates | |
 | **Puzzle sprint**: 3 minutes, 3 mistakes end it. Puzzles start about 300 under your puzzle rating and get harder with each solve. It never changes your puzzle rating, and your best is saved. Open it from Puzzles, Sprint, or from More. | Chess.com Puzzle Rush, Lichess Storm | |
 | **Blunder warning vs the engine**: before a move that leaves a piece worth 3+ free to take, the coach says "Careful. After this move your queen on g4 could be taken for free." and offers Pick another move or Play it anyway. Pawns and fair trades are never flagged. There is a Settings switch, on by default. | Chess.com coach | |
 | **Fork intro tutorial (Prompt 20E)**: the first time you open a fork lesson, a full-screen tutorial plays before it. (1) what a fork is, (2) the knight jumps to c7 with check and wins the rook, (3) a pawn forks a knight and a rook, (4) the queen gives check and wins a bishop, (5) "Now you find one" with a Show the answer button. It has Back, Next, Replay, Skip, swipe and Escape, and "Watch the fork intro" stays on the lesson card. Every position is checked by the test (legal, and the forking piece can't be taken). Text only, with room for your recorded voice later. **The spec says to show you forks before writing pins, skewers and the rest.** | your complaint from Dec 21 | |
@@ -63,3 +63,5 @@ The full ranked list of 12 features competitors have and we don't is in `docs/re
 ## 5. Tests
 
 `tests/p20e.py` (new, in CI) covers the fork tutorial. `tests/nav.py` (new, in CI) covers the tab bar, All features, the tour and thank-you, Board vision, Puzzle sprint, the blunder warning and the keyboard. `tests/a11y.py` (new, in CI) covers alt text, names, labels and contrast. Smoke, p20d, p20, launch, migrate, p19 and p18 all pass.
+
+A separate code review of everything built tonight found six things, all fixed: (1) arrow keys on a focused square were blocking left/right move stepping in Learn and game review; (2) Puzzle sprint could double-end a run if you tapped fast after the third mistake or pressed Go again quickly; (3) the tab bar was re-checking the page on every board redraw (now only when screens open and close); (4) Play it anyway now checks it is still your turn; (5) the fork intro could leave a stray animation if reopened mid-play; (6) Tab now stays inside the fork intro and the tour.

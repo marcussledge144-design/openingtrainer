@@ -1043,10 +1043,11 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
 </section>
 <section id="tab-vision" hidden>
   <h1 class="pg-title">Board vision</h1>
-  <p id="vSub" style="color:var(--mute);margin:0 0 10px;font-size:15px">Tap the square the coach names, as many as you can in 30 seconds. Knowing the squares makes every lesson, puzzle and review easier to follow.</p>
+  <p id="vSub" style="color:var(--mute);margin:0 0 10px;font-size:15px">Tap the square the coach names, or name the square that lights up. As many as you can in 30 seconds. Knowing the squares makes every lesson, puzzle and review easier to follow.</p>
   <div class="tr-wrap" id="vWrap">
-    <div><div class="vs-top" aria-live="polite"><span class="vs-t" id="vTarget">Ready?</span><span class="vs-m"><b id="vScore">0</b> found · <b id="vTime">30.0</b>s</span></div><div class="board" id="vboard" aria-label="Chess board"></div></div>
+    <div><div class="vs-top" aria-live="polite"><span class="vs-t" id="vTarget">Ready?</span><span class="vs-m"><b id="vScore">0</b> found · <b id="vTime">30.0</b>s</span></div><div class="board" id="vboard" aria-label="Chess board"></div><div class="vs-ch" id="vChoices" hidden></div></div>
     <div class="side">
+      <div class="vs-opt"><span>Drill</span><div class="seg" id="vMode"><button data-v="find" class="on">Find the square</button><button data-v="name">Name it</button></div></div>
       <div class="vs-opt"><span>Play as</span><div class="seg" id="vSide"><button data-v="w" class="on">White</button><button data-v="b">Black</button><button data-v="r">Both</button></div></div>
       <div class="vs-opt"><span>Coordinates</span><div class="seg" id="vCo"><button data-v="1" class="on">Shown</button><button data-v="0">Hidden</button></div></div>
       <div class="msg" id="vMsg" role="status" aria-live="polite"></div>
@@ -4778,9 +4779,9 @@ function tourMaybe(){if((window.__OT_TEST&&!window.__TOUR_TEST)||TOUR||store.get
     else if(e.key==="ArrowRight"){e.preventDefault();if(TOUR.i>=TOUR.s.length-1)tourEnd();else{TOUR.i++;tourDraw()}}
     else if(e.key==="ArrowLeft"&&TOUR.i>0){e.preventDefault();TOUR.i--;tourDraw()}
     else if(e.key==="Tab"){var f=[].slice.call(document.querySelectorAll("#tour button"));if(!f.length)return;var i=f.indexOf(document.activeElement);
-      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i<0||i===f.length-1)){e.preventDefault();f[0].focus()}}});
   addEventListener("resize",function(){navPlace();if(TOUR)tourDraw();navSoon()});
-  if(window.MutationObserver)new MutationObserver(navSoon).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden","class"],childList:true});
+  if(window.MutationObserver)new MutationObserver(navSoon).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden","class"]});
   navPlace();navDraw();navSoon();setTimeout(tourMaybe,1200);
   if(window.__OT_TEST)window.__nav={tour:tourStart,end:tourEnd,cur:function(){return TOUR},more:moreGo,go:navGo};
 })();
@@ -4792,68 +4793,76 @@ function tourMaybe(){if((window.__OT_TEST&&!window.__TOUR_TEST)||TOUR||store.get
   function boardOf(el){return el.closest("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard")}
   document.addEventListener("keydown",function(e){var sq=e.target.closest&&e.target.closest(".sq");if(!sq)return;var bd=boardOf(sq);if(!bd)return;
     var d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];
+    // Left/right already step through moves on the Learn board and in game review: leave those to them.
+    if(d&&(d===1||d===-1)&&(bd.id==="rboard"||(bd.id==="board"&&T.mode==="learn")))return;
     if(d){var all=[].slice.call(bd.querySelectorAll(".sq")),i=all.indexOf(sq),j=i+d;
-      if(all.length===64&&j>=0&&j<64&&!(d===-1&&i%8===0)&&!(d===1&&i%8===7)){e.preventDefault();e.stopPropagation();all[j].focus()}
-      else if(all.length===64){e.preventDefault();e.stopPropagation()}return}
+      if(all.length===64&&j>=0&&j<64&&!(d===-1&&i%8===0)&&!(d===1&&i%8===7)){e.preventDefault();all[j].focus()}return}
     if(e.key==="Enter"||e.key===" "){KB={id:bd.id,sq:sq.dataset.sq};setTimeout(function(){if(!KB)return;var b=document.getElementById(KB.id),t=b&&b.querySelector('.sq[data-sq="'+KB.sq+'"]');if(t&&document.activeElement!==t&&(!document.activeElement||document.activeElement===document.body||!document.body.contains(document.activeElement)))t.focus({preventScroll:true});KB=null},80)}},true);
 })();
 /* ---------- Overnight Dec 22: Board vision (coordinates trainer) ----------
    Like Chess.com Vision / Lichess Coordinates: the coach names a square, you tap it, 30 seconds.
    Play as White, Black or Both (flips each square), coordinates shown or hidden.
    Best per side in ot_vision {w,b,r, last:[{d,s,n}]}. */
-var VS={side:"w",co:1,run:false,t0:0,n:0,miss:0,tgt:null,flip:false,timer:0,last:null};
+var VS={mode:"find",side:"w",co:1,run:false,t0:0,n:0,miss:0,tgt:null,flip:false,timer:0,last:null};
 var VS_EMPTY={board:function(){var r=[];for(var i=0;i<8;i++)r.push([null,null,null,null,null,null,null,null]);return r},moves:function(){return []}};
 function vsStore(){return store.get("ot_vision",{w:0,b:0,r:0,last:[]})}
 function vsDraw(mark){var b=$("#vboard");if(!b)return;b.innerHTML=boardHTML(VS_EMPTY,{flip:VS.flip});b.classList.toggle("noco",!VS.co);
   if(mark)Object.keys(mark).forEach(function(q){var e=b.querySelector('.sq[data-sq="'+q+'"]');if(e)e.classList.add(mark[q])})}
 function vsPick(){var q;do{q="abcdefgh"[Math.floor(Math.random()*8)]+(1+Math.floor(Math.random()*8))}while(q===VS.tgt);VS.tgt=q;
-  if(VS.side==="r"){VS.flip=Math.random()<0.5}$("#vTarget").textContent=q;$("#vTarget").setAttribute("aria-label","Find "+q)}
-function vsBestTxt(){var st=vsStore(),k=VS.side;return st[k]?"Your best"+(k==="r"?" with both sides":k==="w"?" as White":" as Black")+": <b>"+st[k]+"</b>":"No best yet. Set one."}
-function vsOpen(){VS.run=false;clearInterval(VS.timer);VS.flip=VS.side==="b";VS.tgt=null;$("#vTarget").textContent="Ready?";$("#vScore").textContent="0";$("#vTime").textContent="30.0";
+  if(VS.side==="r"){VS.flip=Math.random()<0.5}
+  if(VS.mode==="name"){$("#vTarget").textContent="?";$("#vTarget").setAttribute("aria-label","Which square is marked?");var opts=[q],f="abcdefgh".indexOf(q[0]),r=+q[1];
+    var near=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1],[2,0],[0,2],[-2,0],[0,-2]].map(function(d){var ff=f+d[0],rr=r+d[1];return ff>=0&&ff<8&&rr>=1&&rr<=8?"abcdefgh"[ff]+rr:null}).filter(Boolean);
+    shuffle(near).forEach(function(x){if(opts.length<4&&opts.indexOf(x)<0)opts.push(x)});opts=shuffle(opts);
+    var c=$("#vChoices");c.hidden=false;c.innerHTML=opts.map(function(x){return '<button type="button" class="btn" data-vn="'+x+'">'+x+'</button>'}).join("")}
+  else{$("#vTarget").textContent=q;$("#vTarget").setAttribute("aria-label","Find "+q)}}
+function vsKey(){return (VS.mode==="name"?"n":"")+VS.side}
+function vsBestTxt(){var st=vsStore(),k=vsKey(),sd=VS.side;return st[k]?"Your best"+(VS.mode==="name"?" naming squares":"")+(sd==="r"?" with both sides":sd==="w"?" as White":" as Black")+": <b>"+st[k]+"</b>":"No best yet. Set one."}
+function vsOpen(){VS.run=false;clearInterval(VS.timer);var ch=$("#vChoices");if(ch){ch.hidden=true;ch.innerHTML=""}VS.flip=VS.side==="b";VS.tgt=null;$("#vTarget").textContent="Ready?";$("#vScore").textContent="0";$("#vTime").textContent="30.0";
   $("#vMsg").textContent="";$("#vGo").textContent="Start";$("#vGo").hidden=false;$("#vBest").innerHTML=vsBestTxt();vsDraw();showTab("vision")}
-function vsStart(){VS.run=true;VS.n=0;VS.miss=0;VS.t0=performance.now();VS.flip=VS.side==="b";$("#vGo").hidden=true;$("#vMsg").textContent="";$("#vScore").textContent="0";vsPick();vsDraw();
+function vsStart(){VS.run=true;VS.n=0;VS.miss=0;VS.t0=performance.now();VS.flip=VS.side==="b";$("#vGo").hidden=true;$("#vMsg").textContent="";$("#vScore").textContent="0";vsPick();var m0={};if(VS.mode==="name")m0[VS.tgt]="vs-show";vsDraw(m0);
   clearInterval(VS.timer);VS.timer=setInterval(function(){var left=Math.max(0,30-(performance.now()-VS.t0)/1000);var el=$("#vTime");if(el)el.textContent=left.toFixed(1);
     if(left<=0||$("#tab-vision").hidden){clearInterval(VS.timer);if(VS.run)vsEnd(!$("#tab-vision").hidden)}},100)}
-function vsEnd(show){VS.run=false;var st=vsStore(),k=VS.side,old=st[k]||0;st.last=(st.last||[]).concat([{d:Date.now(),s:k,n:VS.n}]).slice(-20);if(VS.n>old)st[k]=VS.n;store.set("ot_vision",st);
+function vsEnd(show){VS.run=false;var ch=$("#vChoices");if(ch){ch.hidden=true;ch.innerHTML=""}var st=vsStore(),k=vsKey(),old=st[k]||0;st.last=(st.last||[]).concat([{d:Date.now(),s:k,n:VS.n}]).slice(-20);if(VS.n>old)st[k]=VS.n;store.set("ot_vision",st);
   if(!show)return;$("#vTarget").textContent="Time";var acc=VS.n+VS.miss?Math.round(100*VS.n/(VS.n+VS.miss)):0;
   $("#vMsg").innerHTML="<b>"+VS.n+" squares</b>"+(VS.miss?", "+acc+"% right":"")+". "+(VS.n>old&&old?"New best, "+(VS.n-old)+" more than before.":VS.n>old?"That is your first best. Beat it next time.":old-VS.n<=2?"Close to your best of "+old+".":"Your best is "+old+".");
   $("#vGo").textContent="Go again";$("#vGo").hidden=false;$("#vBest").innerHTML=vsBestTxt();VS.tgt=null;vsDraw()}
-function vsTap(q){if(!VS.run)return;if(q===VS.tgt){VS.n++;$("#vScore").textContent=VS.n;try{sfx("move")}catch(x){}var m={};m[q]="vs-ok";vsPick();vsDraw(m)}
-  else{VS.miss++;var m2={};m2[q]="vs-no";m2[VS.tgt]="vs-show";vsDraw(m2)}}
+function vsTap(q,named){if(!VS.run||(VS.mode==="name")!==!!named)return;if(q===VS.tgt){VS.n++;$("#vScore").textContent=VS.n;try{sfx("move")}catch(x){}var m={};m[q]="vs-ok";vsPick();if(VS.mode==="name")m[VS.tgt]="vs-show";vsDraw(m)}
+  else{VS.miss++;var m2={};if(VS.mode!=="name")m2[q]="vs-no";m2[VS.tgt]="vs-show";vsDraw(m2);if(VS.mode==="name"){var b=document.querySelector('#vChoices [data-vn="'+q+'"]');if(b)b.classList.add("vs-wrong")}}}
 (function(){
   var prev=showTab;showTab=function(t){var v=$("#tab-vision");if(v)v.hidden=(t!=="vision");var r=prev.apply(this,arguments);if(t==="vision"){$("#homeBtn").hidden=false;try{window.scrollTo(0,0)}catch(x){}}return r};
   document.addEventListener("click",function(e){var sq=e.target.closest("#vboard .sq");if(sq){vsTap(sq.dataset.sq);return}
+    var vn=e.target.closest("#vChoices [data-vn]");if(vn){vsTap(vn.dataset.vn,true);return}
     if(e.target.closest("#vGo")){vsStart();return}
-    var sb=e.target.closest("#vSide [data-v],#vCo [data-v]");if(sb&&!VS.run){var grp=sb.parentNode;grp.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===sb)});
-      if(grp.id==="vSide")VS.side=sb.dataset.v;else VS.co=+sb.dataset.v;VS.flip=VS.side==="b";$("#vBest").innerHTML=vsBestTxt();vsDraw()}});
-  if(window.__OT_TEST)window.__vs={open:vsOpen,st:function(){return VS},tap:vsTap,end:function(){VS.t0=performance.now()-31000}};
+    var sb=e.target.closest("#vSide [data-v],#vCo [data-v],#vMode [data-v]");if(sb&&!VS.run){var grp=sb.parentNode;grp.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===sb)});
+      if(grp.id==="vSide")VS.side=sb.dataset.v;else if(grp.id==="vMode")VS.mode=sb.dataset.v;else VS.co=+sb.dataset.v;VS.flip=VS.side==="b";$("#vBest").innerHTML=vsBestTxt();vsDraw()}});
+  if(window.__OT_TEST)window.__vs={open:vsOpen,st:function(){return VS},tap:vsTap,name:function(q){vsTap(q,true)},end:function(){VS.t0=performance.now()-31000}};
 })();
 /* ---------- Overnight Dec 22: Puzzle sprint ----------
    Like Puzzle Rush / Puzzle Storm: 3 minutes, 3 mistakes end the run, puzzles start about 300 under your
    puzzle rating and get 40 points harder per solve. Unrated: it never touches ot_prate.
    Own small runner on #sboard (tap a piece, tap a dot), reading puzzles/rated/<band>.json
    ([fen, uci moves, rating, id]; the first move is the opponent's). Best in ot_sprint {best, top, last}. */
-var SP={run:false,t0:0,n:0,lives:3,d:600,cur:null,g:null,ply:0,sel:null,last:null,err:null,busy:false,timer:0,top:0,used:{}};
+var SP={tok:0,run:false,t0:0,n:0,lives:3,d:600,cur:null,g:null,ply:0,sel:null,last:null,err:null,busy:false,timer:0,top:0,used:{}};
 function spStore(){return store.get("ot_sprint",{best:0,top:0,last:[]})}
 function spBand(d){return Math.max(3,Math.min(30,Math.floor(d/100)))}
 function spLoad(d){var p="puzzles/rated/"+spBand(d)+".json",q="puzzles/rated/"+spBand(d+100)+".json";getJSON(q).catch(function(){});return getJSON(p)}
 function spDraw(){var b=$("#sboard");if(!b||!SP.g)return;b.innerHTML=boardHTML(SP.g,{flip:SP.flip,sel:SP.sel,last:SP.last,err:SP.err})}
 function spLivesTxt(){var t="";for(var i=0;i<3;i++)t+=i<SP.lives?"●":"○";$("#spLives").textContent=t;$("#spLives").setAttribute("aria-label",SP.lives+" mistakes left")}
 function spBestTxt(){var st=spStore();return st.best?"Your best: <b>"+st.best+"</b> solved"+(st.top?", hardest "+st.top:""):"No best yet. Set one."}
-function spOpen(){SP.run=false;clearInterval(SP.timer);SP.g=new Chess();SP.flip=false;SP.sel=null;SP.last=null;SP.err=null;$("#spScore").textContent="0";SP.lives=3;spLivesTxt();$("#spTime").textContent="3:00";
+function spOpen(){SP.tok++;SP.busy=false;SP.run=false;clearInterval(SP.timer);SP.g=new Chess();SP.flip=false;SP.sel=null;SP.last=null;SP.err=null;$("#spScore").textContent="0";SP.lives=3;spLivesTxt();$("#spTime").textContent="3:00";
   $("#spMsg").textContent="";$("#spGo").textContent="Start";$("#spGo").hidden=false;$("#spBest").innerHTML=spBestTxt();spDraw();showTab("sprint");spLoad(spStartD()).catch(function(){})}
 function spStartD(){var r=0;try{r=prate()}catch(x){}return Math.max(400,Math.min(2200,(r||800)-300))}
-function spNext(){if(!SP.run)return;SP.busy=true;spLoad(SP.d).then(function(all){if(!SP.run)return;
+function spNext(){if(!SP.run)return;SP.busy=true;var tk=SP.tok;spLoad(SP.d).then(function(all){if(!SP.run||SP.tok!==tk)return;
     var near=all.filter(function(x){return Math.abs(x[2]-SP.d)<=60&&!SP.used[x[3]]});if(near.length<3)near=all.filter(function(x){return !SP.used[x[3]]});if(!near.length)near=all;
     var x=near[Math.floor(Math.random()*near.length)];SP.used[x[3]]=1;SP.cur={fen:x[0],moves:x[1].split(" "),rating:x[2]};
     SP.g=new Chess(x[0]);SP.ply=0;SP.sel=null;SP.err=null;SP.last=null;SP.flip=SP.g.turn()==="w";spDraw();
-    setTimeout(function(){if(!SP.run||!SP.cur||SP.cur.fen!==x[0])return;spOpp();SP.busy=false;$("#spMsg").innerHTML="<b>You play "+(SP.g.turn()==="w"?"White":"Black")+".</b> <small style=\"color:var(--mute)\">Puzzle rated "+x[2]+"</small>"},350)
-  }).catch(function(){$("#spMsg").textContent="Puzzles did not load. Check your connection and try again.";spEnd(true)})}
+    setTimeout(function(){if(!SP.run||SP.tok!==tk||!SP.cur||SP.cur.fen!==x[0])return;spOpp();SP.busy=false;$("#spMsg").innerHTML="<b>You play "+(SP.g.turn()==="w"?"White":"Black")+".</b> <small style=\"color:var(--mute)\">Puzzle rated "+x[2]+"</small>"},350)
+  }).catch(function(){if(SP.tok!==tk)return;$("#spMsg").textContent="Puzzles did not load. Check your connection and try again.";spEnd(true)})}
 function spOpp(){var u=SP.cur.moves[SP.ply];if(!u)return;var m=SP.g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});SP.last=m;SP.ply++;spDraw()}
-function spStart(){SP.run=true;SP.n=0;SP.lives=3;SP.d=spStartD();SP.top=0;SP.used={};SP.t0=performance.now();$("#spGo").hidden=true;$("#spScore").textContent="0";spLivesTxt();spNext();
+function spStart(){SP.tok++;SP.busy=false;SP.run=true;SP.n=0;SP.lives=3;SP.d=spStartD();SP.top=0;SP.used={};SP.t0=performance.now();$("#spGo").hidden=true;$("#spScore").textContent="0";spLivesTxt();spNext();
   clearInterval(SP.timer);SP.timer=setInterval(function(){var left=Math.max(0,180-(performance.now()-SP.t0)/1000),el=$("#spTime");if(el)el.textContent=Math.floor(left/60)+":"+("0"+Math.floor(left%60)).slice(-2);
     if(left<=0||$("#tab-sprint").hidden){clearInterval(SP.timer);if(SP.run)spEnd(!$("#tab-sprint").hidden,left<=0?"time":"left")}},200)}
-function spEnd(show,why){SP.run=false;clearInterval(SP.timer);var st=spStore(),old=st.best||0;st.last=(st.last||[]).concat([{d:Date.now(),n:SP.n,top:SP.top}]).slice(-20);if(SP.n>old)st.best=SP.n;if(SP.top>(st.top||0))st.top=SP.top;store.set("ot_sprint",st);
+function spEnd(show,why){if(!SP.run&&why==="lives")return;SP.run=false;SP.busy=false;clearInterval(SP.timer);var st=spStore(),old=st.best||0;st.last=(st.last||[]).concat([{d:Date.now(),n:SP.n,top:SP.top}]).slice(-20);if(SP.n>old)st.best=SP.n;if(SP.top>(st.top||0))st.top=SP.top;store.set("ot_sprint",st);
   if(!show)return;$("#spMsg").innerHTML=(why==="lives"?"Three mistakes. ":why==="time"?"Time. ":"")+"<b>"+SP.n+" solved</b>"+(SP.top?", hardest rated "+SP.top:"")+". "+(SP.n>old&&old?"New best, "+(SP.n-old)+" more than before.":SP.n>old?"That is your first best.":"Your best is "+old+".");
   $("#spGo").textContent="Go again";$("#spGo").hidden=false;$("#spBest").innerHTML=spBestTxt()}
 function spTry(from,to){var want=SP.cur.moves[SP.ply],pr=(want&&want.slice(0,4)===from+to&&want[4])||"q";
@@ -4861,10 +4870,10 @@ function spTry(from,to){var want=SP.cur.moves[SP.ply],pr=(want&&want.slice(0,4)=
   var right=(m.from+m.to+(m.promotion&&want&&want[4]?m.promotion:""))===want||(SP.g.in_checkmate()&&SP.ply===SP.cur.moves.length-1);
   if(!right){SP.lives--;spLivesTxt();SP.err=[m.from,m.to];SP.last=m;spDraw();try{sfx("move")}catch(x){}
     SP.g.undo();$("#spMsg").innerHTML="Not this one. The move was <b>"+esc(sanOf(SP.g,want))+"</b>.";SP.d=Math.max(400,SP.d-40);
-    if(SP.lives<=0){setTimeout(function(){spEnd(true,"lives")},600);return true}SP.busy=true;setTimeout(function(){SP.busy=false;spNext()},900);return true}
+    var tk=SP.tok;SP.busy=true;if(SP.lives<=0){setTimeout(function(){if(SP.tok===tk)spEnd(true,"lives")},600);return true}setTimeout(function(){if(SP.tok!==tk)return;SP.busy=false;spNext()},900);return true}
   SP.last=m;SP.ply++;try{sfx(m.captured?"capture":"move")}catch(x){}spDraw();
-  if(SP.ply>=SP.cur.moves.length){SP.n++;SP.top=Math.max(SP.top,SP.cur.rating);$("#spScore").textContent=SP.n;$("#spMsg").innerHTML="<b>Solved.</b>";SP.d+=40;SP.busy=true;setTimeout(function(){SP.busy=false;spNext()},300);return true}
-  SP.busy=true;setTimeout(function(){spOpp();SP.busy=false},300);return true}
+  if(SP.ply>=SP.cur.moves.length){SP.n++;SP.top=Math.max(SP.top,SP.cur.rating);$("#spScore").textContent=SP.n;$("#spMsg").innerHTML="<b>Solved.</b>";SP.d+=40;SP.busy=true;var tk2=SP.tok;setTimeout(function(){if(SP.tok!==tk2)return;SP.busy=false;spNext()},300);return true}
+  SP.busy=true;var tk3=SP.tok;setTimeout(function(){if(SP.tok!==tk3||!SP.run)return;spOpp();SP.busy=false},300);return true}
 function spTap(q){if(!SP.run||SP.busy||!SP.g)return;var p=SP.g.get(q),me=SP.g.turn();
   if(SP.sel&&SP.sel!==q&&spTry(SP.sel,q))return;
   if(p&&p.color===me){SP.sel=SP.sel===q?null:q}else SP.sel=null;spDraw()}
@@ -4891,7 +4900,7 @@ function hangAfter(g,mv){var m=g.move(mv);if(!m)return null;var out=null;
   document.addEventListener("click",function(e){
     var w=e.target.closest&&e.target.closest("[data-plw]");
     if(w){e.stopPropagation();var k=w.dataset.plw,P=PLW;PLW=null;if(!P||!PL||PL.over)return;
-      if(k==="go"){var m=PL.g.move({from:P.from,to:P.to,promotion:"q"});if(m){PL.sel=null;PL.last=m;PL.best=null;plDraw();if(!plEnd()){plMsg("Thinking…");plEngine()}}}
+      if(k==="go"){if(PL.busy||PL.g.turn()!==PL.col)return;var m=PL.g.move({from:P.from,to:P.to,promotion:"q"});if(m){PL.sel=null;PL.last=m;PL.best=null;plDraw();if(!plEnd()){plMsg("Thinking…");plEngine()}}}
       else{PL.sel=null;plDraw();plMsg("Good. Look for a move that keeps your pieces safe.")}return}
     var s=e.target.closest&&e.target.closest("#yboard .sq");if(!s||!PL||PL.over||PL.busy||!PL.sel||PL.sel===s.dataset.sq)return;
     if(!bdOpt().warn||PL.g.turn()!==PL.col)return;
@@ -4913,7 +4922,7 @@ var INTROS={fork:{name:"fork",title:"Forks",scenes:[
   {fen:"4k3/8/8/8/7b/8/8/2KQ4 w - - 0 1",moves:["d1a4"],t:"The queen forks in eight directions.",d:"Qa4 gives check and attacks the bishop on h4. After the king moves, the bishop falls.",arrows:[["a4","e8"],["a4","h4"]]},
   {fen:"6k1/8/2q5/3N4/8/8/8/6K1 w - - 0 1",t:"Now you find one.",d:"White to move. Find the knight jump that hits the king and the queen together. Look for checks first: they must be answered.",answer:["d5e7"],arrows:[["e7","g8"],["e7","c6"]],last:true}
 ]}};
-var TUT=null;
+var TUT=null,TUTK=0;
 function introTheme(L){if(!L)return null;var k=[L.theme,L.set,L.id,L.ref].join(" ");return /fork/.test(k)?"fork":null}
 function introSeen(th){return (store.get("ot_intro",[])||[]).indexOf(th)>=0}
 function introMark(th){var a=store.get("ot_intro",[])||[];if(a.indexOf(th)<0){a.push(th);store.set("ot_intro",a)}}
@@ -4921,7 +4930,7 @@ function tutArrows(list){if(!list||!list.length)return "";var NS='<svg class="tu
   list.forEach(function(a){var f=a[0],t=a[1],x1="abcdefgh".indexOf(f[0])+.5,y1=8-(+f[1])+.5,x2="abcdefgh".indexOf(t[0])+.5,y2=8-(+t[1])+.5,dx=x2-x1,dy=y2-y1,L=Math.sqrt(dx*dx+dy*dy),k=(L-.42)/L;
     NS+='<line x1="'+x1+'" y1="'+y1+'" x2="'+(x1+dx*k)+'" y2="'+(y1+dy*k)+'" stroke="#e0443e" stroke-width=".16" stroke-linecap="round" opacity=".88" marker-end="url(#tutH)"/><circle cx="'+x2+'" cy="'+y2+'" r=".44" fill="none" stroke="#e0443e" stroke-width=".08" opacity=".88"/>'});
   return NS+'</svg>'}
-function tutScene(){if(!TUT)return;var th=INTROS[TUT.th],sc=th.scenes[TUT.i],n=th.scenes.length,box=$("#tut");clearTimeout(TUT.tm);TUT.tok=(TUT.tok||0)+1;var tok=TUT.tok;
+function tutScene(){if(!TUT)return;var th=INTROS[TUT.th],sc=th.scenes[TUT.i],n=th.scenes.length,box=$("#tut");clearTimeout(TUT.tm);TUT.tok=++TUTK;var tok=TUT.tok;
   box.innerHTML='<div class="ob-wrap tut-wrap"><div class="ob-top"><span class="tut-n">'+esc(th.title)+' · '+(TUT.i+1)+' of '+n+'</span><button class="ob-link tut-skip" data-tut="skip">Skip</button></div>'
     +'<div class="tut-body"><div class="board tut-board" id="iboard" aria-label="Example position"></div>'
     +'<div class="tut-cap" aria-live="polite"><h1 id="tutH1" tabindex="-1">'+esc(sc.t)+'</h1><p>'+esc(sc.d)+'</p></div></div>'
@@ -4934,7 +4943,7 @@ function tutScene(){if(!TUT)return;var th=INTROS[TUT.th],sc=th.scenes[TUT.i],n=t
   (function step(){if(!TUT||TUT.tok!==tok||j>=moves.length)return;TUT.tm=setTimeout(function(){if(!TUT||TUT.tok!==tok)return;var u=moves[j],m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});j++;
     try{sfx(m&&m.captured?"capture":"move")}catch(x){}draw(m,j===showA?sc.arrows:null);if(j===showA&&j<moves.length){TUT.tm=setTimeout(step,1300);return}step()},j===0?700:900)})();
   setTimeout(function(){var h=$("#tutH1");if(h)try{h.focus({preventScroll:true})}catch(x){}},0)}
-function introRun(th,after){var box=$("#tut");if(!box||!INTROS[th])return after&&after();TUT={th:th,i:0,after:after};box.hidden=false;box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-labelledby","tutH1");tutScene()}
+function introRun(th,after){var box=$("#tut");if(!box||!INTROS[th])return after&&after();if(TUT)clearTimeout(TUT.tm);TUT={th:th,i:0,after:after,tok:TUTK};box.hidden=false;box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-labelledby","tutH1");tutScene()}
 function introEnd(){if(!TUT)return;var th=TUT.th,a=TUT.after;clearTimeout(TUT.tm);TUT=null;introMark(th);var box=$("#tut");box.hidden=true;box.innerHTML="";var h=$("#liH");if(h)try{h.focus({preventScroll:true})}catch(x){}if(a)a()}
 function tutMove(d){if(!TUT)return;var n=INTROS[TUT.th].scenes.length;if(d>0&&TUT.i>=n-1)return introEnd();TUT.i=Math.max(0,Math.min(n-1,TUT.i+d));tutScene()}
 (function(){
@@ -4945,6 +4954,8 @@ function tutMove(d){if(!TUT)return;var n=INTROS[TUT.th].scenes.length;if(d>0&&TU
     var b=e.target.closest("#tut [data-tut]");if(!b||!TUT)return;var k=b.dataset.tut;
     if(k==="skip")introEnd();else if(k==="back")tutMove(-1);else if(k==="replay")tutScene();else if(k==="answer"){TUT.ans=true;tutScene()}else tutMove(1)},true);
   document.addEventListener("keydown",function(e){if(!TUT)return;var k=e.key;
+    if(k==="Tab"){var f=[].slice.call(document.querySelectorAll("#tut button")).filter(function(b){return b.offsetParent});if(!f.length)return;var i=f.indexOf(document.activeElement);
+      if(i<0||(e.shiftKey&&i===0)||(!e.shiftKey&&i===f.length-1)){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}return}
     if(k==="Escape"){e.preventDefault();e.stopPropagation();introEnd()}
     else if(k==="ArrowRight"||k==="Enter"){if(k==="Enter"&&e.target.closest&&e.target.closest("#tut button"))return;e.preventDefault();e.stopPropagation();tutMove(1)}
     else if(k==="ArrowLeft"){e.preventDefault();e.stopPropagation();tutMove(-1)}},true);
@@ -6112,6 +6123,10 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #vboard .sq.vs-ok{box-shadow:inset 0 0 0 100vmax rgba(31,157,99,.45)}
 #vboard .sq.vs-no{box-shadow:inset 0 0 0 100vmax rgba(214,72,60,.45)}
 #vboard .sq.vs-show{box-shadow:inset 0 0 0 4px var(--accent)}
+.vs-ch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.vs-ch[hidden]{display:none}
+.vs-ch .btn{font-size:20px;font-weight:600;min-height:52px;font-variant-numeric:tabular-nums}
+.vs-ch .btn.vs-wrong{border-color:var(--bad);color:var(--bad)}
 #tab-vision .side .btns,#tab-sprint .side .btns{position:static}
 #spLives{letter-spacing:2px;color:var(--bad)}
 .plw-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
