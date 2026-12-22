@@ -41,6 +41,8 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_conv` | "convert it" list (won positions you let slip, replayed vs full strength) |
 | `ot_habits`, `ot_blunders`, `ot_bres` | mistake habits per game; blunder training cards; blunder results log (last 300) |
 | `ot_board` | board controls: `{marks:true, premove:true}` (Settings, "Board: arrows and marks" and "Board: premoves"). Missing = both on. |
+| `ot_tour` | `1` once the first-time tour was finished or skipped (synced). Missing = show it on Home for a member who finished onboarding. Replay from More, Show me around. |
+| `ot_justpaid` | sessionStorage only: set by the `?paid=1` return so the tour's first card is the thank-you with the first charge date; removed when read. |
 | `ot_retry` | stats for "retry the key moment" in review |
 | `ot_plstr` | Play from here engine strength |
 | `ot_pb`, `ot_last` | personal-best times (splits); last result per area |

@@ -1,0 +1,111 @@
+"""Overnight Dec 22: tab bar, All features screen, first-time tour.
+
+Phone (390x844): the bar shows on Home, every tab opens its screen and marks itself current, it hides
+while a board is on screen and comes back after; All features lists every feature and each row opens
+something; the tour starts by itself once on Home for a new member, walks 6 steps, Escape ends it and
+it never comes back; after a payment its first card thanks the member. Desktop (1280): the bar sits in
+the header and stays up while a board is on screen.
+Run: python tests/nav.py [port]   (needs the test server and test.html from tests/mktest2.py)
+"""
+import os, sys
+from playwright.sync_api import sync_playwright
+
+PORT = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("PORT", "8765")
+URL = "http://127.0.0.1:%s/test.html" % PORT
+fails = []
+
+def check(name, ok, info=""):
+    print(("PASS " if ok else "FAIL ") + name, "" if ok else info)
+    if not ok: fails.append(name)
+
+SETUP = ("localStorage.clear();sessionStorage.clear();localStorage.setItem('ot_setup',JSON.stringify({style:'classic',level:'beginner',sound:false,theme:'light'}));"
+         "localStorage.setItem('ot_pro','true');localStorage.setItem('ot_trialseen','1')")
+BAR = "(()=>{const n=document.querySelector('#tbar');return {hidden:n.hidden,inHeader:!!n.closest('header'),cur:(n.querySelector('[aria-current=page]')||{}).dataset?.nav||null}})()"
+
+def fresh(pg, tour=False):
+    pg.goto(URL); pg.wait_for_timeout(800); pg.evaluate(SETUP)
+    if tour: pg.evaluate("sessionStorage.setItem('ot_justpaid','1')")
+    pg.reload(); pg.wait_for_timeout(1500)
+
+with sync_playwright() as pw:
+    br = pw.chromium.launch()
+    # ---------- phone ----------
+    ctx = br.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+    pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+    fresh(pg)
+    pg.evaluate("document.querySelector('#homeBtn').hidden||document.querySelector('#homeBtn').click()"); pg.wait_for_timeout(400)
+    b = pg.evaluate(BAR)
+    check("bar shows at the bottom on Home", not b["hidden"] and not b["inHeader"] and b["cur"] == "home", b)
+    for k, sec in [("basics", "#tab-basics"), ("puzzles", "#tab-puzzles"), ("openings", "#tab-openings"), ("more", "#tab-more"), ("home", "#tab-home")]:
+        pg.tap('#tbar [data-nav="%s"]' % k); pg.wait_for_timeout(500)
+        b = pg.evaluate(BAR); vis = pg.is_visible(sec)
+        check("tab %s opens its screen" % k, vis and b["cur"] == k and not b["hidden"], (vis, b))
+    check("Review is in More on phones, not the bar", not pg.is_visible('#tbar [data-nav="leaks"]'))
+    pg.tap('#tbar [data-nav="more"]'); pg.wait_for_timeout(400)
+    rows = pg.evaluate("[...document.querySelectorAll('#moreBody [data-more]')].map(b=>b.dataset.more)")
+    need = ["basics", "daily", "puzzles", "endg", "skills", "openings", "rep", "explorer", "leaks", "blunders", "play", "goal", "stats", "acct", "settings", "tour"]
+    check("All features lists every feature", all(n in rows for n in need), rows)
+    check("legal links on All features", pg.evaluate("['privacy.html','terms.html','cookies.html','refunds.html','accessibility.html','contact.html'].every(h=>document.querySelector('#moreBody a[href=\"'+h+'\"]'))"))
+    for k, sec in [("rep", "#tab-rep"), ("explorer", "#tab-explorer"), ("endg", "#tab-endg"), ("stats", "#tab-stats"), ("goal", "#tab-goal")]:
+        if pg.evaluate(BAR)["hidden"]: pg.click("#homeBtn"); pg.wait_for_timeout(400)
+        pg.tap('#tbar [data-nav="more"]'); pg.wait_for_timeout(300)
+        pg.tap('#moreBody [data-more="%s"]' % k); pg.wait_for_timeout(700)
+        check("More > %s opens" % k, pg.is_visible(sec))
+    if pg.evaluate(BAR)["hidden"]: pg.click("#homeBtn"); pg.wait_for_timeout(400)
+    pg.tap('#tbar [data-nav="more"]'); pg.wait_for_timeout(300)
+    pg.tap('#moreBody [data-more="play"]'); pg.wait_for_timeout(900)
+    b = pg.evaluate(BAR)
+    check("More > Play the engine opens a board and the bar hides", pg.is_visible("#yboard") and b["hidden"], b)
+    pg.click("#homeBtn"); pg.wait_for_timeout(500)
+    check("bar comes back on Home", not pg.evaluate(BAR)["hidden"])
+    pg.tap('#tbar [data-nav="more"]'); pg.wait_for_timeout(300)
+    pg.tap('#moreBody [data-more="settings"]'); pg.wait_for_timeout(400)
+    check("More > Settings opens Settings and the bar hides", pg.is_visible("#setup") and pg.evaluate(BAR)["hidden"])
+    check("phone: no page errors", not errs, errs[:3])
+    ctx.close()
+
+    # ---------- tour on a real first visit ----------
+    ctx = br.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+    ctx.add_init_script("window.__TOUR_TEST=true")
+    pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+    fresh(pg, tour=True)
+    pg.evaluate("document.querySelector('#homeBtn').hidden||document.querySelector('#homeBtn').click()"); pg.wait_for_timeout(1500)
+    on = pg.is_visible("#tour .tour-card")
+    check("tour starts by itself on Home", on)
+    if on:
+        t0 = pg.inner_text("#tourT")
+        check("after paying, the first card says thanks", "Thanks" in t0, t0)
+        seen = [t0]
+        for i in range(8):
+            if not pg.is_visible("#tour .tour-card"): break
+            pg.click('[data-tour="next"]'); pg.wait_for_timeout(300)
+            if pg.is_visible("#tour .tour-card"): seen.append(pg.inner_text("#tourT"))
+        check("tour has 6 steps and ends with Done", len(seen) == 6 and not pg.is_visible("#tour .tour-card"), seen)
+        check("tour points at More last", seen[-1] == "Everything else", seen)
+    pg.reload(); pg.wait_for_timeout(2500)
+    check("tour does not come back after it ends", not pg.is_visible("#tour .tour-card"))
+    pg.evaluate("localStorage.removeItem('ot_tour')"); pg.reload(); pg.wait_for_timeout(2500)
+    if pg.is_visible("#tour .tour-card"):
+        check("first card is the welcome when not just paid", "Welcome" in pg.inner_text("#tourT"))
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+        check("Escape closes the tour and saves it", not pg.is_visible("#tour .tour-card") and pg.evaluate("localStorage.getItem('ot_tour')") is not None)
+    else:
+        check("tour shows again after ot_tour is cleared", False)
+    check("tour: no page errors", not errs, errs[:3])
+    ctx.close()
+
+    # ---------- desktop ----------
+    pg = br.new_page(viewport={"width": 1280, "height": 800}); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+    fresh(pg)
+    pg.evaluate("document.querySelector('#homeBtn').hidden||document.querySelector('#homeBtn').click()"); pg.wait_for_timeout(400)
+    b = pg.evaluate(BAR)
+    check("desktop: bar sits in the header with Review", b["inHeader"] and not b["hidden"] and pg.is_visible('#tbar [data-nav="leaks"]'), b)
+    pg.click('#tbar [data-nav="leaks"]'); pg.wait_for_timeout(600)
+    check("desktop: Review opens", pg.is_visible("#tab-leaks") and pg.evaluate(BAR)["cur"] == "leaks")
+    pg.evaluate("__bd.play('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',{col:'w'})"); pg.wait_for_timeout(700)
+    check("desktop: bar stays while a board is up", not pg.evaluate(BAR)["hidden"])
+    check("desktop: no page errors", not errs, errs[:3])
+    br.close()
+
+print("FAILS:", fails)
+sys.exit(1 if fails else 0)

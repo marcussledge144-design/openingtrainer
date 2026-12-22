@@ -1040,7 +1040,14 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
     </div>
   </div>
 </section>
+<section id="tab-more" hidden>
+  <h1 class="pg-title">All features</h1>
+  <p style="color:var(--mute);margin:0 0 6px;font-size:15px">Everything in ChessSplits, in one place.</p>
+  <div id="moreBody"></div>
+</section>
 </main>
+<nav id="tbar" class="tbar" aria-label="Main" hidden></nav>
+<div id="tour" class="tour" hidden></div>
 
 <style>
 /* ===== TYPE PASS (Dec 2026): one scale, bold only where it earns it, numbers in mono, words in Barlow ===== */
@@ -5432,7 +5439,7 @@ if(!location.search.match(/paid=1/)){if(!SETUP)setTimeout(openOnboard,0);else if
 
 renderList();renderStarter();renderGoalGate();showTab("home");
 (function(){try{var q=new URLSearchParams(location.search);if(q.get("paid")==="1"&&!signedIn()){history.replaceState(null,"",location.pathname);setTimeout(function(){acctOpen("Sign in to finish setting up Pro",null,"Use the email you paid with. Your subscription is tied to that account.")},50)}
-  else if(q.get("paid")==="1"){var pl=q.get("plan")==="year"?"year":"month";state.pro=true;store.set("ot_pro",true);store.set("ot_sub",{plan:pl,start:new Date().toISOString(),renew:true,cancelled:false,stripe:true,trial:(q.get("code")||state.code)?14:7});history.replaceState(null,"",location.pathname);try{localStorage.setItem("ot_paidat",String(Date.now()))}catch(x){}[4000,12000,30000].forEach(function(t){setTimeout(proPull,t)});try{localStorage.setItem("ot_trialseen","1")}catch(x){}setTimeout(function(){renderGoalGate();if(!SETUP)openSetup(true);else showTab("goal")},50)}}catch(e){}})();
+  else if(q.get("paid")==="1"){var pl=q.get("plan")==="year"?"year":"month";state.pro=true;try{sessionStorage.setItem("ot_justpaid","1")}catch(x){}store.set("ot_pro",true);store.set("ot_sub",{plan:pl,start:new Date().toISOString(),renew:true,cancelled:false,stripe:true,trial:(q.get("code")||state.code)?14:7});history.replaceState(null,"",location.pathname);try{localStorage.setItem("ot_paidat",String(Date.now()))}catch(x){}[4000,12000,30000].forEach(function(t){setTimeout(proPull,t)});try{localStorage.setItem("ot_trialseen","1")}catch(x){}setTimeout(function(){renderGoalGate();if(!SETUP)openSetup(true);else showTab("goal")},50)}}catch(e){}})();
 window.__ot={state:state,OPENINGS:OPENINGS,runLeaks:runLeaks,runGoal:runGoal,T:T,tryMove:tryMove,ms:ms,bz:function(){return BZ},bsol:function(){return bSolution()},sfx:sfx,moveSound:moveSound};
 /* ---------- accounts (Supabase): email-code sign-in, synced progress, Pro from Stripe ---------- */
 var SB={url:"https://yjrdzbxigktpqspdiqzm.supabase.co",key:"sb_publishable_OOX4TCVROZly0qi_sbNRBw_3Tw9RG-I"};
@@ -5511,7 +5518,8 @@ function acctOpen(why,after,sub){if(!SB_SET)sbSettings().then(function(){var d=$
 function acctDraw(){var b=$("#acct"),s=sess(),h,msg='<p class="amsg'+(ACCT.err?' err':'')+'" role="status" aria-live="polite">'+esc(ACCT.msg)+'</p>';
   if(signedIn()){var last=+localStorage.getItem("ot_synced")||0;
     h='<h2>Your account</h2><p style="margin:0 0 6px;color:var(--mute)">Signed in as <b style="color:var(--text)">'+esc(s.email||"")+'</b></p>'
-     +'<div class="scroller"><div><small>Plan</small><b>'+(state.pro?"Subscribed":"No subscription")+'</b></div>'+(state.pro?'':'<button class="btn" data-acct="pro">Start free trial</button>')+'</div>'
+     +'<div class="scroller"><div><small>Plan</small><b>'+(state.pro?"Subscribed":"No subscription")+'</b></div>'+(state.pro?(STRIPE.portal?'<a class="btn" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a>':''):'<button class="btn" data-acct="pro">Start free trial</button>')+'</div>'
+     +(state.pro?'<p style="color:var(--mute);font-size:13px;margin:-2px 0 8px">Cancel, change plan, update your card or get receipts on Stripe\'s secure page. <a href="refunds.html" target="_blank" rel="noopener">Refunds and cancellation</a></p>':'')
      +'<div class="scroller"><div><small>Progress</small><b>'+(last?'Saved '+agoTxt(last):'Not saved yet')+'</b></div><button class="btn" data-acct="sync">Save now</button></div>'
      +msg+'<button class="btn" data-acct="out" style="width:100%;margin-top:12px">Sign out</button>'
      +'<button class="btn" data-acct="del" style="width:100%;margin-top:8px;color:var(--accent2)">'+(ACCT.del?'Tap again to delete everything':'Delete my account')+'</button>'
@@ -6780,6 +6788,121 @@ function bdOpt(){var o=store.get(BDO_KEY,{});return {marks:o.marks!==false,premo
   if(window.__OT_TEST)window.__bd={st:function(id){return ST[id]||null},adapt:function(id){var b=document.getElementById(id);return b?adapt(b):null},
     mark:function(id,from,to,c){var b=document.getElementById(id);if(b)toggle(b,from,to||from,c||"o")},play:function(f,o){playOpen(f,o)},PL:function(){return PL}};
 })();
+/* ---------- Overnight Dec 22: tab bar, "All features" screen, first-time tour ----------
+   Tab bar: Home, Learn, Puzzles, Practice, (Review on wide screens), More. On phones it sits at the
+   bottom and hides itself whenever a board is on screen (lessons, drills, review, play) or a dialog is
+   open, so the pinned-board layout from Prompt 20B keeps its room. On wide screens it sits under the header.
+   More = #tab-more: every feature with one line on what it does, plus account, plan, settings, help, legal.
+   Tour: 6 short spotlight steps, shown once on Home after onboarding (ot_tour), skippable, replayable
+   from More. Right after a payment its first card is the thank-you with the real first-charge date. */
+var NAV_ITEMS=[["home","Home"],["basics","Learn"],["puzzles","Puzzles"],["openings","Practice"],["leaks","Review"],["more","More"]];
+var NAV_IC={home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',basics:'<path d="M3 20l6-10 4 6 3-4 5 8z"/>',puzzles:'<path d="M9 4h6v3a2 2 0 1 0 0 4v3h-3a2 2 0 1 0-4 0H4v-6h3a2 2 0 1 0 0-4V4z"/>',openings:'<path d="M4 6h16M4 12h10M4 18h7"/>',leaks:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',more:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>'};
+var NAV_CUR="home";
+function navSvg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAV_IC[k]+'</svg>'}
+function navGroup(t){return t==="rep"||t==="explorer"?"openings":t==="endg"||t==="skills"||t==="stats"||t==="goal"||t==="play"?"more":t}
+function navDraw(){var n=$("#tbar");if(!n)return;
+  n.innerHTML=NAV_ITEMS.map(function(it){var on=navGroup(NAV_CUR)===it[0];return '<button type="button" class="tb-i'+(it[0]==="leaks"?" tb-wide":"")+(on?" on":"")+'" data-nav="'+it[0]+'"'+(on?' aria-current="page"':'')+'>'+navSvg(it[0])+'<span>'+it[1]+'</span></button>'}).join("")}
+function navPlace(){var n=$("#tbar"),h=document.querySelector("header.top");if(!n||!h)return;var wide=matchMedia("(min-width:760px)").matches;
+  if(wide&&n.parentNode!==h)h.insertBefore(n,$("#planPill"));else if(!wide&&n.parentNode===h)document.body.insertBefore(n,$("#tour"))}
+function navGo(k){stopAuto();X.busy=false;T.busy=false;if(k==="more")moreRender();showTab(k)}
+/* hide the bar on phones while a board or dialog is up */
+function navVis(){var n=$("#tbar");if(!n)return;
+  var locked=!!document.querySelector(".onb:not([hidden]),.setup:not([hidden]),#pwHelp:not([hidden])")||document.body.classList.contains("locked");
+  var board=false;document.querySelectorAll("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#trainer.on").forEach(function(b){if(b.offsetParent)board=true});
+  var off=locked||(board&&matchMedia("(max-width:759px)").matches);
+  if(n.hidden!==off)n.hidden=off;document.body.classList.toggle("has-tbar",!off)}
+var NAV_Q=0;function navSoon(){if(NAV_Q)return;NAV_Q=requestAnimationFrame(function(){NAV_Q=0;navVis()})}
+
+function moreRow(id,t,d){return '<button type="button" class="mrow" data-more="'+id+'"><span class="mrow-t"><b>'+t+'</b><small>'+d+'</small></span>'+ic("chev")+'</button>'}
+function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,portal=pro&&STRIPE.portal;
+  el.innerHTML='<h2 class="more-h">Train</h2><div class="more-list">'
+   +moreRow("basics","Learn","20 levels from your first moves to strong club play")
+   +moreRow("daily","Today's 10","Ten positions a day for your level, with your past mistakes mixed in")
+   +moreRow("puzzles","Puzzles","Rated puzzles, a daily puzzle from a famous game, and opening traps")
+   +moreRow("endg","Endgames","Play the key endgames out against the engine")
+   +moreRow("skills","Skills test","Find your strengths and weak spots across 8 skills")
+   +'</div><h2 class="more-h">Openings</h2><div class="more-list">'
+   +moreRow("openings","Opening courses","100 openings with drills, plans and traps")
+   +moreRow("rep","My repertoire","Build your own lines and drill them until they stick")
+   +moreRow("explorer","Explorer","See which moves are played most from any position")
+   +'</div><h2 class="more-h">Your games</h2><div class="more-list">'
+   +moreRow("leaks","Review my games","Bring in games from Lichess or Chess.com and go through the key moments")
+   +moreRow("blunders","Blunder training","Your own mistakes, brought back until you fix them")
+   +moreRow("play","Play the engine","A game from the start, at a strength that matches yours")
+   +'</div><h2 class="more-h">Progress</h2><div class="more-list">'
+   +moreRow("goal","Goal planner","A week-by-week plan to your rating goal")
+   +moreRow("stats","Your stats","Ratings, results and how your games are going")
+   +'</div><h2 class="more-h">Account and help</h2><div class="more-list">'
+   +moreRow("acct",signedIn()?"Account":"Sign in",signedIn()?"Your email, saved progress, sign out":"Save your progress on any phone or computer")
+   +(portal?'<a class="mrow" href="'+STRIPE.portal+'" target="_blank" rel="noopener"><span class="mrow-t"><b>Manage plan</b><small>Cancel, change plan, update your card or get receipts</small></span>'+ic("chev")+'</a>'
+     :(pro?'':moreRow("pro","Start free trial","7 days free, then $4 a month. Cancel anytime.")))
+   +moreRow("settings","Settings","Board, pieces, sound, coach voice, theme")
+   +moreRow("tour","Show me around","The 30-second tour of where everything is")
+   +'<a class="mrow" href="contact.html" target="_blank" rel="noopener"><span class="mrow-t"><b>Help and contact</b><small>Email us. We reply within 2 business days.</small></span>'+ic("chev")+'</a>'
+   +'</div><p class="more-legal"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="cookies.html" target="_blank" rel="noopener">Cookies</a> · <a href="refunds.html" target="_blank" rel="noopener">Refunds</a> · <a href="accessibility.html" target="_blank" rel="noopener">Accessibility</a></p>'}
+function moreGo(k){var S0="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+  if(k==="daily")openDaily();else if(k==="endg")endgOpenList();else if(k==="skills")openSkills("home");
+  else if(k==="rep")rpShow();else if(k==="blunders")openBlunders();else if(k==="play")playOpen(S0,{col:"w",from:"home"});
+  else if(k==="stats")statsOpen();else if(k==="acct")$("#acctBtn").click();else if(k==="settings")$("#gearBtn").click();
+  else if(k==="pro"){var p=$("#planPill");if(p&&!p.hidden)p.click();else lockApp()}
+  else if(k==="tour")tourStart(false);else showTab(k)}
+
+/* ---------- tour ---------- */
+var TOUR=null;
+function tourSteps(paid){var s=[];
+  if(paid){var sub=store.get("ot_sub",null),d=null;if(sub&&sub.start){d=new Date(sub.start);d.setDate(d.getDate()+(sub.trial||7))}
+    s.push({t:"Thanks for joining ChessSplits",d:"Your free trial is active."+(d?" The first charge is on "+d.toLocaleDateString(undefined,{month:"long",day:"numeric"})+", and you can cancel before then from More, Manage plan.":"")+" Here is a 30-second look around."})}
+  else s.push({t:"Welcome to ChessSplits",d:"Here is a 30-second look at where everything is. You can skip it and replay it any time from More."});
+  s.push({sel:"#goBtn",t:"Your next step",d:"This button always takes you to the next thing to do, picked for your level."});
+  s.push({sel:"#startHere",t:"Learn",d:"20 levels from your first moves to strong club play. Each level ends with a short check."});
+  s.push({sel:"#dailyCard",t:"Today's 10",d:"Ten positions a day. Mistakes you make come back here until they stick."});
+  s.push({sel:'#tab-home [data-go="leaks"]',t:"Review your games",d:"Enter your Lichess or Chess.com username and the coach walks you through your own games."});
+  s.push({sel:'#tbar [data-nav="more"]',t:"Everything else",d:"More lists every feature with one line on what it does, plus your account, plan, settings and help."});
+  return s}
+function tourStart(paid){if(!$("#tour"))return;if(NAV_CUR!=="home")showTab("home");TOUR={i:0,s:tourSteps(paid)};$("#tour").hidden=false;navVis();tourDraw()}
+function tourEnd(){TOUR=null;var t=$("#tour");if(t){t.hidden=true;t.innerHTML=""}store.set("ot_tour",1);navVis();var g=$("#goBtn");if(g&&g.offsetParent)try{g.focus()}catch(x){}}
+function tourDraw(){var w=$("#tour");if(!TOUR||!w)return;var st=TOUR.s[TOUR.i],n=TOUR.s.length,el=st.sel?document.querySelector(st.sel):null;
+  if(st.sel&&(!el||!el.offsetParent)){TOUR.s.splice(TOUR.i,1);if(TOUR.i>=TOUR.s.length)return tourEnd();return tourDraw()}
+  var last=TOUR.i===n-1;
+  w.innerHTML='<div class="tour-ring" hidden></div><div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourT" aria-describedby="tourD">'
+    +'<div class="tour-n">'+(TOUR.i+1)+' of '+n+'</div><h2 id="tourT">'+esc(st.t)+'</h2><p id="tourD">'+esc(st.d)+'</p>'
+    +'<div class="tour-b"><button type="button" class="btn tour-skip" data-tour="skip">'+(last?"Close":"Skip tour")+'</button>'
+    +(TOUR.i>0?'<button type="button" class="btn" data-tour="back">Back</button>':'')
+    +'<button type="button" class="btn primary" data-tour="next">'+(last?"Done":TOUR.i===0?"Show me around":"Next")+'</button></div></div>';
+  var ring=w.querySelector(".tour-ring"),card=w.querySelector(".tour-card");w.classList.toggle("dim",!el);
+  if(el){try{el.scrollIntoView({block:"center",behavior:"instant"})}catch(x){el.scrollIntoView()}
+    var r=el.getBoundingClientRect(),pad=6;ring.hidden=false;
+    ring.style.cssText="left:"+(r.left-pad)+"px;top:"+(r.top-pad)+"px;width:"+(r.width+pad*2)+"px;height:"+(r.height+pad*2)+"px";
+    var below=r.top+r.height/2<innerHeight/2,ch=card.offsetHeight;
+    card.classList.add("anch");card.style.top=(below?Math.min(r.bottom+16,innerHeight-ch-12):Math.max(12,r.top-ch-16))+"px"}
+  else{card.classList.remove("anch");card.style.top=""}
+  var nb=w.querySelector('[data-tour="next"]');if(nb)try{nb.focus({preventScroll:true})}catch(x){}}
+function tourMaybe(){if((window.__OT_TEST&&!window.__TOUR_TEST)||TOUR||store.get("ot_tour",0))return;if(!state.pro||!SETUP)return;
+  if(document.querySelector(".onb:not([hidden]),.setup:not([hidden])"))return;var h=$("#tab-home");if(!h||h.hidden)return;
+  var paid=false;try{paid=sessionStorage.getItem("ot_justpaid")==="1";sessionStorage.removeItem("ot_justpaid")}catch(x){}
+  tourStart(paid)}
+
+(function(){
+  var prev=showTab;showTab=function(t){var m=$("#tab-more");if(m)m.hidden=(t!=="more");
+    var r=prev.apply(this,arguments);if(t==="more"){$("#homeBtn").hidden=false;moreRender();try{window.scrollTo(0,0)}catch(x){}}
+    NAV_CUR=t;navDraw();navSoon();if(t==="home")setTimeout(tourMaybe,700);return r};
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("[data-nav]");if(b){navGo(b.dataset.nav);return}
+    var m=e.target.closest("[data-more]");if(m){moreGo(m.dataset.more);return}
+    var t=e.target.closest("[data-tour]");if(t&&TOUR){var a=t.dataset.tour;
+      if(a==="skip")tourEnd();else if(a==="back"){TOUR.i=Math.max(0,TOUR.i-1);tourDraw()}
+      else{if(TOUR.i>=TOUR.s.length-1)tourEnd();else{TOUR.i++;tourDraw()}}}});
+  document.addEventListener("keydown",function(e){if(!TOUR)return;
+    if(e.key==="Escape"){e.preventDefault();tourEnd()}
+    else if(e.key==="ArrowRight"){e.preventDefault();if(TOUR.i>=TOUR.s.length-1)tourEnd();else{TOUR.i++;tourDraw()}}
+    else if(e.key==="ArrowLeft"&&TOUR.i>0){e.preventDefault();TOUR.i--;tourDraw()}
+    else if(e.key==="Tab"){var f=[].slice.call(document.querySelectorAll("#tour button"));if(!f.length)return;var i=f.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+  addEventListener("resize",function(){navPlace();if(TOUR)tourDraw();navSoon()});
+  if(window.MutationObserver)new MutationObserver(navSoon).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden","class"],childList:true});
+  navPlace();navDraw();navSoon();setTimeout(tourMaybe,1200);
+  if(window.__OT_TEST)window.__nav={tour:tourStart,end:tourEnd,cur:function(){return TOUR},more:moreGo,go:navGo};
+})();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
    PL.endg = {kind:"win"|"hold", ctx:"lesson"|"practice", id?, name?, note?}. Results: win / hold / loss.
@@ -7889,6 +8012,44 @@ button.st-op{cursor:pointer;min-height:48px}
 .board>svg.bd-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .sq.pm{box-shadow:inset 0 0 0 100vmax rgba(214,72,60,.38)}
 .sq.pm.sel{outline-color:#d6483c}
+/* Overnight Dec 22: tab bar, All features, tour */
+.tbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;background:var(--panel);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.tbar[hidden]{display:none}
+.tb-i{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:6px 2px;color:var(--mute);font-size:12px;font-weight:500;border-radius:12px;min-height:48px}
+.tb-i svg{width:22px;height:22px}
+.tb-i.on{color:var(--text)}
+.tb-i.on svg{color:var(--accent)}
+.tb-i:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tb-wide{display:none}
+body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media (min-width:760px){
+  .tbar{position:static;flex:1;justify-content:center;gap:2px;border:0;background:none;padding:0;margin:0 8px}
+  .tb-i{flex:0 0 auto;flex-direction:row;gap:8px;padding:8px 14px;font-size:15px;min-height:40px}
+  .tb-i svg{width:18px;height:18px}
+  .tb-i.on{background:var(--panel)}
+  .tb-wide{display:flex}
+  body.has-tbar main{padding-bottom:0}
+}
+.more-h{font-size:15px;font-weight:600;color:var(--mute);margin:22px 2px 8px}
+.more-list{display:flex;flex-direction:column;gap:8px}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px;min-height:60px;color:var(--text);text-decoration:none;font:inherit}
+.mrow-t{flex:1;min-width:0}
+.mrow b{display:block;font-weight:500;font-size:16px}
+.mrow small{display:block;color:var(--mute);font-size:14px;line-height:1.35;margin-top:2px}
+.mrow svg{width:18px;height:18px;flex:none;color:var(--mute)}
+.mrow:hover{border-color:var(--accent)}
+.more-legal{margin:22px 2px 8px;font-size:14px;color:var(--mute)}
+.more-legal a{color:var(--mute)}
+.tour{position:fixed;inset:0;z-index:110}
+.tour-ring{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(10,14,12,.58);outline:3px solid var(--accent);pointer-events:none;transition:all .2s ease}
+.tour.dim{background:rgba(10,14,12,.58)}
+.tour-card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 24px));background:var(--panel);color:var(--text);border-radius:20px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.tour-card.anch{transform:translateX(-50%)}
+.tour-n{font-size:13px;color:var(--mute);margin-bottom:4px}
+.tour-card h2{margin:0 0 6px;font-size:20px;font-weight:600}
+.tour-card p{margin:0 0 16px;color:var(--text);line-height:1.45}
+.tour-b{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.tour-skip{margin-right:auto}
 </style>
 
 </body>

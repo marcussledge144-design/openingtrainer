@@ -5,6 +5,7 @@
 #   launch.py  free skills test before the card, refund rule and support address on the paywall
 #   p20.py     buttons work on the first tap on a phone; review board and coach note fit together
 #   p20d.py    arrows, marks and premoves on the boards (mouse and phone)
+#   nav.py     tab bar, All features screen and first-time tour
 #   p19.py     opening catalog, sampled (--quick): courses open, notes on every move, plans, traps, old progress kept
 # If it fails, the report and screenshots are attached to the run as "test-report".
 # Deploys are not blocked by this check (Cloudflare deploys main on its own), so look at the result before pushing to main.
@@ -55,6 +56,8 @@ jobs:
         run: python tests/p20.py 8765
       - name: Arrows, marks and premoves
         run: python tests/p20d.py 8765
+      - name: Tab bar, All features and tour
+        run: python tests/nav.py 8765
       - name: Keep the report
         if: failure()
         uses: actions/upload-artifact@v4
