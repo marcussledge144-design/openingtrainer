@@ -61,6 +61,23 @@ with sync_playwright() as pw:
     pg.tap('#tbar [data-nav="more"]'); pg.wait_for_timeout(300)
     pg.tap('#moreBody [data-more="settings"]'); pg.wait_for_timeout(400)
     check("More > Settings opens Settings and the bar hides", pg.is_visible("#setup") and pg.evaluate(BAR)["hidden"])
+    # Board vision
+    pg.evaluate("localStorage.setItem('ot_tour','1')"); pg.reload(); pg.wait_for_timeout(1500)
+    pg.evaluate("document.querySelector('#homeBtn').hidden||document.querySelector('#homeBtn').click()"); pg.wait_for_timeout(300)
+    pg.tap('#tbar [data-nav="more"]'); pg.wait_for_timeout(300); pg.tap('#moreBody [data-more="vision"]'); pg.wait_for_timeout(400)
+    check("More > Board vision opens with an empty board", pg.is_visible("#vboard") and pg.evaluate("document.querySelectorAll('#vboard .sq').length") == 64 and pg.evaluate("!document.querySelector('#vboard .pc')"))
+    pg.tap("#vGo"); pg.wait_for_timeout(200)
+    for i in range(3):
+        q = pg.evaluate("__vs.st().tgt"); pg.tap('#vboard .sq[data-sq="%s"]' % q); pg.wait_for_timeout(120)
+    q = pg.evaluate("__vs.st().tgt"); wrong = "a1" if q != "a1" else "h8"; pg.tap('#vboard .sq[data-sq="%s"]' % wrong); pg.wait_for_timeout(120)
+    check("vision: 3 right taps score 3, a wrong tap shows the right square", pg.inner_text("#vScore") == "3" and pg.evaluate("!!document.querySelector('#vboard .sq.vs-show[data-sq=\"%s\"]')" % q))
+    pg.evaluate("__vs.end()"); pg.wait_for_timeout(400)
+    st = pg.evaluate("JSON.parse(localStorage.getItem('ot_vision'))")
+    check("vision: time up saves the best and says so", st and st.get("w") == 3 and "3 squares" in pg.inner_text("#vMsg"), (st, pg.inner_text("#vMsg")))
+    pg.tap('#vSide [data-v="b"]'); pg.wait_for_timeout(100)
+    check("vision: Black flips the board", pg.evaluate("document.querySelector('#vboard .sq').dataset.sq") == "h1")
+    pg.tap('#vCo [data-v="0"]'); pg.wait_for_timeout(100)
+    check("vision: coordinates can be hidden", not pg.is_visible("#vboard .coord"))
     check("phone: no page errors", not errs, errs[:3])
     ctx.close()
 

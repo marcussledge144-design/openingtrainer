@@ -1040,6 +1040,20 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
     </div>
   </div>
 </section>
+<section id="tab-vision" hidden>
+  <h1 class="pg-title">Board vision</h1>
+  <p id="vSub" style="color:var(--mute);margin:0 0 10px;font-size:15px">Tap the square the coach names, as many as you can in 30 seconds. Knowing the squares makes every lesson, puzzle and review easier to follow.</p>
+  <div class="tr-wrap" id="vWrap">
+    <div><div class="vs-top" aria-live="polite"><span class="vs-t" id="vTarget">Ready?</span><span class="vs-m"><b id="vScore">0</b> found · <b id="vTime">30.0</b>s</span></div><div class="board" id="vboard" aria-label="Chess board"></div></div>
+    <div class="side">
+      <div class="vs-opt"><span>Play as</span><div class="seg" id="vSide"><button data-v="w" class="on">White</button><button data-v="b">Black</button><button data-v="r">Both</button></div></div>
+      <div class="vs-opt"><span>Coordinates</span><div class="seg" id="vCo"><button data-v="1" class="on">Shown</button><button data-v="0">Hidden</button></div></div>
+      <div class="msg" id="vMsg" role="status" aria-live="polite"></div>
+      <div class="btns"><button class="btn primary" id="vGo" type="button">Start</button></div>
+      <div class="xcount" id="vBest"></div>
+    </div>
+  </div>
+</section>
 <section id="tab-more" hidden>
   <h1 class="pg-title">All features</h1>
   <p style="color:var(--mute);margin:0 0 6px;font-size:15px">Everything in ChessSplits, in one place.</p>
@@ -4650,7 +4664,7 @@ var NAV_ITEMS=[["home","Home"],["basics","Learn"],["puzzles","Puzzles"],["openin
 var NAV_IC={home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',basics:'<path d="M3 20l6-10 4 6 3-4 5 8z"/>',puzzles:'<path d="M9 4h6v3a2 2 0 1 0 0 4v3h-3a2 2 0 1 0-4 0H4v-6h3a2 2 0 1 0 0-4V4z"/>',openings:'<path d="M4 6h16M4 12h10M4 18h7"/>',leaks:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',more:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>'};
 var NAV_CUR="home";
 function navSvg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAV_IC[k]+'</svg>'}
-function navGroup(t){return t==="rep"||t==="explorer"?"openings":t==="endg"||t==="skills"||t==="stats"||t==="goal"||t==="play"?"more":t}
+function navGroup(t){return t==="rep"||t==="explorer"?"openings":t==="endg"||t==="vision"||t==="skills"||t==="stats"||t==="goal"||t==="play"?"more":t}
 function navDraw(){var n=$("#tbar");if(!n)return;
   n.innerHTML=NAV_ITEMS.map(function(it){var on=navGroup(NAV_CUR)===it[0];return '<button type="button" class="tb-i'+(it[0]==="leaks"?" tb-wide":"")+(on?" on":"")+'" data-nav="'+it[0]+'"'+(on?' aria-current="page"':'')+'>'+navSvg(it[0])+'<span>'+it[1]+'</span></button>'}).join("")}
 function navPlace(){var n=$("#tbar"),h=document.querySelector("header.top");if(!n||!h)return;var wide=matchMedia("(min-width:760px)").matches;
@@ -4659,7 +4673,7 @@ function navGo(k){stopAuto();X.busy=false;T.busy=false;if(k==="more")moreRender(
 /* hide the bar on phones while a board or dialog is up */
 function navVis(){var n=$("#tbar");if(!n)return;
   var locked=!!document.querySelector(".onb:not([hidden]),.setup:not([hidden]),#pwHelp:not([hidden])")||document.body.classList.contains("locked");
-  var board=false;document.querySelectorAll("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#trainer.on").forEach(function(b){if(b.offsetParent)board=true});
+  var board=false;document.querySelectorAll("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#trainer.on").forEach(function(b){if(b.offsetParent)board=true});
   var off=locked||(board&&matchMedia("(max-width:759px)").matches);
   if(n.hidden!==off)n.hidden=off;document.body.classList.toggle("has-tbar",!off)}
 var NAV_Q=0;function navSoon(){if(NAV_Q)return;NAV_Q=requestAnimationFrame(function(){NAV_Q=0;navVis()})}
@@ -4671,6 +4685,7 @@ function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,port
    +moreRow("daily","Today's 10","Ten positions a day for your level, with your past mistakes mixed in")
    +moreRow("puzzles","Puzzles","Rated puzzles, a daily puzzle from a famous game, and opening traps")
    +moreRow("endg","Endgames","Play the key endgames out against the engine")
+   +moreRow("vision","Board vision","Name-the-square drill. 30 seconds, beat your best")
    +moreRow("skills","Skills test","Find your strengths and weak spots across 8 skills")
    +'</div><h2 class="more-h">Openings</h2><div class="more-list">'
    +moreRow("openings","Opening courses","100 openings with drills, plans and traps")
@@ -4692,7 +4707,7 @@ function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,port
    +'<a class="mrow" href="contact.html" target="_blank" rel="noopener"><span class="mrow-t"><b>Help and contact</b><small>Email us. We reply within 2 business days.</small></span>'+ic("chev")+'</a>'
    +'</div><p class="more-legal"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="cookies.html" target="_blank" rel="noopener">Cookies</a> · <a href="refunds.html" target="_blank" rel="noopener">Refunds</a> · <a href="accessibility.html" target="_blank" rel="noopener">Accessibility</a></p>'}
 function moreGo(k){var S0="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-  if(k==="daily")openDaily();else if(k==="endg")endgOpenList();else if(k==="skills")openSkills("home");
+  if(k==="daily")openDaily();else if(k==="vision")vsOpen();else if(k==="endg")endgOpenList();else if(k==="skills")openSkills("home");
   else if(k==="rep")rpShow();else if(k==="blunders")openBlunders();else if(k==="play")playOpen(S0,{col:"w",from:"home"});
   else if(k==="stats")statsOpen();else if(k==="acct")$("#acctBtn").click();else if(k==="settings")$("#gearBtn").click();
   else if(k==="pro"){var p=$("#planPill");if(p&&!p.hidden)p.click();else lockApp()}
@@ -4766,6 +4781,37 @@ function tourMaybe(){if((window.__OT_TEST&&!window.__TOUR_TEST)||TOUR||store.get
       if(all.length===64&&j>=0&&j<64&&!(d===-1&&i%8===0)&&!(d===1&&i%8===7)){e.preventDefault();e.stopPropagation();all[j].focus()}
       else if(all.length===64){e.preventDefault();e.stopPropagation()}return}
     if(e.key==="Enter"||e.key===" "){KB={id:bd.id,sq:sq.dataset.sq};setTimeout(function(){if(!KB)return;var b=document.getElementById(KB.id),t=b&&b.querySelector('.sq[data-sq="'+KB.sq+'"]');if(t&&document.activeElement!==t&&(!document.activeElement||document.activeElement===document.body||!document.body.contains(document.activeElement)))t.focus({preventScroll:true});KB=null},80)}},true);
+})();
+/* ---------- Overnight Dec 22: Board vision (coordinates trainer) ----------
+   Like Chess.com Vision / Lichess Coordinates: the coach names a square, you tap it, 30 seconds.
+   Play as White, Black or Both (flips each square), coordinates shown or hidden.
+   Best per side in ot_vision {w,b,r, last:[{d,s,n}]}. */
+var VS={side:"w",co:1,run:false,t0:0,n:0,miss:0,tgt:null,flip:false,timer:0,last:null};
+var VS_EMPTY={board:function(){var r=[];for(var i=0;i<8;i++)r.push([null,null,null,null,null,null,null,null]);return r},moves:function(){return []}};
+function vsStore(){return store.get("ot_vision",{w:0,b:0,r:0,last:[]})}
+function vsDraw(mark){var b=$("#vboard");if(!b)return;b.innerHTML=boardHTML(VS_EMPTY,{flip:VS.flip});b.classList.toggle("noco",!VS.co);
+  if(mark)Object.keys(mark).forEach(function(q){var e=b.querySelector('.sq[data-sq="'+q+'"]');if(e)e.classList.add(mark[q])})}
+function vsPick(){var q;do{q="abcdefgh"[Math.floor(Math.random()*8)]+(1+Math.floor(Math.random()*8))}while(q===VS.tgt);VS.tgt=q;
+  if(VS.side==="r"){VS.flip=Math.random()<0.5}$("#vTarget").textContent=q;$("#vTarget").setAttribute("aria-label","Find "+q)}
+function vsBestTxt(){var st=vsStore(),k=VS.side;return st[k]?"Your best"+(k==="r"?" with both sides":k==="w"?" as White":" as Black")+": <b>"+st[k]+"</b>":"No best yet. Set one."}
+function vsOpen(){VS.run=false;clearInterval(VS.timer);VS.flip=VS.side==="b";VS.tgt=null;$("#vTarget").textContent="Ready?";$("#vScore").textContent="0";$("#vTime").textContent="30.0";
+  $("#vMsg").textContent="";$("#vGo").textContent="Start";$("#vGo").hidden=false;$("#vBest").innerHTML=vsBestTxt();vsDraw();showTab("vision")}
+function vsStart(){VS.run=true;VS.n=0;VS.miss=0;VS.t0=performance.now();VS.flip=VS.side==="b";$("#vGo").hidden=true;$("#vMsg").textContent="";$("#vScore").textContent="0";vsPick();vsDraw();
+  clearInterval(VS.timer);VS.timer=setInterval(function(){var left=Math.max(0,30-(performance.now()-VS.t0)/1000);var el=$("#vTime");if(el)el.textContent=left.toFixed(1);
+    if(left<=0||$("#tab-vision").hidden){clearInterval(VS.timer);if(VS.run)vsEnd(!$("#tab-vision").hidden)}},100)}
+function vsEnd(show){VS.run=false;var st=vsStore(),k=VS.side,old=st[k]||0;st.last=(st.last||[]).concat([{d:Date.now(),s:k,n:VS.n}]).slice(-20);if(VS.n>old)st[k]=VS.n;store.set("ot_vision",st);
+  if(!show)return;$("#vTarget").textContent="Time";var acc=VS.n+VS.miss?Math.round(100*VS.n/(VS.n+VS.miss)):0;
+  $("#vMsg").innerHTML="<b>"+VS.n+" squares</b>"+(VS.miss?", "+acc+"% right":"")+". "+(VS.n>old&&old?"New best, "+(VS.n-old)+" more than before.":VS.n>old?"That is your first best. Beat it next time.":old-VS.n<=2?"Close to your best of "+old+".":"Your best is "+old+".");
+  $("#vGo").textContent="Go again";$("#vGo").hidden=false;$("#vBest").innerHTML=vsBestTxt();VS.tgt=null;vsDraw()}
+function vsTap(q){if(!VS.run)return;if(q===VS.tgt){VS.n++;$("#vScore").textContent=VS.n;try{sfx("move")}catch(x){}var m={};m[q]="vs-ok";vsPick();vsDraw(m)}
+  else{VS.miss++;var m2={};m2[q]="vs-no";m2[VS.tgt]="vs-show";vsDraw(m2)}}
+(function(){
+  var prev=showTab;showTab=function(t){var v=$("#tab-vision");if(v)v.hidden=(t!=="vision");var r=prev.apply(this,arguments);if(t==="vision"){$("#homeBtn").hidden=false;try{window.scrollTo(0,0)}catch(x){}}return r};
+  document.addEventListener("click",function(e){var sq=e.target.closest("#vboard .sq");if(sq){vsTap(sq.dataset.sq);return}
+    if(e.target.closest("#vGo")){vsStart();return}
+    var sb=e.target.closest("#vSide [data-v],#vCo [data-v]");if(sb&&!VS.run){var grp=sb.parentNode;grp.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===sb)});
+      if(grp.id==="vSide")VS.side=sb.dataset.v;else VS.co=+sb.dataset.v;VS.flip=VS.side==="b";$("#vBest").innerHTML=vsBestTxt();vsDraw()}});
+  if(window.__OT_TEST)window.__vs={open:vsOpen,st:function(){return VS},tap:vsTap,end:function(){VS.t0=performance.now()-31000}};
 })();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
@@ -5916,6 +5962,18 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .tour-skip{margin-right:auto}
 .ob-legal{margin:6px 0 0;text-align:center;font-size:12px;color:var(--mute)}
 .ob-legal a{color:var(--mute)}
+/* Board vision */
+.vs-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px}
+.vs-t{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.vs-m{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+.vs-m b{color:var(--text);font-weight:600}
+.vs-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.vs-opt>span{color:var(--mute);font-size:14px}
+#vboard.noco .coord{display:none}
+#vboard .sq.vs-ok{box-shadow:inset 0 0 0 100vmax rgba(31,157,99,.45)}
+#vboard .sq.vs-no{box-shadow:inset 0 0 0 100vmax rgba(214,72,60,.45)}
+#vboard .sq.vs-show{box-shadow:inset 0 0 0 4px var(--accent)}
+#tab-vision .side .btns{position:static}
 </style>
 
 </body>
