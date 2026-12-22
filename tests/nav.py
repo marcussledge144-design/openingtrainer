@@ -78,6 +78,30 @@ with sync_playwright() as pw:
     check("vision: Black flips the board", pg.evaluate("document.querySelector('#vboard .sq').dataset.sq") == "h1")
     pg.tap('#vCo [data-v="0"]'); pg.wait_for_timeout(100)
     check("vision: coordinates can be hidden", not pg.is_visible("#vboard .coord"))
+    # Puzzle sprint
+    pg.tap('#tbar [data-nav="puzzles"]') if pg.is_visible('#tbar [data-nav="puzzles"]') else (pg.click("#homeBtn"), pg.tap('#tbar [data-nav="puzzles"]'))
+    pg.wait_for_timeout(400); pg.tap('#pSet [data-s="sprint"]'); pg.wait_for_timeout(600)
+    check("Puzzles > Sprint opens the sprint", pg.is_visible("#sboard") and pg.is_visible("#spGo"))
+    pg.tap("#spGo"); pg.wait_for_timeout(1500)
+    def solve_one():
+        for _ in range(12):
+            pg.wait_for_function("__sp.st().run && !__sp.st().busy", timeout=5000)
+            w = pg.evaluate("__sp.want()")
+            if not w: return
+            n0 = pg.evaluate("__sp.st().n")
+            pg.tap('#sboard .sq[data-sq="%s"]' % w[:2]); pg.wait_for_timeout(60); pg.tap('#sboard .sq[data-sq="%s"]' % w[2:4]); pg.wait_for_timeout(450)
+            if pg.evaluate("__sp.st().n") > n0: return
+    solve_one(); solve_one()
+    check("sprint: tapping the right moves solves 2 puzzles", pg.inner_text("#spScore") == "2", pg.inner_text("#spScore"))
+    d1 = pg.evaluate("__sp.st().d")
+    pg.wait_for_function("__sp.st().run && !__sp.st().busy", timeout=5000)
+    w = pg.evaluate("__sp.want()"); legal = pg.evaluate("(()=>{const g=__sp.st().g;return g.moves({verbose:true}).map(m=>m.from+m.to)})()")
+    bad = next((m for m in legal if m != w[:4]), None)
+    pg.tap('#sboard .sq[data-sq="%s"]' % bad[:2]); pg.wait_for_timeout(60); pg.tap('#sboard .sq[data-sq="%s"]' % bad[2:4]); pg.wait_for_timeout(300)
+    check("sprint: a wrong move costs a life and names the right move", pg.evaluate("__sp.st().lives") == 2 and "The move was" in pg.inner_text("#spMsg"), pg.inner_text("#spMsg"))
+    pg.evaluate("__sp.end()"); pg.wait_for_timeout(700)
+    st = pg.evaluate("JSON.parse(localStorage.getItem('ot_sprint'))")
+    check("sprint: time up saves the best, rating untouched", st and st.get("best") == 2 and pg.evaluate("localStorage.getItem('ot_prate')") is None, st)
     check("phone: no page errors", not errs, errs[:3])
     ctx.close()
 

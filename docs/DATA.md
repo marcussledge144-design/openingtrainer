@@ -43,6 +43,7 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_board` | board controls: `{marks:true, premove:true}` (Settings, "Board: arrows and marks" and "Board: premoves"). Missing = both on. |
 | `ot_tour` | `1` once the first-time tour was finished or skipped (synced). Missing = show it on Home for a member who finished onboarding. Replay from More, Show me around. |
 | `ot_vision` | Board vision bests: `{w, b, r, last:[{d, s, n}]}` (best squares in 30 s as White, Black, Both; last 20 runs). Missing = no runs yet. |
+| `ot_sprint` | Puzzle sprint: `{best, top, last:[{d, n, top}]}` (most solved in one 3-minute run, hardest puzzle rating solved, last 20 runs). Unrated: never changes `ot_prate`. |
 | `ot_justpaid` | sessionStorage only: set by the `?paid=1` return so the tour's first card is the thank-you with the first charge date; removed when read. |
 | `ot_retry` | stats for "retry the key moment" in review |
 | `ot_plstr` | Play from here engine strength |

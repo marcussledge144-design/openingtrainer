@@ -1054,6 +1054,18 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
     </div>
   </div>
 </section>
+<section id="tab-sprint" hidden>
+  <h1 class="pg-title">Puzzle sprint</h1>
+  <p id="spSub" style="color:var(--mute);margin:0 0 10px;font-size:15px">Solve as many puzzles as you can in 3 minutes. They start easy and get harder. Three mistakes and the run ends. Your puzzle rating does not change.</p>
+  <div class="tr-wrap" id="spWrap">
+    <div><div class="vs-top"><span class="vs-t" id="spScore" aria-live="polite">0</span><span class="vs-m"><span id="spLives" aria-label="Mistakes left"></span> · <b id="spTime">3:00</b></span></div><div class="board" id="sboard" aria-label="Chess board"></div></div>
+    <div class="side">
+      <div class="msg" id="spMsg" role="status" aria-live="polite"></div>
+      <div class="btns"><button class="btn primary" id="spGo" type="button">Start</button></div>
+      <div class="xcount" id="spBest"></div>
+    </div>
+  </div>
+</section>
 <section id="tab-more" hidden>
   <h1 class="pg-title">All features</h1>
   <p style="color:var(--mute);margin:0 0 6px;font-size:15px">Everything in ChessSplits, in one place.</p>
@@ -6813,7 +6825,7 @@ var NAV_ITEMS=[["home","Home"],["basics","Learn"],["puzzles","Puzzles"],["openin
 var NAV_IC={home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',basics:'<path d="M3 20l6-10 4 6 3-4 5 8z"/>',puzzles:'<path d="M9 4h6v3a2 2 0 1 0 0 4v3h-3a2 2 0 1 0-4 0H4v-6h3a2 2 0 1 0 0-4V4z"/>',openings:'<path d="M4 6h16M4 12h10M4 18h7"/>',leaks:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',more:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>'};
 var NAV_CUR="home";
 function navSvg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAV_IC[k]+'</svg>'}
-function navGroup(t){return t==="rep"||t==="explorer"?"openings":t==="endg"||t==="vision"||t==="skills"||t==="stats"||t==="goal"||t==="play"?"more":t}
+function navGroup(t){return t==="sprint"?"puzzles":t==="rep"||t==="explorer"?"openings":t==="endg"||t==="vision"||t==="skills"||t==="stats"||t==="goal"||t==="play"?"more":t}
 function navDraw(){var n=$("#tbar");if(!n)return;
   n.innerHTML=NAV_ITEMS.map(function(it){var on=navGroup(NAV_CUR)===it[0];return '<button type="button" class="tb-i'+(it[0]==="leaks"?" tb-wide":"")+(on?" on":"")+'" data-nav="'+it[0]+'"'+(on?' aria-current="page"':'')+'>'+navSvg(it[0])+'<span>'+it[1]+'</span></button>'}).join("")}
 function navPlace(){var n=$("#tbar"),h=document.querySelector("header.top");if(!n||!h)return;var wide=matchMedia("(min-width:760px)").matches;
@@ -6822,7 +6834,7 @@ function navGo(k){stopAuto();X.busy=false;T.busy=false;if(k==="more")moreRender(
 /* hide the bar on phones while a board or dialog is up */
 function navVis(){var n=$("#tbar");if(!n)return;
   var locked=!!document.querySelector(".onb:not([hidden]),.setup:not([hidden]),#pwHelp:not([hidden])")||document.body.classList.contains("locked");
-  var board=false;document.querySelectorAll("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#trainer.on").forEach(function(b){if(b.offsetParent)board=true});
+  var board=false;document.querySelectorAll("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#trainer.on").forEach(function(b){if(b.offsetParent)board=true});
   var off=locked||(board&&matchMedia("(max-width:759px)").matches);
   if(n.hidden!==off)n.hidden=off;document.body.classList.toggle("has-tbar",!off)}
 var NAV_Q=0;function navSoon(){if(NAV_Q)return;NAV_Q=requestAnimationFrame(function(){NAV_Q=0;navVis()})}
@@ -6833,6 +6845,7 @@ function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,port
    +moreRow("basics","Learn","20 levels from your first moves to strong club play")
    +moreRow("daily","Today's 10","Ten positions a day for your level, with your past mistakes mixed in")
    +moreRow("puzzles","Puzzles","Rated puzzles, a daily puzzle from a famous game, and opening traps")
+   +moreRow("sprint","Puzzle sprint","3 minutes, 3 mistakes. How many can you solve?")
    +moreRow("endg","Endgames","Play the key endgames out against the engine")
    +moreRow("vision","Board vision","Name-the-square drill. 30 seconds, beat your best")
    +moreRow("skills","Skills test","Find your strengths and weak spots across 8 skills")
@@ -6856,7 +6869,7 @@ function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,port
    +'<a class="mrow" href="contact.html" target="_blank" rel="noopener"><span class="mrow-t"><b>Help and contact</b><small>Email us. We reply within 2 business days.</small></span>'+ic("chev")+'</a>'
    +'</div><p class="more-legal"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="cookies.html" target="_blank" rel="noopener">Cookies</a> · <a href="refunds.html" target="_blank" rel="noopener">Refunds</a> · <a href="accessibility.html" target="_blank" rel="noopener">Accessibility</a></p>'}
 function moreGo(k){var S0="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-  if(k==="daily")openDaily();else if(k==="vision")vsOpen();else if(k==="endg")endgOpenList();else if(k==="skills")openSkills("home");
+  if(k==="daily")openDaily();else if(k==="vision")vsOpen();else if(k==="sprint")spOpen();else if(k==="endg")endgOpenList();else if(k==="skills")openSkills("home");
   else if(k==="rep")rpShow();else if(k==="blunders")openBlunders();else if(k==="play")playOpen(S0,{col:"w",from:"home"});
   else if(k==="stats")statsOpen();else if(k==="acct")$("#acctBtn").click();else if(k==="settings")$("#gearBtn").click();
   else if(k==="pro"){var p=$("#planPill");if(p&&!p.hidden)p.click();else lockApp()}
@@ -6923,7 +6936,7 @@ function tourMaybe(){if((window.__OT_TEST&&!window.__TOUR_TEST)||TOUR||store.get
    squares (as shown on screen, so a flipped board works too), and focus comes back to the same
    square after a tap or Enter redraws the board. */
 (function(){var KB=null;
-  function boardOf(el){return el.closest("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard")}
+  function boardOf(el){return el.closest("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard")}
   document.addEventListener("keydown",function(e){var sq=e.target.closest&&e.target.closest(".sq");if(!sq)return;var bd=boardOf(sq);if(!bd)return;
     var d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];
     if(d){var all=[].slice.call(bd.querySelectorAll(".sq")),i=all.indexOf(sq),j=i+d;
@@ -6961,6 +6974,54 @@ function vsTap(q){if(!VS.run)return;if(q===VS.tgt){VS.n++;$("#vScore").textConte
     var sb=e.target.closest("#vSide [data-v],#vCo [data-v]");if(sb&&!VS.run){var grp=sb.parentNode;grp.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===sb)});
       if(grp.id==="vSide")VS.side=sb.dataset.v;else VS.co=+sb.dataset.v;VS.flip=VS.side==="b";$("#vBest").innerHTML=vsBestTxt();vsDraw()}});
   if(window.__OT_TEST)window.__vs={open:vsOpen,st:function(){return VS},tap:vsTap,end:function(){VS.t0=performance.now()-31000}};
+})();
+/* ---------- Overnight Dec 22: Puzzle sprint ----------
+   Like Puzzle Rush / Puzzle Storm: 3 minutes, 3 mistakes end the run, puzzles start about 300 under your
+   puzzle rating and get 40 points harder per solve. Unrated: it never touches ot_prate.
+   Own small runner on #sboard (tap a piece, tap a dot), reading puzzles/rated/<band>.json
+   ([fen, uci moves, rating, id]; the first move is the opponent's). Best in ot_sprint {best, top, last}. */
+var SP={run:false,t0:0,n:0,lives:3,d:600,cur:null,g:null,ply:0,sel:null,last:null,err:null,busy:false,timer:0,top:0,used:{}};
+function spStore(){return store.get("ot_sprint",{best:0,top:0,last:[]})}
+function spBand(d){return Math.max(3,Math.min(30,Math.floor(d/100)))}
+function spLoad(d){var p="puzzles/rated/"+spBand(d)+".json",q="puzzles/rated/"+spBand(d+100)+".json";getJSON(q).catch(function(){});return getJSON(p)}
+function spDraw(){var b=$("#sboard");if(!b||!SP.g)return;b.innerHTML=boardHTML(SP.g,{flip:SP.flip,sel:SP.sel,last:SP.last,err:SP.err})}
+function spLivesTxt(){var t="";for(var i=0;i<3;i++)t+=i<SP.lives?"●":"○";$("#spLives").textContent=t;$("#spLives").setAttribute("aria-label",SP.lives+" mistakes left")}
+function spBestTxt(){var st=spStore();return st.best?"Your best: <b>"+st.best+"</b> solved"+(st.top?", hardest "+st.top:""):"No best yet. Set one."}
+function spOpen(){SP.run=false;clearInterval(SP.timer);SP.g=new Chess();SP.flip=false;SP.sel=null;SP.last=null;SP.err=null;$("#spScore").textContent="0";SP.lives=3;spLivesTxt();$("#spTime").textContent="3:00";
+  $("#spMsg").textContent="";$("#spGo").textContent="Start";$("#spGo").hidden=false;$("#spBest").innerHTML=spBestTxt();spDraw();showTab("sprint");spLoad(spStartD()).catch(function(){})}
+function spStartD(){var r=0;try{r=prate()}catch(x){}return Math.max(400,Math.min(2200,(r||800)-300))}
+function spNext(){if(!SP.run)return;SP.busy=true;spLoad(SP.d).then(function(all){if(!SP.run)return;
+    var near=all.filter(function(x){return Math.abs(x[2]-SP.d)<=60&&!SP.used[x[3]]});if(near.length<3)near=all.filter(function(x){return !SP.used[x[3]]});if(!near.length)near=all;
+    var x=near[Math.floor(Math.random()*near.length)];SP.used[x[3]]=1;SP.cur={fen:x[0],moves:x[1].split(" "),rating:x[2]};
+    SP.g=new Chess(x[0]);SP.ply=0;SP.sel=null;SP.err=null;SP.last=null;SP.flip=SP.g.turn()==="w";spDraw();
+    setTimeout(function(){if(!SP.run||!SP.cur||SP.cur.fen!==x[0])return;spOpp();SP.busy=false;$("#spMsg").innerHTML="<b>You play "+(SP.g.turn()==="w"?"White":"Black")+".</b> <small style=\"color:var(--mute)\">Puzzle rated "+x[2]+"</small>"},350)
+  }).catch(function(){$("#spMsg").textContent="Puzzles did not load. Check your connection and try again.";spEnd(true)})}
+function spOpp(){var u=SP.cur.moves[SP.ply];if(!u)return;var m=SP.g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});SP.last=m;SP.ply++;spDraw()}
+function spStart(){SP.run=true;SP.n=0;SP.lives=3;SP.d=spStartD();SP.top=0;SP.used={};SP.t0=performance.now();$("#spGo").hidden=true;$("#spScore").textContent="0";spLivesTxt();spNext();
+  clearInterval(SP.timer);SP.timer=setInterval(function(){var left=Math.max(0,180-(performance.now()-SP.t0)/1000),el=$("#spTime");if(el)el.textContent=Math.floor(left/60)+":"+("0"+Math.floor(left%60)).slice(-2);
+    if(left<=0||$("#tab-sprint").hidden){clearInterval(SP.timer);if(SP.run)spEnd(!$("#tab-sprint").hidden,left<=0?"time":"left")}},200)}
+function spEnd(show,why){SP.run=false;clearInterval(SP.timer);var st=spStore(),old=st.best||0;st.last=(st.last||[]).concat([{d:Date.now(),n:SP.n,top:SP.top}]).slice(-20);if(SP.n>old)st.best=SP.n;if(SP.top>(st.top||0))st.top=SP.top;store.set("ot_sprint",st);
+  if(!show)return;$("#spMsg").innerHTML=(why==="lives"?"Three mistakes. ":why==="time"?"Time. ":"")+"<b>"+SP.n+" solved</b>"+(SP.top?", hardest rated "+SP.top:"")+". "+(SP.n>old&&old?"New best, "+(SP.n-old)+" more than before.":SP.n>old?"That is your first best.":"Your best is "+old+".");
+  $("#spGo").textContent="Go again";$("#spGo").hidden=false;$("#spBest").innerHTML=spBestTxt()}
+function spTry(from,to){var want=SP.cur.moves[SP.ply],pr=(want&&want.slice(0,4)===from+to&&want[4])||"q";
+  var m=SP.g.move({from:from,to:to,promotion:pr});if(!m)return false;SP.sel=null;
+  var right=(m.from+m.to+(m.promotion&&want&&want[4]?m.promotion:""))===want||(SP.g.in_checkmate()&&SP.ply===SP.cur.moves.length-1);
+  if(!right){SP.lives--;spLivesTxt();SP.err=[m.from,m.to];SP.last=m;spDraw();try{sfx("move")}catch(x){}
+    SP.g.undo();$("#spMsg").innerHTML="Not this one. The move was <b>"+esc(sanOf(SP.g,want))+"</b>.";SP.d=Math.max(400,SP.d-40);
+    if(SP.lives<=0){setTimeout(function(){spEnd(true,"lives")},600);return true}SP.busy=true;setTimeout(function(){SP.busy=false;spNext()},900);return true}
+  SP.last=m;SP.ply++;try{sfx(m.captured?"capture":"move")}catch(x){}spDraw();
+  if(SP.ply>=SP.cur.moves.length){SP.n++;SP.top=Math.max(SP.top,SP.cur.rating);$("#spScore").textContent=SP.n;$("#spMsg").innerHTML="<b>Solved.</b>";SP.d+=40;SP.busy=true;setTimeout(function(){SP.busy=false;spNext()},300);return true}
+  SP.busy=true;setTimeout(function(){spOpp();SP.busy=false},300);return true}
+function spTap(q){if(!SP.run||SP.busy||!SP.g)return;var p=SP.g.get(q),me=SP.g.turn();
+  if(SP.sel&&SP.sel!==q&&spTry(SP.sel,q))return;
+  if(p&&p.color===me){SP.sel=SP.sel===q?null:q}else SP.sel=null;spDraw()}
+(function(){
+  var prev=showTab;showTab=function(t){var v=$("#tab-sprint");if(v)v.hidden=(t!=="sprint");var r=prev.apply(this,arguments);if(t==="sprint"){$("#homeBtn").hidden=false;try{window.scrollTo(0,0)}catch(x){}}return r};
+  document.addEventListener("click",function(e){var sq=e.target.closest("#sboard .sq");if(sq){spTap(sq.dataset.sq);return}
+    if(e.target.closest("#spGo")){spStart();return}
+    var ps=e.target.closest('#pSet [data-s="sprint"]');if(ps){e.stopPropagation();spOpen()}},true);
+  var seg=$("#pSet");if(seg&&!seg.querySelector('[data-s="sprint"]'))seg.insertAdjacentHTML("beforeend",'<button data-s="sprint">Sprint</button>');
+  if(window.__OT_TEST)window.__sp={open:spOpen,st:function(){return SP},want:function(){return SP.cur&&SP.cur.moves[SP.ply]},end:function(){SP.t0=performance.now()-181000}};
 })();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
@@ -8122,7 +8183,8 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #vboard .sq.vs-ok{box-shadow:inset 0 0 0 100vmax rgba(31,157,99,.45)}
 #vboard .sq.vs-no{box-shadow:inset 0 0 0 100vmax rgba(214,72,60,.45)}
 #vboard .sq.vs-show{box-shadow:inset 0 0 0 4px var(--accent)}
-#tab-vision .side .btns{position:static}
+#tab-vision .side .btns,#tab-sprint .side .btns{position:static}
+#spLives{letter-spacing:2px;color:var(--bad)}
 </style>
 
 </body>
