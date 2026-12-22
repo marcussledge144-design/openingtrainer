@@ -13,3 +13,5 @@ opv=_oh.hexdigest()[:8]  # cache-buster for openings/*.json (Prompt 19)
 h=rd('template.html').replace('__OPV__',opv).replace('<!--CHESSJS-->','<script>'+rd('vendor/chess.js')+'</script>').replace('<!--DATA-->','<script>'+data+'</script>')
 open(os.path.join(R,'index.html'),'w',encoding='utf-8').write(h)
 print('built index.html',len(h),'bytes')
+import importlib.util as _iu
+_sp=_iu.spec_from_file_location('pages',os.path.join(os.path.dirname(os.path.abspath(__file__)),'pages.py'));_pm=_iu.module_from_spec(_sp);_sp.loader.exec_module(_pm);_pm.main()  # static pages + sitemap
