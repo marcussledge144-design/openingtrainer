@@ -5605,7 +5605,7 @@ function obDraw(){
     +'<div class="ob-bar" role="progressbar" aria-valuemin="1" aria-valuemax="'+n+'" aria-valuenow="'+(OB.i+1)+'" aria-label="Step '+(OB.i+1)+' of '+n+'">'+steps.map(function(_,j){return '<i class="'+(j<OB.i?'done':j===OB.i?'now':'')+'"></i>'}).join("")+'</div></div>';
   if(k==="hi"){
     body='<div class="ob-hero"><div class="logo">'+((document.querySelector(".logo-mark")||{}).outerHTML||"")+'<span class="lw">Chess<span>Splits</span></span></div><h1>Anyone can learn chess.</h1><p>A coach and a plan, not just puzzles. From your first move to 2000.</p><p>Answer a few questions and get your plan. About a minute.</p></div>';
-    cta='<button class="btn primary ob-go" data-ob="next">Get started</button><button class="ob-link" data-ob="signin">I already have an account</button>';
+    cta='<button class="btn primary ob-go" data-ob="next">Get started</button><button class="ob-link" data-ob="signin">I already have an account</button><p class="ob-legal">No ads, no tracking cookies. <a href="cookies.html" target="_blank" rel="noopener">Storage</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></p>';
   }else if(k==="site"){
     body='<h1>Do you play online?</h1><p>Connect your account and we\'ll read your real rating. Just your username, no password.</p>'
       +obOpt("site:lichess","Lichess","",OB.site==="lichess")+obOpt("site:chesscom","Chess.com","",OB.site==="chesscom")+obOpt("site:none","Not yet","I'll pick my level instead",OB.site==="none");
@@ -6903,6 +6903,19 @@ function tourMaybe(){if((window.__OT_TEST&&!window.__TOUR_TEST)||TOUR||store.get
   navPlace();navDraw();navSoon();setTimeout(tourMaybe,1200);
   if(window.__OT_TEST)window.__nav={tour:tourStart,end:tourEnd,cur:function(){return TOUR},more:moreGo,go:navGo};
 })();
+/* ---------- Overnight Dec 22: keyboard on the board ----------
+   Squares are already buttons with spoken names ("e2, white pawn"). Arrow keys now move between
+   squares (as shown on screen, so a flipped board works too), and focus comes back to the same
+   square after a tap or Enter redraws the board. */
+(function(){var KB=null;
+  function boardOf(el){return el.closest("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard")}
+  document.addEventListener("keydown",function(e){var sq=e.target.closest&&e.target.closest(".sq");if(!sq)return;var bd=boardOf(sq);if(!bd)return;
+    var d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];
+    if(d){var all=[].slice.call(bd.querySelectorAll(".sq")),i=all.indexOf(sq),j=i+d;
+      if(all.length===64&&j>=0&&j<64&&!(d===-1&&i%8===0)&&!(d===1&&i%8===7)){e.preventDefault();e.stopPropagation();all[j].focus()}
+      else if(all.length===64){e.preventDefault();e.stopPropagation()}return}
+    if(e.key==="Enter"||e.key===" "){KB={id:bd.id,sq:sq.dataset.sq};setTimeout(function(){if(!KB)return;var b=document.getElementById(KB.id),t=b&&b.querySelector('.sq[data-sq="'+KB.sq+'"]');if(t&&document.activeElement!==t&&(!document.activeElement||document.activeElement===document.body||!document.body.contains(document.activeElement)))t.focus({preventScroll:true});KB=null},80)}},true);
+})();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
    PL.endg = {kind:"win"|"hold", ctx:"lesson"|"practice", id?, name?, note?}. Results: win / hold / loss.
@@ -8050,6 +8063,8 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .tour-card p{margin:0 0 16px;color:var(--text);line-height:1.45}
 .tour-b{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .tour-skip{margin-right:auto}
+.ob-legal{margin:6px 0 0;text-align:center;font-size:12px;color:var(--mute)}
+.ob-legal a{color:var(--mute)}
 </style>
 
 </body>

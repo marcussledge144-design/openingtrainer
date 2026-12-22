@@ -104,6 +104,15 @@ with sync_playwright() as pw:
     check("desktop: Review opens", pg.is_visible("#tab-leaks") and pg.evaluate(BAR)["cur"] == "leaks")
     pg.evaluate("__bd.play('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',{col:'w'})"); pg.wait_for_timeout(700)
     check("desktop: bar stays while a board is up", not pg.evaluate(BAR)["hidden"])
+    # keyboard only: e2-e4 in the Italian drill
+    pg.evaluate("__t.openTrainer('italian')"); pg.wait_for_timeout(700)
+    pg.evaluate("(()=>{const b=document.querySelector('[data-m=drill]');if(b&&__t.T().mode!=='drill')b.click()})()"); pg.wait_for_timeout(500)
+    pg.focus('#board .sq[data-sq="e2"]'); pg.keyboard.press("Enter"); pg.wait_for_timeout(200)
+    f1 = pg.evaluate("document.activeElement.dataset.sq")
+    pg.keyboard.press("ArrowUp"); pg.keyboard.press("ArrowUp"); f2 = pg.evaluate("document.activeElement.dataset.sq")
+    pg.keyboard.press("Enter"); pg.wait_for_timeout(1500)
+    h = pg.evaluate("__t.T().game.history()")
+    check("keyboard: Enter keeps focus on the square, arrows move it, Enter plays e4", f1 == "e2" and f2 == "e4" and h[:1] == ["e4"], (f1, f2, h))
     check("desktop: no page errors", not errs, errs[:3])
     br.close()
 
