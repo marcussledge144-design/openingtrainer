@@ -919,7 +919,7 @@ a{color:var(--text);text-decoration:underline}
 @keyframes obIn{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 
 /* dragging pieces */
-#board,#xboard,#pboard,#bboard,#yboard{touch-action:none;-webkit-user-select:none;user-select:none}
+#board,#xboard,#pboard,#bboard,#yboard,#vboard,#sboard{touch-action:none;-webkit-user-select:none;user-select:none}
 #board .sq .pc,#xboard .sq .pc,#pboard .sq .pc,#bboard .sq .pc{cursor:grab}
 body.dragging,body.dragging *{cursor:grabbing!important}
 .drag-ghost{position:fixed;left:0;top:0;z-index:90;pointer-events:none;display:flex;align-items:center;justify-content:center;line-height:1;will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
@@ -3216,7 +3216,7 @@ document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
 function firstPay(plan){var full=plan==="year"?35:4;return codeOK()?full*0.8:full}
 function money(n){return "$"+(n%1?n.toFixed(2):n)}
 function openSetup(first){
-  var sel={style:pieceStyle(),board:boardTheme(),level:lvKey(),sound:!(SETUP&&SETUP.sound===false),retry:!(SETUP&&SETUP.retry===false),evbar:!(SETUP&&SETUP.evbar===false),theme:(SETUP&&SETUP.theme)||'light',voice:!!(SETUP&&SETUP.voice),vname:(SETUP&&SETUP.vname)||'',vrate:(SETUP&&SETUP.vrate)||1,marks:bdOpt().marks,premove:bdOpt().premove},box=$("#setup");
+  var sel={style:pieceStyle(),board:boardTheme(),level:lvKey(),sound:!(SETUP&&SETUP.sound===false),retry:!(SETUP&&SETUP.retry===false),evbar:!(SETUP&&SETUP.evbar===false),theme:(SETUP&&SETUP.theme)||'light',voice:!!(SETUP&&SETUP.voice),vname:(SETUP&&SETUP.vname)||'',vrate:(SETUP&&SETUP.vrate)||1,marks:bdOpt().marks,premove:bdOpt().premove,warn:bdOpt().warn},box=$("#setup");
   function idx(list,v){for(var i=0;i<list.length;i++)if(list[i][0]===v)return i;return 0}
   function draw(){
     var pi=idx(PSTYLES,sel.style),bi=idx(BTHEMES,sel.board);
@@ -3235,6 +3235,7 @@ function openSetup(first){
     +'<div class="scroller"><div><small>Game review: eval bar</small><b>'+(sel.evbar===false?"Off":"On")+'</b></div><button class="btn" id="ebT" style="min-width:96px">'+(sel.evbar===false?"Turn on":"Turn off")+'</button></div>'
     +'<div class="scroller"><div><small>Game review: let me try first</small><b>'+(sel.retry===false?"Off":"On")+'</b></div><button class="btn" id="rtT" style="min-width:96px">'+(sel.retry===false?"Turn on":"Turn off")+'</button></div>'
     +'<div class="scroller"><div><small>Board: arrows and marks</small><b>'+(sel.marks?"On":"Off")+'</b></div><button class="btn" id="mkT" style="min-width:96px">'+(sel.marks?"Turn off":"Turn on")+'</button></div>'
+    +'<div class="scroller"><div><small>Warn me before I give away a piece (games vs the engine)</small><b>'+(sel.warn?"On":"Off")+'</b></div><button class="btn" id="bwT" style="min-width:96px">'+(sel.warn?"Turn off":"Turn on")+'</button></div>'
     +'<div class="scroller"><div><small>Board: premoves</small><b>'+(sel.premove?"On":"Off")+'</b></div><button class="btn" id="pmT" style="min-width:96px">'+(sel.premove?"Turn off":"Turn on")+'</button></div>'
     +'<p style="color:var(--mute);font-size:12px;margin:6px 0 0">Right-click a square to mark it, or right-drag to draw an arrow. On a phone, press and hold a square, then slide for an arrow. Premoves let you move while the other side is thinking.</p>'
     +'<button class="btn primary" id="setupDone" style="width:100%;margin-top:14px">'+(first?"Start":"Save")+'</button></div>';
@@ -3254,14 +3255,14 @@ function openSetup(first){
     else if(b){sel.level=b.dataset.lv;draw()}
     else if(eid(e)==="rtT"){sel.retry=!sel.retry;draw()}
     else if(eid(e)==="mkT"){sel.marks=!sel.marks;draw()}
-    else if(eid(e)==="pmT"){sel.premove=!sel.premove;draw()}
+    else if(eid(e)==="pmT"){sel.premove=!sel.premove;draw()}else if(eid(e)==="bwT"){sel.warn=!sel.warn;draw()}
     else if(eid(e)==="ebT"){sel.evbar=!sel.evbar;draw()}
     else if(eid(e)==="thT"){sel.theme=sel.theme==="dark"?"light":"dark";applyTheme(sel.theme);draw()}
     else if(eid(e)==="voT"){sel.voice=!sel.voice;draw();if(sel.voice){var o=SETUP;SETUP=Object.assign({},SETUP||{},{voice:true,vname:sel.vname,vrate:sel.vrate});speak("Hi! I will read your game reviews out loud.");SETUP=o}}
     else if(eid(e)==="sndT"){sel.sound=!sel.sound;draw();if(sel.sound){var o=SETUP;SETUP={sound:true};sfx("move");SETUP=o}}
     else if(eid(e)==="setupX"){modalClose(box)}
     else if(eid(e)==="setupDone"){
-      SETUP={style:sel.style,board:sel.board,level:sel.level,sound:sel.sound,retry:sel.retry,evbar:sel.evbar,theme:sel.theme,voice:sel.voice,vname:sel.vname,vrate:sel.vrate};if(!sel.voice)voStop();try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}store.set("ot_board",{marks:sel.marks,premove:sel.premove});
+      SETUP={style:sel.style,board:sel.board,level:sel.level,sound:sel.sound,retry:sel.retry,evbar:sel.evbar,theme:sel.theme,voice:sel.voice,vname:sel.vname,vrate:sel.vrate};if(!sel.voice)voStop();try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}store.set("ot_board",{marks:sel.marks,premove:sel.premove,warn:sel.warn});
       modalClose(box);if(!$("#tab-home").hidden)showTab("home");applySetup();renderStarter();renderList();
       try{if(T.game)renderBoard();if(X.game)xRender();if(P.game)pDraw()}catch(x){}
       if(first&&sel.place){showTab("basics");setTimeout(openPlacement,50)}
@@ -4553,7 +4554,7 @@ function bFit(){if(window.innerWidth>=1024)return;var L=$("#bLesson");if(!L||L.h
    (highlighted) and replayed as normal taps right after the reply. If it is no longer legal, the board's own
    handler ignores it and it is dropped quietly. Right-click cancels it. Setting: ot_board {marks, premove}. */
 var BDO_KEY="ot_board";
-function bdOpt(){var o=store.get(BDO_KEY,{});return {marks:o.marks!==false,premove:o.premove!==false}}
+function bdOpt(){var o=store.get(BDO_KEY,{});return {marks:o.marks!==false,premove:o.premove!==false,warn:o.warn!==false}}
 (function(){
   var MB="#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard",ST={},NS="http://www.w3.org/2000/svg";
   var COL={o:"#f0902e",g:"#3fae6a",r:"#e0443e",b:"#3d8fd6"};
@@ -4873,6 +4874,31 @@ function spTap(q){if(!SP.run||SP.busy||!SP.g)return;var p=SP.g.get(q),me=SP.g.tu
     var ps=e.target.closest('#pSet [data-s="sprint"]');if(ps){e.stopPropagation();spOpen()}},true);
   var seg=$("#pSet");if(seg&&!seg.querySelector('[data-s="sprint"]'))seg.insertAdjacentHTML("beforeend",'<button data-s="sprint">Sprint</button>');
   if(window.__OT_TEST)window.__sp={open:spOpen,st:function(){return SP},want:function(){return SP.cur&&SP.cur.moves[SP.ply]},end:function(){SP.t0=performance.now()-181000}};
+})();
+/* ---------- Overnight Dec 22: blunder warning in games vs the engine ----------
+   Like Chess.com's coach: before your move is played, if it leaves one of your pieces worth 3+ free to take
+   (or takeable by something worth 2+ less), the move waits and the coach asks. Trades you start and
+   checkmates are never flagged. Settings switch ot_board.warn (default on). */
+var PLW=null,PV={p:1,n:3,b:3,r:5,q:9,k:0},PNM={p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
+function hangAfter(g,mv){var m=g.move(mv);if(!m)return null;var out=null;
+  try{if(!g.in_checkmate()){var gain=m.captured?PV[m.captured]:0,me=m.color;
+    g.moves({verbose:true}).forEach(function(c){if(!c.captured||c.captured==="k")return;var v=PV[c.captured],a=PV[c.piece]||0;if(v<3)return;
+      g.move(c);var back=g.moves({verbose:true}).some(function(r){return r.to===c.to});g.undo();
+      var loss=back?v-a:v;if(loss>=2&&v>gain&&(!out||v>out.v))out={v:v,sq:c.to,piece:c.captured,by:c.piece,free:!back}})}}finally{g.undo()}
+  return out}
+(function(){
+  document.addEventListener("click",function(e){
+    var w=e.target.closest&&e.target.closest("[data-plw]");
+    if(w){e.stopPropagation();var k=w.dataset.plw,P=PLW;PLW=null;if(!P||!PL||PL.over)return;
+      if(k==="go"){var m=PL.g.move({from:P.from,to:P.to,promotion:"q"});if(m){PL.sel=null;PL.last=m;PL.best=null;plDraw();if(!plEnd()){plMsg("Thinking…");plEngine()}}}
+      else{PL.sel=null;plDraw();plMsg("Good. Look for a move that keeps your pieces safe.")}return}
+    var s=e.target.closest&&e.target.closest("#yboard .sq");if(!s||!PL||PL.over||PL.busy||!PL.sel||PL.sel===s.dataset.sq)return;
+    if(!bdOpt().warn||PL.g.turn()!==PL.col)return;
+    var h=hangAfter(PL.g,{from:PL.sel,to:s.dataset.sq,promotion:"q"});if(!h)return;
+    e.stopPropagation();e.preventDefault();PLW={from:PL.sel,to:s.dataset.sq};
+    plMsg("<b>Careful.</b> After this move your "+PNM[h.piece]+" on "+h.sq+" could be taken "+(h.free?"for free":"by a "+PNM[h.by])+"."
+      +'<span class="plw-b"><button class="btn primary" data-plw="no">Pick another move</button><button class="btn" data-plw="go">Play it anyway</button></span>',"no")},true);
+  if(window.__OT_TEST)window.__plw={hang:function(fen,from,to){return hangAfter(new Chess(fen),{from:from,to:to,promotion:"q"})}};
 })();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
@@ -6022,7 +6048,7 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .tour-b{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .tour-skip{margin-right:auto}
 .ob-legal{margin:6px 0 0;text-align:center;font-size:12px;color:var(--mute)}
-.ob-legal a{color:var(--mute)}
+.ob-legal a{color:var(--mute);display:inline-block;padding:12px 6px;min-width:44px}
 /* Board vision */
 .vs-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px}
 .vs-t{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
@@ -6036,6 +6062,7 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #vboard .sq.vs-show{box-shadow:inset 0 0 0 4px var(--accent)}
 #tab-vision .side .btns,#tab-sprint .side .btns{position:static}
 #spLives{letter-spacing:2px;color:var(--bad)}
+.plw-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 </style>
 
 </body>

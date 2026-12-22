@@ -145,6 +145,18 @@ with sync_playwright() as pw:
     check("desktop: Review opens", pg.is_visible("#tab-leaks") and pg.evaluate(BAR)["cur"] == "leaks")
     pg.evaluate("__bd.play('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',{col:'w'})"); pg.wait_for_timeout(700)
     check("desktop: bar stays while a board is up", not pg.evaluate(BAR)["hidden"])
+    # blunder warning vs the engine
+    pg.evaluate("__bd.play('rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2',{col:'w'})"); pg.wait_for_timeout(600)
+    pg.click('#yboard .sq[data-sq="d1"]'); pg.click('#yboard .sq[data-sq="g4"]'); pg.wait_for_timeout(300)
+    h = pg.evaluate("__bd.PL().g.history().length")
+    check("warning: Qg4 waits and the coach names the queen", h == 0 and "queen on g4" in pg.inner_text("#yMsg"), (h, pg.inner_text("#yMsg")))
+    pg.click('[data-plw="no"]'); pg.wait_for_timeout(200)
+    check("warning: Pick another move keeps the position", pg.evaluate("__bd.PL().g.history().length") == 0)
+    pg.click('#yboard .sq[data-sq="g1"]'); pg.click('#yboard .sq[data-sq="f3"]'); pg.wait_for_timeout(300)
+    check("warning: a safe move plays straight away", pg.evaluate("__bd.PL().g.history()[0]") == "Nf3")
+    pg.evaluate("__bd.play('rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2',{col:'w'})"); pg.wait_for_timeout(600)
+    pg.click('#yboard .sq[data-sq="d1"]'); pg.click('#yboard .sq[data-sq="g4"]'); pg.wait_for_timeout(300); pg.click('[data-plw="go"]'); pg.wait_for_timeout(300)
+    check("warning: Play it anyway plays it", pg.evaluate("__bd.PL().g.history()[0]") == "Qg4")
     # keyboard only: e2-e4 in the Italian drill
     pg.evaluate("__t.openTrainer('italian')"); pg.wait_for_timeout(700)
     pg.evaluate("(()=>{const b=document.querySelector('[data-m=drill]');if(b&&__t.T().mode!=='drill')b.click()})()"); pg.wait_for_timeout(500)

@@ -40,7 +40,7 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_repp` | repertoire progress `{lineId:{s,b,d,miss}}`: Leitner box b (0 new, 1 to 5), s = clean runs in a row while new (3 learns it), d = due day number, miss = total misses. Reviews after 1, 3, 7, 14, 30 days; a miss sends the line to box 1 |
 | `ot_conv` | "convert it" list (won positions you let slip, replayed vs full strength) |
 | `ot_habits`, `ot_blunders`, `ot_bres` | mistake habits per game; blunder training cards; blunder results log (last 300) |
-| `ot_board` | board controls: `{marks:true, premove:true}` (Settings, "Board: arrows and marks" and "Board: premoves"). Missing = both on. |
+| `ot_board` | board controls: `{marks:true, premove:true, warn:true}` (Settings, "Board: arrows and marks", "Board: premoves", and "Warn me before I give away a piece" in games vs the engine). Missing = all on. |
 | `ot_tour` | `1` once the first-time tour was finished or skipped (synced). Missing = show it on Home for a member who finished onboarding. Replay from More, Show me around. |
 | `ot_vision` | Board vision bests: `{w, b, r, last:[{d, s, n}]}` (best squares in 30 s as White, Black, Both; last 20 runs). Missing = no runs yet. |
 | `ot_sprint` | Puzzle sprint: `{best, top, last:[{d, n, top}]}` (most solved in one 3-minute run, hardest puzzle rating solved, last 20 runs). Unrated: never changes `ot_prate`. |
