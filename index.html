@@ -5326,7 +5326,7 @@ document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
 function firstPay(plan){var full=plan==="year"?35:4;return codeOK()?full*0.8:full}
 function money(n){return "$"+(n%1?n.toFixed(2):n)}
 function openSetup(first){
-  var sel={style:pieceStyle(),board:boardTheme(),level:lvKey(),sound:!(SETUP&&SETUP.sound===false),retry:!(SETUP&&SETUP.retry===false),evbar:!(SETUP&&SETUP.evbar===false),theme:(SETUP&&SETUP.theme)||'light',voice:!!(SETUP&&SETUP.voice),vname:(SETUP&&SETUP.vname)||'',vrate:(SETUP&&SETUP.vrate)||1},box=$("#setup");
+  var sel={style:pieceStyle(),board:boardTheme(),level:lvKey(),sound:!(SETUP&&SETUP.sound===false),retry:!(SETUP&&SETUP.retry===false),evbar:!(SETUP&&SETUP.evbar===false),theme:(SETUP&&SETUP.theme)||'light',voice:!!(SETUP&&SETUP.voice),vname:(SETUP&&SETUP.vname)||'',vrate:(SETUP&&SETUP.vrate)||1,marks:bdOpt().marks,premove:bdOpt().premove},box=$("#setup");
   function idx(list,v){for(var i=0;i<list.length;i++)if(list[i][0]===v)return i;return 0}
   function draw(){
     var pi=idx(PSTYLES,sel.style),bi=idx(BTHEMES,sel.board);
@@ -5344,6 +5344,9 @@ function openSetup(first){
       +(sel.voice?'<div class="scroller vrow"><label><small>Voice</small><select id="vSel">'+voList().map(function(v){var on=(sel.vname||(voPick()||{}).name)===v.name;return '<option'+(on?' selected':'')+'>'+esc(v.name)+'</option>'}).join("")+'</select></label><label><small>Speed <span id="vRateL">'+sel.vrate+'×</span></small><input id="vRate" type="range" min="0.8" max="1.3" step="0.05" value="'+sel.vrate+'"></label></div>':''):'')
     +'<div class="scroller"><div><small>Game review: eval bar</small><b>'+(sel.evbar===false?"Off":"On")+'</b></div><button class="btn" id="ebT" style="min-width:96px">'+(sel.evbar===false?"Turn on":"Turn off")+'</button></div>'
     +'<div class="scroller"><div><small>Game review: let me try first</small><b>'+(sel.retry===false?"Off":"On")+'</b></div><button class="btn" id="rtT" style="min-width:96px">'+(sel.retry===false?"Turn on":"Turn off")+'</button></div>'
+    +'<div class="scroller"><div><small>Board: arrows and marks</small><b>'+(sel.marks?"On":"Off")+'</b></div><button class="btn" id="mkT" style="min-width:96px">'+(sel.marks?"Turn off":"Turn on")+'</button></div>'
+    +'<div class="scroller"><div><small>Board: premoves</small><b>'+(sel.premove?"On":"Off")+'</b></div><button class="btn" id="pmT" style="min-width:96px">'+(sel.premove?"Turn off":"Turn on")+'</button></div>'
+    +'<p style="color:var(--mute);font-size:12px;margin:6px 0 0">Right-click a square to mark it, or right-drag to draw an arrow. On a phone, press and hold a square, then slide for an arrow. Premoves let you move while the other side is thinking.</p>'
     +'<button class="btn primary" id="setupDone" style="width:100%;margin-top:14px">'+(first?"Start":"Save")+'</button></div>';
   }
   function step(list,key,d){var i=idx(list,sel[key]);i=(i+d+list.length)%list.length;sel[key]=list[i][0];draw()}
@@ -5360,13 +5363,15 @@ function openSetup(first){
     else if(eid(e)==="placeChk"){sel.place=e.target.checked;return}
     else if(b){sel.level=b.dataset.lv;draw()}
     else if(eid(e)==="rtT"){sel.retry=!sel.retry;draw()}
+    else if(eid(e)==="mkT"){sel.marks=!sel.marks;draw()}
+    else if(eid(e)==="pmT"){sel.premove=!sel.premove;draw()}
     else if(eid(e)==="ebT"){sel.evbar=!sel.evbar;draw()}
     else if(eid(e)==="thT"){sel.theme=sel.theme==="dark"?"light":"dark";applyTheme(sel.theme);draw()}
     else if(eid(e)==="voT"){sel.voice=!sel.voice;draw();if(sel.voice){var o=SETUP;SETUP=Object.assign({},SETUP||{},{voice:true,vname:sel.vname,vrate:sel.vrate});speak("Hi! I will read your game reviews out loud.");SETUP=o}}
     else if(eid(e)==="sndT"){sel.sound=!sel.sound;draw();if(sel.sound){var o=SETUP;SETUP={sound:true};sfx("move");SETUP=o}}
     else if(eid(e)==="setupX"){modalClose(box)}
     else if(eid(e)==="setupDone"){
-      SETUP={style:sel.style,board:sel.board,level:sel.level,sound:sel.sound,retry:sel.retry,evbar:sel.evbar,theme:sel.theme,voice:sel.voice,vname:sel.vname,vrate:sel.vrate};if(!sel.voice)voStop();try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}
+      SETUP={style:sel.style,board:sel.board,level:sel.level,sound:sel.sound,retry:sel.retry,evbar:sel.evbar,theme:sel.theme,voice:sel.voice,vname:sel.vname,vrate:sel.vrate};if(!sel.voice)voStop();try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}store.set("ot_board",{marks:sel.marks,premove:sel.premove});
       modalClose(box);if(!$("#tab-home").hidden)showTab("home");applySetup();renderStarter();renderList();
       try{if(T.game)renderBoard();if(X.game)xRender();if(P.game)pDraw()}catch(x){}
       if(first&&sel.place){showTab("basics");setTimeout(openPlacement,50)}
@@ -6648,6 +6653,127 @@ function bFit(){if(window.innerWidth>=1024)return;var L=$("#bLesson");if(!L||L.h
   if(nt>btTop-40||nt<want-4)window.scrollBy(0,nt-want)}
 (function(){var m=document.getElementById("bMsg");if(!m||!window.MutationObserver)return;var q=0;
   new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;try{bFit()}catch(e){}})}).observe(m,{childList:true,subtree:true,characterData:true})})();
+/* ---------- Prompt 20D: arrows, marks and premoves on every board ----------
+   One module for all boards. Marks and arrows are drawn in an <svg class="bd-ov"> laid over the board and
+   redrawn after every board render (a MutationObserver watches the boards), so no board code changes.
+   Right-click a square = ring, right-drag = arrow (Shift green, Ctrl red, Alt blue). Left-click clears them.
+   Phones: press and hold a square = ring; keep holding and slide to another square = arrow.
+   Premoves: on boards where the engine or a scripted reply moves next, a move made while waiting is saved
+   (highlighted) and replayed as normal taps right after the reply. If it is no longer legal, the board's own
+   handler ignores it and it is dropped quietly. Right-click cancels it. Setting: ot_board {marks, premove}. */
+var BDO_KEY="ot_board";
+function bdOpt(){var o=store.get(BDO_KEY,{});return {marks:o.marks!==false,premove:o.premove!==false}}
+(function(){
+  var MB="#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard",ST={},NS="http://www.w3.org/2000/svg";
+  var COL={o:"#f0902e",g:"#3fae6a",r:"#e0443e",b:"#3d8fd6"};
+  function S(bd){var k=bd.id||"x";return ST[k]||(ST[k]={marks:{},arrows:{},pm:null,pmSel:null,sig:null,g:null})}
+  function sqEl(bd,sq){return bd.querySelector('.sq[data-sq="'+sq+'"]')}
+  function sqAt(bd,x,y){var el=document.elementFromPoint(x,y),s=el&&el.closest&&el.closest(".sq");return s&&bd.contains(s)?s:null}
+  function tap(bd,sq){var s=sqEl(bd,sq);if(s)s.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))}
+  function sig(bd){var a=[];bd.querySelectorAll(".sq").forEach(function(s){var p=s.querySelector(".pc");if(p)a.push(s.dataset.sq+p.className)});return a.join()}
+  /* who plays which side on boards that can premove; null = no premoves on this board right now */
+  function adapt(bd){try{var id=bd.id;
+    if(id==="board")return T.game&&T.userColor&&!T.pos&&T.mode==="drill"?{g:T.game,me:T.userColor}:null;
+    if(id==="xboard")return X.game&&X.mode!=="browse"?{g:X.game,me:X.side}:null;
+    if(id==="yboard")return PL&&PL.g&&!PL.over?{g:PL.g,me:PL.col}:null;
+    if(id==="bboard"){if(!BZ||!BZ.game||!BZ.l||BZ.review||BZ.check||BZ.done)return null;
+      if(BZ.l.kind==="drill"&&BZ.game.turn)return {g:BZ.game,me:BZ.me};
+      if(BZ.cur&&BZ.cur.puz&&!BZ.rated&&!BZ.place)return {g:BZ.game,me:BZ.userColor};}
+  }catch(e){}return null}
+  function waiting(a){return a&&a.me&&a.g.turn()!==a.me&&!a.g.game_over()}
+  function xy(sq,flip){var f="abcdefgh".indexOf(sq[0]),r=+sq[1];return [(flip?7-f:f)+.5,(flip?r-1:8-r)+.5]}
+  function el(t,at){var e=document.createElementNS(NS,t);for(var k in at)e.setAttribute(k,at[k]);return e}
+  function arrow(svg,from,to,c,flip){var a=xy(from,flip),b=xy(to,flip),dx=b[0]-a[0],dy=b[1]-a[1],pts=[a];
+    if(Math.abs(dx)*Math.abs(dy)===2)pts.push(Math.abs(dx)>Math.abs(dy)?[b[0],a[1]]:[a[0],b[1]]);   // knight: L-shaped arrow
+    var p=pts[pts.length-1],ux=b[0]-p[0],uy=b[1]-p[1],L=Math.hypot(ux,uy)||1;ux/=L;uy/=L;
+    var tip=[b[0]-ux*.12,b[1]-uy*.12],base=[tip[0]-ux*.42,tip[1]-uy*.42],w=.26;
+    var g=el("g",{opacity:".82"});
+    g.appendChild(el("polyline",{points:pts.concat([base]).map(function(q){return q[0]+","+q[1]}).join(" "),fill:"none",stroke:COL[c],"stroke-width":".17","stroke-linejoin":"round"}));
+    g.appendChild(el("polygon",{points:[tip,[base[0]-uy*w,base[1]+ux*w],[base[0]+uy*w,base[1]-ux*w]].map(function(q){return q[0]+","+q[1]}).join(" "),fill:COL[c]}));
+    svg.appendChild(g)}
+  /* redraw this board's marks, arrows and premove squares (called after every render) */
+  function paint(bd,tmp){var st=S(bd),old=bd.querySelector("svg.bd-ov");if(old)old.remove();
+    if(st.pm){var a1=sqEl(bd,st.pm.from),b1=sqEl(bd,st.pm.to);if(a1)a1.classList.add("pm");if(b1)b1.classList.add("pm")}
+    if(st.pmSel){var c1=sqEl(bd,st.pmSel);if(c1)c1.classList.add("pm","sel")}
+    var mk=Object.keys(st.marks),ar=Object.keys(st.arrows);if(!mk.length&&!ar.length&&!tmp)return;
+    var first=bd.querySelector(".sq");if(!first)return;var flip=first.dataset.sq!=="a8";
+    var svg=el("svg",{"class":"bd-ov",viewBox:"0 0 8 8","aria-hidden":"true"});
+    mk.forEach(function(sq){var p=xy(sq,flip);svg.appendChild(el("circle",{cx:p[0],cy:p[1],r:".44",fill:"none",stroke:COL[st.marks[sq]],"stroke-width":".08",opacity:".85"}))});
+    ar.forEach(function(k){arrow(svg,k.slice(0,2),k.slice(2,4),st.arrows[k],flip)});
+    if(tmp&&tmp.to!==tmp.from)arrow(svg,tmp.from,tmp.to,tmp.c,flip);
+    bd.appendChild(svg)}
+  function clearMarks(bd){var st=S(bd);if(!Object.keys(st.marks).length&&!Object.keys(st.arrows).length)return;st.marks={};st.arrows={};paint(bd)}
+  function cancelPm(bd){var st=S(bd);if(!st.pm&&!st.pmSel)return false;st.pm=null;st.pmSel=null;
+    bd.querySelectorAll(".sq.pm").forEach(function(s){s.classList.remove("pm","sel")});return true}
+  function toggle(bd,from,to,c){var st=S(bd);
+    if(from===to){if(st.marks[from]===c)delete st.marks[from];else st.marks[from]=c}
+    else{var k=from+to;if(st.arrows[k]===c)delete st.arrows[k];else st.arrows[k]=c}paint(bd)}
+  function colorOf(e){return e.shiftKey?"g":e.ctrlKey||e.metaKey?"r":e.altKey?"b":"o"}
+  /* play the saved premove once it's the player's turn again */
+  function runPm(bd){var st=S(bd),pm=st.pm;if(!pm)return;var a=adapt(bd);
+    if(!a||a.g!==pm.g){cancelPm(bd);return}
+    if(waiting(a))return;
+    st.pm=null;st.pmSel=null;
+    tap(bd,pm.from);var s=sqEl(bd,pm.from);
+    if(!s||!s.classList.contains("sel")){return}   // board busy or piece gone: dropped
+    tap(bd,pm.to);
+    s=sqEl(bd,pm.from);if(s&&s.classList.contains("sel"))tap(bd,pm.from)}   // not legal now: put the piece back down
+  var OB=new MutationObserver(function(recs){var seen=[];
+    function ours(n){return n.nodeType===1&&n.classList&&n.classList.contains("bd-ov")}
+    recs.forEach(function(r){var t=r.target;if(!t||!t.matches||!t.matches(MB)||seen.indexOf(t)>=0)return;
+      if(Array.prototype.every.call(r.addedNodes,ours)&&Array.prototype.every.call(r.removedNodes,ours))return;seen.push(t)});
+    seen.forEach(function(bd){var st=S(bd);
+      var sg=sig(bd);if(st.sig!==null&&sg!==st.sig){st.marks={};st.arrows={}}st.sig=sg;
+      var a=adapt(bd);if(st.pm||st.pmSel){if(!a||(st.pm&&a.g!==st.pm.g)){st.pm=null;st.pmSel=null}}
+      if(bd.querySelector(".sq"))paint(bd);
+      if(st.pm&&a&&!waiting(a))setTimeout(function(){runPm(bd)},40)});
+    OB.takeRecords()});
+  OB.observe(document.body,{childList:true,subtree:true});
+  /* premove input: taps while the other side is to move go here instead of to the board */
+  document.addEventListener("click",function(e){
+    if(e.defaultPrevented)return;var s=e.target.closest&&e.target.closest(".sq");if(!s)return;var bd=s.closest(MB);if(!bd)return;
+    if(LPX&&e.isTrusted&&Date.now()<LPX){LPX=0;e.stopImmediatePropagation();e.preventDefault();return}   // the browser's own click after a long-press
+    if(!bdOpt().premove)return;var a=adapt(bd);if(!waiting(a))return;
+    e.stopImmediatePropagation();e.preventDefault();
+    var st=S(bd),sq=s.dataset.sq,p=a.g.get(sq);
+    if(st.pmSel&&st.pmSel!==sq){var from=st.pmSel;cancelPm(bd);st.pm={from:from,to:sq,g:a.g};paint(bd);return}
+    var was=st.pmSel===sq;cancelPm(bd);
+    if(!was&&p&&p.color===a.me)st.pmSel=sq;
+    paint(bd)},true);
+  /* right button: rings and arrows; also cancels a premove */
+  var RC=null,LP=null,LPT=0,LPX=0,TD=null;
+  document.addEventListener("contextmenu",function(e){if(e.target.closest&&e.target.closest(MB))e.preventDefault()});
+  document.addEventListener("pointerdown",function(e){
+    var t=e.target;if(t&&!document.contains(t))t=document.elementFromPoint(e.clientX,e.clientY);   // the drag module may have redrawn the board already
+    LPX=0;
+    var s=t&&t.closest&&t.closest(".sq"),bd=s&&s.closest(MB);if(!bd)return;
+    if(e.button===2){e.preventDefault();if(cancelPm(bd)){RC=null;return}
+      if(!bdOpt().marks)return;RC={bd:bd,from:s.dataset.sq,to:s.dataset.sq,c:colorOf(e),id:e.pointerId};return}
+    if(e.button!==0)return;
+    TD={bd:bd,id:e.pointerId,x:e.clientX,y:e.clientY};
+    if(e.pointerType==="mouse"||!bdOpt().marks)return;
+    clearTimeout(LPT);var from=s.dataset.sq;
+    LPT=setTimeout(function(){if(!TD||TD.id!==e.pointerId)return;
+      LP={bd:bd,from:from,to:from,c:"o",id:e.pointerId};TD=null;
+      try{document.dispatchEvent(new PointerEvent("pointercancel",{pointerId:e.pointerId,bubbles:true}))}catch(x){}   // stop the drag-a-piece module
+      var q=sqEl(bd,from);if(q&&q.classList.contains("sel"))tap(bd,from);    // put the piece back down
+      try{if(navigator.vibrate)navigator.vibrate(12)}catch(x){}
+      paint(bd,LP)},450)},true);
+  document.addEventListener("pointermove",function(e){
+    if(TD&&TD.id===e.pointerId&&Math.hypot(e.clientX-TD.x,e.clientY-TD.y)>10){clearTimeout(LPT)}
+    var d=RC&&RC.id===e.pointerId?RC:LP&&LP.id===e.pointerId?LP:null;if(!d)return;
+    var o=sqAt(d.bd,e.clientX,e.clientY);if(o&&o.dataset.sq!==d.to){d.to=o.dataset.sq;paint(d.bd,d)}
+    if(d===LP)e.preventDefault()},{passive:false});
+  document.addEventListener("pointerup",function(e){
+    if(RC&&RC.id===e.pointerId&&e.button===2){var r=RC;RC=null;toggle(r.bd,r.from,r.to,r.c);return}
+    if(LP&&LP.id===e.pointerId){var l=LP;LP=null;LPX=Date.now()+500;toggle(l.bd,l.from,l.to,l.c);return}
+    clearTimeout(LPT);
+    if(TD&&TD.id===e.pointerId&&e.button===0){var t=TD;TD=null;clearMarks(t.bd)}},true);
+  document.addEventListener("pointercancel",function(e){if(!e.isTrusted)return;clearTimeout(LPT);TD=null;if(LP&&LP.id===e.pointerId){var l=LP;LP=null;paint(l.bd)}RC=null},true);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll(MB).forEach(function(bd){if(cancelPm(bd))paint(bd)})});
+  if(window.__OT_TEST)window.__bd={st:function(id){return ST[id]||null},adapt:function(id){var b=document.getElementById(id);return b?adapt(b):null},
+    mark:function(id,from,to,c){var b=document.getElementById(id);if(b)toggle(b,from,to||from,c||"o")},play:function(f,o){playOpen(f,o)},PL:function(){return PL}};
+})();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
    PL.endg = {kind:"win"|"hold", ctx:"lesson"|"practice", id?, name?, note?}. Results: win / hold / loss.
@@ -7752,6 +7878,11 @@ button.st-op{cursor:pointer;min-height:48px}
   #bLesson .side>.coach-row{order:-7}
   #bLesson .side>#bText{order:-3}
 }
+/* Prompt 20D: marks, arrows, premoves */
+.board{position:relative;-webkit-touch-callout:none}
+.board>svg.bd-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.sq.pm{box-shadow:inset 0 0 0 100vmax rgba(214,72,60,.38)}
+.sq.pm.sel{outline-color:#d6483c}
 </style>
 
 </body>

@@ -60,7 +60,7 @@ Line numbers below are approximate (checked Dec 21). Search before editing.
 
 ---
 
-## D. Chess.com-style board controls: arrows, marks, premoves
+## D. Chess.com-style board controls: arrows, marks, premoves — DONE Dec 21: one module for every board (Prompt 20D block, overlay `svg.bd-ov`); phones use press-and-hold to mark and hold-and-slide for arrows instead of a draw toggle; test `tests/p20d.py`
 
 **Marcus:** "we also need to add chess.com pre move mechanics, such as the arrows, right clicking to mark, and actual pre moves."
 
