@@ -28,6 +28,7 @@ ChessSplits ships by pushing to `main`. Cloudflare (Worker `chesssplits` with st
 | 36 | Dec 21 | `691e988` | Prompt 20A: buttons work on the first tap on phones (27 click handlers read the tapped label instead of the button); tests/p20.py in CI |
 | 37 | Dec 21 | `3718516` | Prompt 20B: game review on phones/tablets keeps the board pinned and the coach note right under it; tests/p20.py checks every step at 375x667 and 1280x800 |
 | 38 | Dec 21 | `4ee9e1d` | Prompt 20B for lessons: Learn, puzzles, Today's 10 and drills keep the board pinned on phones/tablets with the coach message right under it (`bFit`); p20 checks Today's 10 |
+| 39 | Dec 22 | `7872471` | Prompt 20D: right-click rings and right-drag arrows (Shift/Ctrl/Alt colors), premoves in drills, courses, play vs engine and mate drills, press-and-hold marks on phones, two Settings switches (`ot_board`); p20d.py added to CI |
 
 Waiting for approval (not on `main`): Prompt 18 My repertoire (branch `prompt-18-repertoire`); launch drafts: terms, paywall copy, privacy fixes (branch `launch-drafts`).
 
