@@ -3394,7 +3394,7 @@ function acctPaint(){var b=$("#acctBtn");if(b){var on=signedIn();b.classList.tog
 function acctMsg(t,err){ACCT.msg=t;ACCT.err=!!err;var m=$("#acct .amsg");if(m){m.textContent=t;m.classList.toggle("err",!!err)}}
 function agoTxt(ts){var m=Math.round((Date.now()-ts)/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
 function acctOpen(why,after,sub){if(!SB_SET)sbSettings().then(function(){var d=$("#acct");if(d&&!d.hidden&&!signedIn()&&ACCT.step==="email"){var v=($("#acEmail")||{}).value;acctDraw();if(v)$("#acEmail").value=v}});ACCT.why=why||"";ACCT.sub=sub||"";ACCT.after=after||null;ACCT.msg="";ACCT.err=false;ACCT.del=false;if(!(ACCT.step==="code"&&ACCT.email))ACCT.step="email";acctDraw();modalOpen($("#acct"),"Account")}
-function acctDraw(){var b=$("#acct"),s=sess(),h,msg='<p class="amsg'+(ACCT.err?' err':'')+'" role="status" aria-live="polite">'+esc(ACCT.msg)+'</p>';
+function acctDraw(){var b=$("#acct"),s=sess(),h,msg='<p id="acMsg" class="amsg'+(ACCT.err?' err':'')+'" role="status" aria-live="polite">'+esc(ACCT.msg)+'</p>';
   if(signedIn()){var last=+localStorage.getItem("ot_synced")||0;
     h='<h2>Your account</h2><p style="margin:0 0 6px;color:var(--mute)">Signed in as <b style="color:var(--text)">'+esc(s.email||"")+'</b></p>'
      +'<div class="scroller"><div><small>Plan</small><b>'+(state.pro?"Subscribed":"No subscription")+'</b></div>'+(state.pro?(STRIPE.portal?'<a class="btn" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a>':''):'<button class="btn" data-acct="pro">Start free trial</button>')+'</div>'
@@ -3405,12 +3405,12 @@ function acctDraw(){var b=$("#acct"),s=sess(),h,msg='<p class="amsg'+(ACCT.err?'
      +(ACCT.del?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">This deletes your account and saved progress for good, and cancels Pro if you have it. Progress on this device stays.</p>':'');
   }else if(ACCT.step==="email"){
     h='<h2>'+esc(ACCT.why||"Save your progress")+'</h2><p style="margin:0 0 12px;color:var(--mute)">'+esc(ACCT.sub||"Sign in to keep your lessons, puzzle rating, saved blunders and Pro on any phone or computer.")+' No password needed.</p>'+oauthButtons()+''
-     +'<label for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" value="'+esc(ACCT.email)+'">'
+     +'<label for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" aria-describedby="acMsg"'+(ACCT.err?' aria-invalid="true"':'')+' value="'+esc(ACCT.email)+'">'
      +msg+'<button class="btn primary" data-acct="send" style="width:100%;margin-top:10px">Email me a code</button>'
      +'<p style="color:var(--mute);font-size:12px;margin:10px 0 0">New here? The same code creates your account. Everything you\'ve done on this device comes with you.</p>';
   }else{
     h='<h2>Check your email</h2><p style="margin:0;color:var(--mute)">We sent a code to <b style="color:var(--text)">'+esc(ACCT.email)+'</b>. It can take a minute. Check spam too.</p>'
-     +'<label for="acCode">Code</label><input class="in" id="acCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]*">'
+     +'<label for="acCode">Code</label><input class="in" id="acCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]*" aria-describedby="acMsg"'+(ACCT.err?' aria-invalid="true"':'')+'>'
      +msg+'<button class="btn primary" data-acct="verify" style="width:100%;margin-top:10px">Sign in</button>'
      +'<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-acct="back" style="flex:1">Different email</button><button class="btn" data-acct="send" style="flex:1">New code</button></div>';
   }
