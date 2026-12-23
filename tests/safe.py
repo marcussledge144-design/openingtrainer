@@ -41,6 +41,19 @@ with sync_playwright() as pw:
         pg.tap('[data-sfb="next"]'); pg.wait_for_timeout(60)
     pg.wait_for_timeout(200)
     check("round ends 8 of 10 and saves the best", "8 of 10" in pg.inner_text("#sfMsg") and pg.evaluate("JSON.parse(localStorage.getItem('ot_safe')).best") == 8)
+    # second mode: what do they threaten?
+    pg.tap('#sfMode [data-v="threat"]')
+    pg.wait_for_function("__sf.st().mode==='threat' && __sf.st().q.length>0 && !__sf.st().picked", timeout=20000)
+    TV = """__sf.st().q.map((it,i)=>{const g=new Chess(it.fen);const m=g.move({from:it.opp.from,to:it.opp.to});if(!m)return i+' illegal';if(g.in_check())return i+' check';
+      const f=g.fen().split(' ');f[1]=f[1]==='w'?'b':'w';f[3]='-';const t=new Chess();if(!t.load(f.join(' ')))return i+' load';
+      const p=g.get(it.sq);if(!p||p.color!==g.turn())return i+' target not mine';if(!['n','b','r','q'].includes(p.type))return i+' target small';
+      const c=t.moves({verbose:true}).find(x=>x.from===it.cap.from&&x.to===it.sq);if(!c)return i+' not attacked';
+      t.move(c);const back=t.moves({verbose:true}).some(r=>r.to===it.sq);t.undo();if(back!==it.dfd)return i+' defended flag wrong';
+      const V={p:1,n:3,b:3,r:5,q:9};if(back&&V[p.type]-V[c.piece]<2)return i+' not a real threat';return null}).filter(Boolean)"""
+    tb = pg.evaluate(TV)
+    check("threat mode: every position's threat is real and the defended note is right", tb == [], tb)
+    pg.evaluate("__sf.tapth(__sf.st().cur.sq)"); pg.wait_for_timeout(100)
+    check("threat mode: tapping the piece in danger scores", pg.inner_text("#sfScore") == "1" and "attacks your" in pg.inner_text("#sfMsg"))
     pg.tap("#homeBtn"); pg.wait_for_timeout(300)
     check("Home hides it", not pg.is_visible("#tab-safe"))
     check("no page errors", not errs, errs[:3])

@@ -1108,7 +1108,8 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
 </section>
 <section id="tab-safe" hidden>
   <h1 class="pg-title">Blunder check</h1>
-  <p style="color:var(--mute);margin:0 0 10px;font-size:15px">Before every move, ask: is it safe? Here two moves are safe and one puts a piece where it can be taken for free. Find the bad one.</p>
+  <div class="seg" id="sfMode" style="margin:0 0 8px"><button data-v="safe" class="on">Is my move safe?</button><button data-v="threat">What do they threaten?</button></div>
+  <p id="sfSub" style="color:var(--mute);margin:0 0 10px;font-size:15px">Before every move, ask: is it safe? Here two moves are safe and one puts a piece where it can be taken for free. Find the bad one.</p>
   <div class="tr-wrap" id="sfWrap">
     <div><div class="vs-top"><span class="vs-t" id="sfScore" aria-live="polite">0</span><span class="vs-m" id="sfOf"></span></div><div class="board" id="fboard" aria-label="Chess board"></div></div>
     <div class="side">
@@ -7376,7 +7377,7 @@ function soEnd(){var st=store.get("ot_spot",{})||{};SO.round.forEach(function(r)
    one puts the moved piece (worth 3+) on a square where it can be taken for free, two leave nothing loose
    and allow no mate in one. All three are checked with hangAfter(), the same test as the blunder warning.
    10 a round; best in ot_safe {best, n}. */
-var SF={tok:0,k:0,pts:0,q:[],g:null,cur:null,picked:false};
+var SF={tok:0,k:0,pts:0,q:[],g:null,cur:null,picked:false,mode:"safe"};
 function sfMake(x){var g=new Chess(x[0]),u=x[1].split(" ")[0];if(!g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"}))return null;if(g.in_check())return null;
   var bad=[],safe=[];g.moves({verbose:true}).forEach(function(m){if(m.captured||m.promotion||m.flags.indexOf("k")>=0||m.flags.indexOf("q")>=0)return;var h=hangAfter(g,m);
     if(h&&h.free&&h.sq===m.to&&PV[m.piece]>=3)bad.push(m);else if(!h){g.move(m);var mate=g.moves().some(function(r){return /#$/.test(r)}),chk=g.in_check(),loose=g.moves({verbose:true}).some(function(c){if(c.to!==m.to||!c.captured)return false;g.move(c);var back=g.moves({verbose:true}).some(function(r){return r.to===c.to});g.undo();return !back});g.undo();if(!mate&&!chk&&!loose)safe.push(m)}});
@@ -7386,9 +7387,9 @@ function sfDraw(arrows){var b=$("#fboard");if(!b||!SF.g)return;b.innerHTML=board
 function sfOpen(){SF.tok++;showTab("safe");$("#sfMsg").textContent="Loading…";$("#sfCh").innerHTML="";$("#sfBtns").innerHTML="";var tk=SF.tok,r=800;try{r=prate()||800}catch(x){}
   var bands=[Math.max(4,Math.min(12,Math.floor(r/100)-1)),Math.max(4,Math.min(12,Math.floor(r/100)))];
   Promise.all(bands.map(function(b){return getJSON("puzzles/rated/"+b+".json")})).then(function(a){if(tk!==SF.tok)return;var all=shuffle([].concat.apply([],a)),q=[];
-    for(var i=0;i<all.length&&q.length<10&&i<400;i++){var it=sfMake(all[i]);if(it)q.push(it)}
+    for(var i=0;i<all.length&&q.length<10&&i<600;i++){var it=SF.mode==="threat"?thMake(all[i]):sfMake(all[i]);if(it)q.push(it)}
     SF.q=q;SF.k=0;SF.pts=0;$("#sfScore").textContent="0";$("#sfOf").textContent="of "+q.length;sfNext()}).catch(function(){$("#sfMsg").textContent="The positions did not load. Check your connection and try again."})}
-function sfNext(){SF.tok++;if(SF.k>=SF.q.length)return sfEnd();var it=SF.q[SF.k];SF.cur=it;SF.g=new Chess(it.fen);SF.flip=SF.g.turn()==="b";SF.last=null;SF.picked=false;sfDraw();
+function sfNext(){SF.tok++;if(SF.k>=SF.q.length)return sfEnd();if(SF.mode==="threat")return thNext();var it=SF.q[SF.k];SF.cur=it;SF.g=new Chess(it.fen);SF.flip=SF.g.turn()==="b";SF.last=null;SF.picked=false;sfDraw();
   sfMsg("<b>"+(SF.g.turn()==="w"?"White":"Black")+" to move.</b> Which of these moves gives away a piece?",false);$("#sfNote").textContent="Position "+(SF.k+1)+" of "+SF.q.length;$("#sfBtns").innerHTML="";
   $("#sfCh").innerHTML=it.opts.map(function(m,i){return '<button type="button" class="btn" data-sf="'+i+'">'+esc(m.san)+'</button>'}).join("")}
 function sfMsg(h,ok){var m=$("#sfMsg");m.className="msg"+(ok?" ok":"");m.innerHTML=h;if(ok)okPulse(m)}
@@ -7397,14 +7398,39 @@ function sfPick(i){if(SF.picked)return;SF.picked=true;var it=SF.cur,m=it.opts[i]
   var b=it.bad,h=it.hang;SF.g.move(b);SF.last=b;var cap=SF.g.moves({verbose:true}).filter(function(c){return c.to===b.to&&c.captured})[0];sfDraw(cap?[[cap.from,cap.to]]:null);
   sfMsg((ok?"<b>Right.</b> ":"Not that one. ")+"<b>"+esc(b.san)+"</b> puts the "+PNM[b.piece]+" on "+b.to+", and "+(cap?"the "+PNM[cap.piece]+" on "+cap.from+" takes it":"it can be taken")+" for free. The other two moves keep everything defended.",ok);
   $("#sfBtns").innerHTML='<button class="btn primary" data-sfb="next">'+(SF.k+1>=SF.q.length?"See your score":"Next")+'</button>'}
-function sfEnd(){var st=store.get("ot_safe",{best:0,n:0})||{best:0,n:0};st.n=(st.n||0)+1;var nb=SF.pts>(st.best||0);if(nb)st.best=SF.pts;store.set("ot_safe",st);
-  sfMsg("<b>"+SF.pts+" of "+SF.q.length+".</b> "+(nb&&st.n>1?"A new best. ":"")+"In your own games, ask the same question before every move: after this, can anything of mine be taken for free?",SF.pts>=8);
+function sfEnd(){var st=store.get("ot_safe",{best:0,n:0})||{best:0,n:0},bk=SF.mode==="threat"?"tbest":"best";st.n=(st.n||0)+1;var nb=SF.pts>(st[bk]||0);if(nb)st[bk]=SF.pts;store.set("ot_safe",st);
+  sfMsg("<b>"+SF.pts+" of "+SF.q.length+".</b> "+(nb&&st.n>1?"A new best. ":"")+(SF.mode==="threat"?"In your own games, after every move they make, ask: what does that attack?":"In your own games, ask the same question before every move: after this, can anything of mine be taken for free?"),SF.pts>=8);
   $("#sfCh").innerHTML="";$("#sfNote").textContent="";$("#sfBtns").innerHTML='<button class="btn primary" data-sfb="again">Another 10</button>'}
 (function(){
   var prev=showTab;showTab=function(t){var v=$("#tab-safe");if(v)v.hidden=(t!=="safe");if(t!=="safe")SF.tok++;var r=prev.apply(this,arguments);if(t==="safe"){$("#homeBtn").hidden=false;try{window.scrollTo(0,0)}catch(x){}}return r};
   document.addEventListener("click",function(e){var c=e.target.closest("[data-sf]");if(c&&!c.disabled){sfPick(+c.dataset.sf);return}
     var b=e.target.closest("[data-sfb]");if(!b)return;if(b.dataset.sfb==="next"){SF.k++;sfNext()}else sfOpen()},true);
   if(window.__OT_TEST)window.__sf={open:sfOpen,st:function(){return SF},make:function(x){return sfMake(x)}};
+})();
+/* Blunder check, second mode: "What do they threaten?" (Heisman: always ask what the last move did).
+   From a rated puzzle start (opponent to move) we pick an opponent move after which exactly one of your
+   pieces worth 3+ can be taken for free, and it could not be before. You tap that piece. */
+function thFree(g,col){var out=[];g.moves({verbose:true}).forEach(function(c){if(!c.captured||c.captured==="k"||PV[c.captured]<3)return;g.move(c);var back=g.moves({verbose:true}).some(function(r){return r.to===c.to});g.undo();
+  var loss=back?PV[c.captured]-(PV[c.piece]||0):PV[c.captured];if(loss>=2&&out.indexOf(c.to)<0)out.push(c.to)});return out}
+function thSwap(fen){var f=fen.split(" ");f[1]=f[1]==="w"?"b":"w";f[3]="-";var g=new Chess();return g.load(f.join(" "))?g:null}
+function thMake(x){var g=new Chess(x[0]);if(g.in_check())return null;var before=thFree(g),cands=[];
+  g.moves({verbose:true}).forEach(function(m){if(m.captured||m.promotion||m.flags.indexOf("k")>=0||m.flags.indexOf("q")>=0)return;g.move(m);if(g.in_check()){g.undo();return}var fen=g.fen();g.undo();
+    var t=thSwap(fen);if(!t)return;var now=thFree(t).filter(function(q){return before.indexOf(q)<0});if(now.length!==1)return;var all2=thFree(t);if(all2.length!==1)return;
+    var cap=t.moves({verbose:true}).filter(function(c){return c.to===now[0]&&c.captured}).sort(function(a,b){return PV[a.piece]-PV[b.piece]})[0];t.move(cap);var dfd=t.moves({verbose:true}).some(function(r){return r.to===cap.to});t.undo();cands.push({m:m,sq:now[0],cap:cap,dfd:dfd})});
+  if(!cands.length)return null;var c=cands[Math.floor(Math.random()*cands.length)];return {fen:x[0],opp:c.m,sq:c.sq,cap:c.cap,dfd:c.dfd}}
+function thNext(){var it=SF.q[SF.k],tk=SF.tok;SF.cur=it;SF.g=new Chess(it.fen);SF.flip=SF.g.turn()==="w";SF.last=null;SF.picked=true;sfDraw();$("#sfCh").innerHTML="";$("#sfBtns").innerHTML="";
+  $("#sfNote").textContent="Position "+(SF.k+1)+" of "+SF.q.length;sfMsg("Watch their move…",false);
+  setTimeout(function(){if(tk!==SF.tok)return;SF.last=SF.g.move({from:it.opp.from,to:it.opp.to});sfDraw();SF.picked=false;
+    sfMsg("<b>"+(SF.g.turn()==="w"?"Black":"White")+" played "+esc(SF.last.san)+".</b> What does it threaten? Tap the piece of yours in danger.",false)},500)}
+function thTap(q){if(SF.picked||SF.mode!=="threat"||!SF.g)return;var p=SF.g.get(q);if(!p||p.color!==SF.g.turn())return;SF.picked=true;var it=SF.cur,ok=q===it.sq;if(ok){SF.pts++;$("#sfScore").textContent=SF.pts}
+  sfDraw([[it.cap.from,it.cap.to]]);var b=$("#fboard"),e=b&&b.querySelector('.sq[data-sq="'+q+'"]');if(e&&!ok)e.classList.add("so-miss");
+  sfMsg((ok?"<b>Right.</b> ":"Not that one. ")+"The "+PNM[it.cap.piece]+" on "+it.cap.from+" now attacks your "+PNM[it.cap.captured]+" on "+it.sq+(it.dfd?". It is defended, but the "+PNM[it.cap.piece]+" is worth less, so the trade still loses you material. Move it first.":", and nothing defends it. Move it or guard it first."),ok);
+  $("#sfBtns").innerHTML='<button class="btn primary" data-sfb="next">'+(SF.k+1>=SF.q.length?"See your score":"Next")+'</button>'}
+(function(){
+  document.addEventListener("click",function(e){var sq=e.target.closest("#fboard .sq");if(sq&&SF.mode==="threat"){thTap(sq.dataset.sq);return}
+    var mb=e.target.closest("#sfMode [data-v]");if(mb){if(SF.mode===mb.dataset.v)return;SF.mode=mb.dataset.v;$("#sfMode").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===mb)});
+      $("#sfSub").textContent=SF.mode==="threat"?"Every time your opponent moves, ask: what does that threaten? Watch their move, then tap the piece of yours that is now in danger.":"Before every move, ask: is it safe? Here two moves are safe and one puts a piece where it can be taken for free. Find the bad one.";sfOpen()}},true);
+  if(window.__OT_TEST&&window.__sf){window.__sf.th=thMake;window.__sf.tapth=thTap}
 })();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
@@ -8617,6 +8643,7 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .sf-ch{grid-template-columns:1fr 1fr 1fr}
 .sf-ch .btn{font-size:18px;font-weight:600}
 #fboard{position:relative}
+#fboard .sq.so-miss{box-shadow:inset 0 0 0 4px var(--bad)}
 </style>
 
 </body>
