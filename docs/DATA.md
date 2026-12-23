@@ -46,6 +46,7 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_sprint` | Puzzle sprint: `{best, top, last:[{d, n, top}]}` (most solved in one 3-minute run, hardest puzzle rating solved, last 20 runs). Unrated: never changes `ot_prate`. |
 | `ot_intro` | Prompt 20E: list of intro tutorials already seen, e.g. `["fork"]`. Missing theme = show its tutorial over that theme's first lesson. |
 | `ot_okn` | Overnight Dec 23 motion pass: how many success pulses this device has shown (plain localStorage, not synced). Under 30 = full pulse, under 150 = soft, then a calm glow. |
+| `ot_ladder` | Checkmate ladder: `{r: rung 1-4, i: {rung: next index in the easiest-first list}, n: {rung: mates solved first or second try... counted only when no miss}, back: {rung: [puzzle ids to try again]}}`. Rung k+1 opens at n[k] >= 25. Synced. |
 | `ot_justpaid` | sessionStorage only: set by the `?paid=1` return so the tour's first card is the thank-you with the first charge date; removed when read. |
 | `ot_retry` | stats for "retry the key moment" in review |
 | `ot_plstr` | Play from here engine strength |

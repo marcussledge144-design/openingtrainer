@@ -920,7 +920,7 @@ a{color:var(--text);text-decoration:underline}
 @keyframes obIn{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 
 /* dragging pieces */
-#board,#xboard,#pboard,#bboard,#yboard,#vboard,#sboard{touch-action:none;-webkit-user-select:none;user-select:none}
+#board,#xboard,#pboard,#bboard,#yboard,#vboard,#sboard,#mboard{touch-action:none;-webkit-user-select:none;user-select:none}
 #board .sq .pc,#xboard .sq .pc,#pboard .sq .pc,#bboard .sq .pc{cursor:grab}
 body.dragging,body.dragging *{cursor:grabbing!important}
 .drag-ghost{position:fixed;left:0;top:0;z-index:90;pointer-events:none;display:flex;align-items:center;justify-content:center;line-height:1;will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
@@ -1065,6 +1065,19 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
       <div class="msg" id="spMsg" role="status" aria-live="polite"></div>
       <div class="btns"><button class="btn primary" id="spGo" type="button">Start</button></div>
       <div class="xcount" id="spBest"></div>
+    </div>
+  </div>
+</section>
+<section id="tab-ladder" hidden>
+  <h1 class="pg-title">Checkmate ladder</h1>
+  <p style="color:var(--mute);margin:0 0 10px;font-size:15px">Thousands of checkmates, easiest first. Miss one and you try the same position again. Climb to the next rung after 25 mates.</p>
+  <div class="ld-row"><span class="ld-lab">Mate in</span><div class="seg ld-rungs" id="ldRungs" role="tablist" aria-label="Mate in how many moves"></div></div>
+  <div class="tr-wrap" id="ldWrap">
+    <div><div class="vs-top"><span class="vs-t" id="ldCount" aria-live="polite">0</span><span class="vs-m" id="ldOf"></span></div><div class="board" id="mboard" aria-label="Chess board"></div></div>
+    <div class="side">
+      <div class="msg" id="ldMsg" role="status" aria-live="polite"></div>
+      <div class="btns" id="ldBtns"></div>
+      <div class="xcount" id="ldNote"></div>
     </div>
   </div>
 </section>
@@ -6828,7 +6841,7 @@ var NAV_ITEMS=[["home","Home"],["basics","Learn"],["puzzles","Puzzles"],["openin
 var NAV_IC={home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',basics:'<path d="M3 20l6-10 4 6 3-4 5 8z"/>',puzzles:'<path d="M9 4h6v3a2 2 0 1 0 0 4v3h-3a2 2 0 1 0-4 0H4v-6h3a2 2 0 1 0 0-4V4z"/>',openings:'<path d="M4 6h16M4 12h10M4 18h7"/>',leaks:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',more:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>'};
 var NAV_CUR="home";
 function navSvg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAV_IC[k]+'</svg>'}
-function navGroup(t){return t==="sprint"?"puzzles":t==="rep"||t==="explorer"?"openings":t==="endg"||t==="vision"||t==="skills"||t==="stats"||t==="goal"||t==="play"?"more":t}
+function navGroup(t){return t==="sprint"||t==="ladder"?"puzzles":t==="rep"||t==="explorer"?"openings":t==="endg"||t==="vision"||t==="skills"||t==="stats"||t==="goal"||t==="play"?"more":t}
 function navDraw(){var n=$("#tbar");if(!n)return;
   n.innerHTML=NAV_ITEMS.map(function(it){var on=navGroup(NAV_CUR)===it[0];return '<button type="button" class="tb-i'+(it[0]==="leaks"?" tb-wide":"")+(on?" on":"")+'" data-nav="'+it[0]+'"'+(on?' aria-current="page"':'')+'>'+navSvg(it[0])+'<span>'+it[1]+'</span></button>'}).join("")}
 function navPlace(){var n=$("#tbar"),h=document.querySelector("header.top");if(!n||!h)return;var wide=matchMedia("(min-width:760px)").matches;
@@ -6837,7 +6850,7 @@ function navGo(k){stopAuto();X.busy=false;T.busy=false;if(k==="more")moreRender(
 /* hide the bar on phones while a board or dialog is up */
 function navVis(){var n=$("#tbar");if(!n)return;
   var locked=!!document.querySelector(".onb:not([hidden]),.setup:not([hidden]),#pwHelp:not([hidden])")||document.body.classList.contains("locked");
-  var board=false;document.querySelectorAll("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#trainer.on").forEach(function(b){if(b.offsetParent)board=true});
+  var board=false;document.querySelectorAll("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#mboard,#trainer.on").forEach(function(b){if(b.offsetParent)board=true});
   var off=locked||(board&&matchMedia("(max-width:759px)").matches);
   if(n.hidden!==off)n.hidden=off;document.body.classList.toggle("has-tbar",!off)}
 var NAV_Q=0;function navSoon(){if(NAV_Q)return;NAV_Q=requestAnimationFrame(function(){NAV_Q=0;navVis()})}
@@ -6849,6 +6862,7 @@ function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,port
    +moreRow("daily","Today's 10","Ten positions a day for your level, with your past mistakes mixed in")
    +moreRow("puzzles","Puzzles","Rated puzzles, a daily puzzle from a famous game, and opening traps")
    +moreRow("sprint","Puzzle sprint","3 minutes, 3 mistakes. How many can you solve?")
+   +moreRow("ladder","Checkmate ladder","Thousands of mates, from mate in 1 to mate in 4. Count every one")
    +moreRow("endg","Endgames","Play the key endgames out against the engine")
    +moreRow("vision","Board vision","Name-the-square drill. 30 seconds, beat your best")
    +moreRow("skills","Skills test","Find your strengths and weak spots across 8 skills")
@@ -6872,7 +6886,7 @@ function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,port
    +'<a class="mrow" href="contact.html" target="_blank" rel="noopener"><span class="mrow-t"><b>Help and contact</b><small>Email us. We reply within 2 business days.</small></span>'+ic("chev")+'</a>'
    +'</div><p class="more-legal"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="cookies.html" target="_blank" rel="noopener">Cookies</a> · <a href="refunds.html" target="_blank" rel="noopener">Refunds</a> · <a href="accessibility.html" target="_blank" rel="noopener">Accessibility</a></p>'}
 function moreGo(k){var S0="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-  if(k==="daily")openDaily();else if(k==="vision")vsOpen();else if(k==="sprint")spOpen();else if(k==="endg")endgOpenList();else if(k==="skills")openSkills("home");
+  if(k==="daily")openDaily();else if(k==="vision")vsOpen();else if(k==="sprint")spOpen();else if(k==="ladder")ldOpen();else if(k==="endg")endgOpenList();else if(k==="skills")openSkills("home");
   else if(k==="rep")rpShow();else if(k==="blunders")openBlunders();else if(k==="play")playOpen(S0,{col:"w",from:"home"});
   else if(k==="stats")statsOpen();else if(k==="acct")$("#acctBtn").click();else if(k==="settings")$("#gearBtn").click();
   else if(k==="pro"){var p=$("#planPill");if(p&&!p.hidden)p.click();else lockApp()}
@@ -6939,7 +6953,7 @@ function tourMaybe(){if((window.__OT_TEST&&!window.__TOUR_TEST)||TOUR||store.get
    squares (as shown on screen, so a flipped board works too), and focus comes back to the same
    square after a tap or Enter redraws the board. */
 (function(){var KB=null;
-  function boardOf(el){return el.closest("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard")}
+  function boardOf(el){return el.closest("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#mboard")}
   document.addEventListener("keydown",function(e){var sq=e.target.closest&&e.target.closest(".sq");if(!sq)return;var bd=boardOf(sq);if(!bd)return;
     var d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];
     // Left/right already step through moves on the Learn board and in game review: leave those to them.
@@ -7177,6 +7191,53 @@ function plwStage(){var y=$("#yboard");if(!y)return;y.classList.toggle("plw-stag
   var p0=plMsg;plMsg=function(h,k){var r=p0.apply(this,arguments);plwStage();return r};
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;var t0=b.textContent;
     setTimeout(function(){if(b.isConnected&&b.textContent!==t0&&/^\s*Saved/.test(b.textContent))okPulse(b)},60)},true);
+})();
+/* ---------- Overnight Dec 23: Checkmate ladder (book idea: Polgar's huge mate collection + Fischer's retry) ----------
+   Four rungs: mate in 1 (l1_m1 + l2_m1), mate in 2 (l3_m2), 3 (l4_m3), 4 (l5_mate4), each sorted easiest first.
+   The count is the point ("212 of 2000"). A miss resets the same position for one more try; a second miss
+   shows the mate and the puzzle comes back later. Rung k+1 opens after 25 mates on rung k.
+   Saved in ot_ladder {r:rung, i:{1:index..}, n:{1:solved..}, back:{1:[ids]}}. Never touches the puzzle rating. */
+var LD_FILES={1:["l1_m1","l2_m1"],2:["l3_m2"],3:["l4_m3"],4:["l5_mate4"]},LD_NAME={1:"Mate in 1",2:"Mate in 2",3:"Mate in 3",4:"Mate in 4"},LD_SETS={};
+var LD={tok:0,r:1,g:null,cur:null,ply:0,sel:null,last:null,err:null,miss:0,busy:false,done:false};
+function ldStore(){var o=store.get("ot_ladder",null)||{};o.r=o.r||1;o.i=o.i||{};o.n=o.n||{};o.back=o.back||{};return o}
+function ldOpenRung(st,k){return k===1||(st.n[k-1]||0)>=25}
+function ldSet(k){if(LD_SETS[k])return Promise.resolve(LD_SETS[k]);return Promise.all(LD_FILES[k].map(function(f){return getJSON("puzzles/"+f+".json")})).then(function(a){
+  var all=[].concat.apply([],a),seen={};all=all.filter(function(x){if(seen[x[3]])return false;seen[x[3]]=1;return true});all.sort(function(x,y){return x[2]-y[2]});LD_SETS[k]=all;return all})}
+function ldDraw(){var b=$("#mboard");if(!b||!LD.g)return;b.innerHTML=boardHTML(LD.g,{flip:LD.flip,sel:LD.sel,last:LD.last,err:LD.err})}
+function ldHead(){var st=ldStore(),k=LD.r,tot=LD_SETS[k]?LD_SETS[k].length:0;
+  $("#ldRungs").innerHTML=[1,2,3,4].map(function(j){var open=ldOpenRung(st,j);return '<button type="button" role="tab" data-ld="'+j+'" class="'+(j===k?"on":"")+'" aria-selected="'+(j===k)+'" aria-label="'+LD_NAME[j]+(open?"":", locked")+'"'+(open?"":" disabled")+'>'+j+'</button>'}).join("");
+  $("#ldCount").textContent=st.n[k]||0;$("#ldOf").textContent=tot?"of "+tot.toLocaleString()+" mates":"";
+  var nx=k<4&&!ldOpenRung(st,k+1)?Math.max(0,25-(st.n[k]||0)):0;$("#ldNote").textContent=nx?nx+" more to open "+LD_NAME[k+1]+".":(st.back[k]||[]).length?(st.back[k].length+" to try again later."):""}
+function ldOpen(k){LD.tok++;var st=ldStore();if(k&&ldOpenRung(st,k)){st.r=k;store.set("ot_ladder",st)}LD.r=st.r;showTab("ladder");$("#ldMsg").textContent="Loading…";$("#ldBtns").innerHTML="";
+  var tk=LD.tok;ldSet(LD.r).then(function(){if(tk!==LD.tok)return;ldHead();ldNext()}).catch(function(){$("#ldMsg").textContent="The puzzles did not load. Check your connection and try again."})}
+function ldNext(){var st=ldStore(),k=LD.r,all=LD_SETS[k];if(!all)return;var tk=++LD.tok,i=st.i[k]||0,back=st.back[k]||[],x=null,fb=false;
+  if(back.length&&((st.n[k]||0)%5===4||i>=all.length)){var id=back.shift();x=all.filter(function(y){return y[3]===id})[0];fb=!!x;st.back[k]=back;store.set("ot_ladder",st)}
+  if(!x){if(i>=all.length){$("#ldMsg").innerHTML="<b>You reached the top of this rung.</b> Every mate here is done.";$("#ldBtns").innerHTML="";return}x=all[i]}
+  LD.cur={fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3],fromBack:fb};LD.g=new Chess(x[0]);LD.ply=0;LD.sel=null;LD.err=null;LD.last=null;LD.miss=0;LD.done=false;LD.busy=true;LD.flip=LD.g.turn()==="w";
+  ldHead();ldDraw();$("#ldMsg").textContent="";$("#ldBtns").innerHTML="";
+  setTimeout(function(){if(tk!==LD.tok)return;ldOpp();LD.busy=false;var n=Math.ceil((LD.cur.moves.length-1)/2);$("#ldMsg").innerHTML="<b>"+(LD.g.turn()==="w"?"White":"Black")+" to move.</b> Checkmate in "+n+"."},400)}
+function ldOpp(){var u=LD.cur.moves[LD.ply];if(!u)return;var m=LD.g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});LD.last=m;LD.ply++;LD.err=null;ldDraw()}
+function ldSolved(){var st=ldStore(),k=LD.r;LD.done=true;if(!LD.cur.fromBack)st.i[k]=(st.i[k]||0)+1;if(!LD.miss)st.n[k]=(st.n[k]||0)+1;
+  if(LD.miss){(st.back[k]=st.back[k]||[]).push(LD.cur.id)}store.set("ot_ladder",st);ldHead();
+  var opened=k<4&&st.n[k]===25;bMsgLd(LD.miss?"<b>Mate.</b> That one comes back later for a clean try.":"<b>Checkmate!</b> "+st.n[k]+" on this rung."+(opened?" <b>"+LD_NAME[k+1]+" is open.</b>":""),!LD.miss);
+  var tk=LD.tok;setTimeout(function(){if(tk===LD.tok)ldNext()},LD.miss?1600:900)}
+function bMsgLd(h,ok){var m=$("#ldMsg");m.className="msg"+(ok?" ok":"");m.innerHTML=h;if(ok)okPulse(m)}
+function ldTry(from,to){var want=LD.cur.moves[LD.ply],pr=(want&&want.slice(0,4)===from+to&&want[4])||"q",m=LD.g.move({from:from,to:to,promotion:pr});if(!m)return false;LD.sel=null;
+  var last=LD.ply===LD.cur.moves.length-1,right=(m.from+m.to)===(want||"").slice(0,4)||(last&&LD.g.in_checkmate());
+  if(!right){LD.miss++;LD.err=[m.from,m.to];LD.last=m;ldDraw();try{sfx("move")}catch(x){}LD.g.undo();LD.busy=true;var tk=LD.tok;
+    if(LD.miss===1){bMsgLd("Not mate. <b>Try again</b> from the same position.",false);setTimeout(function(){if(tk!==LD.tok)return;LD.err=null;LD.last=null;ldDraw();LD.busy=false},700)}
+    else{bMsgLd("The move was <b>"+esc(sanOf(LD.g,want))+"</b>.",false);setTimeout(function(){if(tk!==LD.tok)return;var w=LD.g.move({from:want.slice(0,2),to:want.slice(2,4),promotion:want[4]||"q"});LD.last=w;LD.err=null;LD.ply++;ldDraw();
+      if(LD.ply>=LD.cur.moves.length||LD.g.in_checkmate()){LD.miss=2;ldSolved()}else setTimeout(function(){if(tk!==LD.tok)return;ldOpp();LD.busy=false},450)},700)}
+    return true}
+  LD.last=m;LD.ply++;LD.err=null;try{sfx(m.captured?"capture":"move")}catch(x){}ldDraw();
+  if(LD.ply>=LD.cur.moves.length||LD.g.in_checkmate()){LD.busy=true;ldSolved();return true}
+  LD.busy=true;var tk2=LD.tok;setTimeout(function(){if(tk2!==LD.tok)return;ldOpp();LD.busy=false},350);return true}
+function ldTap(q){if(LD.busy||LD.done||!LD.g)return;var p=LD.g.get(q),me=LD.g.turn();if(LD.sel&&LD.sel!==q&&ldTry(LD.sel,q))return;if(p&&p.color===me){LD.sel=LD.sel===q?null:q}else LD.sel=null;ldDraw()}
+(function(){
+  var prev=showTab;showTab=function(t){var v=$("#tab-ladder");if(v)v.hidden=(t!=="ladder");if(t!=="ladder")LD.tok++;var r=prev.apply(this,arguments);if(t==="ladder"){$("#homeBtn").hidden=false;try{window.scrollTo(0,0)}catch(x){}}return r};
+  document.addEventListener("click",function(e){var sq=e.target.closest("#mboard .sq");if(sq){ldTap(sq.dataset.sq);return}
+    var rb=e.target.closest("#ldRungs [data-ld]");if(rb&&!rb.disabled){ldOpen(+rb.dataset.ld)}},true);
+  if(window.__OT_TEST)window.__ld={open:ldOpen,st:function(){return LD},want:function(){return LD.cur&&LD.cur.moves[LD.ply]},tap:ldTap};
 })();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
@@ -8342,7 +8403,7 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .vs-ch[hidden]{display:none}
 .vs-ch .btn{font-size:20px;font-weight:600;min-height:52px;font-variant-numeric:tabular-nums}
 .vs-ch .btn.vs-wrong{border-color:var(--bad);color:var(--bad)}
-#tab-vision .side .btns,#tab-sprint .side .btns{position:static}
+#tab-vision .side .btns,#tab-sprint .side .btns,#tab-ladder .side .btns{position:static}
 #spLives{letter-spacing:2px;color:var(--bad)}
 .plw-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 /* Prompt 20E: intro tutorial */
@@ -8372,6 +8433,10 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #yboard.plw-stage .sq:not(.plw-hot){filter:brightness(.62) saturate(.7);transition:filter .25s}
 #yboard.plw-stage .sq.plw-hot{box-shadow:inset 0 0 0 4px #e0443e}
 @media (prefers-reduced-motion:reduce){.ok-full,.ok-soft,.ok-calm,.tut-cap h1,.tour-card h2{animation:none}}
+/* Overnight Dec 23: checkmate ladder */
+.ld-row{display:flex;align-items:center;gap:10px;margin:0 0 10px}.ld-lab{color:var(--mute);font-size:15px}
+.ld-rungs button{min-width:48px;min-height:44px;font-variant-numeric:tabular-nums}
+.ld-rungs button[disabled]{opacity:.5}
 </style>
 
 </body>
