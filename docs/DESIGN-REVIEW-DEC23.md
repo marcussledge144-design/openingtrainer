@@ -1,6 +1,6 @@
 # Design review: making ChessSplits look hand-made (Dec 23, overnight)
 
-You asked two things: which tools people use to keep AI-built sites from looking AI-made, and what we should change on ours. **Update, Dec 23 (after Marcus said go):** items 1, 2, 3, 4, 5, 6 and the welcome-screen copy from 7 are built and shipped in ?v=41; see "What got built" at the end. Item 8 (share image) is still open. The tool research is in `docs/research/design-tools.md`.
+You asked two things: which tools people use to keep AI-built sites from looking AI-made, and what we should change on ours. **Update, Dec 23 (after Marcus said go):** items 1, 2, 3, 4, 5, 6 and the welcome-screen copy from 7 are built and shipped in ?v=41; see "What got built" at the end. Item 8 (share image) shipped in ?v=42. The tool research is in `docs/research/design-tools.md`.
 
 ## Short answer
 
@@ -85,3 +85,4 @@ Each item has the effort, the risk, and what you'd see.
 - **Scales:** font sizes went from 29 values to 14 (10 in the scale, 4 tiny evaluation-bar labels kept); radii from 17 to 6. DESIGN.md's token header now describes the real light theme instead of the retired dark one.
 - **Impeccable detector:** 77 findings before, 35 after. What's left: 29 one-off colours (move-quality colours, piece sets, share-card art), the evaluation-bar micro labels, the optional Neon piece set's glow and one fallback font name. None are layout problems.
 - **Bug found on the way (already live before this):** on first load the Home Learn row could name a lesson from the old 5-level map (for example "Level 2 · next: Free pieces") while the button opened a different one. Home now refreshes once the 20-level Learn code is ready, so the row, the button and the lesson that opens always match. `tests/home.py` checks it.
+- **Share image (?v=42):** the link preview is now the light theme with the app's own board showing the knight fork, instead of the dark logo card.
