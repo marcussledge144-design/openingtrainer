@@ -50,7 +50,7 @@ I took one idea from each source and made it ours. No text or positions were cop
 | New drill | From | What it does |
 |---|---|---|
 | **Checkmate ladder** | Polgar's 5,000-position mate book (sheer volume of easy mates), plus Fischer's book (retry the same position) | About 5,000 mates in four rungs: mate in 1, 2, 3, 4. Easiest first, with a running count ("212 of 1,995"). Miss one and you retry the same position. Miss twice and it shows the mate, and the puzzle comes back later. The next rung opens after 25 mates. |
-| **Guess the move** | Chernev's *Logical Chess: Move by Move* | Three famous short games (the Opera Game, Réti vs Tartakower, the Lasker vs Thomas king hunt). You play the winner and guess each move. Every move gets one sentence on why, in my own words. Scores and best are saved. |
+| **Guess the move** | Chernev's *Logical Chess: Move by Move* | Four famous short games (Légal's trap from 1750, the Opera Game, Réti vs Tartakower, the Lasker vs Thomas king hunt). You play the winner and guess each move. Every move gets one sentence on why, in my own words. Scores and best are saved. |
 | **Spot the idea** | Seirawan's tactic books (name the pattern first) and Yusupov (scores per theme) | You see a position, name the idea from 4 choices (fork, pin, skewer…), then play the move. At the end: "how often you name each idea: forks 8 of 10, pins 3 of 7", and your weakest one. |
 | **Blunder check** | Dan Heisman's "Is your move safe?" habit | Three moves are shown, and one puts a piece where it can be taken for free. Find it. The app checks every position with the same logic as the blunder warning, and the test re-checks it. |
 
@@ -81,7 +81,7 @@ I changed none of these, as you asked. The plan for each is in that file, plus t
 ## 6. Tests
 
 - New tests, all running on every push: `tests/ladder.py`, `tests/guess.py`, `tests/spot.py`, `tests/safe.py`. `tests/p20e.py` now checks all 11 walkthroughs, and `tests/nav.py` checks the board dimming.
-- The full smoke run, accessibility check and the older suites are summarised in the last section once they finish.
+- Full smoke run (phone and desktop, light and dark): 0 blockers, 0 majors, 0 minors. Accessibility check: 0 problems. The Learn mini-games, launch, migrate, p20d, p20 and p19 suites all pass.
 
 ## 7. Decisions for you
 

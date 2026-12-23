@@ -21,7 +21,7 @@ with sync_playwright() as pw:
       const mine=g.moves.filter((m,i)=>(i%2===0)===(g.side==='w')).length;return mine===g.notes.length?null:g.id+' notes '+g.notes.length+' vs '+mine}).filter(Boolean)""")
     check("every game is legal, ends in mate, one note per guessed move", bad == [], bad)
     pg.tap('#tbar [data-nav="more"]'); pg.wait_for_timeout(300); pg.tap('#moreBody [data-more="games"]'); pg.wait_for_timeout(300)
-    check("More > Guess the move lists the games", pg.evaluate("document.querySelectorAll('#mgList [data-mg]').length") == 3)
+    check("More > Guess the move lists the games", pg.evaluate("document.querySelectorAll('#mgList [data-mg]').length") == 4)
     pg.tap('#mgList [data-mg="reti"]'); pg.wait_for_timeout(200)
     n = 0
     for _ in range(40):
