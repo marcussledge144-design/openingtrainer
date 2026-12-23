@@ -49,6 +49,7 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_ladder` | Checkmate ladder: `{r: rung 1-4, i: {rung: next index in the easiest-first list}, n: {rung: mates solved with no miss}, back: {rung: [puzzle ids to try again]}}`. Rung k+1 opens at n[k] >= 25. Synced. |
 | `ot_models` | Guess the move: `{gameId: {best: most moves found, n: times played}}`. Synced. |
 | `ot_spot` | Spot the idea: `{best: best round out of 20, fork|pin|skewer|disc|back|hang|trap: {r: named right, n: seen}}`. Synced. |
+| `ot_safe` | Blunder check: `{best: best round score, n: rounds played}`. Synced. |
 | `ot_justpaid` | sessionStorage only: set by the `?paid=1` return so the tour's first card is the thank-you with the first charge date; removed when read. |
 | `ot_retry` | stats for "retry the key moment" in review |
 | `ot_plstr` | Play from here engine strength |

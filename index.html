@@ -1106,6 +1106,19 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
     </div>
   </div>
 </section>
+<section id="tab-safe" hidden>
+  <h1 class="pg-title">Blunder check</h1>
+  <p style="color:var(--mute);margin:0 0 10px;font-size:15px">Before every move, ask: is it safe? Here two moves are safe and one puts a piece where it can be taken for free. Find the bad one.</p>
+  <div class="tr-wrap" id="sfWrap">
+    <div><div class="vs-top"><span class="vs-t" id="sfScore" aria-live="polite">0</span><span class="vs-m" id="sfOf"></span></div><div class="board" id="fboard" aria-label="Chess board"></div></div>
+    <div class="side">
+      <div class="msg" id="sfMsg" role="status" aria-live="polite"></div>
+      <div class="so-ch sf-ch" id="sfCh"></div>
+      <div class="btns" id="sfBtns"></div>
+      <div class="xcount" id="sfNote"></div>
+    </div>
+  </div>
+</section>
 <section id="tab-more" hidden>
   <h1 class="pg-title">All features</h1>
   <p style="color:var(--mute);margin:0 0 6px;font-size:15px">Everything in ChessSplits, in one place.</p>
@@ -6866,7 +6879,7 @@ var NAV_ITEMS=[["home","Home"],["basics","Learn"],["puzzles","Puzzles"],["openin
 var NAV_IC={home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',basics:'<path d="M3 20l6-10 4 6 3-4 5 8z"/>',puzzles:'<path d="M9 4h6v3a2 2 0 1 0 0 4v3h-3a2 2 0 1 0-4 0H4v-6h3a2 2 0 1 0 0-4V4z"/>',openings:'<path d="M4 6h16M4 12h10M4 18h7"/>',leaks:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',more:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>'};
 var NAV_CUR="home";
 function navSvg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAV_IC[k]+'</svg>'}
-function navGroup(t){return t==="sprint"||t==="ladder"||t==="spot"?"puzzles":t==="rep"||t==="explorer"?"openings":t==="endg"||t==="vision"||t==="games"||t==="skills"||t==="stats"||t==="goal"||t==="play"?"more":t}
+function navGroup(t){return t==="sprint"||t==="ladder"||t==="spot"||t==="safe"?"puzzles":t==="rep"||t==="explorer"?"openings":t==="endg"||t==="vision"||t==="games"||t==="skills"||t==="stats"||t==="goal"||t==="play"?"more":t}
 function navDraw(){var n=$("#tbar");if(!n)return;
   n.innerHTML=NAV_ITEMS.map(function(it){var on=navGroup(NAV_CUR)===it[0];return '<button type="button" class="tb-i'+(it[0]==="leaks"?" tb-wide":"")+(on?" on":"")+'" data-nav="'+it[0]+'"'+(on?' aria-current="page"':'')+'>'+navSvg(it[0])+'<span>'+it[1]+'</span></button>'}).join("")}
 function navPlace(){var n=$("#tbar"),h=document.querySelector("header.top");if(!n||!h)return;var wide=matchMedia("(min-width:760px)").matches;
@@ -6875,7 +6888,7 @@ function navGo(k){stopAuto();X.busy=false;T.busy=false;if(k==="more")moreRender(
 /* hide the bar on phones while a board or dialog is up */
 function navVis(){var n=$("#tbar");if(!n)return;
   var locked=!!document.querySelector(".onb:not([hidden]),.setup:not([hidden]),#pwHelp:not([hidden])")||document.body.classList.contains("locked");
-  var board=false;document.querySelectorAll("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#mboard,#gboard,#oboard,#trainer.on").forEach(function(b){if(b.offsetParent)board=true});
+  var board=false;document.querySelectorAll("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#mboard,#gboard,#oboard,#fboard,#trainer.on").forEach(function(b){if(b.offsetParent)board=true});
   var off=locked||(board&&matchMedia("(max-width:759px)").matches);
   if(n.hidden!==off)n.hidden=off;document.body.classList.toggle("has-tbar",!off)}
 var NAV_Q=0;function navSoon(){if(NAV_Q)return;NAV_Q=requestAnimationFrame(function(){NAV_Q=0;navVis()})}
@@ -6891,6 +6904,7 @@ function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,port
    +'</div><h2 class="more-h">Quick drills</h2><div class="more-list">'
    +moreRow("sprint","Puzzle sprint","3 minutes, 3 mistakes. How many can you solve?")
    +moreRow("ladder","Checkmate ladder","Thousands of mates, from mate in 1 to mate in 4")
+   +moreRow("safe","Blunder check","Three moves. One gives away a piece. Which?")
    +moreRow("spot","Spot the idea","Name the tactic first, then play it")
    +moreRow("games","Guess the move","Famous short games. Guess the winner's moves")
    +moreRow("vision","Board vision","Find or name squares against the clock")
@@ -6914,7 +6928,7 @@ function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,port
    +'<a class="mrow" href="contact.html" target="_blank" rel="noopener"><span class="mrow-t"><b>Help and contact</b><small>Email us. We reply within 2 business days.</small></span>'+ic("chev")+'</a>'
    +'</div><p class="more-legal"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="cookies.html" target="_blank" rel="noopener">Cookies</a> · <a href="refunds.html" target="_blank" rel="noopener">Refunds</a> · <a href="accessibility.html" target="_blank" rel="noopener">Accessibility</a></p>'}
 function moreGo(k){var S0="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-  if(k==="daily")openDaily();else if(k==="vision")vsOpen();else if(k==="sprint")spOpen();else if(k==="ladder")ldOpen();else if(k==="games")mgList();else if(k==="spot")soOpen();else if(k==="endg")endgOpenList();else if(k==="skills")openSkills("home");
+  if(k==="daily")openDaily();else if(k==="vision")vsOpen();else if(k==="sprint")spOpen();else if(k==="ladder")ldOpen();else if(k==="games")mgList();else if(k==="spot")soOpen();else if(k==="safe")sfOpen();else if(k==="endg")endgOpenList();else if(k==="skills")openSkills("home");
   else if(k==="rep")rpShow();else if(k==="blunders")openBlunders();else if(k==="play")playOpen(S0,{col:"w",from:"home"});
   else if(k==="stats")statsOpen();else if(k==="acct")$("#acctBtn").click();else if(k==="settings")$("#gearBtn").click();
   else if(k==="pro"){var p=$("#planPill");if(p&&!p.hidden)p.click();else lockApp()}
@@ -7158,8 +7172,8 @@ var TUT=null,TUTK=0;
 function introTheme(L){if(!L)return null;var ks=[L.theme,L.set,L.id,L.ref];for(var i=0;i<ks.length;i++){if(ks[i]&&INTRO_KEYS[ks[i]])return INTRO_KEYS[ks[i]]}return /fork/.test(ks.join(" "))?"fork":null}
 function introSeen(th){return (store.get("ot_intro",[])||[]).indexOf(th)>=0}
 function introMark(th){var a=store.get("ot_intro",[])||[];if(a.indexOf(th)<0){a.push(th);store.set("ot_intro",a)}}
-function tutArrows(list){if(!list||!list.length)return "";var NS='<svg class="tut-ov" viewBox="0 0 8 8" aria-hidden="true"><defs><marker id="tutH" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0443e"/></marker></defs>';
-  list.forEach(function(a){var f=a[0],t=a[1],x1="abcdefgh".indexOf(f[0])+.5,y1=8-(+f[1])+.5,x2="abcdefgh".indexOf(t[0])+.5,y2=8-(+t[1])+.5,dx=x2-x1,dy=y2-y1,L=Math.sqrt(dx*dx+dy*dy),k=(L-.42)/L;
+function tutArrows(list,flip){if(!list||!list.length)return "";var X=function(c){var f="abcdefgh".indexOf(c[0]),r=+c[1];return flip?[7-f+.5,r-1+.5]:[f+.5,8-r+.5]};var NS='<svg class="tut-ov" viewBox="0 0 8 8" aria-hidden="true"><defs><marker id="tutH" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0443e"/></marker></defs>';
+  list.forEach(function(a){var p1=X(a[0]),p2=X(a[1]),x1=p1[0],y1=p1[1],x2=p2[0],y2=p2[1],dx=x2-x1,dy=y2-y1,L=Math.sqrt(dx*dx+dy*dy),k=(L-.42)/L;
     NS+='<line x1="'+x1+'" y1="'+y1+'" x2="'+(x1+dx*k)+'" y2="'+(y1+dy*k)+'" stroke="#e0443e" stroke-width=".16" stroke-linecap="round" opacity=".88" marker-end="url(#tutH)"/><circle cx="'+x2+'" cy="'+y2+'" r=".44" fill="none" stroke="#e0443e" stroke-width=".08" opacity=".88"/>'});
   return NS+'</svg>'}
 function tutScene(){if(!TUT)return;var th=INTROS[TUT.th],sc=th.scenes[TUT.i],n=th.scenes.length,box=$("#tut");clearTimeout(TUT.tm);TUT.tok=++TUTK;var tok=TUT.tok;
@@ -7353,6 +7367,41 @@ function soEnd(){var st=store.get("ot_spot",{})||{};SO.round.forEach(function(r)
     var c=e.target.closest("[data-so]");if(c&&!c.disabled){soPick(c.dataset.so);return}
     var b=e.target.closest("[data-sob]");if(!b)return;if(b.dataset.sob==="next"){SO.k++;soNext()}else soOpen()},true);
   if(window.__OT_TEST)window.__so={open:soOpen,st:function(){return SO},want:function(){return SO.cur&&SO.cur.moves[1]}};
+})();
+/* ---------- Overnight Dec 23: Blunder check (book idea: Dan Heisman's "is it safe?" habit) ----------
+   Positions come from easy rated puzzles (after the opponent's first move). We list three of your moves:
+   one puts the moved piece (worth 3+) on a square where it can be taken for free, two leave nothing loose
+   and allow no mate in one. All three are checked with hangAfter(), the same test as the blunder warning.
+   10 a round; best in ot_safe {best, n}. */
+var SF={tok:0,k:0,pts:0,q:[],g:null,cur:null,picked:false};
+function sfMake(x){var g=new Chess(x[0]),u=x[1].split(" ")[0];if(!g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"}))return null;if(g.in_check())return null;
+  var bad=[],safe=[];g.moves({verbose:true}).forEach(function(m){if(m.captured||m.promotion||m.flags.indexOf("k")>=0||m.flags.indexOf("q")>=0)return;var h=hangAfter(g,m);
+    if(h&&h.free&&h.sq===m.to&&PV[m.piece]>=3)bad.push(m);else if(!h){g.move(m);var mate=g.moves().some(function(r){return /#$/.test(r)}),chk=g.in_check(),loose=g.moves({verbose:true}).some(function(c){if(c.to!==m.to||!c.captured)return false;g.move(c);var back=g.moves({verbose:true}).some(function(r){return r.to===c.to});g.undo();return !back});g.undo();if(!mate&&!chk&&!loose)safe.push(m)}});
+  if(!bad.length||safe.length<2)return null;var b=bad[Math.floor(Math.random()*bad.length)],ss=shuffle(safe).filter(function(m){return m.piece!==b.piece||m.from!==b.from}).slice(0,2);if(ss.length<2)return null;
+  g.move(b);var h=null;g.undo();h=hangAfter(g,b);return {fen:g.fen(),bad:b,safe:ss,hang:h,opts:shuffle([b].concat(ss))}}
+function sfDraw(arrows){var b=$("#fboard");if(!b||!SF.g)return;b.innerHTML=boardHTML(SF.g,{flip:SF.flip,last:SF.last})+(arrows?tutArrows(arrows,SF.flip):"")}
+function sfOpen(){SF.tok++;showTab("safe");$("#sfMsg").textContent="Loading…";$("#sfCh").innerHTML="";$("#sfBtns").innerHTML="";var tk=SF.tok,r=800;try{r=prate()||800}catch(x){}
+  var bands=[Math.max(4,Math.min(12,Math.floor(r/100)-1)),Math.max(4,Math.min(12,Math.floor(r/100)))];
+  Promise.all(bands.map(function(b){return getJSON("puzzles/rated/"+b+".json")})).then(function(a){if(tk!==SF.tok)return;var all=shuffle([].concat.apply([],a)),q=[];
+    for(var i=0;i<all.length&&q.length<10&&i<400;i++){var it=sfMake(all[i]);if(it)q.push(it)}
+    SF.q=q;SF.k=0;SF.pts=0;$("#sfScore").textContent="0";$("#sfOf").textContent="of "+q.length;sfNext()}).catch(function(){$("#sfMsg").textContent="The positions did not load. Check your connection and try again."})}
+function sfNext(){SF.tok++;if(SF.k>=SF.q.length)return sfEnd();var it=SF.q[SF.k];SF.cur=it;SF.g=new Chess(it.fen);SF.flip=SF.g.turn()==="b";SF.last=null;SF.picked=false;sfDraw();
+  sfMsg("<b>"+(SF.g.turn()==="w"?"White":"Black")+" to move.</b> Which of these moves gives away a piece?",false);$("#sfNote").textContent="Position "+(SF.k+1)+" of "+SF.q.length;$("#sfBtns").innerHTML="";
+  $("#sfCh").innerHTML=it.opts.map(function(m,i){return '<button type="button" class="btn" data-sf="'+i+'">'+esc(m.san)+'</button>'}).join("")}
+function sfMsg(h,ok){var m=$("#sfMsg");m.className="msg"+(ok?" ok":"");m.innerHTML=h;if(ok)okPulse(m)}
+function sfPick(i){if(SF.picked)return;SF.picked=true;var it=SF.cur,m=it.opts[i],ok=m===it.bad;if(ok){SF.pts++;$("#sfScore").textContent=SF.pts}
+  $("#sfCh").querySelectorAll("button").forEach(function(b){b.disabled=true;var o=it.opts[+b.dataset.sf];if(o===it.bad)b.classList.add("so-wrong");else b.classList.add("so-right")});
+  var b=it.bad,h=it.hang;SF.g.move(b);SF.last=b;var cap=SF.g.moves({verbose:true}).filter(function(c){return c.to===b.to&&c.captured})[0];sfDraw(cap?[[cap.from,cap.to]]:null);
+  sfMsg((ok?"<b>Right.</b> ":"Not that one. ")+"<b>"+esc(b.san)+"</b> puts the "+PNM[b.piece]+" on "+b.to+", and "+(cap?"the "+PNM[cap.piece]+" on "+cap.from+" takes it":"it can be taken")+" for free. The other two moves keep everything defended.",ok);
+  $("#sfBtns").innerHTML='<button class="btn primary" data-sfb="next">'+(SF.k+1>=SF.q.length?"See your score":"Next")+'</button>'}
+function sfEnd(){var st=store.get("ot_safe",{best:0,n:0})||{best:0,n:0};st.n=(st.n||0)+1;var nb=SF.pts>(st.best||0);if(nb)st.best=SF.pts;store.set("ot_safe",st);
+  sfMsg("<b>"+SF.pts+" of "+SF.q.length+".</b> "+(nb&&st.n>1?"A new best. ":"")+"In your own games, ask the same question before every move: after this, can anything of mine be taken for free?",SF.pts>=8);
+  $("#sfCh").innerHTML="";$("#sfNote").textContent="";$("#sfBtns").innerHTML='<button class="btn primary" data-sfb="again">Another 10</button>'}
+(function(){
+  var prev=showTab;showTab=function(t){var v=$("#tab-safe");if(v)v.hidden=(t!=="safe");if(t!=="safe")SF.tok++;var r=prev.apply(this,arguments);if(t==="safe"){$("#homeBtn").hidden=false;try{window.scrollTo(0,0)}catch(x){}}return r};
+  document.addEventListener("click",function(e){var c=e.target.closest("[data-sf]");if(c&&!c.disabled){sfPick(+c.dataset.sf);return}
+    var b=e.target.closest("[data-sfb]");if(!b)return;if(b.dataset.sfb==="next"){SF.k++;sfNext()}else sfOpen()},true);
+  if(window.__OT_TEST)window.__sf={open:sfOpen,st:function(){return SF},make:function(x){return sfMake(x)}};
 })();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
@@ -8518,7 +8567,7 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .vs-ch[hidden]{display:none}
 .vs-ch .btn{font-size:20px;font-weight:600;min-height:52px;font-variant-numeric:tabular-nums}
 .vs-ch .btn.vs-wrong{border-color:var(--bad);color:var(--bad)}
-#tab-vision .side .btns,#tab-sprint .side .btns,#tab-ladder .side .btns,#tab-games .side .btns,#tab-spot .side .btns{position:static}
+#tab-vision .side .btns,#tab-sprint .side .btns,#tab-ladder .side .btns,#tab-games .side .btns,#tab-spot .side .btns,#tab-safe .side .btns{position:static}
 #spLives{letter-spacing:2px;color:var(--bad)}
 .plw-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 /* Prompt 20E: intro tutorial */
@@ -8562,6 +8611,9 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .so-ch .btn{min-height:48px}
 .so-ch .btn.so-right{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel));opacity:1}
 .so-ch .btn.so-wrong{border-color:var(--bad);color:var(--bad);opacity:1}
+.sf-ch{grid-template-columns:1fr 1fr 1fr}
+.sf-ch .btn{font-size:18px;font-weight:600}
+#fboard{position:relative}
 </style>
 
 </body>
