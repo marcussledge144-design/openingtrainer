@@ -4899,13 +4899,13 @@ function hangAfter(g,mv){var m=g.move(mv);if(!m)return null;var out=null;
 (function(){
   document.addEventListener("click",function(e){
     var w=e.target.closest&&e.target.closest("[data-plw]");
-    if(w){e.stopPropagation();var k=w.dataset.plw,P=PLW;PLW=null;if(!P||!PL||PL.over)return;
+    if(w){e.stopPropagation();var k=w.dataset.plw,P=PLW;PLW=null;plwStage();if(!P||!PL||PL.over)return;
       if(k==="go"){if(PL.busy||PL.g.turn()!==PL.col)return;var m=PL.g.move({from:P.from,to:P.to,promotion:"q"});if(m){PL.sel=null;PL.last=m;PL.best=null;plDraw();if(!plEnd()){plMsg("Thinking…");plEngine()}}}
       else{PL.sel=null;plDraw();plMsg("Good. Look for a move that keeps your pieces safe.")}return}
     var s=e.target.closest&&e.target.closest("#yboard .sq");if(!s||!PL||PL.over||PL.busy||!PL.sel||PL.sel===s.dataset.sq)return;
     if(!bdOpt().warn||PL.g.turn()!==PL.col)return;
     var h=hangAfter(PL.g,{from:PL.sel,to:s.dataset.sq,promotion:"q"});if(!h)return;
-    e.stopPropagation();e.preventDefault();PLW={from:PL.sel,to:s.dataset.sq};
+    e.stopPropagation();e.preventDefault();PLW={from:PL.sel,to:s.dataset.sq,sq:h.sq};
     plMsg("<b>Careful.</b> After this move your "+PNM[h.piece]+" on "+h.sq+" could be taken "+(h.free?"for free":"by a "+PNM[h.by])+"."
       +'<span class="plw-b"><button class="btn primary" data-plw="no">Pick another move</button><button class="btn" data-plw="go">Play it anyway</button></span>',"no")},true);
   if(window.__OT_TEST)window.__plw={hang:function(fen,from,to){return hangAfter(new Chess(fen),{from:from,to:to,promotion:"q"})}};
@@ -5000,9 +5000,34 @@ function tutMove(d){if(!TUT)return;var n=INTROS[TUT.th].scenes.length;if(d>0&&TU
     if(k==="Escape"){e.preventDefault();e.stopPropagation();introEnd()}
     else if(k==="ArrowRight"||k==="Enter"){if(k==="Enter"&&e.target.closest&&e.target.closest("#tut button"))return;e.preventDefault();e.stopPropagation();tutMove(1)}
     else if(k==="ArrowLeft"){e.preventDefault();e.stopPropagation();tutMove(-1)}},true);
-  var sx=null;document.addEventListener("touchstart",function(e){if(TUT&&e.touches.length===1)sx=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
-  document.addEventListener("touchend",function(e){if(!TUT||!sx)return;var t=e.changedTouches[0],dx=t.clientX-sx[0],dy=t.clientY-sx[1];sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)tutMove(dx<0?1:-1)},{passive:true});
+  var sx=null;function tb(){return $("#tut .tut-body")}
+  document.addEventListener("touchstart",function(e){if(TUT&&e.touches.length===1){sx=[e.touches[0].clientX,e.touches[0].clientY];var b=tb();if(b)b.style.transition="none"}},{passive:true});
+  // Rubber band: the scene follows your finger; past the first or last scene it moves a third as far and springs back.
+  document.addEventListener("touchmove",function(e){if(!TUT||!sx)return;var dx=e.touches[0].clientX-sx[0],dy=e.touches[0].clientY-sx[1];if(Math.abs(dy)>Math.abs(dx))return;var n=INTROS[TUT.th].scenes.length,edge=(dx>0&&TUT.i===0)||(dx<0&&TUT.i>=n-1);
+    var b=tb();if(b)b.style.transform="translateX("+(edge?dx/3:dx/1.6)+"px)"},{passive:true});
+  document.addEventListener("touchend",function(e){if(!TUT||!sx)return;var t=e.changedTouches[0],dx=t.clientX-sx[0],dy=t.clientY-sx[1];sx=null;var b=tb();if(b){b.style.transition="transform .28s cubic-bezier(.2,.9,.3,1.2)";b.style.transform=""}
+    var n=INTROS[TUT.th].scenes.length,edge=(dx>0&&TUT.i===0)||(dx<0&&TUT.i>=n-1);if(!edge&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)tutMove(dx<0?1:-1)},{passive:true});
   if(window.__OT_TEST)window.__tut={run:introRun,cur:function(){return TUT},scenes:function(th){return INTROS[th].scenes},all:function(){return Object.keys(INTROS)},theme:introTheme};
+})();
+/* ---------- Overnight Dec 23: motion pass (Marcus's UI notes) ----------
+   1. Success pulses: a right answer, a solved puzzle or a "Saved" button gets a short pulse you can feel.
+   2. Frequency of use: the more successes you have seen, the calmer the pulse (full, then soft, then a glow).
+      Count in localStorage ot_okn (this device only, not synced).
+   3. Stage the focus: the blunder warning dims the board except the move and the piece in danger.
+   4. Rubber band: swiping past the first or last scene of an intro drags with resistance and springs back.
+   Everything respects prefers-reduced-motion. */
+function okLevel(){var n=0;try{n=+localStorage.getItem("ot_okn")||0}catch(x){}return n<30?"ok-full":n<150?"ok-soft":"ok-calm"}
+function okPulse(el){if(!el)return;try{localStorage.setItem("ot_okn",(+localStorage.getItem("ot_okn")||0)+1)}catch(x){}
+  el.classList.remove("ok-full","ok-soft","ok-calm");void el.offsetWidth;el.classList.add(okLevel());
+  clearTimeout(el._okT);el._okT=setTimeout(function(){el.classList.remove("ok-full","ok-soft","ok-calm")},700)}
+function plwStage(){var y=$("#yboard");if(!y)return;y.classList.toggle("plw-stage",!!PLW);y.querySelectorAll(".plw-hot").forEach(function(q){q.classList.remove("plw-hot")});
+  if(PLW)[PLW.from,PLW.to,PLW.sq].forEach(function(q){var e=q&&y.querySelector('.sq[data-sq="'+q+'"]');if(e)e.classList.add("plw-hot")})}
+(function(){
+  var b0=bMsg;bMsg=function(h,k){var r=b0.apply(this,arguments);if(k==="ok")okPulse($("#bMsg"));return r};
+  var s0=setMsg;setMsg=function(t,k){var r=s0.apply(this,arguments);if(k==="ok")okPulse($("#trMsg"));return r};
+  var p0=plMsg;plMsg=function(h,k){var r=p0.apply(this,arguments);plwStage();return r};
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;var t0=b.textContent;
+    setTimeout(function(){if(b.isConnected&&b.textContent!==t0&&/^\s*Saved/.test(b.textContent))okPulse(b)},60)},true);
 })();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
@@ -6186,6 +6211,18 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .tut-wrap .tut-cta .btn{width:auto;margin:0}
 .tut-cta .ob-go{flex:1}
 .tut-again{display:block;margin:10px 0 0;padding:10px 0;min-height:44px}
+/* Overnight Dec 23: motion pass */
+@keyframes okFull{0%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}35%{transform:scale(1.035)}100%{transform:scale(1);box-shadow:0 0 0 14px color-mix(in srgb,var(--accent) 0%,transparent)}}
+@keyframes okSoft{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}100%{box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 0%,transparent)}}
+@keyframes okCalm{0%{background-color:color-mix(in srgb,var(--accent) 22%,transparent)}100%{}}
+.ok-full{animation:okFull .55s cubic-bezier(.2,.8,.2,1)}
+.ok-soft{animation:okSoft .5s ease-out}
+.ok-calm{animation:okCalm .5s ease-out}
+@keyframes wipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.tut-cap h1,.tour-card h2{animation:wipeIn .42s cubic-bezier(.2,.8,.2,1) both}
+#yboard.plw-stage .sq:not(.plw-hot){filter:brightness(.62) saturate(.7);transition:filter .25s}
+#yboard.plw-stage .sq.plw-hot{box-shadow:inset 0 0 0 4px #e0443e}
+@media (prefers-reduced-motion:reduce){.ok-full,.ok-soft,.ok-calm,.tut-cap h1,.tour-card h2{animation:none}}
 </style>
 
 </body>
