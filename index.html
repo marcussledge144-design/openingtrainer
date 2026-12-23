@@ -7071,8 +7071,49 @@ var INTROS={fork:{name:"fork",title:"Forks",scenes:[
   {fen:"4k3/8/8/8/7b/8/8/2KQ4 w - - 0 1",moves:["d1a4"],t:"The queen forks in eight directions.",d:"Qa4 gives check and attacks the bishop on h4. After the king moves, the bishop falls.",arrows:[["a4","e8"],["a4","h4"]]},
   {fen:"6k1/8/2q5/3N4/8/8/8/6K1 w - - 0 1",t:"Now you find one.",d:"White to move. Find the knight jump that hits the king and the queen together. Look for checks first: they must be answered.",answer:["d5e7"],arrows:[["e7","g8"],["e7","c6"]],last:true}
 ]}};
+INTROS.pin={name:"pin",title:"Pins",scenes:[
+  {fen:"4k3/8/2n5/1B6/8/8/8/4K3 b - - 0 1",t:"A pin: the piece in front can't move.",d:"The knight is stuck. If it moves, the bishop would be attacking the king, and that is not allowed.",arrows:[["b5","e8"]]},
+  {fen:"4k3/8/2n5/1B6/3P4/8/8/4K3 w - - 0 1",moves:["d4d5","e8e7","d5c6"],t:"Attack the piece that can't run.",d:"d5 hits the pinned knight. It can't move away, so White wins it next move.",arrows:[["d5","c6"],["b5","e8"]],arrowAt:1},
+  {fen:"4k3/8/2n5/8/8/8/8/4KB2 w - - 0 1",t:"Now you find one.",d:"White to move. Find the bishop move that pins the knight to the king.",answer:["f1b5"],arrows:[["b5","e8"]],last:true}]};
+INTROS.skewer={name:"skewer",title:"Skewers",scenes:[
+  {fen:"8/5q2/8/3k4/2B5/1P6/8/4K3 b - - 0 1",t:"A skewer is a pin turned around.",d:"The bigger piece is in front. The king is in check and must step aside, and the queen behind it is lost.",arrows:[["c4","d5"],["d5","f7"]]},
+  {fen:"8/5q2/8/3k4/8/1P6/4B3/4K3 w - - 0 1",moves:["e2c4","d5e5","c4f7"],t:"Check first, then take.",d:"Bc4 checks the king. The king moves, and the bishop takes the queen behind it.",arrows:[["c4","d5"],["c4","f7"]],arrowAt:1},
+  {fen:"8/q3k3/8/8/8/8/8/4K2R w - - 0 1",t:"Now you find one.",d:"White to move. Find the rook check that lines up the king and the queen.",answer:["h1h7"],arrows:[["h7","e7"],["e7","a7"]],last:true}]};
+INTROS.disc={name:"discovered attack",title:"Discovered attacks",scenes:[
+  {fen:"8/4q3/7k/8/8/4N3/8/K3R3 w - - 0 1",t:"One piece moves, another attacks.",d:"The knight is standing in front of the rook. When it moves, the rook suddenly sees the queen.",arrows:[["e1","e7"]]},
+  {fen:"8/4q3/7k/8/8/4N3/8/K3R3 w - - 0 1",moves:["e3f5","h6g6","e1e7"],t:"Two threats with one move.",d:"Nf5 gives check, and the rook now attacks the queen. Black must deal with the check, so the queen falls.",arrows:[["f5","h6"],["e1","e7"]],arrowAt:1},
+  {fen:"3r3k/8/8/8/3N4/8/8/B3K3 w - - 0 1",t:"Now you find one.",d:"White to move. Move the knight so the bishop gives check, and make the knight attack the rook too.",answer:["d4e6"],arrows:[["a1","h8"],["e6","d8"]],last:true}]};
+INTROS.dc={name:"double check",title:"Double check",scenes:[
+  {fen:"4k3/6b1/8/8/4N3/8/8/4R1K1 w - - 0 1",moves:["e4f6"],t:"Double check: two pieces give check at once.",d:"Nf6 checks the king, and so does the rook behind it. Taking the knight doesn't help, because the rook still gives check.",arrows:[["f6","e8"],["e1","e8"]]},
+  {fen:"4k3/6b1/5N2/8/8/8/8/4R1K1 b - - 0 1",moves:["e8f8"],t:"The king has to move.",d:"You can't block two checks or capture two pieces at once. Only a king move is legal, which often leaves it in trouble.",arrows:[["e1","e8"]],arrowAt:0},
+  {fen:"4k3/8/8/8/8/8/4B3/4R1K1 w - - 0 1",t:"Now you find one.",d:"White to move. Find a bishop move that gives check while the rook behind it checks too.",answer:["e2b5"],arrows:[["b5","e8"],["e1","e8"]],last:true}]};
+INTROS.back={name:"back-rank mate",title:"Back-rank mates",scenes:[
+  {fen:"6k1/5ppp/8/8/8/8/8/4R1K1 w - - 0 1",moves:["e1e8"],t:"The king is boxed in by its own pawns.",d:"Re8 is checkmate. The pawns on f7, g7 and h7 take away every escape square.",arrows:[["e8","g8"]]},
+  {fen:"4r1k1/5ppp/8/8/8/7P/5PP1/6K1 b - - 0 1",moves:["e8e1","g1h2"],t:"Give your own king some air.",d:"Here White moved the h-pawn earlier. When the rook checks, the king just steps to h2.",arrows:[["e1","g1"]],arrowAt:1},
+  {fen:"6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",t:"Now you find one.",d:"White to move. Find the checkmate on the back rank.",answer:["d1d8"],arrows:[["d8","g8"]],last:true}]};
+INTROS.hang={name:"free pieces",title:"Free pieces",scenes:[
+  {fen:"4k3/8/8/8/3n4/8/1B6/4K3 w - - 0 1",t:"A piece nobody defends is free.",d:"Nothing guards the knight on d4. Before every move, ask: what is attacked, and what is undefended?",arrows:[["b2","d4"]]},
+  {fen:"4k3/8/8/8/3n4/8/1B6/4K3 w - - 0 1",moves:["b2d4"],t:"Take it.",d:"Bxd4 wins a whole knight for nothing. Most beginner games are decided by moves like this.",arrows:[]},
+  {fen:"4k3/8/8/r7/8/8/8/Q3K3 w - - 0 1",t:"Now you find one.",d:"White to move. Which black piece has no defender?",answer:["a1a5"],arrows:[["a1","a5"]],last:true}]};
+INTROS.trap={name:"trapped piece",title:"Trapped pieces",scenes:[
+  {fen:"4k3/8/8/8/8/8/bPP5/2K5 w - - 0 1",moves:["b2b3"],t:"A piece with no safe squares is lost.",d:"After b3 the bishop on a2 has nowhere safe to go. b1 is guarded by the king and b3 by the c-pawn.",arrows:[["c1","b1"],["c2","b3"]]},
+  {fen:"4k3/8/8/8/8/1P6/b1P5/2K5 b - - 0 1",moves:["e8d7","c1b2"],t:"Then go and get it.",d:"The king walks to b2, and the bishop still can't escape.",arrows:[["b2","a2"]]},
+  {fen:"4k3/8/8/8/8/8/5PPb/5K2 w - - 0 1",t:"Now you find one.",d:"White to move. Find the pawn move that traps the bishop.",answer:["g2g3"],arrows:[["f1","g1"],["f2","g3"]],last:true}]};
+INTROS.remove={name:"remove the defender",title:"Remove the defender",scenes:[
+  {fen:"6k1/6p1/5n2/3b2B1/8/8/8/3R2K1 w - - 0 1",t:"Find the piece holding things together.",d:"The rook attacks the bishop on d5, but the knight on f6 defends it.",arrows:[["d1","d5"],["f6","d5"]]},
+  {fen:"6k1/6p1/5n2/3b2B1/8/8/8/3R2K1 w - - 0 1",moves:["g5f6","g7f6","d1d5"],t:"Take the defender, then take the piece.",d:"Bxf6 removes the guard. After gxf6, the bishop on d5 has no defender and the rook takes it.",arrows:[["d1","d5"]],arrowAt:2},
+  {fen:"6k1/1p6/2n5/1B2b3/8/8/8/4R1K1 w - - 0 1",t:"Now you find one.",d:"White to move. The rook attacks the bishop on e5. Which piece defends it, and how do you remove it?",answer:["b5c6"],arrows:[["e1","e5"],["c6","e5"]],last:true}]};
+INTROS.defl={name:"deflection",title:"Deflection and overload",scenes:[
+  {fen:"6k1/2q5/8/n3b3/1B6/8/8/4R1K1 w - - 0 1",t:"One defender, two jobs.",d:"The queen guards the knight on a5 and the bishop on e5. That is too much work for one piece.",arrows:[["c7","a5"],["c7","e5"]]},
+  {fen:"6k1/2q5/8/n3b3/1B6/8/8/4R1K1 w - - 0 1",moves:["b4a5","c7a5","e1e5"],t:"Pull it away, then strike.",d:"After Bxa5, if the queen takes back, nothing guards e5 and the rook wins the bishop. If it doesn't, White is simply a knight up.",arrows:[["e1","e5"]],arrowAt:2},
+  {fen:"7k/8/4q3/8/2n3b1/1B6/8/1K4R1 w - - 0 1",t:"Now you find one.",d:"White to move. The black queen guards two pieces. Take one, and the other falls.",answer:["b3c4"],arrows:[["e6","c4"],["e6","g4"]],last:true}]};
+INTROS.attr={name:"attraction",title:"Attraction",scenes:[
+  {fen:"6k1/2q3pp/8/6N1/8/8/8/K4R2 w - - 0 1",t:"Sometimes you give a piece to drag the king.",d:"If the king were on f8, the knight could jump to e6 and attack the king and the queen together.",arrows:[["g5","e6"]]},
+  {fen:"6k1/2q3pp/8/6N1/8/8/8/K4R2 w - - 0 1",moves:["f1f8","g8f8","g5e6"],t:"The sacrifice pulls the king in.",d:"Rf8 is check and the king has to take. Then Ne6 forks the king and the queen, and White gets more back.",arrows:[["e6","f8"],["e6","c7"]],arrowAt:3},
+  {fen:"1k6/pp3q2/8/1N6/8/8/8/2R4K w - - 0 1",t:"Now you find one.",d:"White to move. Which sacrifice drags the king onto a square where the knight can fork it?",answer:["c1c8"],arrows:[["b5","d6"]],last:true}]};
+var INTRO_KEYS={fork:"fork",pin:"pin",skewer:"skewer",discoveredAttack:"disc",discoveredCheck:"disc",l2_disc:"disc",doubleCheck:"dc",l3_dc:"dc",backRankMate:"back",l2_back:"back",hangingPiece:"hang",l2_hang:"hang",trappedPiece:"trap",l2_trap:"trap",capturingDefender:"remove",l3_remove:"remove",deflection:"defl",l3_defl:"defl",attraction:"attr",l3_attr:"attr"};
 var TUT=null,TUTK=0;
-function introTheme(L){if(!L)return null;var k=[L.theme,L.set,L.id,L.ref].join(" ");return /fork/.test(k)?"fork":null}
+function introTheme(L){if(!L)return null;var ks=[L.theme,L.set,L.id,L.ref];for(var i=0;i<ks.length;i++){if(ks[i]&&INTRO_KEYS[ks[i]])return INTRO_KEYS[ks[i]]}return /fork/.test(ks.join(" "))?"fork":null}
 function introSeen(th){return (store.get("ot_intro",[])||[]).indexOf(th)>=0}
 function introMark(th){var a=store.get("ot_intro",[])||[];if(a.indexOf(th)<0){a.push(th);store.set("ot_intro",a)}}
 function tutArrows(list){if(!list||!list.length)return "";var NS='<svg class="tut-ov" viewBox="0 0 8 8" aria-hidden="true"><defs><marker id="tutH" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0443e"/></marker></defs>';
@@ -7097,7 +7138,7 @@ function introEnd(){if(!TUT)return;var th=TUT.th,a=TUT.after;clearTimeout(TUT.tm
 function tutMove(d){if(!TUT)return;var n=INTROS[TUT.th].scenes.length;if(d>0&&TUT.i>=n-1)return introEnd();TUT.i=Math.max(0,Math.min(n-1,TUT.i+d));tutScene()}
 (function(){
   var li0=lessonIntro;lessonIntro=function(L,c,ci,li,go){li0.apply(this,arguments);var th=introTheme(L);if(!th||!INTROS[th])return;
-    var body=document.querySelector("#lintro .ob-body");if(body&&!body.querySelector("[data-tutw]"))body.insertAdjacentHTML("beforeend",'<button class="ob-link tut-again" data-tutw="'+th+'">Watch the '+INTROS[th].name+' intro</button>');
+    var body=document.querySelector("#lintro .ob-body");if(body&&!body.querySelector("[data-tutw]"))body.insertAdjacentHTML("beforeend",'<button class="ob-link tut-again" data-tutw="'+th+'">Watch the intro: '+INTROS[th].title+'</button>');
     if(!introSeen(th)&&(!window.__OT_TEST||window.__INTRO_TEST))introRun(th)};
   document.addEventListener("click",function(e){var w=e.target.closest("[data-tutw]");if(w){e.stopPropagation();introRun(w.dataset.tutw);return}
     var b=e.target.closest("#tut [data-tut]");if(!b||!TUT)return;var k=b.dataset.tut;
@@ -7110,7 +7151,7 @@ function tutMove(d){if(!TUT)return;var n=INTROS[TUT.th].scenes.length;if(d>0&&TU
     else if(k==="ArrowLeft"){e.preventDefault();e.stopPropagation();tutMove(-1)}},true);
   var sx=null;document.addEventListener("touchstart",function(e){if(TUT&&e.touches.length===1)sx=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
   document.addEventListener("touchend",function(e){if(!TUT||!sx)return;var t=e.changedTouches[0],dx=t.clientX-sx[0],dy=t.clientY-sx[1];sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)tutMove(dx<0?1:-1)},{passive:true});
-  if(window.__OT_TEST)window.__tut={run:introRun,cur:function(){return TUT},scenes:function(th){return INTROS[th].scenes}};
+  if(window.__OT_TEST)window.__tut={run:introRun,cur:function(){return TUT},scenes:function(th){return INTROS[th].scenes},all:function(){return Object.keys(INTROS)},theme:introTheme};
 })();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).

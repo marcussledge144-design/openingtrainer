@@ -20,10 +20,12 @@ def check(name, ok, info=""):
 SETUP = ("localStorage.clear();localStorage.setItem('ot_setup',JSON.stringify({style:'classic',level:'beginner',sound:false,theme:'light'}));"
          "localStorage.setItem('ot_pro','true');localStorage.setItem('ot_trialseen','1');localStorage.setItem('ot_tour','1')")
 FIND = "(()=>{for(const l of __p.levels()){const i=l.ch[0].lessons.findIndex(s=>/fork/.test([s.theme,s.set,s.id,s.ref].join(' ')));if(i>=0)return [l.lv,i]}return null})()"
-VERIFY = """(()=>{return __tut.scenes('fork').map((sc,i)=>{const g=new Chess(sc.fen);const mv=sc.moves||sc.answer||[];const upto=sc.arrowAt==null?mv.length:sc.arrowAt;
+VERIFY = """(()=>{return __tut.all().flatMap(th=>__tut.scenes(th).map((sc,i)=>{i=th+' '+i;const g=new Chess(sc.fen);const mv=sc.moves||sc.answer||[];const upto=sc.arrowAt==null?mv.length:sc.arrowAt;
   for(let j=0;j<upto;j++){const u=mv[j];if(!g.move({from:u.slice(0,2),to:u.slice(2,4)}))return 'scene '+i+' illegal '+u}
-  if(!sc.arrows)return null;const f=sc.arrows[0][0];if(g.moves({verbose:true}).some(m=>m.to===f))return 'scene '+i+' forker can be taken';
-  for(const a of sc.arrows){const p=g.get(a[1]);if(!p||p.color===g.get(f).color)return 'scene '+i+' target '+a[1]+' is not an enemy piece'}return null}).filter(Boolean)})()"""
+  if(!sc.arrows||th!=='fork')return null;const f=sc.arrows[0][0];if(g.moves({verbose:true}).some(m=>m.to===f))return 'scene '+i+' forker can be taken';
+  for(const a of sc.arrows){const p=g.get(a[1]);if(!p||p.color===g.get(f).color)return 'scene '+i+' target '+a[1]+' is not an enemy piece'}return null})).concat(__tut.all().map(th=>{const sc=__tut.scenes(th),l=sc[sc.length-1];if(sc.length<3||sc.length>5)return th+' needs 3-5 scenes';if(!l.last||!l.answer)return th+' must end with a find-one scene';
+  const g=new Chess(l.fen);for(const u of l.answer)if(!g.move({from:u.slice(0,2),to:u.slice(2,4)}))return th+' answer illegal';
+  return __p.levels().some(v=>v.ch[0].lessons.some(s=>__tut.theme(s)===th))?null:th+' is not used by any lesson'})).filter(Boolean)})()"""
 
 with sync_playwright() as pw:
     br = pw.chromium.launch()
@@ -31,7 +33,7 @@ with sync_playwright() as pw:
     ctx.add_init_script("window.__INTRO_TEST=true")
     pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(URL); pg.wait_for_timeout(800); pg.evaluate(SETUP); pg.reload(); pg.wait_for_timeout(1500)
-    check("every fork scene is legal, the forker is safe, targets are enemy pieces", pg.evaluate(VERIFY) == [], pg.evaluate(VERIFY))
+    check("every intro scene (all themes) is legal, attackers are safe, targets are enemy pieces, each ends with a find-one and is used by a lesson", pg.evaluate(VERIFY) == [], pg.evaluate(VERIFY))
     node = pg.evaluate(FIND)
     check("a fork lesson exists in the climb", node is not None)
     lv, li = node
@@ -50,7 +52,7 @@ with sync_playwright() as pw:
     check("Show the answer plays Ne7+", pg.evaluate("document.querySelector('#iboard .sq[data-sq=\"e7\"]').getAttribute('aria-label')").endswith("white knight"))
     pg.tap('[data-tut="next"]'); pg.wait_for_timeout(300)
     check("Start lesson closes the tutorial onto the start card and saves it", not pg.is_visible("#tut .tut-board") and pg.is_visible("#lintro") and pg.evaluate("JSON.parse(localStorage.getItem('ot_intro'))") == ["fork"])
-    check("the start card offers Watch the fork intro", pg.is_visible('[data-tutw="fork"]'))
+    check("the start card offers Watch the intro: Forks", pg.is_visible('[data-tutw="fork"]'))
     pg.tap('[data-tutw="fork"]'); pg.wait_for_timeout(300)
     check("Watch the fork intro replays it", pg.is_visible("#tut .tut-board"))
     pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
