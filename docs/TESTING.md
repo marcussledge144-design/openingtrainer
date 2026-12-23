@@ -20,6 +20,7 @@ python3 tests/launch.py 8765  # free skills test with no card, results show leve
 - `tests/guess.py`: Guess the move. Every model game legal, ends in mate, one note per guessed move; a perfect run scores and saves; a wrong guess plays the real move.
 - `tests/spot.py`: Spot the idea. 4 choices include the right idea, name then move scoring, wrong move shows the answer, round saves per-theme counts and best.
 - `tests/safe.py`: Blunder check. Re-verifies every generated position (bad move hangs a 3+ piece for free; safe moves leave nothing free, no check, no mate in one), scoring, board side, best saved.
+- `tests/home.py`: welcome fork board (shows, loops, Get started on screen), Home has one ink button, its lesson matches the Learn row and opens that lesson.
 - `tests/a11y.py`: overnight Dec 22. No downloaded audit tool: checks every visible `<img>` has alt, every button/link has a name, every field has a label, and text meets WCAG AA contrast, on 11 app screens (phone/desktop x light/dark) and every static page. Chess pieces and boards are skipped (they are pictures). Set `PYTHONIOENCODING=utf-8` on Windows if a problem line has a symbol in it.
 python3 tests/p18.py 8765     # My repertoire: board editor, branch, rename, delete/undo, 3 clean runs, due dates, practice-all branching, PGN round trip, 200-line cap, games, course untouched
 python3 tests/p19.py 8765     # opening catalog: every course opens, a note on every move, plans, traps, play it out, old progress kept (--quick for a sample)

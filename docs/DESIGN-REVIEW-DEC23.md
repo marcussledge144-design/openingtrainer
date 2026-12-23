@@ -1,6 +1,6 @@
 # Design review: making ChessSplits look hand-made (Dec 23, overnight)
 
-You asked two things: which tools people use to keep AI-built sites from looking AI-made, and what we should change on ours. Nothing in this file has been changed in the app yet. It is a list for us to go through together. The tool research is in `docs/research/design-tools.md`.
+You asked two things: which tools people use to keep AI-built sites from looking AI-made, and what we should change on ours. **Update, Dec 23 (after Marcus said go):** items 1, 2, 3, 4, 5, 6 and the welcome-screen copy from 7 are built and shipped in ?v=41; see "What got built" at the end. Item 8 (share image) is still open. The tool research is in `docs/research/design-tools.md`.
 
 ## Short answer
 
@@ -74,3 +74,14 @@ Each item has the effort, the risk, and what you'd see.
 - Item 4 (type and radius scale): go ahead screen by screen?
 - Item 6: remove Barlow?
 - OK to run `npx impeccable detect` once?
+
+## What got built (Dec 23, after your go-ahead)
+- **Welcome board:** a small board under the headline plays a knight fork on a loop (Nc7+, the king moves, Nxa8), with one caption line per step. Reduced-motion users see the fork position still. "Get started" stays on screen at 375x812 and 1280x720.
+- **Copy:** "A coach and a plan, not just puzzles. From your first move to 2000." is now "The moves, the tricks and the plans, one short lesson at a time." (the unproven 2000 claim is gone). The legal links no longer wrap one word onto its own line.
+- **Home, one next step:** a beginner with no lessons done sees "Start with lesson 1." and a single ink "Start: The rook" button, with "Already know the rules? Find your strengths" as a text link. Anyone else sees "Find your strengths" as the button and the quick check and lessons as "Or…" links. Rated players keep the climb ladder, which already had one main action.
+- **Home rows:** the current row (Learn or Today's 10) is taller with a bigger title; Learn shows a progress bar for the level; Goal planner is a quiet dashed row.
+- **Stripes:** the two left-stripe notes in game review are now tinted boxes.
+- **Fonts:** Barlow and the mono font are gone; everything is Rubik with even-width digits. The page is 86 KB lighter.
+- **Scales:** font sizes went from 29 values to 14 (10 in the scale, 4 tiny evaluation-bar labels kept); radii from 17 to 6. DESIGN.md's token header now describes the real light theme instead of the retired dark one.
+- **Impeccable detector:** 77 findings before, 35 after. What's left: 29 one-off colours (move-quality colours, piece sets, share-card art), the evaluation-bar micro labels, the optional Neon piece set's glow and one fallback font name. None are layout problems.
+- **Bug found on the way (already live before this):** on first load the Home Learn row could name a lesson from the old 5-level map (for example "Level 2 · next: Free pieces") while the button opened a different one. Home now refreshes once the 20-level Learn code is ready, so the row, the button and the lesson that opens always match. `tests/home.py` checks it.

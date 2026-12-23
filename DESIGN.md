@@ -1,128 +1,140 @@
 ---
 name: ChessSplits
-description: Chess training as a speedrun toward your rating goal, where every lesson, line and session is a split with a personal best to beat.
+description: "Chess lessons, puzzles and game review for beginners. World: The climb (light, Rubik, ink actions, green means progress). Rewritten Dec 23, 2026 to match the shipped app."
 colors:
-  ink-navy: "#0b0e14"
-  panel-navy: "#121722"
-  panel-raised: "#181e2b"
-  hairline: "#222938"
-  chalk: "#e8ebf1"
-  slate-mute: "#8d96a7"
-  pb-gold: "#f2c94c"
-  ahead-green: "#3ddc84"
-  behind-red: "#ff5c5c"
-  on-gold: "#15110a"
-  on-green: "#06140c"
+  background: "#eef1ee"
+  panel: "#ffffff"
+  panel-soft: "#f4f6f4"
+  hairline: "#dde3df"
+  ink: "#101418"
+  mute: "#5e6a66"
+  progress-green: "#1f9d63"
+  text-green: "#177a4c"
+  gold: "#a36b00"
+  bad: "#c0392b"
+  on-ink: "#ffffff"
+  board-light: "#f0ede4"
+  board-dark: "#86a38f"
+  dark-background: "#121619"
+  dark-panel: "#1b2024"
+  dark-panel-soft: "#22282d"
+  dark-hairline: "#2c343a"
+  dark-text: "#eef1ee"
+  dark-mute: "#9aa7a1"
+  dark-green: "#6ee7a8"
+  dark-gold: "#f5c451"
+  dark-bad: "#ff7a7a"
 typography:
   display:
-    fontFamily: "JetBrains Mono, ui-monospace, Menlo, Consolas, monospace"
+    fontFamily: "Rubik, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "52px"
-    fontWeight: 500
-    lineHeight: 1
-    letterSpacing: "-0.02em"
-  split-time:
-    fontFamily: "JetBrains Mono, ui-monospace, Menlo, Consolas, monospace"
-    fontSize: "24px"
-    fontWeight: 500
-    letterSpacing: "-0.02em"
+    fontWeight: 600
+    lineHeight: 1.05
+  hero:
+    fontFamily: "Rubik, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "40px"
+    fontWeight: 600
+    lineHeight: 1.1
+  hero-compact:
+    fontFamily: "Rubik, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "34px"
+    fontWeight: 600
+    lineHeight: 1.1
   page-title:
-    fontFamily: "Barlow, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "26px"
-    fontWeight: 700
+    fontFamily: "Rubik, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "28px"
+    fontWeight: 600
     lineHeight: 1.15
-    letterSpacing: "-0.015em"
-  headline:
-    fontFamily: "Barlow, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "18px"
-    fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "-0.01em"
+  section:
+    fontFamily: "Rubik, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "22px"
+    fontWeight: 600
+    lineHeight: 1.2
   title:
-    fontFamily: "Barlow, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "17px"
-    fontWeight: 700
+    fontFamily: "Rubik, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "18px"
+    fontWeight: 600
     lineHeight: 1.3
   body:
-    fontFamily: "Barlow, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Rubik, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "16px"
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 1.45
-    letterSpacing: "0.005em"
   body-small:
-    fontFamily: "Barlow, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "14px"
-    fontWeight: 500
-    lineHeight: 1.3
-  number:
-    fontFamily: "JetBrains Mono, ui-monospace, Menlo, Consolas, monospace"
+    fontFamily: "Rubik, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "15px"
-    fontWeight: 500
-    letterSpacing: "-0.02em"
-    fontFeature: "tnum"
-  label:
-    fontFamily: "Barlow, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontWeight: 400
+    lineHeight: 1.4
+  caption:
+    fontFamily: "Rubik, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.35
+  micro:
+    fontFamily: "Rubik, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "11px"
-    fontWeight: 700
-    letterSpacing: "0.08em"
+    fontWeight: 500
+    lineHeight: 1.2
+  pieces:
+    fontFamily: "NotoChess"
+    fontSize: "1em"
+    fontWeight: 400
 rounded:
-  tag: "3px"
-  chip: "4px"
-  r: "6px"
+  tag: "4px"
+  chip: "8px"
+  control: "12px"
+  card: "16px"
+  sheet: "22px"
+  pill: "99px"
 spacing:
-  row-y: "13px"
+  row-y: "12px"
   row-x: "14px"
   gap: "12px"
   panel: "16px"
 components:
   button-primary:
-    backgroundColor: "{colors.pb-gold}"
-    textColor: "{colors.on-gold}"
-    rounded: "{rounded.r}"
-    padding: "8px 12px"
-    height: "40px"
-  button-go:
-    backgroundColor: "{colors.pb-gold}"
-    textColor: "{colors.on-gold}"
-    rounded: "{rounded.r}"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.on-ink}"
+    rounded: "{rounded.control}"
     height: "52px"
-    width: "100%"
   button-secondary:
-    backgroundColor: "{colors.panel-raised}"
-    textColor: "{colors.chalk}"
-    rounded: "{rounded.r}"
-    padding: "8px 12px"
-    height: "40px"
-  segment-on:
-    backgroundColor: "{colors.chalk}"
-    textColor: "{colors.ink-navy}"
-    rounded: "{rounded.r}"
-  run-panel:
-    backgroundColor: "{colors.panel-navy}"
-    textColor: "{colors.chalk}"
-    rounded: "{rounded.r}"
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    height: "44px"
+  text-link:
+    textColor: "{colors.ink}"
+    height: "44px"
+  card:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
     padding: "16px"
-  split-row:
-    backgroundColor: "{colors.panel-navy}"
-    textColor: "{colors.chalk}"
+  home-row:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+    typography: "{typography.body}"
+    height: "58px"
+  home-row-current:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
     typography: "{typography.title}"
-    padding: "13px 14px"
-    height: "60px"
-  split-row-current:
-    backgroundColor: "{colors.panel-raised}"
-    textColor: "{colors.chalk}"
+    height: "84px"
+  coach-sheet:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sheet}"
+    padding: "16px"
   pill:
-    backgroundColor: "{colors.ink-navy}"
-    textColor: "{colors.slate-mute}"
-    rounded: "{rounded.chip}"
-    typography: "{typography.label}"
-  input:
-    backgroundColor: "{colors.panel-raised}"
-    textColor: "{colors.chalk}"
-    rounded: "{rounded.r}"
-    height: "42px"
+    backgroundColor: "{colors.panel-soft}"
+    textColor: "{colors.mute}"
+    rounded: "{rounded.pill}"
+    typography: "{typography.caption}"
 ---
 
-> **Current world: The climb (Dec 17, 2026).** Light by default, Rubik everywhere (tabular figures for numbers), ink `#101418` main buttons, text green `#177a4c`, progress green `#1f9d63`, background `#eef1ee`, white cards, radius 16–22, sentence-case labels (no uppercase tracking), sage last-move tint. Dark is an optional Settings theme. Where older sections below mention gold main actions, JetBrains Mono numbers, 6px radii or "dark only", they describe the retired Splits world and no longer apply.
+> **Current world: The climb (Dec 17, 2026; header tokens rewritten Dec 23).** Type scale: 11 / 13 / 15 / 16 / 18 / 22 / 28 / 34 / 40 / 52 px (sizes under 11 only on the evaluation bar). Radii: 4 / 8 / 12 / 16 / 22 / pill. No coloured left stripes on boxes; tint the background instead. Light by default, Rubik everywhere (tabular figures for numbers), ink `#101418` main buttons, text green `#177a4c`, progress green `#1f9d63`, background `#eef1ee`, white cards, radius 16–22, sentence-case labels (no uppercase tracking), sage last-move tint. Dark is an optional Settings theme. Where older sections below mention gold main actions, JetBrains Mono numbers, 6px radii or "dark only", they describe the retired Splits world and no longer apply.
 
 # Design System: ChessSplits
 
