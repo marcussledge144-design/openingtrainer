@@ -920,7 +920,7 @@ a{color:var(--text);text-decoration:underline}
 @keyframes obIn{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 
 /* dragging pieces */
-#board,#xboard,#pboard,#bboard,#yboard,#vboard,#sboard,#mboard{touch-action:none;-webkit-user-select:none;user-select:none}
+#board,#xboard,#pboard,#bboard,#yboard,#vboard,#sboard,#mboard,#gboard{touch-action:none;-webkit-user-select:none;user-select:none}
 #board .sq .pc,#xboard .sq .pc,#pboard .sq .pc,#bboard .sq .pc{cursor:grab}
 body.dragging,body.dragging *{cursor:grabbing!important}
 .drag-ghost{position:fixed;left:0;top:0;z-index:90;pointer-events:none;display:flex;align-items:center;justify-content:center;line-height:1;will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
@@ -1078,6 +1078,18 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
       <div class="msg" id="ldMsg" role="status" aria-live="polite"></div>
       <div class="btns" id="ldBtns"></div>
       <div class="xcount" id="ldNote"></div>
+    </div>
+  </div>
+</section>
+<section id="tab-games" hidden>
+  <h1 class="pg-title" id="mgH">Guess the move</h1>
+  <p id="mgSub" style="color:var(--mute);margin:0 0 10px;font-size:15px">Famous short games. Play the winner's side and guess each move. After every move you get one line on why it works.</p>
+  <div id="mgList"></div>
+  <div class="tr-wrap" id="mgPlay" hidden>
+    <div><div class="vs-top"><span class="vs-t" id="mgScore" aria-live="polite">0</span><span class="vs-m" id="mgOf"></span></div><div class="board" id="gboard" aria-label="Chess board"></div></div>
+    <div class="side">
+      <div class="msg" id="mgMsg" role="status" aria-live="polite"></div>
+      <div class="btns" id="mgBtns"></div>
     </div>
   </div>
 </section>
@@ -6841,7 +6853,7 @@ var NAV_ITEMS=[["home","Home"],["basics","Learn"],["puzzles","Puzzles"],["openin
 var NAV_IC={home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',basics:'<path d="M3 20l6-10 4 6 3-4 5 8z"/>',puzzles:'<path d="M9 4h6v3a2 2 0 1 0 0 4v3h-3a2 2 0 1 0-4 0H4v-6h3a2 2 0 1 0 0-4V4z"/>',openings:'<path d="M4 6h16M4 12h10M4 18h7"/>',leaks:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',more:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>'};
 var NAV_CUR="home";
 function navSvg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAV_IC[k]+'</svg>'}
-function navGroup(t){return t==="sprint"||t==="ladder"?"puzzles":t==="rep"||t==="explorer"?"openings":t==="endg"||t==="vision"||t==="skills"||t==="stats"||t==="goal"||t==="play"?"more":t}
+function navGroup(t){return t==="sprint"||t==="ladder"?"puzzles":t==="rep"||t==="explorer"?"openings":t==="endg"||t==="vision"||t==="games"||t==="skills"||t==="stats"||t==="goal"||t==="play"?"more":t}
 function navDraw(){var n=$("#tbar");if(!n)return;
   n.innerHTML=NAV_ITEMS.map(function(it){var on=navGroup(NAV_CUR)===it[0];return '<button type="button" class="tb-i'+(it[0]==="leaks"?" tb-wide":"")+(on?" on":"")+'" data-nav="'+it[0]+'"'+(on?' aria-current="page"':'')+'>'+navSvg(it[0])+'<span>'+it[1]+'</span></button>'}).join("")}
 function navPlace(){var n=$("#tbar"),h=document.querySelector("header.top");if(!n||!h)return;var wide=matchMedia("(min-width:760px)").matches;
@@ -6850,7 +6862,7 @@ function navGo(k){stopAuto();X.busy=false;T.busy=false;if(k==="more")moreRender(
 /* hide the bar on phones while a board or dialog is up */
 function navVis(){var n=$("#tbar");if(!n)return;
   var locked=!!document.querySelector(".onb:not([hidden]),.setup:not([hidden]),#pwHelp:not([hidden])")||document.body.classList.contains("locked");
-  var board=false;document.querySelectorAll("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#mboard,#trainer.on").forEach(function(b){if(b.offsetParent)board=true});
+  var board=false;document.querySelectorAll("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#mboard,#gboard,#trainer.on").forEach(function(b){if(b.offsetParent)board=true});
   var off=locked||(board&&matchMedia("(max-width:759px)").matches);
   if(n.hidden!==off)n.hidden=off;document.body.classList.toggle("has-tbar",!off)}
 var NAV_Q=0;function navSoon(){if(NAV_Q)return;NAV_Q=requestAnimationFrame(function(){NAV_Q=0;navVis()})}
@@ -6863,6 +6875,7 @@ function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,port
    +moreRow("puzzles","Puzzles","Rated puzzles, a daily puzzle from a famous game, and opening traps")
    +moreRow("sprint","Puzzle sprint","3 minutes, 3 mistakes. How many can you solve?")
    +moreRow("ladder","Checkmate ladder","Thousands of mates, from mate in 1 to mate in 4. Count every one")
+   +moreRow("games","Guess the move","Play through famous short games and guess the winner's moves")
    +moreRow("endg","Endgames","Play the key endgames out against the engine")
    +moreRow("vision","Board vision","Name-the-square drill. 30 seconds, beat your best")
    +moreRow("skills","Skills test","Find your strengths and weak spots across 8 skills")
@@ -6886,7 +6899,7 @@ function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,port
    +'<a class="mrow" href="contact.html" target="_blank" rel="noopener"><span class="mrow-t"><b>Help and contact</b><small>Email us. We reply within 2 business days.</small></span>'+ic("chev")+'</a>'
    +'</div><p class="more-legal"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="cookies.html" target="_blank" rel="noopener">Cookies</a> · <a href="refunds.html" target="_blank" rel="noopener">Refunds</a> · <a href="accessibility.html" target="_blank" rel="noopener">Accessibility</a></p>'}
 function moreGo(k){var S0="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-  if(k==="daily")openDaily();else if(k==="vision")vsOpen();else if(k==="sprint")spOpen();else if(k==="ladder")ldOpen();else if(k==="endg")endgOpenList();else if(k==="skills")openSkills("home");
+  if(k==="daily")openDaily();else if(k==="vision")vsOpen();else if(k==="sprint")spOpen();else if(k==="ladder")ldOpen();else if(k==="games")mgList();else if(k==="endg")endgOpenList();else if(k==="skills")openSkills("home");
   else if(k==="rep")rpShow();else if(k==="blunders")openBlunders();else if(k==="play")playOpen(S0,{col:"w",from:"home"});
   else if(k==="stats")statsOpen();else if(k==="acct")$("#acctBtn").click();else if(k==="settings")$("#gearBtn").click();
   else if(k==="pro"){var p=$("#planPill");if(p&&!p.hidden)p.click();else lockApp()}
@@ -6953,7 +6966,7 @@ function tourMaybe(){if((window.__OT_TEST&&!window.__TOUR_TEST)||TOUR||store.get
    squares (as shown on screen, so a flipped board works too), and focus comes back to the same
    square after a tap or Enter redraws the board. */
 (function(){var KB=null;
-  function boardOf(el){return el.closest("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#mboard")}
+  function boardOf(el){return el.closest("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#mboard,#gboard")}
   document.addEventListener("keydown",function(e){var sq=e.target.closest&&e.target.closest(".sq");if(!sq)return;var bd=boardOf(sq);if(!bd)return;
     var d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];
     // Left/right already step through moves on the Learn board and in game review: leave those to them.
@@ -7238,6 +7251,53 @@ function ldTap(q){if(LD.busy||LD.done||!LD.g)return;var p=LD.g.get(q),me=LD.g.tu
   document.addEventListener("click",function(e){var sq=e.target.closest("#mboard .sq");if(sq){ldTap(sq.dataset.sq);return}
     var rb=e.target.closest("#ldRungs [data-ld]");if(rb&&!rb.disabled){ldOpen(+rb.dataset.ld)}},true);
   if(window.__OT_TEST)window.__ld={open:ldOpen,st:function(){return LD},want:function(){return LD.cur&&LD.cur.moves[LD.ply]},tap:ldTap};
+})();
+/* ---------- Overnight Dec 23: Guess the move (book idea: Chernev's Logical Chess, move by move) ----------
+   Three famous short games, public domain. You play the winner's side; at each of your moves, guess.
+   Right: +1 and a one-line reason. Wrong: the real move is played and explained. Notes are our own words.
+   Best scores in ot_models {id:{best, n:times played}}. */
+var MG=[
+ {id:"opera",title:"The Opera Game",who:"Paul Morphy vs the Duke of Brunswick and Count Isouard, Paris 1858",side:"w",idea:"Fast development beats grabbing material.",
+  moves:["e4","e5","Nf3","d6","d4","Bg4","dxe5","Bxf3","Qxf3","dxe5","Bc4","Nf6","Qb3","Qe7","Nc3","c6","Bg5","b5","Nxb5","cxb5","Bxb5+","Nbd7","O-O-O","Rd8","Rxd7","Rxd7","Rd1","Qe6","Bxd7+","Nxd7","Qb8+","Nxb8","Rd8#"],
+  notes:["Take the centre and open lines for the queen and bishop.","Develop with a threat: the knight attacks e5.","Hit the centre again while Black is slow.","Take the pawn. Black's bishop must give itself up to keep things level.","Recapture with the queen. It now looks at f7.","Develop with a threat: Qxf7 would be checkmate.","Two targets at once: f7 and b7.","Develop instead of grabbing b7. Speed matters more than a pawn here.","Pin the knight. Every white piece is now in play.","Give a piece to rip open the lines around Black's king.","Check, and the knight on d7 is pinned.","Castle and put a rook on the open d-file in one move.","Take the defender. Giving up the rook keeps the pin alive.","Bring the last piece in. The d-file is all White's.","Take with check. The knight on f6 has to recapture.","A queen sacrifice: the knight must take, and the d-file opens.","Checkmate. The rook checks, and the bishop on g5 covers e7."]},
+ {id:"reti",title:"Mate in eleven moves",who:"Richard Réti vs Savielly Tartakower, Vienna 1910",side:"w",idea:"Castle long, open the d-file, and watch for a double check.",
+  moves:["e4","c6","d4","d5","Nc3","dxe4","Nxe4","Nf6","Qd3","e5","dxe5","Qa5+","Bd2","Qxe5","O-O-O","Nxe4","Qd8+","Kxd8","Bg5+","Kc7","Bd8#"],
+  notes:["Take the centre.","Build a two-pawn centre.","Develop and defend e4.","Take back in the centre.","Bring the queen to the d-file, ready to castle long.","Take the pawn Black offered.","Block the check and develop a piece at the same time.","Castle long. The rook on d1 now lines up with Black's king.","The queen sacrifice: the king has to take.","Double check from the bishop and the rook. The king has to move.","Checkmate. The bishop gives check and the rook on d1 covers the d-file."]},
+ {id:"lasker",title:"The king hunt",who:"Edward Lasker vs George Alan Thomas, London 1912",side:"w",idea:"A queen sacrifice drags the king out, and checks chase it across the board.",
+  moves:["d4","e6","Nf3","f5","Nc3","Nf6","Bg5","Be7","Bxf6","Bxf6","e4","fxe4","Nxe4","b6","Ne5","O-O","Bd3","Bb7","Qh5","Qe7","Qxh7+","Kxh7","Nxf6+","Kh6","Neg4+","Kg5","h4+","Kf4","g3+","Kf3","Be2+","Kg2","Rh2+","Kg1","Kd2#"],
+  notes:["Take the centre.","Develop and control e5.","Develop the other knight.","Pin the knight.","Swap off a defender of Black's king.","Strike the centre.","Recapture with a knight that eyes f6 and g5.","Jump to a strong central square.","Develop and aim at h7.","Bring the queen to h5. h7 is the target.","The queen sacrifice: the king has to take.","Double check from the knight and the bishop.","Keep checking. Each check pushes the king further out.","The pawns join the hunt.","Check again, deep in White's half.","The bishop checks, and there is no way back.","The rook drives the king to the first rank.","Checkmate by discovery: the king steps aside and the rook on a1 gives check."]}
+];
+var GM={tok:0,g:null,i:0,found:0,mine:0,sel:null,last:null,err:null,busy:false,wait:false};
+function mgStore(){return store.get("ot_models",{})||{}}
+function mgList(){GM.tok++;GM.g=null;var st=mgStore();$("#mgPlay").hidden=true;$("#mgList").hidden=false;$("#mgSub").hidden=false;$("#mgH").textContent="Guess the move";
+  $("#mgList").innerHTML=MG.map(function(g){var mine=g.moves.filter(function(m,i){return (i%2===0)===(g.side==="w")}).length,b=st[g.id];
+    return '<button type="button" class="mrow" data-mg="'+g.id+'"><span class="mrow-t"><b>'+esc(g.title)+'</b><small>'+esc(g.who)+'</small><small>'+(b?"Your best: "+b.best+" of "+mine:mine+" moves to guess")+'</small></span>'+ic("chev")+'</button>'}).join("");showTab("games")}
+function mgDraw(){var b=$("#gboard");if(b&&GM.c)b.innerHTML=boardHTML(GM.c,{flip:GM.g.side==="b",sel:GM.sel,last:GM.last,err:GM.err})}
+function mgStart(id){var g=MG.filter(function(x){return x.id===id})[0];if(!g)return;GM.tok++;GM.g=g;GM.c=new Chess();GM.i=0;GM.found=0;GM.k=0;GM.mine=g.moves.filter(function(m,i){return (i%2===0)===(g.side==="w")}).length;GM.sel=null;GM.last=null;GM.err=null;
+  $("#mgList").hidden=true;$("#mgSub").hidden=true;$("#mgPlay").hidden=false;$("#mgH").textContent=g.title;$("#mgOf").textContent="found of "+GM.mine;$("#mgScore").textContent="0";
+  mgMsg("<b>"+esc(g.who)+".</b> "+esc(g.idea)+" You play "+(g.side==="w"?"White":"Black")+".",false);mgBtns("");mgDraw();showTab("games");mgStep()}
+function mgMsg(h,ok){var m=$("#mgMsg");m.className="msg"+(ok?" ok":"");m.innerHTML=h;if(ok)okPulse(m)}
+function mgBtns(h){$("#mgBtns").innerHTML=h}
+function mgMine(){return (GM.i%2===0)===(GM.g.side==="w")}
+function mgStep(){if(!GM.g)return;var tk=GM.tok;GM.wait=false;
+  if(GM.i>=GM.g.moves.length){var st=mgStore(),o=st[GM.g.id]||{best:0,n:0},nb=GM.found>o.best;o.n++;if(nb)o.best=GM.found;st[GM.g.id]=o;store.set("ot_models",st);
+    mgMsg("<b>You found "+GM.found+" of "+GM.mine+" moves.</b> "+(nb&&o.n>1?"A new best.":o.n>1?"Your best is "+o.best+".":"Play it again and see if you can find more."),GM.found>0);
+    mgBtns('<button class="btn primary" data-mgb="again">Play again</button><button class="btn" data-mgb="list">All games</button>');return}
+  if(mgMine()){GM.busy=false;GM.wait=true;if(GM.i>0||GM.g.side==="b")$("#mgMsg").innerHTML+=' <span class="mg-turn">Your move: what would you play?</span>';return}
+  GM.busy=true;setTimeout(function(){if(tk!==GM.tok)return;var m=GM.c.move(GM.g.moves[GM.i]);GM.last=m;GM.i++;try{sfx(m&&m.captured?"capture":"move")}catch(x){}mgDraw();mgStep()},GM.i===0?500:650)}
+function mgTry(from,to){var want=new Chess(GM.c.fen()).move(GM.g.moves[GM.i]),m=GM.c.move({from:from,to:to,promotion:(want&&want.from===from&&want.to===to&&want.promotion)||"q"});if(!m)return false;GM.sel=null;
+  var note=GM.g.notes[GM.k]||"",ok=want&&m.from===want.from&&m.to===want.to&&(m.promotion||"")===(want.promotion||"");GM.k++;GM.wait=false;GM.busy=true;
+  if(ok){GM.found++;$("#mgScore").textContent=GM.found;GM.last=m;GM.err=null;GM.i++;try{sfx(m.captured?"capture":"move")}catch(x){}mgDraw();mgMsg("<b>Found it: "+esc(m.san)+".</b> "+esc(note),true)}
+  else{GM.c.undo();var r=GM.c.move(GM.g.moves[GM.i]);GM.err=[m.from,m.to];GM.last=r;GM.i++;mgDraw();mgMsg("The game went <b>"+esc(r.san)+"</b>. "+esc(note),false)}
+  mgBtns('<button class="btn primary" data-mgb="next">Next</button>');var b=document.querySelector('[data-mgb="next"]');if(b)try{b.focus({preventScroll:true})}catch(x){}return true}
+function mgTap(q){if(!GM.g||!GM.wait||GM.busy)return;var p=GM.c.get(q),me=GM.c.turn();if(GM.sel&&GM.sel!==q&&mgTry(GM.sel,q))return;if(p&&p.color===me){GM.sel=GM.sel===q?null:q}else GM.sel=null;mgDraw()}
+(function(){
+  var prev=showTab;showTab=function(t){var v=$("#tab-games");if(v)v.hidden=(t!=="games");if(t!=="games")GM.tok++;var r=prev.apply(this,arguments);if(t==="games"){$("#homeBtn").hidden=false;try{window.scrollTo(0,0)}catch(x){}}return r};
+  document.addEventListener("click",function(e){var sq=e.target.closest("#gboard .sq");if(sq){mgTap(sq.dataset.sq);return}
+    var c=e.target.closest("[data-mg]");if(c){mgStart(c.dataset.mg);return}
+    var b=e.target.closest("[data-mgb]");if(!b)return;var k=b.dataset.mgb;
+    if(k==="next"){GM.err=null;mgBtns("");mgDraw();mgStep()}else if(k==="again")mgStart(GM.g.id);else mgList()},true);
+  if(window.__OT_TEST)window.__mg={games:MG,list:mgList,start:mgStart,st:function(){return GM},want:function(){var w=new Chess(GM.c.fen()).move(GM.g.moves[GM.i]);return w&&w.from+w.to}};
 })();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
@@ -8403,7 +8463,7 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .vs-ch[hidden]{display:none}
 .vs-ch .btn{font-size:20px;font-weight:600;min-height:52px;font-variant-numeric:tabular-nums}
 .vs-ch .btn.vs-wrong{border-color:var(--bad);color:var(--bad)}
-#tab-vision .side .btns,#tab-sprint .side .btns,#tab-ladder .side .btns{position:static}
+#tab-vision .side .btns,#tab-sprint .side .btns,#tab-ladder .side .btns,#tab-games .side .btns{position:static}
 #spLives{letter-spacing:2px;color:var(--bad)}
 .plw-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 /* Prompt 20E: intro tutorial */
@@ -8437,6 +8497,10 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .ld-row{display:flex;align-items:center;gap:10px;margin:0 0 10px}.ld-lab{color:var(--mute);font-size:15px}
 .ld-rungs button{min-width:48px;min-height:44px;font-variant-numeric:tabular-nums}
 .ld-rungs button[disabled]{opacity:.5}
+/* Overnight Dec 23: guess the move */
+#mgList{display:flex;flex-direction:column;gap:8px}
+#mgList .mrow small{display:block}
+.mg-turn{display:block;margin-top:6px;color:var(--mute)}
 </style>
 
 </body>
