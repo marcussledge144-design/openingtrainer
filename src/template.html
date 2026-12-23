@@ -920,7 +920,7 @@ a{color:var(--text);text-decoration:underline}
 @keyframes obIn{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 
 /* dragging pieces */
-#board,#xboard,#pboard,#bboard,#yboard,#vboard,#sboard,#mboard,#gboard{touch-action:none;-webkit-user-select:none;user-select:none}
+#board,#xboard,#pboard,#bboard,#yboard,#vboard,#sboard,#mboard,#gboard,#oboard{touch-action:none;-webkit-user-select:none;user-select:none}
 #board .sq .pc,#xboard .sq .pc,#pboard .sq .pc,#bboard .sq .pc{cursor:grab}
 body.dragging,body.dragging *{cursor:grabbing!important}
 .drag-ghost{position:fixed;left:0;top:0;z-index:90;pointer-events:none;display:flex;align-items:center;justify-content:center;line-height:1;will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
@@ -1090,6 +1090,19 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
     <div class="side">
       <div class="msg" id="mgMsg" role="status" aria-live="polite"></div>
       <div class="btns" id="mgBtns"></div>
+    </div>
+  </div>
+</section>
+<section id="tab-spot" hidden>
+  <h1 class="pg-title">Spot the idea</h1>
+  <p style="color:var(--mute);margin:0 0 10px;font-size:15px">First name the idea, then play the move. Naming it is half the skill: once you know it's a fork, you know what to look for.</p>
+  <div class="tr-wrap" id="soWrap">
+    <div><div class="vs-top"><span class="vs-t" id="soScore" aria-live="polite">0</span><span class="vs-m" id="soOf"></span></div><div class="board" id="oboard" aria-label="Chess board"></div></div>
+    <div class="side">
+      <div class="msg" id="soMsg" role="status" aria-live="polite"></div>
+      <div class="so-ch" id="soCh"></div>
+      <div class="btns" id="soBtns"></div>
+      <div class="xcount" id="soNote"></div>
     </div>
   </div>
 </section>
@@ -4704,7 +4717,7 @@ var NAV_ITEMS=[["home","Home"],["basics","Learn"],["puzzles","Puzzles"],["openin
 var NAV_IC={home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',basics:'<path d="M3 20l6-10 4 6 3-4 5 8z"/>',puzzles:'<path d="M9 4h6v3a2 2 0 1 0 0 4v3h-3a2 2 0 1 0-4 0H4v-6h3a2 2 0 1 0 0-4V4z"/>',openings:'<path d="M4 6h16M4 12h10M4 18h7"/>',leaks:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',more:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>'};
 var NAV_CUR="home";
 function navSvg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAV_IC[k]+'</svg>'}
-function navGroup(t){return t==="sprint"||t==="ladder"?"puzzles":t==="rep"||t==="explorer"?"openings":t==="endg"||t==="vision"||t==="games"||t==="skills"||t==="stats"||t==="goal"||t==="play"?"more":t}
+function navGroup(t){return t==="sprint"||t==="ladder"||t==="spot"?"puzzles":t==="rep"||t==="explorer"?"openings":t==="endg"||t==="vision"||t==="games"||t==="skills"||t==="stats"||t==="goal"||t==="play"?"more":t}
 function navDraw(){var n=$("#tbar");if(!n)return;
   n.innerHTML=NAV_ITEMS.map(function(it){var on=navGroup(NAV_CUR)===it[0];return '<button type="button" class="tb-i'+(it[0]==="leaks"?" tb-wide":"")+(on?" on":"")+'" data-nav="'+it[0]+'"'+(on?' aria-current="page"':'')+'>'+navSvg(it[0])+'<span>'+it[1]+'</span></button>'}).join("")}
 function navPlace(){var n=$("#tbar"),h=document.querySelector("header.top");if(!n||!h)return;var wide=matchMedia("(min-width:760px)").matches;
@@ -4713,7 +4726,7 @@ function navGo(k){stopAuto();X.busy=false;T.busy=false;if(k==="more")moreRender(
 /* hide the bar on phones while a board or dialog is up */
 function navVis(){var n=$("#tbar");if(!n)return;
   var locked=!!document.querySelector(".onb:not([hidden]),.setup:not([hidden]),#pwHelp:not([hidden])")||document.body.classList.contains("locked");
-  var board=false;document.querySelectorAll("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#mboard,#gboard,#trainer.on").forEach(function(b){if(b.offsetParent)board=true});
+  var board=false;document.querySelectorAll("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#mboard,#gboard,#oboard,#trainer.on").forEach(function(b){if(b.offsetParent)board=true});
   var off=locked||(board&&matchMedia("(max-width:759px)").matches);
   if(n.hidden!==off)n.hidden=off;document.body.classList.toggle("has-tbar",!off)}
 var NAV_Q=0;function navSoon(){if(NAV_Q)return;NAV_Q=requestAnimationFrame(function(){NAV_Q=0;navVis()})}
@@ -4726,6 +4739,7 @@ function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,port
    +moreRow("puzzles","Puzzles","Rated puzzles, a daily puzzle from a famous game, and opening traps")
    +moreRow("sprint","Puzzle sprint","3 minutes, 3 mistakes. How many can you solve?")
    +moreRow("ladder","Checkmate ladder","Thousands of mates, from mate in 1 to mate in 4. Count every one")
+   +moreRow("spot","Spot the idea","Name the tactic first, then play it. See which ideas you miss")
    +moreRow("games","Guess the move","Play through famous short games and guess the winner's moves")
    +moreRow("endg","Endgames","Play the key endgames out against the engine")
    +moreRow("vision","Board vision","Name-the-square drill. 30 seconds, beat your best")
@@ -4750,7 +4764,7 @@ function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,port
    +'<a class="mrow" href="contact.html" target="_blank" rel="noopener"><span class="mrow-t"><b>Help and contact</b><small>Email us. We reply within 2 business days.</small></span>'+ic("chev")+'</a>'
    +'</div><p class="more-legal"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="cookies.html" target="_blank" rel="noopener">Cookies</a> · <a href="refunds.html" target="_blank" rel="noopener">Refunds</a> · <a href="accessibility.html" target="_blank" rel="noopener">Accessibility</a></p>'}
 function moreGo(k){var S0="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-  if(k==="daily")openDaily();else if(k==="vision")vsOpen();else if(k==="sprint")spOpen();else if(k==="ladder")ldOpen();else if(k==="games")mgList();else if(k==="endg")endgOpenList();else if(k==="skills")openSkills("home");
+  if(k==="daily")openDaily();else if(k==="vision")vsOpen();else if(k==="sprint")spOpen();else if(k==="ladder")ldOpen();else if(k==="games")mgList();else if(k==="spot")soOpen();else if(k==="endg")endgOpenList();else if(k==="skills")openSkills("home");
   else if(k==="rep")rpShow();else if(k==="blunders")openBlunders();else if(k==="play")playOpen(S0,{col:"w",from:"home"});
   else if(k==="stats")statsOpen();else if(k==="acct")$("#acctBtn").click();else if(k==="settings")$("#gearBtn").click();
   else if(k==="pro"){var p=$("#planPill");if(p&&!p.hidden)p.click();else lockApp()}
@@ -4817,7 +4831,7 @@ function tourMaybe(){if((window.__OT_TEST&&!window.__TOUR_TEST)||TOUR||store.get
    squares (as shown on screen, so a flipped board works too), and focus comes back to the same
    square after a tap or Enter redraws the board. */
 (function(){var KB=null;
-  function boardOf(el){return el.closest("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#mboard,#gboard")}
+  function boardOf(el){return el.closest("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#mboard,#gboard,#oboard")}
   document.addEventListener("keydown",function(e){var sq=e.target.closest&&e.target.closest(".sq");if(!sq)return;var bd=boardOf(sq);if(!bd)return;
     var d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];
     // Left/right already step through moves on the Learn board and in game review: leave those to them.
@@ -5149,6 +5163,46 @@ function mgTap(q){if(!GM.g||!GM.wait||GM.busy)return;var p=GM.c.get(q),me=GM.c.t
     var b=e.target.closest("[data-mgb]");if(!b)return;var k=b.dataset.mgb;
     if(k==="next"){GM.err=null;mgBtns("");mgDraw();mgStep()}else if(k==="again")mgStart(GM.g.id);else mgList()},true);
   if(window.__OT_TEST)window.__mg={games:MG,list:mgList,start:mgStart,st:function(){return GM},want:function(){var w=new Chess(GM.c.fen()).move(GM.g.moves[GM.i]);return w&&w.from+w.to}};
+})();
+/* ---------- Overnight Dec 23: Spot the idea (book idea: Seirawan's tactic chapters + per-theme test scores) ----------
+   10 positions a round from 7 beginner tactic sets (easiest 300 of each). Step 1: name the idea from 4 choices.
+   Step 2: play the first move. Points: 1 for the name, 1 for the move. Per-theme results in
+   ot_spot {th:{r:named right, n:seen}, best} so the summary can say "you spot forks 8 of 10". */
+var SO_TH=[["l2_fork","fork","Fork"],["l2_pin","pin","Pin"],["l2_skewer","skewer","Skewer"],["l2_disc","disc","Discovered attack"],["l2_back","back","Back-rank mate"],["l2_hang","hang","Free piece"],["l2_trap","trap","Trapped piece"]],SO_SETS={};
+var SO={tok:0,q:[],k:0,pts:0,step:0,g:null,cur:null,sel:null,last:null,err:null,busy:false,round:[]};
+function soLoad(){return Promise.all(SO_TH.map(function(t){if(SO_SETS[t[1]])return SO_SETS[t[1]];return getJSON("puzzles/"+t[0]+".json").then(function(a){a=a.slice().sort(function(x,y){return x[2]-y[2]}).slice(0,300);SO_SETS[t[1]]=a;return a})}))}
+function soName(th){for(var i=0;i<SO_TH.length;i++)if(SO_TH[i][1]===th)return SO_TH[i][2];return th}
+function soDraw(){var b=$("#oboard");if(b&&SO.g)b.innerHTML=boardHTML(SO.g,{flip:SO.flip,sel:SO.sel,last:SO.last,err:SO.err})}
+function soMsg(h,ok){var m=$("#soMsg");m.className="msg"+(ok?" ok":"");m.innerHTML=h;if(ok)okPulse(m)}
+function soOpen(){SO.tok++;showTab("spot");$("#soMsg").textContent="Loading…";$("#soCh").innerHTML="";$("#soBtns").innerHTML="";var tk=SO.tok;
+  soLoad().then(function(){if(tk!==SO.tok)return;var ths=shuffle(SO_TH.map(function(t){return t[1]})),q=[];for(var i=0;i<10;i++){var th=ths[i%ths.length],a=SO_SETS[th];q.push({th:th,x:a[Math.floor(Math.random()*a.length)]})}
+    SO.q=shuffle(q);SO.k=0;SO.pts=0;SO.round=[];$("#soScore").textContent="0";$("#soOf").textContent="of 20 points";soNext()}).catch(function(){$("#soMsg").textContent="The puzzles did not load. Check your connection and try again."})}
+function soNext(){var tk=++SO.tok;if(SO.k>=SO.q.length)return soEnd();var it=SO.q[SO.k],x=it.x;SO.cur={th:it.th,fen:x[0],moves:x[1].split(" ")};SO.g=new Chess(x[0]);SO.flip=SO.g.turn()==="w";SO.sel=null;SO.err=null;SO.last=null;SO.step=0;SO.busy=true;
+  soDraw();$("#soCh").innerHTML="";$("#soBtns").innerHTML="";$("#soNote").textContent="Position "+(SO.k+1)+" of "+SO.q.length;soMsg("",false);
+  setTimeout(function(){if(tk!==SO.tok)return;var u=SO.cur.moves[0];SO.last=SO.g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});soDraw();SO.step=1;
+    var opts=[it.th].concat(shuffle(SO_TH.map(function(t){return t[1]}).filter(function(t){return t!==it.th})).slice(0,3));opts=shuffle(opts);
+    soMsg("<b>"+(SO.g.turn()==="w"?"White":"Black")+" to move.</b> What's the idea here?",false);
+    $("#soCh").innerHTML=opts.map(function(t){return '<button type="button" class="btn" data-so="'+t+'">'+soName(t)+'</button>'}).join("")},450)}
+function soPick(t){if(SO.step!==1)return;var ok=t===SO.cur.th;SO.step=2;SO.busy=false;if(ok){SO.pts++;$("#soScore").textContent=SO.pts}
+  SO.round.push({th:SO.cur.th,ok:ok});$("#soCh").querySelectorAll("button").forEach(function(b){b.disabled=true;if(b.dataset.so===SO.cur.th)b.classList.add("so-right");else if(b.dataset.so===t)b.classList.add("so-wrong")});
+  soMsg(ok?"<b>Yes, a "+soName(t).toLowerCase()+".</b> Now play it.":"It's a <b>"+soName(SO.cur.th).toLowerCase()+"</b>. Now play it.",ok)}
+function soTry(from,to){var want=SO.cur.moves[1],m=SO.g.move({from:from,to:to,promotion:(want&&want.slice(0,4)===from+to&&want[4])||"q"});if(!m)return false;SO.sel=null;
+  var ok=m.from+m.to===want.slice(0,4)||SO.g.in_checkmate();SO.step=3;
+  if(ok){SO.pts++;$("#soScore").textContent=SO.pts;SO.last=m;try{sfx(m.captured?"capture":"move")}catch(x){}soDraw();soMsg("<b>That's it.</b>",true)}
+  else{SO.g.undo();var w=SO.g.move({from:want.slice(0,2),to:want.slice(2,4),promotion:want[4]||"q"});SO.err=[m.from,m.to];SO.last=w;soDraw();soMsg("The move was <b>"+esc(w.san)+"</b>.",false)}
+  $("#soBtns").innerHTML='<button class="btn primary" data-sob="next">'+(SO.k+1>=SO.q.length?"See your score":"Next")+'</button>';return true}
+function soTap(q){if(SO.step!==2||!SO.g)return;var p=SO.g.get(q),me=SO.g.turn();if(SO.sel&&SO.sel!==q&&soTry(SO.sel,q))return;if(p&&p.color===me){SO.sel=SO.sel===q?null:q}else SO.sel=null;soDraw()}
+function soEnd(){var st=store.get("ot_spot",{})||{};SO.round.forEach(function(r){var o=st[r.th]||{r:0,n:0};o.n++;if(r.ok)o.r++;st[r.th]=o});var nb=SO.pts>(st.best||0);if(nb)st.best=SO.pts;store.set("ot_spot",st);
+  var rows=SO_TH.filter(function(t){return st[t[1]]&&st[t[1]].n}).map(function(t){var o=st[t[1]];return {n:t[2],r:o.r,t:o.n,p:o.r/o.n}}).sort(function(a,b){return a.p-b.p});
+  soMsg("<b>"+SO.pts+" of 20 points.</b> "+(nb?"A new best.":"Your best is "+st.best+"."),SO.pts>=14);$("#soCh").innerHTML="";
+  $("#soNote").innerHTML=rows.length?'<b>How often you name each idea</b><br>'+rows.map(function(r){return esc(r.n)+": "+r.r+" of "+r.t}).join("<br>")+(rows[0].p<0.6?'<br>Weakest: <b>'+esc(rows[0].n)+'</b>. Look for it first next time.':""):"";
+  $("#soBtns").innerHTML='<button class="btn primary" data-sob="again">Another 10</button>'}
+(function(){
+  var prev=showTab;showTab=function(t){var v=$("#tab-spot");if(v)v.hidden=(t!=="spot");if(t!=="spot")SO.tok++;var r=prev.apply(this,arguments);if(t==="spot"){$("#homeBtn").hidden=false;try{window.scrollTo(0,0)}catch(x){}}return r};
+  document.addEventListener("click",function(e){var sq=e.target.closest("#oboard .sq");if(sq){soTap(sq.dataset.sq);return}
+    var c=e.target.closest("[data-so]");if(c&&!c.disabled){soPick(c.dataset.so);return}
+    var b=e.target.closest("[data-sob]");if(!b)return;if(b.dataset.sob==="next"){SO.k++;soNext()}else soOpen()},true);
+  if(window.__OT_TEST)window.__so={open:soOpen,st:function(){return SO},want:function(){return SO.cur&&SO.cur.moves[1]}};
 })();
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
@@ -6314,7 +6368,7 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .vs-ch[hidden]{display:none}
 .vs-ch .btn{font-size:20px;font-weight:600;min-height:52px;font-variant-numeric:tabular-nums}
 .vs-ch .btn.vs-wrong{border-color:var(--bad);color:var(--bad)}
-#tab-vision .side .btns,#tab-sprint .side .btns,#tab-ladder .side .btns,#tab-games .side .btns{position:static}
+#tab-vision .side .btns,#tab-sprint .side .btns,#tab-ladder .side .btns,#tab-games .side .btns,#tab-spot .side .btns{position:static}
 #spLives{letter-spacing:2px;color:var(--bad)}
 .plw-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 /* Prompt 20E: intro tutorial */
@@ -6352,6 +6406,12 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #mgList{display:flex;flex-direction:column;gap:8px}
 #mgList .mrow small{display:block}
 .mg-turn{display:block;margin-top:6px;color:var(--mute)}
+/* Overnight Dec 23: spot the idea */
+.so-ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.so-ch:empty{display:none}
+.so-ch .btn{min-height:48px}
+.so-ch .btn.so-right{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel));opacity:1}
+.so-ch .btn.so-wrong{border-color:var(--bad);color:var(--bad);opacity:1}
 </style>
 
 </body>
