@@ -1216,7 +1216,7 @@ details.bch>summary{display:flex;align-items:center}details.bch>summary h3{flex:
 function screenNow(){var m=document.querySelector(".setup:not([hidden]),.onb:not([hidden])");if(m&&m.id)return "modal:"+m.id;var t=document.getElementById("trainer");if(t&&t.classList.contains("on"))return "trainer";
   var s=document.querySelector("[id^='tab-']:not([hidden])");return s?s.id:""}
 function report(msg,src,line,col){try{
-  if(window.__OT_TEST||sent>=3||!/^https:/.test(location.protocol))return;
+  if(window.__OT_TEST||sent>=3||!/^(https|capacitor):/.test(location.protocol))return; /* capacitor: = the iPhone app */
   msg=String(msg||"").replace(/[^\s@]+@[^\s@]+/g,"[email]").slice(0,300);if(!msg||msg==="Script error."||seen[msg])return;
   src=String(src||"");if(src&&src.indexOf(location.origin)!==0)return;try{src=src?new URL(src).pathname.slice(-120):""}catch(e){src=""}
   seen[msg]=1;sent++;var d=new Date(document.lastModified);
@@ -3434,8 +3434,11 @@ function sbSettings(){if(SB_SET)return Promise.resolve(SB_SET);return fetch(SB.u
 var IC_APPLE='<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.25 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>';
 var IC_GOOGLE='<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.63h6.45a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.57-5.17 3.57-8.8z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.9l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.72-4.95H1.27v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.27a12 12 0 0 0 0 10.8l4.01-3.1z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.6 4.59 1.8l3.44-3.44A11.96 11.96 0 0 0 12 0 12 12 0 0 0 1.27 6.6l4.01 3.1C6.22 6.88 8.87 4.77 12 4.77z"/></svg>';
 function oauthGo(provider){location.href=SB.url+"/auth/v1/authorize?provider="+provider+"&redirect_to="+encodeURIComponent(location.origin+location.pathname)}
-function oauthButtons(){var ex=(SB_SET&&SB_SET.external)||{},h="";
-  if(ex.apple)h+='<button class="btn oauth apple" data-oauth="apple">'+IC_APPLE+'<span>Continue with Apple</span></button>';
+/* Apple on the website also needs a Services ID and key set up in Supabase; the iPhone app only needs the bundle id.
+   So the website shows "Continue with Apple" only once APPLE_WEB is switched on. */
+var APPLE_WEB=false;
+function oauthButtons(){var ex=(SB_SET&&SB_SET.external)||{},h="",nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+  if(ex.apple&&(nat||APPLE_WEB))h+='<button class="btn oauth apple" data-oauth="apple">'+IC_APPLE+'<span>Continue with Apple</span></button>';
   if(ex.google)h+='<button class="btn oauth google" data-oauth="google">'+IC_GOOGLE+'<span>Continue with Google</span></button>';
   return h?'<div class="oauth-row">'+h+'</div><div class="or"><span>or use your email</span></div>':""}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-oauth]");if(b){b.disabled=true;oauthGo(b.dataset.oauth)}});
@@ -5314,6 +5317,118 @@ function homeLearnBar(){var row=$("#startHere"),v=$("#learnV");if(!row||!v)retur
 /* first paint ran before the 20-level Learn code loaded, so the Learn row could name a lesson from the old
    5-level map; refresh it now that levels() is final, then redraw Home */
 try{basicsHomeCard();homeRender()}catch(e){}
+/* ---------- iPhone app (Capacitor), Dec 23 ----------
+   Runs only inside the native app (window.Capacitor.isNativePlatform()); on the website NATIVE is false and
+   nothing below changes anything. Plugins are reached through Capacitor.Plugins (no bundler needed).
+   - payments: Apple In-App Purchase through RevenueCat replaces Stripe checkout; Restore purchases;
+     Apple's renewal wording on the paywall; Stripe portal links become "manage in App Store" / plain text
+   - sign-in: Google opens in an in-app browser and comes back through chesssplits://auth; Apple uses the
+     native sheet and Supabase's id_token grant; email codes work as on the web
+   - the big rated-puzzle archive (puzzles/r2) loads from the site; everything else ships inside the app
+   - haptics on moves, a daily Today's 10 reminder, links open in an in-app browser
+   - a copy of ot_* progress in native storage, restored if iOS clears the web view's storage
+   Setup that only Marcus can do (RevenueCat key, Apple sign-in in Supabase) is in docs/IOS-BUILD.md. */
+var NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+var NP=NATIVE?(Capacitor.Plugins||{}):{};
+var SITE="https://chesssplits.com/";
+var RC_KEY="";      /* RevenueCat public iOS SDK key ("appl_..."). Public by design (it ships in every app), not a secret. */
+var RC_ENT="pro";   /* RevenueCat entitlement that means Pro */
+var IAP={ready:false,prices:null};
+function openExt(u){try{if(NP.Browser&&NP.Browser.open)return NP.Browser.open({url:u,presentationStyle:"popover"})}catch(e){}window.open(u,"_blank")}
+function nKeys(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^ot_/.test(k))o[k]=localStorage.getItem(k)}return o}
+var NB_LAST="";
+function nbSave(){var P=NP.Preferences;if(!P)return;try{var k=nKeys();if(!k.ot_setup)return;var v=JSON.stringify(k);if(v===NB_LAST)return;NB_LAST=v;P.set({key:"ot_backup",value:v})}catch(e){}}
+/* iOS can clear a web view's storage. The sign that it happened: no ot_setup here, but the native copy has one. */
+function nbRestore(){var P=NP.Preferences;if(!P||localStorage.getItem("ot_setup"))return Promise.resolve(false);
+  return P.get({key:"ot_backup"}).then(function(r){if(!r||!r.value)return false;var o=JSON.parse(r.value),n=0;if(!o.ot_setup)return false;Object.keys(o).forEach(function(k){if(/^ot_/.test(k)){localStorage.setItem(k,o[k]);n++}});if(n)location.reload();return n>0}).catch(function(){return false})}
+function remGet(){return store.get("ot_remind",{on:false,t:"19:00"})||{on:false,t:"19:00"}}
+function remSched(){var LN=NP.LocalNotifications,r=remGet();if(!LN)return Promise.resolve(false);var hm=(r.t||"19:00").split(":");
+  return Promise.resolve(LN.cancel({notifications:[{id:1010}]})).catch(function(){}).then(function(){if(!r.on)return true;
+    return LN.requestPermissions().then(function(p){if(!p||p.display!=="granted"){var x=remGet();x.on=false;store.set("ot_remind",x);return false}
+      return LN.schedule({notifications:[{id:1010,title:"Today's 10 is ready",body:"Ten positions picked for your level. About five minutes.",schedule:{on:{hour:+hm[0],minute:+hm[1]},allowWhileIdle:true}}]}).then(function(){return true})})})}
+function hapOn(){return store.get("ot_haptics",true)!==false}
+/* in-app purchase */
+function iapInit(){var P=NP.Purchases;if(!P||!RC_KEY)return Promise.resolve(false);
+  var go=IAP.ready?Promise.resolve():Promise.resolve(P.configure({apiKey:RC_KEY})).then(function(){IAP.ready=true});
+  return go.then(function(){return signedIn()?P.logIn({appUserID:sess().uid}).catch(function(){}):null}).then(function(){return true})}
+function iapPrices(){if(!NP.Purchases||!RC_KEY)return Promise.resolve(null);
+  return iapInit().then(function(){return NP.Purchases.getOfferings()}).then(function(o){var c=o&&o.current;if(!c)return null;
+    IAP.offer=c;IAP.prices={month:c.monthly&&c.monthly.product&&c.monthly.product.priceString,year:c.annual&&c.annual.product&&c.annual.product.priceString};nPaywall();return IAP.prices}).catch(function(){return null})}
+function iapApply(r){var ci=r&&r.customerInfo?r.customerInfo:r,e=ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active[RC_ENT];if(!e)return false;
+  state.pro=true;try{localStorage.setItem("ot_pro","true");localStorage.setItem("ot_paidat",String(Date.now()));
+    localStorage.setItem("ot_sub",JSON.stringify({server:true,plan:/year|annual/i.test(e.productIdentifier||"")?"year":"month",until:e.expirationDate||null,iap:true}))}catch(x){}
+  unlockApp();acctPaint();return true}
+function iapBuy(plan,retry){
+  if(!signedIn()){acctOpen("Create your account first",retry,"Pro is tied to your account, so it works on every device and you can manage it anytime.");return true}
+  if(!NP.Purchases||!RC_KEY){acctOpen("Subscriptions aren't open in the app yet",null,"Please try again after the next update.");return true}
+  iapInit().then(function(){return IAP.offer?{current:IAP.offer}:NP.Purchases.getOfferings()}).then(function(o){var c=o&&o.current,pk=c&&(plan==="year"?c.annual:c.monthly);if(!pk)throw new Error("no package");
+    try{if(window.__otVisit)window.__otVisit("trial_start")}catch(e){}return NP.Purchases.purchasePackage({aPackage:pk})})
+  .then(function(r){if(iapApply(r))location.reload()})
+  .catch(function(e){if(e&&(e.userCancelled||/cancel/i.test(String(e.code||"")+String(e.message||""))))return;acctOpen("The purchase didn't go through",null,"Nothing was charged. Please try again in a minute.")});
+  return true}
+function iapRestore(){if(!NP.Purchases||!RC_KEY){acctOpen("Nothing to restore yet",null,"Subscriptions aren't open in the app yet.");return Promise.resolve(false)}
+  return iapInit().then(function(){return NP.Purchases.restorePurchases()}).then(function(r){if(iapApply(r)){location.reload();return true}
+    acctOpen("No subscription found",null,"We couldn't find a ChessSplits subscription on this Apple ID. If you subscribed on chesssplits.com, sign in with that email instead.");return false})
+  .catch(function(){acctOpen("Couldn't reach the App Store",null,"Check your connection and try again.");return false})}
+function manageSub(){var s=store.get("ot_sub",{})||{};if(s.iap)openExt("https://apps.apple.com/account/subscriptions");
+  else acctOpen("Manage your plan on the web",null,"You subscribed on chesssplits.com, so changes and cancellation happen there: sign in on chesssplits.com in a browser and open More, then Manage plan.")}
+/* paywall: Apple's renewal wording, store prices, Restore purchases; no creator-code box (those are Stripe codes) */
+function nPaywall(){var box=$("#setup");if(!NATIVE||!box||box.hidden||!box.querySelector("#tiStart"))return;
+  var c=box.querySelector("#tiCodeOpen");if(c)c.hidden=true;var ci=box.querySelector("#tiCode");if(ci&&ci.closest(".row"))ci.closest(".row").hidden=true;
+  var pr=IAP.prices;if(pr){[["month",pr.month,"/month"],["year",pr.year,"/year"]].forEach(function(x){var a=box.querySelector('[data-tp="'+x[0]+'"] .amt');if(a&&x[1]&&a.dataset.n!==x[1]){a.dataset.n=x[1];a.innerHTML=esc(x[1])+'<span class="per">'+x[2]+'</span>'}});
+    var bn=box.querySelector(".billnote"),on=box.querySelector('[data-tp="year"].on')?"year":"month";if(bn&&!bn.dataset.n){bn.dataset.n=1;bn.innerHTML=trialDays()+' days free, then <b>'+esc(on==="year"?(pr.year||"$35")+" a year":(pr.month||"$4")+" every month")+'</b>.'}}
+  var feet=box.querySelectorAll(".ti-foot"),last=feet[feet.length-1];
+  if(last&&!last.dataset.n){last.dataset.n=1;last.innerHTML='Payment is charged to your Apple ID when the free trial ends. The subscription renews automatically unless you turn it off at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings. Questions? <a href="mailto:marcus@chesssplits.com">marcus@chesssplits.com</a> · <a class="lg" href="terms.html">Terms</a> · <a class="lg" href="privacy.html">Privacy</a>'}
+  if(!box.querySelector("#tiRestore")){var b=document.createElement("button");b.className="linkbtn";b.id="tiRestore";b.type="button";b.textContent="Restore purchases";var si=box.querySelector("#tiSignin");if(si)si.parentNode.insertBefore(b,si.nextSibling)}}
+function nMore(){var el=$("#moreBody");if(!NATIVE||!el||el.querySelector("#nMore"))return;var r=remGet(),T=[];for(var h=6;h<=22;h++)T.push((h<10?"0":"")+h+":00");
+  el.insertAdjacentHTML("beforeend",'<h2 class="more-h">On this iPhone</h2><div class="more-list" id="nMore">'
+    +'<div class="mrow n-row"><span class="mrow-t"><b>Daily reminder</b><small>A note when Today\'s 10 is ready</small></span><select class="in" id="nRemT" aria-label="Reminder time">'+T.map(function(t){return '<option'+(t===r.t?" selected":"")+'>'+t+'</option>'}).join("")+'</select><input type="checkbox" class="n-sw" id="nRem" aria-label="Daily reminder"'+(r.on?" checked":"")+'></div>'
+    +'<div class="mrow n-row"><span class="mrow-t"><b>Vibration</b><small>A light tap on each move</small></span><input type="checkbox" class="n-sw" id="nHap" aria-label="Vibration"'+(hapOn()?" checked":"")+'></div>'
+    +'<button class="mrow" type="button" id="nRestore"><span class="mrow-t"><b>Restore purchases</b><small>Subscribed on this Apple ID before? Get Pro back</small></span>'+ic("chev")+'</button>'
+    +'<button class="mrow" type="button" id="nLic"><span class="mrow-t"><b>Open-source licences</b><small>The chess engine is Stockfish (GPLv3); see its licence and source</small></span>'+ic("chev")+'</button></div>')}
+if(NATIVE){
+  document.documentElement.classList.add("native");
+  (function(){var m=document.querySelector('meta[name="viewport"]');if(m)m.setAttribute("content","width=device-width, initial-scale=1, viewport-fit=cover")})();
+  var _nfetch=window.fetch;window.fetch=function(u,o){if(typeof u==="string"&&/^(\.\/)?puzzles\/r2\//.test(u))u=SITE+u.replace(/^\.\//,"");return _nfetch.call(window,u,o)};
+  window.open=(function(wo){return function(u){if(u&&/^https?:/i.test(u))return openExt(u);if(u&&/\.html/.test(u))return openExt(SITE+String(u).replace(/^\.?\//,""));return wo.apply(window,arguments)}})(window.open);
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";
+    if(/^(mailto|tel):/.test(h)||h.charAt(0)==="#")return;
+    if(/billing\.stripe\.com/.test(h)){e.preventDefault();e.stopImmediatePropagation();manageSub();return}
+    if(/^https?:/i.test(h)){e.preventDefault();e.stopImmediatePropagation();openExt(h);return}
+    if(/\.html(\?|#|$)/.test(h)){e.preventDefault();e.stopImmediatePropagation();openExt(SITE+h.replace(/^\.?\//,""))}},true);
+  var _nsfx=sfx;sfx=function(kind){try{var H=NP.Haptics;if(H&&hapOn()){if(kind==="capture"||kind==="check"||kind==="promote")H.impact({style:"MEDIUM"});else if(kind==="move"||kind==="castle")H.impact({style:"LIGHT"});
+    else if(kind==="good"||kind==="mate")H.notification({type:"SUCCESS"});else if(kind==="bad")H.notification({type:"ERROR"})}}catch(x){}return _nsfx.apply(this,arguments)};
+  goCheckout=function(plan,retry){return iapBuy(plan,retry)};
+  oauthGo=function(provider){
+    if(provider==="apple"&&NP.SignInWithApple){var raw=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(function(b){return b.toString(16).padStart(2,"0")}).join("");
+      crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw)).then(function(d){var hx=Array.from(new Uint8Array(d)).map(function(b){return b.toString(16).padStart(2,"0")}).join("");
+        return NP.SignInWithApple.authorize({clientId:"com.chesssplits.app",redirectURI:SITE,scopes:"email name",state:"cs",nonce:hx})})
+      .then(function(r){var t=r&&r.response&&r.response.identityToken;if(!t)throw new Error("no token");return sbFetch("/auth/v1/token?grant_type=id_token",{method:"POST",body:JSON.stringify({provider:"apple",id_token:t,nonce:raw})})})
+      .then(function(j){location.hash="access_token="+encodeURIComponent(j.access_token)+"&refresh_token="+encodeURIComponent(j.refresh_token)+"&expires_in="+(j.expires_in||3600);location.reload()})
+      .catch(function(e){var b=document.querySelector("[data-oauth]");if(b)b.disabled=false;if(!/cancel|1001/i.test(String(e&&(e.message||e.code)||"")))acctOpen("Apple sign-in didn't work",null,"Please try again, or use your email.")});return}
+    openExt(SB.url+"/auth/v1/authorize?provider="+provider+"&redirect_to="+encodeURIComponent("chesssplits://auth"))};
+  if(NP.App&&NP.App.addListener){NP.App.addListener("appUrlOpen",function(d){var u=(d&&d.url)||"";if(u.indexOf("chesssplits://auth")!==0)return;var i=u.indexOf("#");if(i<0)return;
+      try{NP.Browser&&NP.Browser.close()}catch(e){}location.hash=u.slice(i+1);location.reload()});
+    NP.App.addListener("pause",nbSave)}
+  document.addEventListener("visibilitychange",function(){if(document.hidden)nbSave()});setInterval(nbSave,60000);
+  nbRestore();
+  /* signing in as someone else wipes this device's progress; drop the native copy too, so it can't come back */
+  (function(){var w=wipeLocal;wipeLocal=function(){var x=w.apply(this,arguments);NB_LAST="";try{NP.Preferences&&NP.Preferences.remove({key:"ot_backup"})}catch(e){}return x}})();
+  var _nproPull=proPull;proPull=async function(){var r=await _nproPull.apply(this,arguments);if(!state.pro&&NP.Purchases&&RC_KEY){try{await iapInit();iapApply(await NP.Purchases.getCustomerInfo())}catch(e){}}return r};
+  (function(){var st=$("#setup");if(st&&window.MutationObserver)new MutationObserver(function(){nPaywall()}).observe(st,{childList:true,subtree:true})})();
+  /* Apple 5.1.1(v): deleting the account doesn't stop an App Store subscription, so say how to stop it */
+  (function(){var prev=acctDraw;acctDraw=function(){var x=prev.apply(this,arguments);try{var s=store.get("ot_sub",{})||{},d=$("#acct");
+    if(ACCT.del&&s.iap&&d&&!d.querySelector("#nDelNote")){var b=d.querySelector('[data-acct="del"]');if(b)b.insertAdjacentHTML("afterend",'<p id="nDelNote" style="font-size:13px;margin:6px 0 0"><b>Your App Store subscription keeps running</b> until you cancel it in Settings, then your name, then Subscriptions.</p>')}}catch(e){}return x}})();
+  (function(){var prev=moreRender;moreRender=function(){var x=prev.apply(this,arguments);try{nMore()}catch(e){}return x}})();
+  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#tiRestore,#nRestore,#nLic");if(!t)return;e.preventDefault();
+    if(t.id==="nLic")openExt("https://github.com/nmrugg/stockfish.js");else iapRestore()},true);
+  document.addEventListener("change",function(e){var t=e.target;if(t.id==="nRem"||t.id==="nRemT"){var r=remGet();if(t.id==="nRem")r.on=t.checked;else r.t=t.value;store.set("ot_remind",r);remSched().then(function(ok){var c=$("#nRem");if(c)c.checked=remGet().on})}
+    else if(t.id==="nHap")store.set("ot_haptics",t.checked)});
+  if(NP.StatusBar&&NP.StatusBar.setStyle){try{NP.StatusBar.setStyle({style:document.documentElement.getAttribute("data-theme")==="dark"?"DARK":"LIGHT"})}catch(e){}}
+  if(remGet().on)remSched();
+  iapPrices();
+}
+if(window.__OT_TEST)window.__nt={native:NATIVE,setKey:function(k){RC_KEY=k;IAP.ready=false;IAP.offer=null;return iapPrices()},sfx:function(k){sfx(k)},iap:IAP,nbSave:nbSave,more:function(){moreRender()},manageSub:manageSub,oauth:function(ex){var o=SB_SET;SB_SET={external:ex};var h=oauthButtons();SB_SET=o;return h}};
 /* ---------- Prompt 16: play endgames out against the engine ----------
    "Play it out" after an endgame puzzle in a Learn lesson, and the Endgame practice list (GAMES.endg).
    PL.endg = {kind:"win"|"hold", ctx:"lesson"|"practice", id?, name?, note?}. Results: win / hold / loss.
@@ -6549,6 +6664,13 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .msg.no{border-left-width:1px}
 body,.moves,.pill,.srow .v{font-variant-numeric:tabular-nums}
 .rp-entry .rp-h{font-size:18px;margin:0 0 4px}
+/* iPhone app (Capacitor) */
+html.native .top{padding-top:max(10px,env(safe-area-inset-top))}
+html.native #demoNote{display:none}
+.n-row{display:flex;align-items:center;gap:10px}
+.n-row .mrow-t{flex:1}
+.n-row select.in{width:auto;min-height:40px;padding:6px 8px}
+.n-sw{width:44px;height:28px;accent-color:var(--accent);flex:0 0 auto}
 </style>
 
 </body>

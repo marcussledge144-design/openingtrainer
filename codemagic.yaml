@@ -1,0 +1,48 @@
+# Cloud build for the iPhone app (no Mac needed). Codemagic builds on its Macs and uploads to TestFlight.
+# One-time setup (Marcus): see docs/IOS-BUILD.md, "Cloud build". Nothing secret is written in this file:
+# the App Store Connect API key lives in Codemagic (Team settings > Integrations > Developer Portal),
+# referenced below by the name you give it there.
+workflows:
+  ios-testflight:
+    name: iPhone app to TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: ChessSplits ASC key     # the name you give the API key in Codemagic
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.chesssplits.app
+      vars:
+        APP_STORE_APPLE_ID: "0000000000"          # the app's Apple ID number from App Store Connect > App Information
+        XCODE_PROJECT: ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+      node: 22
+      xcode: latest
+    triggering:
+      events: [tag]
+      tag_patterns:
+        - pattern: "ios-v*"                       # push a tag like ios-v1.0.3 to build
+    scripts:
+      - name: Install packages (no install scripts run)
+        script: npm ci --ignore-scripts
+      - name: Build the web files into www/
+        script: python3 src/build.py && python3 src/build_app.py
+      - name: Copy into the iPhone project
+        script: npx cap sync ios
+      - name: Signing
+        script: xcode-project use-profiles
+      - name: Build number = TestFlight's last + 1
+        script: |
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          cd ios/App && agvtool new-version -all $((LATEST + 1))
+      - name: Build the .ipa
+        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false               # Marcus submits for review by hand in App Store Connect

@@ -51,6 +51,12 @@
 /openings-db.json
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+# ---- iPhone app (Capacitor) reads the big puzzle archive from the site ----
+# The app's own pages come from capacitor://localhost, so the browser needs permission to read
+# these files cross-origin. Only the puzzle archive is opened up; it is public data anyway.
+/puzzles/r2/*
+  Access-Control-Allow-Origin: *
+
 # ---- Keep the spare *.pages.dev address out of Google ----
 # Cloudflare also serves the site at <project>.pages.dev. Only the real domain should be indexed.
 https://:project.pages.dev/*

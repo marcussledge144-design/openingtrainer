@@ -10,6 +10,7 @@ Read `PRODUCT.md` (product and audience) and `DESIGN.md` (visual system, "The cl
 - `docs/LEARN.md`: the 20-level Learn mountain, lesson kinds, stars, camp checks.
 - `docs/BACKEND.md`: Supabase tables, policies, edge functions (source in `supabase/functions/`), Stripe setup, known security gaps.
 - `docs/TESTING.md`: build, test hooks, smoke suite, CI, what the tests work around.
+- `docs/IOS-BUILD.md`: the iPhone app (Capacitor wrapper, app-only code, cloud build, Marcus's setup steps); `docs/APP-STORE-LISTING.md`: listing text, screenshots, privacy answers.
 - `docs/RELEASES.md`: release checklist, release log, rollback plan. `docs/adr/`: short decision records.
 - `docs/HISTORY.md`: every product decision and why, what each numbered prompt built, what's still to do.
 - `docs/WORKING-WITH-MARCUS.md`: how Marcus likes to work.

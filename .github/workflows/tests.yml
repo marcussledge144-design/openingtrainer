@@ -77,6 +77,8 @@ jobs:
         run: python tests/safe.py 8765
       - name: Welcome board and Home next step
         run: python tests/home.py 8765
+      - name: iPhone app paths (fake native plugins)
+        run: python tests/native.py 8765
       - name: Accessibility spot-check
         run: python tests/a11y.py 8765
       - name: Keep the report

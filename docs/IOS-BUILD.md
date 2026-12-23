@@ -1,0 +1,104 @@
+# The iPhone app: how it's built and what Marcus sets up
+
+The iPhone app is the same web app wrapped in **Capacitor 9** (a native shell around a web view). There's one code base:
+`src/template.html` still holds everything, and the app-only parts switch on only inside the app
+(`window.Capacitor.isNativePlatform()`), so the website doesn't change. Why it's built this way, and the
+payment and engine-licence decisions, are in `docs/APP-STORE.md`.
+
+## What's in the repo
+
+| Path | What it is |
+|---|---|
+| `package.json`, `package-lock.json` | Capacitor and plugin versions, pinned exactly. Install with `npm ci --ignore-scripts`. |
+| `capacitor.config.json` | App id `com.chesssplits.app`, name ChessSplits, web files from `www/`, launch screen colour. |
+| `src/build_app.py` | Copies the built site into `www/` (16.8 MB). Leaves out `puzzles/r2` (269 MB); the app loads those from chesssplits.com. |
+| `ios/` | The Xcode project (Swift Package Manager, no CocoaPods). Icon, launch screen, Info.plist, Sign in with Apple entitlement. |
+| `codemagic.yaml` | Cloud build on Codemagic's Macs, uploads to TestFlight. Marcus doesn't need a Mac. |
+| `supabase/functions/revenuecat-webhook/` | Turns `profiles.pro` on and off for App Store subscriptions (Stripe's webhook does it for the web). Not deployed yet. |
+| `tests/native.py` | Runs the app-only code in a normal browser with fake iPhone plugins. Runs in CI. |
+
+## What the app does differently from the website
+
+- **Payments.** Apple In-App Purchase through RevenueCat, not Stripe. The paywall shows the App Store price, Apple's renewal
+  wording and **Restore purchases**, and hides the creator-code box (those are Stripe codes). "Manage plan" opens Apple's
+  subscriptions page; anyone who subscribed on the web is told to manage it on the web.
+- **Sign-in.** Apple uses the native Apple sheet. Google opens in an in-app browser and comes back through `chesssplits://auth`.
+  Email codes work the same as on the web.
+- **Links.** Outside links and the legal pages open in an in-app browser.
+- **On this iPhone** (in More): daily Today's 10 reminder at a chosen time (scheduled on the phone, no push server),
+  vibration on/off, Restore purchases, Open-source licences.
+- **Haptics** on moves, captures, right and wrong answers.
+- **Progress backup.** All `ot_*` keys are copied to native storage. If iOS clears the web view's storage, they come back on
+  the next launch. Signing in as someone else clears the copy too.
+- **Account deletion** tells App Store subscribers that the subscription keeps running until they cancel it in Settings
+  (App Store rule 5.1.1(v)).
+
+## Build it yourself (any computer, for checking)
+
+```
+npm ci --ignore-scripts
+npm run www          # python src/build.py && python src/build_app.py
+npx cap sync ios     # copies www/ into ios/App/App/public
+```
+The Xcode build itself needs a Mac, which is what Codemagic is for.
+
+## Marcus's setup, in order
+
+None of these can be done for you: they need your Apple ID, your card or bank details, or they create accounts.
+
+### 1. Apple Developer and App Store Connect
+1. In App Store Connect, **Business**: accept the **Paid Apps** agreement and add your bank and tax details. Without it,
+   subscriptions can't be sold or even tested in TestFlight.
+2. Join the **App Store Small Business Program** (developer.apple.com/app-store/small-business-program). Apple's cut drops from 30% to 15%.
+3. **Certificates, Identifiers & Profiles > Identifiers**: add the App ID `com.chesssplits.app` and tick **Sign in with Apple**.
+   (Codemagic can create it too, but ticking Sign in with Apple is a manual step.)
+4. **App Store Connect > Apps > +**: new iOS app named **ChessSplits**, bundle ID `com.chesssplits.app`, SKU `chesssplits-ios`.
+   Write down the app's **Apple ID** (a number shown in App Information) and put it in `codemagic.yaml` as `APP_STORE_APPLE_ID`.
+5. **Subscriptions**: make a group called **ChessSplits Pro** with two auto-renewing subscriptions:
+   - `chesssplits_month`: 1 month. `chesssplits_year`: 1 year.
+   - Price: your call. The site charges $4 and $35. Check whether Apple's price list has $4.00 and $35.00; if not, pick the
+     nearest. At $4 and $35, after Apple's 15% you get about $3.40 and $29.75.
+   - **Introductory offer** on both: free, 1 week (matches the web's 7-day trial).
+   - Add the review screenshot Apple asks for on each (a phone screenshot of the paywall is fine).
+6. **Users and Access > Integrations > App Store Connect API**: make a key with the **App Manager** role for Codemagic.
+   Download the `.p8` once and keep it safe. Make a separate **In-App Purchase** key for RevenueCat.
+
+### 2. RevenueCat (free until $2,500 a month in app revenue)
+1. Make an account and a project called ChessSplits. Add an **App Store** app with bundle ID `com.chesssplits.app`.
+2. Upload the In-App Purchase key from step 1.6 when it asks.
+3. **Entitlements**: add `pro`. **Products**: import `chesssplits_month` and `chesssplits_year` and attach both to `pro`.
+4. **Offerings**: the `default` offering with a **Monthly** package (chesssplits_month) and an **Annual** package (chesssplits_year).
+5. **API keys**: copy the **public Apple key** (starts `appl_`) and paste it into `RC_KEY` in `src/template.html`
+   (search for `var RC_KEY`). It's public by design: it ships inside every app. Until it's filled in, the app says
+   "Subscriptions aren't open in the app yet".
+6. **Integrations > Webhooks**: URL `https://yjrdzbxigktpqspdiqzm.supabase.co/functions/v1/revenuecat-webhook`.
+   For the Authorization header, make up a long random value. Type the same value into Supabase as the secret
+   `REVENUECAT_WEBHOOK_AUTH` (Edge Functions > Secrets). Then tell Claude, who'll deploy the function with JWT checks off
+   (RevenueCat can't send a Supabase token) and send RevenueCat's test event.
+
+### 3. Supabase sign-in settings
+1. **Authentication > Sign In / Providers > Apple**: turn it on and add `com.chesssplits.app` to **Client IDs**. That's all the
+   app's native Apple sign-in needs. The website keeps its Apple button hidden until `APPLE_WEB` in `src/template.html` is set
+   to `true`; do that only after adding a Services ID and secret key from Apple to the same Supabase page (optional).
+2. **Authentication > URL Configuration > Redirect URLs**: add `chesssplits://auth` (Google sign-in inside the app comes back there).
+
+### 4. Codemagic (free plan: 500 Mac build minutes a month)
+1. Make an account with GitHub and add the `openingtrainer` repo.
+2. **Team settings > Integrations > Developer Portal**: add the App Manager API key from step 1.6 and name it
+   `ChessSplits ASC key` (the name `codemagic.yaml` uses).
+3. **Code signing identities**: let Codemagic generate the distribution certificate and the App Store profile for `com.chesssplits.app`.
+4. To build, push a tag: `git tag ios-v1.0.0 && git push origin ios-v1.0.0`. The build appears in TestFlight about 20 minutes later.
+
+### 5. Before you submit for review
+- Test on your iPhone through TestFlight: buy (sandbox, free), Restore purchases, Apple sign-in, Google sign-in, the reminder.
+- Fill in the listing from `docs/APP-STORE-LISTING.md`: text, screenshots, privacy answers, age rating and review notes.
+- Make a reviewer account with Pro switched on (Claude can set `pro` on it once you OK the account).
+
+## Known gaps
+- **Revoking Apple sign-in on account deletion.** Apple asks apps that use Sign in with Apple to revoke the user's Apple token
+  when they delete their account. That needs Apple's secret key on the server, so it waits until you've made the key.
+  Deleting the account already deletes all their data.
+- **The Apple sign-in plugin** (`@capacitor-community/apple-sign-in` 7.1.0) was made for Capacitor 7. It uses the same native
+  interface, so it should work, but the first TestFlight build is the real check. If the plugin is missing, the button falls back to Apple
+  sign-in in the in-app browser, which needs the website's Apple setup (Services ID and key).
+- **Offline.** Lessons, Learn, openings and the engine work offline. The rated-puzzle archive and game import need a connection.

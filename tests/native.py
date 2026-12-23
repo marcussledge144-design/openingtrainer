@@ -1,0 +1,118 @@
+"""iPhone app paths (Capacitor), checked in a desktop browser with fake native plugins.
+A stub window.Capacitor records every plugin call, so this runs on any machine (no Mac).
+Checks: native class + viewport-fit; puzzles/r2 loads from chesssplits.com; links open in the in-app
+browser; haptics on moves; daily reminder schedules; paywall shows Apple wording, store price and
+Restore purchases, hides creator codes; buying uses RevenueCat and turns Pro on; restore; Google
+sign-in goes out with the chesssplits://auth return; progress backup to native storage and restore.
+Also: on the plain website none of this is active.
+Run: python tests/native.py [port]
+"""
+import os, sys, json
+from playwright.sync_api import sync_playwright
+PORT = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("PORT", "8765")
+URL = "http://127.0.0.1:%s/test.html" % PORT
+fails = []
+def check(name, ok, info=""):
+    print(("PASS " if ok else "FAIL ") + name, "" if ok else info)
+    if not ok: fails.append(name)
+STUB = r"""
+(()=>{const log=JSON.parse(sessionStorage.getItem('__nlog')||'[]');window.__nlog=log;const keep=()=>sessionStorage.setItem('__nlog',JSON.stringify(log));const rec=(p,m,ret)=>(...a)=>{log.push([p,m,a[0]]);keep();return Promise.resolve(typeof ret==='function'?ret(...a):ret)};
+const store=JSON.parse(sessionStorage.getItem('__prefs')||'{}');
+const ent={entitlements:{active:{pro:{productIdentifier:'chesssplits_year',expirationDate:'2027-12-30T00:00:00Z'}}}};
+const pk=(id,price)=>({identifier:id,product:{priceString:price}});
+window.__rcOwned=sessionStorage.getItem('__rcOwned')==='1';
+window.Capacitor={isNativePlatform:()=>true,Plugins:{
+ Browser:{open:rec('Browser','open'),close:rec('Browser','close')},
+ Haptics:{impact:rec('Haptics','impact'),notification:rec('Haptics','notification')},
+ LocalNotifications:{requestPermissions:rec('LN','requestPermissions',{display:'granted'}),schedule:rec('LN','schedule'),cancel:rec('LN','cancel')},
+ Preferences:{set:rec('Prefs','set',(o)=>{store[o.key]=o.value;sessionStorage.setItem('__prefs',JSON.stringify(store))}),remove:rec('Prefs','remove',(o)=>{delete store[o.key];sessionStorage.setItem('__prefs',JSON.stringify(store))}),get:rec('Prefs','get',(o)=>({value:store[o.key]||null}))},
+ App:{addListener:(ev,fn)=>{log.push(['App','addListener',ev]);keep();(window.__appL=window.__appL||{})[ev]=fn}},
+ StatusBar:{setStyle:rec('StatusBar','setStyle')},
+ Purchases:{configure:rec('RC','configure'),logIn:rec('RC','logIn'),
+   getOfferings:rec('RC','getOfferings',{current:{monthly:pk('$rc_monthly','$4.99'),annual:pk('$rc_annual','$39.99')}}),
+   purchasePackage:rec('RC','purchasePackage',()=>{sessionStorage.setItem('__rcOwned','1');return {productIdentifier:'chesssplits_year',customerInfo:ent}}),
+   restorePurchases:rec('RC','restorePurchases',()=>({customerInfo:window.__rcOwned?ent:{entitlements:{active:{}}}})),
+   getCustomerInfo:rec('RC','getCustomerInfo',()=>({customerInfo:window.__rcOwned?ent:{entitlements:{active:{}}}}))}
+}};})();
+"""
+SETUP = ("localStorage.clear();localStorage.setItem('ot_setup',JSON.stringify({style:'classic',level:'beginner',sound:false,theme:'light'}));"
+         "localStorage.setItem('ot_trialseen','1');localStorage.setItem('ot_tour','1')")
+calls = lambda pg, p, m=None: pg.evaluate("__nlog.filter(x=>x[0]==%s%s)" % (json.dumps(p), "&&x[1]==%s" % json.dumps(m) if m else ""))
+with sync_playwright() as pw:
+    br = pw.chromium.launch()
+    # plain website: nothing native
+    ctx = br.new_context(viewport={"width": 390, "height": 844}); pg = ctx.new_page()
+    pg.goto(URL); pg.wait_for_timeout(1200)
+    check("website: not native", pg.evaluate("__nt.native===false && !document.documentElement.classList.contains('native')"))
+    h = pg.evaluate("__nt.oauth({apple:true,google:true})")
+    check("website: no Apple button until APPLE_WEB is on, Google still shows", 'data-oauth="apple"' not in h and 'data-oauth="google"' in h, h[:200])
+    ctx.close()
+    ctx = br.new_context(viewport={"width": 390, "height": 844}); ctx.add_init_script(STUB); pg = ctx.new_page(); errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)))
+    hits = []
+    ctx.route("https://chesssplits.com/puzzles/r2/**", lambda r: (hits.append(r.request.url), r.fulfill(status=200, content_type="application/json", body="[]")))
+    pg.goto(URL); pg.wait_for_timeout(800); pg.evaluate(SETUP); pg.reload(); pg.wait_for_timeout(1800)
+    check("native class and viewport-fit=cover", pg.evaluate("__nt.native && document.documentElement.classList.contains('native') && /viewport-fit=cover/.test(document.querySelector('meta[name=viewport]').content)"))
+    pg.evaluate("fetch('puzzles/r2/index.json')"); pg.wait_for_timeout(400)
+    check("puzzles/r2 loads from chesssplits.com", any("chesssplits.com/puzzles/r2/index.json" in h for h in hits), hits)
+    pg.evaluate("(()=>{const a=document.createElement('a');a.href='https://lichess.org/';a.id='xl';a.textContent='x';document.body.appendChild(a);a.click()})()")
+    check("outside links open in the in-app browser", any(c[2] and c[2].get("url") == "https://lichess.org/" for c in calls(pg, "Browser", "open")))
+    pg.evaluate("__nt.sfx('move');__nt.sfx('good')")
+    hp = calls(pg, "Haptics")
+    check("a move taps, a right answer buzzes", any(c[1] == "impact" for c in hp) and any(c[1] == "notification" for c in hp), hp)
+    pg.evaluate("localStorage.setItem('ot_haptics','false')")
+    n0 = len(calls(pg, "Haptics")); pg.evaluate("__nt.sfx('move')")
+    check("vibration can be turned off", len(calls(pg, "Haptics")) == n0)
+    # paywall (no Pro): store price, Apple wording, restore, no creator code
+    pg.wait_for_selector("#tiStart", timeout=8000)
+    pg.evaluate("__nt.setKey('appl_test')"); pg.wait_for_timeout(500)
+    box = pg.inner_text("#setup")
+    check("paywall shows the App Store price", "$39.99" in box and "$4.99" in box, box[:300])
+    check("paywall has Apple's renewal wording", "renews automatically" in box and "Apple ID" in box)
+    check("paywall has Restore purchases", pg.is_visible("#tiRestore"))
+    check("no creator-code box in the app", not pg.is_visible("#tiCodeOpen"))
+    check("no refund promise that only applies to Stripe", "Full refund" not in box)
+    pg.click("#tiStart"); pg.wait_for_timeout(500)
+    check("buying signed out asks for an account first", pg.is_visible("#acct") and not calls(pg, "RC", "purchasePackage"))
+    # signed in: buying goes through RevenueCat and turns Pro on
+    pg.evaluate("localStorage.setItem('ot_sess',JSON.stringify({access_token:'a',refresh_token:'r',exp:Date.now()+3e6,uid:'u-test',email:'t@example.com'}))")
+    pg.reload(); pg.wait_for_timeout(1800)
+    pg.route("**/rest/v1/**", lambda r: r.fulfill(status=200, content_type="application/json", body="[]"))
+    pg.evaluate("__nt.setKey('appl_test')"); pg.wait_for_timeout(400)
+    pg.wait_for_selector("#tiStart", timeout=8000); pg.click('[data-tp="year"]'); pg.click("#tiStart")
+    pg.wait_for_timeout(2500)
+    pp = calls(pg, "RC", "purchasePackage")
+    check("Start trial buys the yearly package through RevenueCat", pp and pp[-1][2]["aPackage"]["identifier"] == "$rc_annual", pp)
+    check("RevenueCat knows the account", any(c[2] and c[2].get("appUserID") == "u-test" for c in calls(pg, "RC", "logIn")))
+    check("Pro is on after buying", pg.evaluate("localStorage.getItem('ot_pro')==='true' && JSON.parse(localStorage.getItem('ot_sub')).iap===true"))
+    # More: reminder, restore, licences
+    pg.evaluate("__nt.more()"); pg.wait_for_timeout(200)
+    check("More has an 'On this iPhone' section", pg.evaluate("!!document.querySelector('#nMore #nRem') && !!document.querySelector('#nRestore')"))
+    pg.evaluate("(()=>{const s=document.querySelector('#nRemT');s.value='08:00';s.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#nRem').click()})()"); pg.wait_for_timeout(400)
+    sc = calls(pg, "LN", "schedule")
+    check("daily reminder scheduled at the chosen time", sc and sc[-1][2]["notifications"][0]["schedule"]["on"] == {"hour": 8, "minute": 0}, sc)
+    pg.evaluate("__nt.setKey('appl_test')"); pg.wait_for_timeout(300)
+    pg.evaluate("document.querySelector('#nRestore').click()"); pg.wait_for_timeout(800)
+    check("Restore purchases asks the App Store", bool(calls(pg, "RC", "restorePurchases")))
+    pg.evaluate("__nt.manageSub()"); pg.wait_for_timeout(200)
+    check("Manage plan opens Apple's subscriptions page", any(c[2] and "apps.apple.com/account/subscriptions" in c[2].get("url", "") for c in calls(pg, "Browser", "open")))
+    # deleting the account says the App Store subscription keeps running
+    pg.evaluate("__t.acctOpen('Account')"); pg.wait_for_timeout(300)
+    if pg.evaluate("!!document.querySelector('[data-acct=del]')"):
+        pg.evaluate("document.querySelector('[data-acct=del]').click()"); pg.wait_for_timeout(200)
+        check("delete account warns the App Store plan keeps running", "keeps running" in pg.inner_text("#acct"))
+    else:
+        check("delete account warns the App Store plan keeps running", False, "no delete button found")
+    # Apple button: in the app when Supabase has Apple on; on the website only once APPLE_WEB is on
+    check("Apple sign-in button shows in the app", 'data-oauth="apple"' in pg.evaluate("__nt.oauth({apple:true,google:true})"))
+    # Google sign-in leaves with the app's return address
+    pg.evaluate("localStorage.removeItem('ot_sess')"); pg.reload(); pg.wait_for_timeout(1500)
+    pg.evaluate("(()=>{const b=document.createElement('button');b.dataset.oauth='google';document.body.appendChild(b);b.click()})()"); pg.wait_for_timeout(300)
+    check("Google sign-in returns to chesssplits://auth", any(c[2] and "redirect_to=chesssplits%3A%2F%2Fauth" in c[2].get("url", "") for c in calls(pg, "Browser", "open")))
+    # backup: wipe web storage, restart, progress comes back from native storage
+    pg.evaluate("localStorage.setItem('ot_basics',JSON.stringify({x_test:1}));__nt.nbSave()"); pg.wait_for_timeout(200)
+    pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(2500)
+    check("progress restored after iOS clears web storage", pg.evaluate("localStorage.getItem('ot_basics')") == json.dumps({"x_test": 1}, separators=(",", ":")), pg.evaluate("localStorage.getItem('ot_basics')"))
+    check("no page errors", not errs, errs[:3])
+    br.close()
+print("FAILS:", fails); sys.exit(1 if fails else 0)

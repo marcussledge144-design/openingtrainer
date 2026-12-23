@@ -15,3 +15,15 @@ marketing/private/
 *.wav
 *.m4a
 marketing/video/**/.hyperframes/
+
+# iPhone app (Capacitor): dependencies and the copied web files are rebuilt, not committed
+node_modules/
+www/
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+brand/appstore/raw/
+ios/App/CapApp-SPM/symlinks/

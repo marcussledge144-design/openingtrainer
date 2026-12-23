@@ -1,0 +1,20 @@
+{
+  "appId": "com.chesssplits.app",
+  "appName": "ChessSplits",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "scheme": "ChessSplits",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#eef1ee",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "iconColor": "#1f9d63"
+    }
+  }
+}

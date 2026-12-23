@@ -2,6 +2,27 @@
 
 Written Dec 18, 2026. App Store rules on payments are changing because of court cases, so check the "Payments" section against Apple's current guidelines before you submit.
 
+## Re-checked Dec 23, 2026 (before building the iPhone app)
+
+### Payments: where things stand
+- **US link-outs to Stripe are still 0% Apple fee today**, because no court has set a replacement fee yet. But Apple has asked the district court for a link-out fee (it proposed 5% for small developers, 15% for others), and the Supreme Court hears Apple's appeal of the contempt finding on Jan 11, 2027, with a decision expected in 2027. A US link-out could get a fee, or new rules on how the link may look, with little warning.
+- **Recommendation: launch the iPhone app with Apple In-App Purchase only** ($4/month, $35/year, 7-day free trial), through RevenueCat, which writes `profiles.pro` in Supabase the same way Stripe does. That is the path Apple's reviewers never push back on. The web keeps Stripe. A member who already pays on the web just signs in on the iPhone and is Pro there too (Apple allows this "account already paid elsewhere" case as long as the app doesn't tell iPhone users to go pay on the web).
+- Add a US "pay on the web" link later, once the fee is settled, if the numbers are worth it.
+- At 15% (Small Business Program) Apple keeps $0.60 of each $4 month and $5.25 of each $35 year.
+- **Creator codes on iPhone:** Stripe promo codes don't work inside IAP. Apple "offer codes" can give the 14-day trial and 20% off the first payment; one custom code per creator. Payouts then also need Apple's sales report each month. Until that is set up, creators' viewers can sign up on the web with the code and then use the iPhone app.
+
+Sources: [appcoding.com on the link-out fee](https://appcoding.com/apples-us-link-out-fee-is-zero-until-a-judge-sets-it-and-apple-is-asking-for-up-to-15/), [Fenwick on the Ninth Circuit ruling](https://www.fenwick.com/insights/publications/ninth-circuit-largely-upholds-ruling-in-epic-v-apple), [Supreme Court brief coverage](https://claypier.com/en/apple-epic-supreme-court-reply-27-percent-commission/). Secondary sources: re-check the court docket the week you submit.
+
+### Chess engine licence (Stockfish, GPLv3)
+- The worry: the GPL says anyone who gets the app may copy and share it, while Apple's App Store terms limit copying. In 2011 a VLC developer had VLC pulled over this. The objection has to come from a copyright holder of the GPL code (here, the Stockfish authors).
+- What others do: **the official Lichess app is GPLv3, bundles Stockfish, and is on the App Store** ([Lichess announcement](https://lichess.org/@/Lichess/blog/mobile-app-official-release/wiwu6goO), [App Store page](https://apps.apple.com/app/id1662361230)). Other Stockfish-based apps have been listed for years. No public takedown of a Stockfish app is known.
+- What we already do right: the repo is public, the engine files ship with `engine/STOCKFISH-LICENSE.txt`, and we don't change the engine.
+- **Recommendation:** keep Stockfish in the iPhone app, and make the licence easy to find: an "Open-source licences" line in the app's About section linking to the engine's licence and source, and the GPL notice in the App Store description's last line. If you want certainty, a short paid opinion from a lawyer who knows open-source licences is the next step. The fallback, if a takedown ever came, is to ship the iPhone app without the engine (Learn, puzzles and openings don't need it; play-vs-engine, review and endgames do).
+
+### What goes inside the app download
+- Bundled (works offline): the app page, fonts, the engine, all lesson and theme puzzle sets, the curated rated puzzles (`puzzles/rated`, 3.6 MB), openings. About 12 MB.
+- Fetched from chesssplits.com when needed: the big rated-puzzle archive `puzzles/r2` (269 MB, too big to ship). `_headers` lets the app's origin read it (CORS).
+
 ## Short version
 
 The web app itself is close. The blockers are about **how it gets paid** and **how it gets built**, not about features. In order:
