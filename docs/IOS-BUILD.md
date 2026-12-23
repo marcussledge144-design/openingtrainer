@@ -59,7 +59,8 @@ None of these can be done for you: they need your Apple ID, your card or bank de
    - Price: your call. The site charges $4 and $35. Check whether Apple's price list has $4.00 and $35.00; if not, pick the
      nearest. At $4 and $35, after Apple's 15% you get about $3.40 and $29.75.
    - **Introductory offer** on both: free, 1 week (matches the web's 7-day trial).
-   - Add the review screenshot Apple asks for on each (a phone screenshot of the paywall is fine).
+   - Add the review screenshot Apple asks for on each: `brand/appstore/review-paywall.png` (the app's paywall at $4.00 and $35.00;
+     Claude can re-render it if you pick other prices).
 6. **Users and Access > Integrations > App Store Connect API**: make a key with the **App Manager** role for Codemagic.
    Download the `.p8` once and keep it safe. Make a separate **In-App Purchase** key for RevenueCat.
 

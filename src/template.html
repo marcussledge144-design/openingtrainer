@@ -5353,7 +5353,8 @@ function iapInit(){var P=NP.Purchases;if(!P||!RC_KEY)return Promise.resolve(fals
   return go.then(function(){return signedIn()?P.logIn({appUserID:sess().uid}).catch(function(){}):null}).then(function(){return true})}
 function iapPrices(){if(!NP.Purchases||!RC_KEY)return Promise.resolve(null);
   return iapInit().then(function(){return NP.Purchases.getOfferings()}).then(function(o){var c=o&&o.current;if(!c)return null;
-    IAP.offer=c;IAP.prices={month:c.monthly&&c.monthly.product&&c.monthly.product.priceString,year:c.annual&&c.annual.product&&c.annual.product.priceString};nPaywall();return IAP.prices}).catch(function(){return null})}
+    IAP.offer=c;var mp=c.monthly&&c.monthly.product,yp=c.annual&&c.annual.product;
+    IAP.prices={month:mp&&mp.priceString,year:yp&&yp.priceString,m:mp&&+mp.price,y:yp&&+yp.price,cur:(yp&&yp.currencyCode)||(mp&&mp.currencyCode)||"USD"};nPaywall();return IAP.prices}).catch(function(){return null})}
 function iapApply(r){var ci=r&&r.customerInfo?r.customerInfo:r,e=ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active[RC_ENT];if(!e)return false;
   state.pro=true;try{localStorage.setItem("ot_pro","true");localStorage.setItem("ot_paidat",String(Date.now()));
     localStorage.setItem("ot_sub",JSON.stringify({server:true,plan:/year|annual/i.test(e.productIdentifier||"")?"year":"month",until:e.expirationDate||null,iap:true}))}catch(x){}
@@ -5376,6 +5377,13 @@ function manageSub(){var s=store.get("ot_sub",{})||{};if(s.iap)openExt("https://
 function nPaywall(){var box=$("#setup");if(!NATIVE||!box||box.hidden||!box.querySelector("#tiStart"))return;
   var c=box.querySelector("#tiCodeOpen");if(c)c.hidden=true;var ci=box.querySelector("#tiCode");if(ci&&ci.closest(".row"))ci.closest(".row").hidden=true;
   var pr=IAP.prices;if(pr){[["month",pr.month,"/month"],["year",pr.year,"/year"]].forEach(function(x){var a=box.querySelector('[data-tp="'+x[0]+'"] .amt');if(a&&x[1]&&a.dataset.n!==x[1]){a.dataset.n=x[1];a.innerHTML=esc(x[1])+'<span class="per">'+x[2]+'</span>'}});
+    /* the yearly card's "Save $13" and "about $2.92 a month" follow the store's prices and currency */
+    if(pr.m>0&&pr.y>0){var fm=function(v){try{return new Intl.NumberFormat(undefined,{style:"currency",currency:pr.cur}).format(v)}catch(e){return v.toFixed(2)}},
+      sv=Math.round(pr.m*12-pr.y),yc=box.querySelector('[data-tp="year"]');
+      if(yc){var sb=yc.querySelector(".save"),ti=yc.querySelector(".tiny");
+        if(sb){if(sv>=1){var t="Save "+fm(sv).replace(/[.,]00(?=\D*$)/,"");if(sb.textContent!==t)sb.textContent=t}else sb.hidden=true}
+        if(ti){var t2="about "+fm(pr.y/12)+" a month";if(ti.textContent!==t2)ti.textContent=t2}}
+      var cmp=box.querySelector(".ti-cmp");if(cmp&&pr.cur!=="USD")cmp.hidden=true}
     var bn=box.querySelector(".billnote"),on=box.querySelector('[data-tp="year"].on')?"year":"month";if(bn&&!bn.dataset.n){bn.dataset.n=1;bn.innerHTML=trialDays()+' days free, then <b>'+esc(on==="year"?(pr.year||"$35")+" a year":(pr.month||"$4")+" every month")+'</b>.'}}
   var feet=box.querySelectorAll(".ti-foot"),last=feet[feet.length-1];
   if(last&&!last.dataset.n){last.dataset.n=1;last.innerHTML='Payment is charged to your Apple ID when the free trial ends. The subscription renews automatically unless you turn it off at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings. Questions? <a href="mailto:marcus@chesssplits.com">marcus@chesssplits.com</a> · <a class="lg" href="terms.html">Terms</a> · <a class="lg" href="privacy.html">Privacy</a>'}

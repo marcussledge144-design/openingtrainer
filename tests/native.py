@@ -19,7 +19,7 @@ STUB = r"""
 (()=>{const log=JSON.parse(sessionStorage.getItem('__nlog')||'[]');window.__nlog=log;const keep=()=>sessionStorage.setItem('__nlog',JSON.stringify(log));const rec=(p,m,ret)=>(...a)=>{log.push([p,m,a[0]]);keep();return Promise.resolve(typeof ret==='function'?ret(...a):ret)};
 const store=JSON.parse(sessionStorage.getItem('__prefs')||'{}');
 const ent={entitlements:{active:{pro:{productIdentifier:'chesssplits_year',expirationDate:'2027-12-30T00:00:00Z'}}}};
-const pk=(id,price)=>({identifier:id,product:{priceString:price}});
+const pk=(id,price)=>({identifier:id,product:{priceString:price,price:+price.replace(/[^0-9.]/g,''),currencyCode:'USD'}});
 window.__rcOwned=sessionStorage.getItem('__rcOwned')==='1';
 window.Capacitor={isNativePlatform:()=>true,Plugins:{
  Browser:{open:rec('Browser','open'),close:rec('Browser','close')},
@@ -68,6 +68,7 @@ with sync_playwright() as pw:
     pg.evaluate("__nt.setKey('appl_test')"); pg.wait_for_timeout(500)
     box = pg.inner_text("#setup")
     check("paywall shows the App Store price", "$39.99" in box and "$4.99" in box, box[:300])
+    check("yearly savings follow the store prices", "Save $20" in box and "about $3.33 a month" in box, box[:600])
     check("paywall has Apple's renewal wording", "renews automatically" in box and "Apple ID" in box)
     check("paywall has Restore purchases", pg.is_visible("#tiRestore"))
     check("no creator-code box in the app", not pg.is_visible("#tiCodeOpen"))
