@@ -12,7 +12,7 @@ payment and engine-licence decisions, are in `docs/APP-STORE.md`.
 | `package.json`, `package-lock.json` | Capacitor and plugin versions, pinned exactly. Install with `npm ci --ignore-scripts`. |
 | `capacitor.config.json` | App id `com.chesssplits.app`, name ChessSplits, web files from `www/`, launch screen colour. |
 | `src/build_app.py` | Copies the built site into `www/` (16.8 MB). Leaves out `puzzles/r2` (269 MB); the app loads those from chesssplits.com. |
-| `ios/` | The Xcode project (Swift Package Manager, no CocoaPods). Icon, launch screen, Info.plist, Sign in with Apple entitlement. |
+| `ios/` | The Xcode project (Swift Package Manager, no CocoaPods). Icon, launch screen, Info.plist, Sign in with Apple entitlement, privacy manifest (`PrivacyInfo.xcprivacy`, matches the App Privacy answers). |
 | `codemagic.yaml` | Cloud build on Codemagic's Macs, uploads to TestFlight. Marcus doesn't need a Mac. |
 | `supabase/functions/revenuecat-webhook/` | Turns `profiles.pro` on and off for App Store subscriptions (Stripe's webhook does it for the web). Not deployed yet. |
 | `tests/native.py` | Runs the app-only code in a normal browser with fake iPhone plugins. Runs in CI. |
