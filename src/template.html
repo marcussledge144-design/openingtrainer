@@ -1223,6 +1223,7 @@ function report(msg,src,line,col){try{
   fetch("https://yjrdzbxigktpqspdiqzm.supabase.co/rest/v1/client_errors",{method:"POST",keepalive:true,
     headers:{apikey:"sb_publishable_OOX4TCVROZly0qi_sbNRBw_3Tw9RG-I","Content-Type":"application/json",Prefer:"return=minimal"},
     body:JSON.stringify({msg:msg,src:src,line:line|0,col:col|0,screen:screenNow().slice(0,40),build:isNaN(d)?"":d.toISOString().slice(0,16),ua:navigator.userAgent.slice(0,160)})}).catch(function(){})}catch(e){}}
+window.__otReport=report; /* the iPhone app's purchase code reports where a purchase stopped */
 window.addEventListener("error",function(e){if(e.message)report(e.message,e.filename,e.lineno,e.colno)});
 window.addEventListener("unhandledrejection",function(e){var r=e.reason;report("(promise) "+(r&&r.message?r.message:String(r)),r&&r.fileName||"",0,0)});
 })();
@@ -3449,9 +3450,13 @@ function acctPaint(){var b=$("#acctBtn");if(b){var on=signedIn();b.classList.tog
   var d=$("#acct");if(d&&!d.hidden&&signedIn())acctDraw()}
 function acctMsg(t,err){ACCT.msg=t;ACCT.err=!!err;var m=$("#acct .amsg");if(m){m.textContent=t;m.classList.toggle("err",!!err)}}
 function agoTxt(ts){var m=Math.round((Date.now()-ts)/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
-function acctOpen(why,after,sub){if(!SB_SET)sbSettings().then(function(){var d=$("#acct");if(d&&!d.hidden&&!signedIn()&&ACCT.step==="email"){var v=($("#acEmail")||{}).value;acctDraw();if(v)$("#acEmail").value=v}});ACCT.why=why||"";ACCT.sub=sub||"";ACCT.after=after||null;ACCT.msg="";ACCT.err=false;ACCT.del=false;if(!(ACCT.step==="code"&&ACCT.email))ACCT.step="email";acctDraw();modalOpen($("#acct"),"Account")}
+function acctOpen(why,after,sub){if(!SB_SET)sbSettings().then(function(){var d=$("#acct");if(d&&!d.hidden&&!signedIn()&&ACCT.step==="email"){var v=($("#acEmail")||{}).value;acctDraw();if(v)$("#acEmail").value=v}});ACCT.note=null;ACCT.why=why||"";ACCT.sub=sub||"";ACCT.after=after||null;ACCT.msg="";ACCT.err=false;ACCT.del=false;if(!(ACCT.step==="code"&&ACCT.email))ACCT.step="email";acctDraw();modalOpen($("#acct"),"Account")}
+/* acctOpen shows its message only to someone signed out; signed in, it opens their account panel. acctNote always shows the message. */
+function acctNote(why,sub){if(!signedIn()){acctOpen(why,null,sub);return}ACCT.note={why:why||"",sub:sub||""};ACCT.del=false;acctDraw();modalOpen($("#acct"),"Account")}
 function acctDraw(){var b=$("#acct"),s=sess(),h,msg='<p id="acMsg" class="amsg'+(ACCT.err?' err':'')+'" role="status" aria-live="polite">'+esc(ACCT.msg)+'</p>';
-  if(signedIn()){var last=+localStorage.getItem("ot_synced")||0;
+  if(signedIn()&&ACCT.note){ /* a message for someone already signed in (acctNote); the panel below would hide it */
+    h='<h2>'+esc(ACCT.note.why)+'</h2><p style="margin:0;color:var(--mute)">'+esc(ACCT.note.sub)+'</p><button class="btn primary" data-acct="x" style="width:100%;margin-top:14px">OK</button>';
+  }else if(signedIn()){var last=+localStorage.getItem("ot_synced")||0;
     h='<h2>Your account</h2><p style="margin:0 0 6px;color:var(--mute)">Signed in as <b style="color:var(--text)">'+esc(s.email||"")+'</b></p>'
      +'<div class="scroller"><div><small>Plan</small><b>'+(state.pro?"Subscribed":"No subscription")+'</b></div>'+(state.pro?(STRIPE.portal?'<a class="btn" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a>':''):'<button class="btn" data-acct="pro">Start free trial</button>')+'</div>'
      +(state.pro?'<p style="color:var(--mute);font-size:13px;margin:-2px 0 8px">Cancel, change plan, update your card or get receipts on Stripe\'s secure page. <a href="refunds.html" target="_blank" rel="noopener">Refunds and cancellation</a></p>':'')
@@ -3476,7 +3481,7 @@ document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var d=
 document.addEventListener("click",async function(e){
   if(e.target.closest("#acctBtn")){acctOpen();return}
   var a=e.target.closest("[data-acct]");if(!a)return;var k=a.dataset.acct,box=$("#acct");
-  if(k==="x"){modalClose(box);return}
+  if(k==="x"){ACCT.note=null;modalClose(box);return}
   if(k==="back"){ACCT.step="email";ACCT.msg="";acctDraw();var ie=$("#acEmail");if(ie)ie.focus();return}
   if(k==="pro"){modalClose(box);lockApp();return}
   if(k==="send"){var ei=$("#acEmail"),em=((ei&&ei.value)||ACCT.email).trim();
@@ -5333,7 +5338,7 @@ var NP=NATIVE?(Capacitor.Plugins||{}):{};
 var SITE="https://chesssplits.com/";
 var RC_KEY="appl_lnNJFsTWYJHrRCGnWmuQfISEfgf";      /* RevenueCat public iOS SDK key ("appl_..."). Public by design (it ships in every app), not a secret. */
 var RC_ENT="chesssplits_pro";   /* RevenueCat entitlement that means Pro (identifier set in the RevenueCat dashboard) */
-var IAP={ready:false,prices:null};
+var IAP={ready:false,prices:null,busy:false,wait:20000};  /* wait: ms before an App Store step counts as not answering */
 function openExt(u){try{if(NP.Browser&&NP.Browser.open)return NP.Browser.open({url:u,presentationStyle:"popover"})}catch(e){}window.open(u,"_blank")}
 function nKeys(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^ot_/.test(k))o[k]=localStorage.getItem(k)}return o}
 var NB_LAST="";
@@ -5354,25 +5359,39 @@ function iapInit(){var P=NP.Purchases;if(!P||!RC_KEY)return Promise.resolve(fals
 function iapPrices(){if(!NP.Purchases||!RC_KEY)return Promise.resolve(null);
   return iapInit().then(function(){return NP.Purchases.getOfferings()}).then(function(o){var c=o&&o.current;if(!c)return null;
     IAP.offer=c;var mp=c.monthly&&c.monthly.product,yp=c.annual&&c.annual.product;
-    IAP.prices={month:mp&&mp.priceString,year:yp&&yp.priceString,m:mp&&+mp.price,y:yp&&+yp.price,cur:(yp&&yp.currencyCode)||(mp&&mp.currencyCode)||"USD"};nPaywall();return IAP.prices}).catch(function(){return null})}
+    IAP.prices={month:mp&&mp.priceString,year:yp&&yp.priceString,m:mp&&+mp.price,y:yp&&+yp.price,cur:(yp&&yp.currencyCode)||(mp&&mp.currencyCode)||"USD"};nPaywall();return IAP.prices}).catch(function(e){iapNote("prices",e);return null})}
+/* Every App Store step can fail or never answer. A tap must always end in something the person can see, and the
+   step that stopped is reported (no personal data) so it can be fixed without a Mac to read the phone's logs. */
+function iapStep(name,p,ms){return new Promise(function(res,rej){var t=setTimeout(function(){rej({timeout:name})},ms);
+  Promise.resolve(p).then(function(v){clearTimeout(t);res(v)},function(e){clearTimeout(t);rej(e)})})}
+function iapNote(where,e){try{var m=e&&e.timeout?"timed out at "+e.timeout:((e&&e.code!=null?"code "+e.code+" ":"")+(e&&(e.message||e.errorMessage)||String(e)));
+  if(window.__OT_TEST)(window.__iapNotes=window.__iapNotes||[]).push(where+": "+m);
+  if(window.__otReport)window.__otReport("iap "+where+": "+m.slice(0,220),"",0,0)}catch(x){}}
+function iapCancelled(e){return !!(e&&(e.userCancelled||/cancel/i.test(String(e.code||"")+String(e.message||""))))}
+function iapBusy(on){IAP.busy=on;var b=document.getElementById("tiStart");if(!b)return;
+  if(on){if(!b.dataset.t)b.dataset.t=b.innerHTML;b.disabled=true;b.textContent="One moment…"}else{b.disabled=false;if(b.dataset.t){b.innerHTML=b.dataset.t;delete b.dataset.t}}}
 function iapApply(r){var ci=r&&r.customerInfo?r.customerInfo:r,e=ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active[RC_ENT];if(!e)return false;
   state.pro=true;try{localStorage.setItem("ot_pro","true");localStorage.setItem("ot_paidat",String(Date.now()));
     localStorage.setItem("ot_sub",JSON.stringify({server:true,plan:/year|annual/i.test(e.productIdentifier||"")?"year":"month",until:e.expirationDate||null,iap:true}))}catch(x){}
   unlockApp();acctPaint();return true}
 function iapBuy(plan,retry){
   if(!signedIn()){acctOpen("Create your account first",retry,"Pro is tied to your account, so it works on every device and you can manage it anytime.");return true}
-  if(!NP.Purchases||!RC_KEY){acctOpen("Subscriptions aren't open in the app yet",null,"Please try again after the next update.");return true}
-  iapInit().then(function(){return IAP.offer?{current:IAP.offer}:NP.Purchases.getOfferings()}).then(function(o){var c=o&&o.current,pk=c&&(plan==="year"?c.annual:c.monthly);if(!pk)throw new Error("no package");
+  if(!NP.Purchases||!RC_KEY){acctNote("Subscriptions aren't open in the app yet","Please try again after the next update.");return true}
+  if(IAP.busy)return true;iapBusy(true);
+  iapStep("setup",iapInit(),IAP.wait).then(function(){return IAP.offer?{current:IAP.offer}:iapStep("offerings",NP.Purchases.getOfferings(),IAP.wait)}).then(function(o){var c=o&&o.current,pk=c&&(plan==="year"?c.annual:c.monthly);if(!pk)throw new Error("no "+plan+" package in the current offering");
     try{if(window.__otVisit)window.__otVisit("trial_start")}catch(e){}return NP.Purchases.purchasePackage({aPackage:pk})})
-  .then(function(r){if(iapApply(r))location.reload()})
-  .catch(function(e){if(e&&(e.userCancelled||/cancel/i.test(String(e.code||"")+String(e.message||""))))return;acctOpen("The purchase didn't go through",null,"Nothing was charged. Please try again in a minute.")});
+  .then(function(r){iapBusy(false);if(iapApply(r)){location.reload();return}
+    iapNote("buy",{message:"bought, but entitlement "+RC_ENT+" isn't active"});
+    acctNote("Almost there","The App Store took your purchase, but Pro hasn't switched on yet. Wait a minute, then tap Restore purchases.")})
+  .catch(function(e){iapBusy(false);if(iapCancelled(e))return;iapNote("buy",e);
+    acctNote(e&&e.timeout?"The App Store didn't answer":"The purchase didn't go through","Nothing was charged. Please try again in a minute.")});
   return true}
-function iapRestore(){if(!NP.Purchases||!RC_KEY){acctOpen("Nothing to restore yet",null,"Subscriptions aren't open in the app yet.");return Promise.resolve(false)}
+function iapRestore(){if(!NP.Purchases||!RC_KEY){acctNote("Nothing to restore yet","Subscriptions aren't open in the app yet.");return Promise.resolve(false)}
   return iapInit().then(function(){return NP.Purchases.restorePurchases()}).then(function(r){if(iapApply(r)){location.reload();return true}
-    acctOpen("No subscription found",null,"We couldn't find a ChessSplits subscription on this Apple ID. If you subscribed on chesssplits.com, sign in with that email instead.");return false})
-  .catch(function(){acctOpen("Couldn't reach the App Store",null,"Check your connection and try again.");return false})}
+    acctNote("No subscription found","We couldn't find a ChessSplits subscription on this Apple ID. If you subscribed on chesssplits.com, sign in with that email instead.");return false})
+  .catch(function(e){iapNote("restore",e);acctNote("Couldn't reach the App Store","Check your connection and try again.");return false})}
 function manageSub(){var s=store.get("ot_sub",{})||{};if(s.iap)openExt("https://apps.apple.com/account/subscriptions");
-  else acctOpen("Manage your plan on the web",null,"You subscribed on chesssplits.com, so changes and cancellation happen there: sign in on chesssplits.com in a browser and open More, then Manage plan.")}
+  else acctNote("Manage your plan on the web","You subscribed on chesssplits.com, so changes and cancellation happen there: sign in on chesssplits.com in a browser and open More, then Manage plan.")}
 /* paywall: Apple's renewal wording, store prices, Restore purchases; no creator-code box (those are Stripe codes) */
 function nPaywall(){var box=$("#setup");if(!NATIVE||!box||box.hidden||!box.querySelector("#tiStart"))return;
   var c=box.querySelector("#tiCodeOpen");if(c)c.hidden=true;var ci=box.querySelector("#tiCode");if(ci&&ci.closest(".row"))ci.closest(".row").hidden=true;
@@ -5413,7 +5432,7 @@ if(NATIVE){
         return NP.SignInWithApple.authorize({clientId:"com.chesssplits.app",redirectURI:SITE,scopes:"email name",state:"cs",nonce:hx})})
       .then(function(r){var t=r&&r.response&&r.response.identityToken;if(!t)throw new Error("no token");return sbFetch("/auth/v1/token?grant_type=id_token",{method:"POST",body:JSON.stringify({provider:"apple",id_token:t,nonce:raw})})})
       .then(function(j){location.hash="access_token="+encodeURIComponent(j.access_token)+"&refresh_token="+encodeURIComponent(j.refresh_token)+"&expires_in="+(j.expires_in||3600);location.reload()})
-      .catch(function(e){var b=document.querySelector("[data-oauth]");if(b)b.disabled=false;if(!/cancel|1001/i.test(String(e&&(e.message||e.code)||"")))acctOpen("Apple sign-in didn't work",null,"Please try again, or use your email.")});return}
+      .catch(function(e){var b=document.querySelector("[data-oauth]");if(b)b.disabled=false;if(!/cancel|1001/i.test(String(e&&(e.message||e.code)||"")))acctNote("Apple sign-in didn't work","Please try again, or use your email.")});return}
     openExt(SB.url+"/auth/v1/authorize?provider="+provider+"&redirect_to="+encodeURIComponent("chesssplits://auth"))};
   if(NP.App&&NP.App.addListener){NP.App.addListener("appUrlOpen",function(d){var u=(d&&d.url)||"";if(u.indexOf("chesssplits://auth")!==0)return;var i=u.indexOf("#");if(i<0)return;
       try{NP.Browser&&NP.Browser.close()}catch(e){}location.hash=u.slice(i+1);location.reload()});

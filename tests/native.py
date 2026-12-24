@@ -28,15 +28,16 @@ window.Capacitor={isNativePlatform:()=>true,Plugins:{
  Preferences:{set:rec('Prefs','set',(o)=>{store[o.key]=o.value;sessionStorage.setItem('__prefs',JSON.stringify(store))}),remove:rec('Prefs','remove',(o)=>{delete store[o.key];sessionStorage.setItem('__prefs',JSON.stringify(store))}),get:rec('Prefs','get',(o)=>({value:store[o.key]||null}))},
  App:{addListener:(ev,fn)=>{log.push(['App','addListener',ev]);keep();(window.__appL=window.__appL||{})[ev]=fn}},
  StatusBar:{setStyle:rec('StatusBar','setStyle')},
- Purchases:{configure:rec('RC','configure'),logIn:rec('RC','logIn'),
+ Purchases:{configure:rec('RC','configure'),logIn:rec('RC','logIn',()=>window.__rcMode==='hang'?new Promise(()=>{}):{}),
    getOfferings:rec('RC','getOfferings',{current:{monthly:pk('$rc_monthly','$4.99'),annual:pk('$rc_annual','$39.99')}}),
-   purchasePackage:rec('RC','purchasePackage',()=>{sessionStorage.setItem('__rcOwned','1');return {productIdentifier:'chesssplits_year',customerInfo:ent}}),
+   purchasePackage:rec('RC','purchasePackage',()=>{if(window.__rcMode==='noent')return {productIdentifier:'chesssplits_year',customerInfo:{entitlements:{active:{}}}};sessionStorage.setItem('__rcOwned','1');return {productIdentifier:'chesssplits_year',customerInfo:ent}}),
    restorePurchases:rec('RC','restorePurchases',()=>({customerInfo:window.__rcOwned?ent:{entitlements:{active:{}}}})),
    getCustomerInfo:rec('RC','getCustomerInfo',()=>({customerInfo:window.__rcOwned?ent:{entitlements:{active:{}}}}))}
 }};})();
 """
 SETUP = ("localStorage.clear();localStorage.setItem('ot_setup',JSON.stringify({style:'classic',level:'beginner',sound:false,theme:'light'}));"
          "localStorage.setItem('ot_trialseen','1');localStorage.setItem('ot_tour','1')")
+localStorage_pro_off = lambda pg: pg.evaluate("localStorage.getItem('ot_pro')!=='true'")
 calls = lambda pg, p, m=None: pg.evaluate("__nlog.filter(x=>x[0]==%s%s)" % (json.dumps(p), "&&x[1]==%s" % json.dumps(m) if m else ""))
 with sync_playwright() as pw:
     br = pw.chromium.launch()
@@ -86,6 +87,23 @@ with sync_playwright() as pw:
     check("Start trial buys the yearly package through RevenueCat", pp and pp[-1][2]["aPackage"]["identifier"] == "$rc_annual", pp)
     check("RevenueCat knows the account", any(c[2] and c[2].get("appUserID") == "u-test" for c in calls(pg, "RC", "logIn")))
     check("Pro is on after buying", pg.evaluate("localStorage.getItem('ot_pro')==='true' && JSON.parse(localStorage.getItem('ot_sub')).iap===true"))
+    # a tap always ends in something visible: Apple not answering, or a purchase that doesn't turn Pro on
+    pg.evaluate("sessionStorage.removeItem('__rcOwned');localStorage.removeItem('ot_pro');localStorage.removeItem('ot_sub');localStorage.removeItem('ot_paidat')")
+    pg.reload(); pg.wait_for_timeout(1800); pg.evaluate("__nt.setKey('appl_test')"); pg.wait_for_timeout(400)
+    pg.wait_for_selector("#tiStart", timeout=8000)
+    pg.evaluate("window.__rcMode='hang';__nt.iap.wait=400")
+    pg.click("#tiStart"); pg.wait_for_timeout(100)
+    busy = pg.evaluate("(()=>{const b=document.getElementById('tiStart');return b.disabled&&/One moment/.test(b.textContent)})()")
+    pg.wait_for_timeout(900)
+    check("Start trial shows it's working, then says when the App Store doesn't answer", busy and pg.is_visible("#acct") and "didn't answer" in pg.inner_text("#acct"), pg.inner_text("#acct")[:200])
+    check("the stuck step is reported and the button works again", any("timed out at setup" in n for n in pg.evaluate("window.__iapNotes||[]")) and pg.evaluate("!document.getElementById('tiStart').disabled"), pg.evaluate("window.__iapNotes||[]"))
+    pg.click("#acct [data-acct=x] >> nth=-1"); pg.wait_for_timeout(200)
+    pg.evaluate("window.__rcMode='noent';__nt.iap.wait=20000"); pg.wait_for_timeout(200)
+    pg.click("#tiStart"); pg.wait_for_timeout(1200)
+    check("a purchase that doesn't turn Pro on says so and points to Restore", pg.is_visible("#acct") and "Restore purchases" in pg.inner_text("#acct") and localStorage_pro_off(pg), pg.inner_text("#acct")[:200])
+    pg.click("#acct [data-acct=x] >> nth=-1"); pg.wait_for_timeout(200)
+    pg.evaluate("window.__rcMode=''"); pg.click("#tiStart"); pg.wait_for_timeout(2500)  # buy for real again, so the checks below have an App Store plan
+    check("buying works again after a failed try", pg.evaluate("localStorage.getItem('ot_pro')==='true'"))
     # More: reminder, restore, licences
     pg.evaluate("__nt.more()"); pg.wait_for_timeout(200)
     check("More has an 'On this iPhone' section", pg.evaluate("!!document.querySelector('#nMore #nRem') && !!document.querySelector('#nRestore')"))
