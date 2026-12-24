@@ -84,12 +84,19 @@ None of these can be done for you: they need your Apple ID, your card or bank de
    to `true`; do that only after adding a Services ID and secret key from Apple to the same Supabase page (optional).
 2. **Authentication > URL Configuration > Redirect URLs**: add `chesssplits://auth` (Google sign-in inside the app comes back there).
 
-### 4. Codemagic (free plan: 500 Mac build minutes a month)
+### 4. Codemagic (free plan: 250 Mac mini M2 build minutes a month, checked Dec 24, 2026; a build takes roughly 15-25)
 1. Make an account with GitHub and add the `openingtrainer` repo.
-2. **Team settings > Integrations > Developer Portal**: add the App Manager API key from step 1.6 and name it
-   `ChessSplits ASC key` (the name `codemagic.yaml` uses).
-3. **Code signing identities**: let Codemagic generate the distribution certificate and the App Store profile for `com.chesssplits.app`.
-4. To build, push a tag: `git tag ios-v1.0.0 && git push origin ios-v1.0.0`. The build appears in TestFlight about 20 minutes later.
+2. **Teams > your account > Integrations > Developer Portal > Manage keys > Add key**: the App Manager API key from
+   step 1.6 (its .p8 file, Key ID, Issuer ID), named exactly `ChessSplits ASC key` (the name `codemagic.yaml` uses).
+3. **codemagic.yaml settings > Code signing identities > iOS certificates > Generate certificate**: Apple Distribution.
+4. Apple's portal, **Profiles > +** (https://developer.apple.com/account/resources/profiles/add): Distribution >
+   App Store Connect, App ID `com.chesssplits.app`, the certificate Codemagic just made. Codemagic can only fetch
+   profiles that exist, it doesn't make them.
+5. **Code signing identities > iOS provisioning profiles > Fetch profiles**: tick that profile, Download selected.
+   The Certificate column should show a green tick.
+6. First build: **Start new build**, branch `app-store` (until it is merged), workflow "iPhone app to TestFlight".
+   Later builds: push a tag, `git tag ios-v1.0.1 && git push origin ios-v1.0.1`. TestFlight shows it about 20 minutes
+   after the build ends, once Apple has processed it.
 
 ### 5. Before you submit for review
 - Test on your iPhone through TestFlight: buy (sandbox, free), Restore purchases, Apple sign-in, Google sign-in, the reminder.
