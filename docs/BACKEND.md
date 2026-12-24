@@ -13,7 +13,8 @@ Nothing secret is in this repo. Secrets live only in the Supabase and Stripe das
   - `stripe-webhook`: verifies Stripe's signature, then on `checkout.session.completed` updates the profile whose `id` = the checkout's `client_reference_id` (the app adds the user id to the Payment Link URL); on `customer.subscription.*` it updates by `stripe_customer`, and `customer.subscription.deleted` sets `pro=false`.
   - `delete-account`: checks the user's own token, cancels their Stripe subscription, deletes their data and account.
   - `chesscom`: proxy for public Chess.com player data (profile, stats, game archives only), because browsers can't send the User-Agent Chess.com wants.
-- Secrets used by the functions (set in the Supabase dashboard): `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
+  - `revenuecat-webhook` (Dec 24): App Store subscriptions from the iPhone app. Checks the Authorization header against `REVENUECAT_WEBHOOK_AUTH` (constant time), then turns `pro` / `plan` / `pro_until` on or off for the profile whose `id` is RevenueCat's app user id (entitlement `chesssplits_pro`). Keeps Pro on when a Stripe subscription is still active. See docs/IOS-BUILD.md.
+- Secrets used by the functions (set in the Supabase dashboard): `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `REVENUECAT_WEBHOOK_AUTH`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
 - To redeploy a function after editing it here: `supabase functions deploy <name> --no-verify-jwt` (Supabase CLI, logged in by Marcus), or the Supabase MCP `deploy_edge_function`.
 
 ## Stripe

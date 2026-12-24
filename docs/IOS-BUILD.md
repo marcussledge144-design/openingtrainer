@@ -14,7 +14,7 @@ payment and engine-licence decisions, are in `docs/APP-STORE.md`.
 | `src/build_app.py` | Copies the built site into `www/` (16.8 MB). Leaves out `puzzles/r2` (269 MB); the app loads those from chesssplits.com. |
 | `ios/` | The Xcode project (Swift Package Manager, no CocoaPods). Icon, launch screen, Info.plist, Sign in with Apple entitlement, privacy manifest (`PrivacyInfo.xcprivacy`, matches the App Privacy answers). |
 | `codemagic.yaml` | Cloud build on Codemagic's Macs, uploads to TestFlight. Marcus doesn't need a Mac. |
-| `supabase/functions/revenuecat-webhook/` | Turns `profiles.pro` on and off for App Store subscriptions (Stripe's webhook does it for the web). Not deployed yet. |
+| `supabase/functions/revenuecat-webhook/` | Turns `profiles.pro` on and off for App Store subscriptions (Stripe's webhook does it for the web). Deployed Dec 24 (verify_jwt off; it checks the `REVENUECAT_WEBHOOK_AUTH` header itself). |
 | `tests/native.py` | Runs the app-only code in a normal browser with fake iPhone plugins. Runs in CI. |
 
 ## What the app does differently from the website
