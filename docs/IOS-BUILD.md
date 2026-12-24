@@ -68,7 +68,7 @@ None of these can be done for you: they need your Apple ID, your card or bank de
 ### 2. RevenueCat (free until $2,500 a month in app revenue)
 1. Make an account and a project called ChessSplits. Add an **App Store** app with bundle ID `com.chesssplits.app`.
 2. Upload the In-App Purchase key from step 1.6 when it asks.
-3. **Entitlements**: add `pro`. **Products**: import `chesssplits_month` and `chesssplits_year` and attach both to `pro`.
+3. **Entitlements**: `chesssplits_pro` (RevenueCat made it; the app and the webhook use that name). **Products**: add `chesssplits_month` and `chesssplits_year` and attach both to `chesssplits_pro`.
 4. **Offerings**: the `default` offering with a **Monthly** package (chesssplits_month) and an **Annual** package (chesssplits_year).
 5. **API keys**: copy the **public Apple key** (starts `appl_`) and paste it into `RC_KEY` in `src/template.html`
    (search for `var RC_KEY`). It's public by design: it ships inside every app. Until it's filled in, the app says

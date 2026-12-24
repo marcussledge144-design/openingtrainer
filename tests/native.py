@@ -18,7 +18,7 @@ def check(name, ok, info=""):
 STUB = r"""
 (()=>{const log=JSON.parse(sessionStorage.getItem('__nlog')||'[]');window.__nlog=log;const keep=()=>sessionStorage.setItem('__nlog',JSON.stringify(log));const rec=(p,m,ret)=>(...a)=>{log.push([p,m,a[0]]);keep();return Promise.resolve(typeof ret==='function'?ret(...a):ret)};
 const store=JSON.parse(sessionStorage.getItem('__prefs')||'{}');
-const ent={entitlements:{active:{pro:{productIdentifier:'chesssplits_year',expirationDate:'2027-12-30T00:00:00Z'}}}};
+const ent={entitlements:{active:{chesssplits_pro:{productIdentifier:'chesssplits_year',expirationDate:'2027-12-30T00:00:00Z'}}}};
 const pk=(id,price)=>({identifier:id,product:{priceString:price,price:+price.replace(/[^0-9.]/g,''),currencyCode:'USD'}});
 window.__rcOwned=sessionStorage.getItem('__rcOwned')==='1';
 window.Capacitor={isNativePlatform:()=>true,Plugins:{

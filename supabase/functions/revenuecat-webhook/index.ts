@@ -8,7 +8,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 const auth = Deno.env.get("REVENUECAT_WEBHOOK_AUTH") ?? "";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const ENTITLEMENT = "pro";
+const ENTITLEMENT = "chesssplits_pro"; // the entitlement identifier in the RevenueCat dashboard
 
 function same(a: string, b: string) { // constant-time compare
   if (a.length !== b.length) return false;
