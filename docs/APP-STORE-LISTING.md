@@ -1,5 +1,13 @@
 # App Store listing (first draft, Dec 23, 2026)
 
+**Entered in App Store Connect on Dec 24** (version 1.0): promotional text, description, keywords, support and
+marketing URLs, copyright, screenshots 1–5, and (App Information) subtitle and category Games > Board, second Education. Apple's iPhone slot is now "iPhone with Dynamic Island (medium display)",
+which takes 1206 × 2622, so `shot-1.png` to `shot-5.png` were scaled to that size for the upload (same picture). Both
+subscriptions have the review screenshot (`review-paywall.png`), and Pro Monthly got its display name and description.
+Still open: content rights, App Privacy answers, age rating, review notes and contact, the build,
+and the subscription group's display name, which reads "Monthly" and should be "ChessSplits Pro" (locked while the group
+sits in the draft submission; remove it from the draft, edit, add it back).
+
 Everything to paste into App Store Connect for the first submission. Character counts were checked by script.
 Apple searches the name, the subtitle, the keyword field and (since 2025) the screenshot captions. It doesn't search the
 description, so the description is written to persuade, not to rank.
@@ -50,9 +58,9 @@ description, so the description is written to persuade, not to rank.
 > Sign in with Apple, Google or email and your progress follows you to chesssplits.com on any computer.
 >
 > PRICE
-> Free for 7 days, then $4 a month or $35 a year. Cancel anytime in your App Store settings. No tricks: monthly means monthly.
+> New subscribers get 7 days free, then $4 a month or $35 a year. Cancel anytime in your App Store settings. No tricks: monthly means monthly.
 >
-> Payment is charged to your Apple ID when the free trial ends. The subscription renews automatically unless you turn it off at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings.
+> Payment is charged to your Apple ID when the free trial ends, or when you confirm your purchase if you've already had a free trial. The subscription renews automatically unless you turn it off at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings.
 >
 > Terms of Use: https://chesssplits.com/terms.html
 > Privacy Policy: https://chesssplits.com/privacy.html
