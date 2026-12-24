@@ -54,6 +54,7 @@ None of these can be done for you: they need your Apple ID, your card or bank de
    (Codemagic can create it too, but ticking Sign in with Apple is a manual step.)
 4. **App Store Connect > Apps > +**: new iOS app named **ChessSplits**, bundle ID `com.chesssplits.app`, SKU `chesssplits-ios`.
    Write down the app's **Apple ID** (a number shown in App Information) and put it in `codemagic.yaml` as `APP_STORE_APPLE_ID`.
+   Done Dec 23, 2026: the app record exists and its Apple ID is `6851418059` (store page once live: https://apps.apple.com/app/id6851418059).
 5. **Subscriptions**: make a group called **ChessSplits Pro** with two auto-renewing subscriptions:
    - `chesssplits_month`: 1 month. `chesssplits_year`: 1 year.
    - Price: your call. The site charges $4 and $35. Check whether Apple's price list has $4.00 and $35.00; if not, pick the
