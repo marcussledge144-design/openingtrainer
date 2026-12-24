@@ -17,7 +17,7 @@ workflows:
         APP_STORE_APPLE_ID: "6851418059"          # the app's Apple ID (App Store Connect > App Information), set Dec 23, 2026
         XCODE_PROJECT: ios/App/App.xcodeproj
         XCODE_SCHEME: App
-      node: 22
+      node: 24                                  # Capacitor 9 CLI needs Node 24 or newer
       xcode: latest
     triggering:
       events: [tag]
