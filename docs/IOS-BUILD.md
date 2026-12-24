@@ -72,7 +72,7 @@ None of these can be done for you: they need your Apple ID, your card or bank de
 4. **Offerings**: the `default` offering with a **Monthly** package (chesssplits_month) and an **Annual** package (chesssplits_year).
 5. **API keys**: copy the **public Apple key** (starts `appl_`) and paste it into `RC_KEY` in `src/template.html`
    (search for `var RC_KEY`). It's public by design: it ships inside every app. Until it's filled in, the app says
-   "Subscriptions aren't open in the app yet".
+   "Subscriptions aren't open in the app yet". Done Dec 24: the key is in `RC_KEY`.
 6. **Integrations > Webhooks**: URL `https://yjrdzbxigktpqspdiqzm.supabase.co/functions/v1/revenuecat-webhook`.
    For the Authorization header, make up a long random value. Type the same value into Supabase as the secret
    `REVENUECAT_WEBHOOK_AUTH` (Edge Functions > Secrets). Then tell Claude, who'll deploy the function with JWT checks off
