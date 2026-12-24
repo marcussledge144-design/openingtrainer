@@ -19,7 +19,7 @@ STUB = r"""
 (()=>{const log=JSON.parse(sessionStorage.getItem('__nlog')||'[]');window.__nlog=log;const keep=()=>sessionStorage.setItem('__nlog',JSON.stringify(log));const rec=(p,m,ret)=>(...a)=>{log.push([p,m,a[0]]);keep();return Promise.resolve(typeof ret==='function'?ret(...a):ret)};
 const store=JSON.parse(sessionStorage.getItem('__prefs')||'{}');
 const ent={entitlements:{active:{chesssplits_pro:{productIdentifier:'chesssplits_year',expirationDate:'2027-12-30T00:00:00Z'}}}};
-const pk=(id,price)=>({identifier:id,product:{priceString:price,price:+price.replace(/[^0-9.]/g,''),currencyCode:'USD'}});
+const pk=(id,price,pid)=>({identifier:id,product:{identifier:pid,priceString:price,price:+price.replace(/[^0-9.]/g,''),currencyCode:'USD',introPrice:window.__rcIntro==='none'?null:{price:0,priceString:'$0.00',cycles:1,period:'P1W',periodUnit:'WEEK',periodNumberOfUnits:1}}});
 window.__rcOwned=sessionStorage.getItem('__rcOwned')==='1';
 window.Capacitor={isNativePlatform:()=>true,Plugins:{
  Browser:{open:rec('Browser','open'),close:rec('Browser','close')},
@@ -29,7 +29,8 @@ window.Capacitor={isNativePlatform:()=>true,Plugins:{
  App:{addListener:(ev,fn)=>{log.push(['App','addListener',ev]);keep();(window.__appL=window.__appL||{})[ev]=fn}},
  StatusBar:{setStyle:rec('StatusBar','setStyle')},
  Purchases:{configure:rec('RC','configure'),logIn:rec('RC','logIn',()=>window.__rcMode==='hang'?new Promise(()=>{}):{}),
-   getOfferings:rec('RC','getOfferings',{current:{monthly:pk('$rc_monthly','$4.99'),annual:pk('$rc_annual','$39.99')}}),
+   getOfferings:rec('RC','getOfferings',()=>({current:{monthly:pk('$rc_monthly','$4.99','chesssplits_month'),annual:pk('$rc_annual','$39.99','chesssplits_year')}})),
+   checkTrialOrIntroductoryPriceEligibility:rec('RC','elig',(o)=>Object.fromEntries(o.productIdentifiers.map(i=>[i,{status:window.__rcElig==null?2:window.__rcElig,description:''}]))),
    purchasePackage:rec('RC','purchasePackage',()=>{if(window.__rcMode==='noent')return {productIdentifier:'chesssplits_year',customerInfo:{entitlements:{active:{}}}};sessionStorage.setItem('__rcOwned','1');return {productIdentifier:'chesssplits_year',customerInfo:ent}}),
    restorePurchases:rec('RC','restorePurchases',()=>({customerInfo:window.__rcOwned?ent:{entitlements:{active:{}}}})),
    getCustomerInfo:rec('RC','getCustomerInfo',()=>({customerInfo:window.__rcOwned?ent:{entitlements:{active:{}}}}))}
@@ -74,6 +75,23 @@ with sync_playwright() as pw:
     check("paywall has Restore purchases", pg.is_visible("#tiRestore"))
     check("no creator-code box in the app", not pg.is_visible("#tiCodeOpen"))
     check("no refund promise that only applies to Stripe", "Full refund" not in box)
+    btn = lambda: pg.inner_text("#tiStart").strip()
+    notes = lambda: pg.evaluate("window.__iapNotes||[]")
+    check("Apple gives the free week: the paywall promises the trial", btn() == "Start 7-day free trial" and "when the free trial ends" in box, btn())
+    # an Apple ID that already had its free week: the real price comes first, no trial promised
+    pg.evaluate("window.__rcElig=1;__nt.setKey('appl_test')"); pg.wait_for_timeout(500)
+    box = pg.inner_text("#setup")
+    check("no free week for this Apple ID: the button shows the price", btn() == "Subscribe for $39.99 a year" and "No charge" not in box and "free trial ends" not in box
+          and "already had its free trial" in box and "when you confirm" in box and "By subscribing" in box, btn() + " | " + box[:500])
+    pg.click('[data-tp="month"]'); pg.wait_for_timeout(300)
+    check("no free week, monthly plan: the monthly price", btn() == "Subscribe for $4.99 a month" and "$4.99 today" in pg.inner_text("#setup"), btn())
+    pg.evaluate("__nt.setKey('appl_test')"); pg.wait_for_timeout(500)
+    check("a missing free week is reported once per device", sum(("trial check" in n and "status 1" in n) for n in notes()) == 1, notes())
+    # no free offer set up in App Store Connect
+    pg.evaluate("window.__rcElig=3;window.__rcIntro='none';__nt.setKey('appl_test')"); pg.wait_for_timeout(500)
+    check("no offer set up: no trial promised, and it's reported", btn() == "Subscribe for $4.99 a month" and any("intro none status 3" in n for n in notes()), btn())
+    pg.evaluate("window.__rcElig=2;window.__rcIntro='';__nt.setKey('appl_test')"); pg.wait_for_timeout(500); pg.click('[data-tp="year"]'); pg.wait_for_timeout(300)
+    check("free week back: the trial wording returns", btn() == "Start 7-day free trial" and "No charge for 7 days" in pg.inner_text("#setup"), btn())
     pg.click("#tiStart"); pg.wait_for_timeout(500)
     check("buying signed out asks for an account first", pg.is_visible("#acct") and not calls(pg, "RC", "purchasePackage"))
     # signed in: buying goes through RevenueCat and turns Pro on

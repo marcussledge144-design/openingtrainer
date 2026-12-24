@@ -5359,7 +5359,24 @@ function iapInit(){var P=NP.Purchases;if(!P||!RC_KEY)return Promise.resolve(fals
 function iapPrices(){if(!NP.Purchases||!RC_KEY)return Promise.resolve(null);
   return iapInit().then(function(){return NP.Purchases.getOfferings()}).then(function(o){var c=o&&o.current;if(!c)return null;
     IAP.offer=c;var mp=c.monthly&&c.monthly.product,yp=c.annual&&c.annual.product;
-    IAP.prices={month:mp&&mp.priceString,year:yp&&yp.priceString,m:mp&&+mp.price,y:yp&&+yp.price,cur:(yp&&yp.currencyCode)||(mp&&mp.currencyCode)||"USD"};nPaywall();return IAP.prices}).catch(function(e){iapNote("prices",e);return null})}
+    IAP.prices={month:mp&&mp.priceString,year:yp&&yp.priceString,m:mp&&+mp.price,y:yp&&+yp.price,cur:(yp&&yp.currencyCode)||(mp&&mp.currencyCode)||"USD"};nPaywall();
+    return iapTrial(mp,yp).then(function(){nPaywall();return IAP.prices})}).catch(function(e){iapNote("prices",e);return null})}
+/* Apple gives the free week only when the product has a free introductory offer and this Apple ID hasn't had one in the
+   subscription group; it decides by itself at the purchase sheet. The paywall promises only what Apple will do:
+   IAP.trial[plan].on false means the sheet charges on confirm, so the paywall shows the price instead of a trial.
+   If the check fails (IAP.trial null) the trial wording stays. Anything short of "free week on both plans" for someone
+   without Pro is reported once per device (no personal data), so a missing offer shows up without a Mac. */
+function iapTrial(mp,yp){var P=NP.Purchases,ids=[mp,yp].filter(Boolean).map(function(p){return p.identifier}).filter(Boolean);IAP.trial=null;
+  if(!P.checkTrialOrIntroductoryPriceEligibility||!ids.length)return Promise.resolve();
+  return iapStep("trial",P.checkTrialOrIntroductoryPriceEligibility({productIdentifiers:ids}),8000).then(function(el){var t={},why=[];
+    [["month",mp],["year",yp]].forEach(function(x){var p=x[1];if(!p)return;var ip=p.introPrice,s=el&&el[p.identifier]?+el[p.identifier].status:0,
+      free=!!ip&&+ip.price===0,n=free?(+ip.periodNumberOfUnits||1):0,days=!free?0:ip.periodUnit==="DAY"?n:ip.periodUnit==="WEEK"?7*n:0;
+      /* status: 0 unknown, 1 already had a trial, 2 gets it, 3 no offer */
+      t[x[0]]={on:free&&s!==1&&s!==3,days:days,used:s===1};why.push(x[0]+" intro "+(ip?ip.price+" "+ip.period:"none")+" status "+s)});
+    IAP.trial=t;
+    if(!state.pro&&!(t.month&&t.month.on&&t.year&&t.year.on)){var m="trial check: "+why.join("; ");
+      try{if(localStorage.getItem("ot_iapdiag")!==m){localStorage.setItem("ot_iapdiag",m);iapNote("check",{message:m})}}catch(e){}}})
+  .catch(function(e){iapNote("trial",e)})}
 /* Every App Store step can fail or never answer. A tap must always end in something the person can see, and the
    step that stopped is reported (no personal data) so it can be fixed without a Mac to read the phone's logs. */
 function iapStep(name,p,ms){return new Promise(function(res,rej){var t=setTimeout(function(){rej({timeout:name})},ms);
@@ -5402,10 +5419,20 @@ function nPaywall(){var box=$("#setup");if(!NATIVE||!box||box.hidden||!box.query
       if(yc){var sb=yc.querySelector(".save"),ti=yc.querySelector(".tiny");
         if(sb){if(sv>=1){var t="Save "+fm(sv).replace(/[.,]00(?=\D*$)/,"");if(sb.textContent!==t)sb.textContent=t}else sb.hidden=true}
         if(ti){var t2="about "+fm(pr.y/12)+" a month";if(ti.textContent!==t2)ti.textContent=t2}}
-      var cmp=box.querySelector(".ti-cmp");if(cmp&&pr.cur!=="USD")cmp.hidden=true}
-    var bn=box.querySelector(".billnote"),on=box.querySelector('[data-tp="year"].on')?"year":"month";if(bn&&!bn.dataset.n){bn.dataset.n=1;bn.innerHTML=trialDays()+' days free, then <b>'+esc(on==="year"?(pr.year||"$35")+" a year":(pr.month||"$4")+" every month")+'</b>.'}}
+      var cmp=box.querySelector(".ti-cmp");if(cmp&&pr.cur!=="USD")cmp.hidden=true}}
+  /* the trial is promised only when Apple will give it (see iapTrial); otherwise the real charge comes first */
+  var on=box.querySelector('[data-tp="year"].on')?"year":"month",tr=IAP.trial&&IAP.trial[on],paid=!!tr&&!tr.on,d=(tr&&tr.days)||trialDays(),
+    amt=esc((pr&&pr[on])||(on==="year"?"$35":"$4")),per=on==="year"?" a year":" a month",
+    set=function(el,h){if(el&&el.dataset.n!==h){el.dataset.n=h;el.innerHTML=h}};
+  set(box.querySelector("#trialH"),paid?"Get full access":"Start your "+d+"-day free trial");
+  if(!IAP.busy)set(box.querySelector("#tiStart"),paid?"Subscribe for "+amt+per:"Start "+d+"-day free trial");
+  set(box.querySelector(".notricks > span"),paid?"<b>"+amt+" today.</b> "+(on==="year"?"Then once a year. Turn off renewal anytime.":"Then every month. Cancel anytime.")
+    :"<b>No charge for "+d+" days.</b> "+(on==="month"?"Cancel anytime, before or after the trial ends.":"Then one charge a year. Turn off renewal anytime."));
+  set(box.querySelector(".billnote"),paid?"<b>"+amt+per+"</b>, charged when you confirm."+(tr.used?" This Apple ID has already had its free trial.":"")
+    :d+" days free, then <b>"+amt+(on==="year"?" a year":" every month")+"</b>.");
   var feet=box.querySelectorAll(".ti-foot"),last=feet[feet.length-1];
-  if(last&&!last.dataset.n){last.dataset.n=1;last.innerHTML='Payment is charged to your Apple ID when the free trial ends. The subscription renews automatically unless you turn it off at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings. Questions? <a href="mailto:marcus@chesssplits.com">marcus@chesssplits.com</a> · <a class="lg" href="terms.html">Terms</a> · <a class="lg" href="privacy.html">Privacy</a>'}
+  if(feet.length>1)set(feet[0],(paid?"By subscribing":"By starting your trial")+' you agree to the <a class="lg" href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a class="lg" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.');
+  set(last,'Payment is charged to your Apple ID '+(paid?"when you confirm your purchase":"when the free trial ends")+'. The subscription renews automatically unless you turn it off at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings. Questions? <a href="mailto:marcus@chesssplits.com">marcus@chesssplits.com</a> · <a class="lg" href="terms.html">Terms</a> · <a class="lg" href="privacy.html">Privacy</a>');
   if(!box.querySelector("#tiRestore")){var b=document.createElement("button");b.className="linkbtn";b.id="tiRestore";b.type="button";b.textContent="Restore purchases";var si=box.querySelector("#tiSignin");if(si)si.parentNode.insertBefore(b,si.nextSibling)}}
 function nMore(){var el=$("#moreBody");if(!NATIVE||!el||el.querySelector("#nMore"))return;var r=remGet(),T=[];for(var h=6;h<=22;h++)T.push((h<10?"0":"")+h+":00");
   el.insertAdjacentHTML("beforeend",'<h2 class="more-h">On this iPhone</h2><div class="more-list" id="nMore">'

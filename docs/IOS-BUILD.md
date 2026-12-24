@@ -22,6 +22,11 @@ payment and engine-licence decisions, are in `docs/APP-STORE.md`.
 - **Payments.** Apple In-App Purchase through RevenueCat, not Stripe. The paywall shows the App Store price, Apple's renewal
   wording and **Restore purchases**, and hides the creator-code box (those are Stripe codes). "Manage plan" opens Apple's
   subscriptions page; anyone who subscribed on the web is told to manage it on the web.
+  The free week is promised only when Apple will give it: the app asks RevenueCat whether the product has a free
+  introductory offer and whether this Apple ID can still get it (`iapTrial`). If not (the Apple ID already had a trial, or no
+  offer is set up), the paywall says "Subscribe for $35.00 a year" and "charged when you confirm" instead of a trial. For
+  someone without Pro, anything short of "free week on both plans" is reported once per device to `client_errors` as
+  `iap check: trial check: ...` (status 0 unknown, 1 already had a trial, 2 gets it, 3 no offer).
 - **Sign-in.** Apple uses the native Apple sheet. Google opens in an in-app browser and comes back through `chesssplits://auth`.
   Email codes work the same as on the web.
 - **Links.** Outside links and the legal pages open in an in-app browser.

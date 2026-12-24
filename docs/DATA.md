@@ -10,6 +10,7 @@ Changing the shape of any of these needs a migration so existing users keep thei
 |---|---|
 | `ot_setup` | onboarding choices: piece style, level, sound, theme |
 | `ot_pro`, `ot_sub` | Pro flag and subscription info (plan, trial, server copy). Overwritten from Supabase `profiles` on sign-in by `proPull`. |
+| `ot_iapdiag` | iPhone app only: the last free-week check it reported (so each result is sent to `client_errors` once per device). |
 | `ot_code` | creator code entered (e.g. `CHESS10`) |
 | `ot_trialseen`, `ot_paidat` | trial intro shown; time of last return from Stripe checkout (grace period before `proPull` can revoke Pro) |
 | `ot_sess`, `ot_synced`, `ot_owner` | Supabase session, last sync, account that owns local data |
