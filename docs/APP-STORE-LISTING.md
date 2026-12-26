@@ -96,13 +96,20 @@ obvious one. No AI voice.
 | Contact Info > Email Address | Yes | Yes | App Functionality (account, sign-in codes) |
 | Contact Info > Name | Yes (only with Apple or Google sign-in) | Yes | App Functionality |
 | Identifiers > User ID | Yes | Yes | App Functionality (account; RevenueCat uses it for the subscription) |
-| Purchases > Purchase History | Yes | Yes | App Functionality (is Pro on?) |
+| Purchases > Purchase History | Yes | Yes | App Functionality (is Pro on?) and Analytics (RevenueCat's charts; its guide says every app using it must pick both) |
+| Location > Coarse Location | Yes (RevenueCat notes the country, from the internet address) | Yes | App Functionality and Analytics |
 | User Content > Gameplay Content | Yes (saved progress, synced) | Yes | App Functionality |
 | User Content > Other User Content | Yes (Lichess/Chess.com usernames you type in) | Yes | App Functionality |
 | Diagnostics > Other Diagnostic Data | Yes (error messages, anonymous, max 3 per visit) | No | App Functionality |
-| Everything else (location, contacts, health, photos, browsing history, search history, advertising data) | No | | |
+| Everything else (precise location, contacts, health, photos, browsing history, search history, advertising data) | No | | |
 
-Check RevenueCat's own App Privacy guide before submitting: depending on its settings it may add an identifier (Device ID).
+Checked against RevenueCat's App Privacy guide on Dec 25: it added the Analytics purpose and Coarse Location. Device ID is only
+needed with an advertising-ID integration, and we have none. The anonymous visit counter doesn't run in the iPhone app
+(it only sends from https pages), so no Usage Data. `ios/App/App/PrivacyInfo.xcprivacy` and `privacy.html` say the same.
+
+**Content rights:** the app does contain third-party content, and we have the rights to all of it: Lichess puzzles and openings
+(CC0), Stockfish (GPLv3), chess.js (BSD), the Rubik font (OFL), and the user's own public Lichess/Chess.com games. The pieces are
+text characters, not artwork.
 
 ## Age rating
 
