@@ -87,7 +87,7 @@ changes). Apple scales them down for smaller iPhones. The first three show in se
 An App Preview video (15–30 s, silent-friendly) would help but isn't required. The fork walkthrough recorded on a phone is the
 obvious one. No AI voice.
 
-## App Privacy answers ("nutrition label")
+## App Privacy answers ("nutrition label"), published Dec 27
 
 **Tracking: No.** Nothing is used to track people across other companies' apps or websites, and there are no ads.
 
@@ -99,13 +99,14 @@ obvious one. No AI voice.
 | Purchases > Purchase History | Yes | Yes | App Functionality (is Pro on?) and Analytics (RevenueCat's charts; its guide says every app using it must pick both) |
 | Location > Coarse Location | Yes (RevenueCat notes the country, from the internet address) | Yes | App Functionality and Analytics |
 | User Content > Gameplay Content | Yes (saved progress, synced) | Yes | App Functionality |
+| Usage Data > Product Interaction | Yes (lessons done and streaks, synced; Apple's form lists "saved place in a game" here) | Yes | App Functionality |
 | User Content > Other User Content | Yes (Lichess/Chess.com usernames you type in) | Yes | App Functionality |
 | Diagnostics > Other Diagnostic Data | Yes (error messages, anonymous, max 3 per visit) | No | App Functionality |
 | Everything else (precise location, contacts, health, photos, browsing history, search history, advertising data) | No | | |
 
 Checked against RevenueCat's App Privacy guide on Dec 25: it added the Analytics purpose and Coarse Location. Device ID is only
 needed with an advertising-ID integration, and we have none. The anonymous visit counter doesn't run in the iPhone app
-(it only sends from https pages), so no Usage Data. `ios/App/App/PrivacyInfo.xcprivacy` and `privacy.html` say the same.
+(it only sends from https pages); Product Interaction is there for the synced lesson progress. `ios/App/App/PrivacyInfo.xcprivacy` and `privacy.html` say the same.
 
 **Content rights:** the app does contain third-party content, and we have the rights to all of it: Lichess puzzles and openings
 (CC0), Stockfish (GPLv3), chess.js (BSD), the Rubik font (OFL), and the user's own public Lichess/Chess.com games. The pieces are
