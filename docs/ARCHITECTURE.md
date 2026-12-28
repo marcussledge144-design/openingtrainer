@@ -74,6 +74,9 @@ Other flows:
 - `lvFromR(r)` maps a rating to a Learn level (1–20) by tier band. `applyRating(r)` sets rating, level and goal defaults.
 - Home ladder rungs = tier starts (400/700/1000/1300/1700) plus your goal.
 
+## Loading
+The newest styles (`<style id="climb">`) are at the end of the file, after the scripts. `html.boot` (set in the head, light or dark from `ot_setup`) hides the body behind a plain page with the pawn until `DOMContentLoaded`, then `__bootDone()` shows it. It also lets go after 8 seconds if something fails. `tests/home.py` checks that nothing jumps on a slow phone.
+
 ## Build output
 `index.html` ~780 KB (all code + inlined data). Puzzles and the engine load on demand.
 

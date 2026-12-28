@@ -73,5 +73,14 @@ with sync_playwright() as pw:
     sides = pg.evaluate("""[...document.querySelectorAll('#starter .op-card')].slice(0,4).map(c=>{const me=c.querySelector('.op-you').classList.contains('w')?'w':'k',
       k=[...c.querySelectorAll('.mb i')].filter(i=>i.querySelector('.tk.'+me))[0];return [c.dataset.id,c.querySelectorAll('.mb i').length,k?parseFloat(k.style.top):-1]})""")
     check("opening cards draw the position from your side", len(sides) == 4 and all(n > 20 and top == 87.5 for _, n, top in sides), sides)
+    # Dec 28: on a slow phone the page waits behind a plain splash instead of showing half-styled and jumping
+    sp = br.new_page(viewport={"width": 390, "height": 844}); sp.route("https://yjrdzbxigktpqspdiqzm.supabase.co/**", lambda r: r.abort())
+    sp.add_init_script("""window.__cls=0;window.__early=[];new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__cls+=e.value}).observe({type:'layout-shift',buffered:true});
+      (function f(){const b=document.body;if(b&&!document.querySelector('#climb'))window.__early.push(+getComputedStyle(b).opacity);requestAnimationFrame(f)})()""")
+    sp.goto(URL); sp.evaluate(setup("beginner") + ";localStorage.setItem('ot_hr','891')"); sp.context.new_cdp_session(sp).send("Emulation.setCPUThrottlingRate", {"rate": 4})
+    sp.reload(); sp.wait_for_function("!document.documentElement.classList.contains('boot')", timeout=9000); sp.wait_for_timeout(900)
+    r = sp.evaluate("({cls:window.__cls,early:window.__early.filter(o=>o>0).length,op:getComputedStyle(document.body).opacity,home:document.querySelector('#homeSplits').offsetHeight>100})")
+    check("slow phone: Home appears once, finished, and nothing jumps", r["cls"] < 0.1 and r["early"] == 0 and r["op"] == "1" and r["home"], r)
+    sp.close()
     br.close()
 print("FAILS:", fails); sys.exit(1 if fails else 0)

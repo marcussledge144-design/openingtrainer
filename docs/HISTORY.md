@@ -54,7 +54,7 @@ Marcus writes feature work as numbered prompts and feeds them one at a time.
 
 ## Still to do
 - Prompt 14 Phases 5–7 (CI + ship checklist, marketing, videos).
-- Creator codes enforced server-side before any payouts. Load-time layout shift (CLS ~0.9 on slow phones).
+- Creator codes enforced server-side before any payouts. Load-time layout shift is fixed (Dec 28, `html.boot`).
 - Stripe is live (Dec 27, ?v=44). A real sign-up and cancel were tested on Dec 28 and both worked. Old test subscribers were cleared the same day. Our own trial reminder email went live the same day (Stripe sends the event 3 days before a 7-day web trial ends; Resend delivers it).
 - iPhone app: code ready on branch `app-store`; Marcus's account setup in `docs/IOS-BUILD.md`, then a TestFlight build and review.
 - Spanish and other languages (an earlier "Prompt 8" plan).
