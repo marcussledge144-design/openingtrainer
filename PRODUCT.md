@@ -29,7 +29,7 @@ Used solo, self-directed, typically short daily sessions (puzzle-of-the-day, str
 ## Capabilities and Constraints
 
 - Home screen: Practice (openings/defenses), Puzzles, Review — plus a "Start here" beginner path and a daily puzzle/streak card.
-- Practice: 137 opening courses with about 2,590 curated lines, 510 traps and the mistakes real players make most, every line legality- and Stockfish-checked; plus the full Lichess opening database (all mainlines + sidelines) with Stockfish-checked "why" explanations per move; one simple lesson flow (one coach message, one main button, then play the line once from memory), with learned lines coming back days later.
+- Practice: 157 opening courses with about 2,820 curated lines, 600 traps and the mistakes real players make most, every line legality- and Stockfish-checked; plus the full Lichess opening database (all mainlines + sidelines) with Stockfish-checked "why" explanations per move; one simple lesson flow (one coach message, one main button, then play the line once from memory), with learned lines coming back days later.
 - Learn chess: Level 1 "Start here" (25 beginner lessons: piece movement, special moves, check/mate, material, simple tactics) plus Levels 2–5 backed by the real Lichess puzzle database (~71,000 puzzles total: ~33,500 lesson-specific + ~37,500 rating-banded), with an adaptive 8-puzzle skill-check to place new users.
 - "Train my blunders": in-browser Stockfish scans the user's own imported games for ≥200cp losing moves, then spaced-repeats (Leitner-style) those specific blunder positions.
 - "Most-missed ideas"/common-mistakes trainer: per-100-point rating band, surfaces the top Lichess puzzle themes players at that level miss most, with practice sets.
