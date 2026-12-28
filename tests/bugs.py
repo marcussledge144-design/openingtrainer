@@ -115,6 +115,23 @@ with sync_playwright() as p:
         for r in held: r.fulfill(status=200, content_type="application/json", body='{"external":{"google":true}}', headers=C)
         pg.wait_for_timeout(500); got = pg.evaluate("()=>{const i=document.querySelector('#acEmail');return [i===window.__box,document.activeElement===i,i.value,!!document.querySelector('#acct [data-oauth=google]')]}")
         check("a late reply leaves the email box alone" + (" while typing" if typed else " and still adds the Google button"), len(held) > 0 and got == ([True, True, "b@example", False] if typed else [True, True, "", True]), (len(held), got)); c.close()
+    # Learn: a camp you tap opens or closes where it is; the page doesn't jump to your next lesson, and your own camp can close too
+    for w, h in ((390, 844), (1280, 800)):
+        pg = page(w, h); pg.evaluate("localStorage.removeItem('ot_mtopen')"); pg.evaluate("__t.showTab('basics')"); pg.wait_for_timeout(500); got = {}
+        here = pg.evaluate("+document.querySelector('.mt-tier.here .mt-th').dataset.tierx")
+        for i in range(6):
+            pg.evaluate("i=>document.querySelector('[data-tierx=\"'+i+'\"]').scrollIntoView({block:'center'})", i); pg.wait_for_timeout(150)
+            st = lambda: pg.evaluate("i=>{const b=document.querySelector('[data-tierx=\"'+i+'\"]');return [b.getAttribute('aria-expanded'),Math.round(b.getBoundingClientRect().top),!!b.parentNode.querySelector('.mt-body'),document.activeElement===b]}", i)
+            a = st(); pg.click('[data-tierx="%d"]' % i); pg.wait_for_timeout(250); z = st(); pg.click('[data-tierx="%d"]' % i); pg.wait_for_timeout(250); e = st(); got[i] = (a, z, e)
+        check("camps open and close where you tap them, %d wide" % w, all(z[0] != a[0] and z[2] == (z[0] == "true") and z[3] and abs(z[1] - a[1]) <= 2 and e[0] == a[0] for a, z, e in got.values()) and got[here][0][0] == "true", got)
+        if w > 1000:
+            pg.click('[data-tierx="%d"]' % here); pg.click('[data-mmcamp="%d"]' % here); pg.wait_for_timeout(200)
+            check("the mountain picture opens your camp again", pg.evaluate("i=>document.querySelector('[data-tierx=\"'+i+'\"]').getAttribute('aria-expanded')", here) == "true")
+        pg.context.close()
+    # Puzzles: Hint and Show answer redraw the buttons; keyboard focus stays there
+    pg = page(390, 844); pg.evaluate("__t.showTab('puzzles')"); pg.wait_for_timeout(300); pg.evaluate("document.querySelector('#pSet [data-s=trap]').click()"); pg.wait_for_timeout(300); foc = lambda: pg.evaluate("[document.activeElement.id,!!document.activeElement.closest('#pBtns')]")
+    pg.focus("#pHint"); pg.keyboard.press("Enter"); pg.wait_for_timeout(200); f1 = foc(); pg.focus("#pShow"); pg.keyboard.press("Enter"); pg.wait_for_timeout(200); f2 = foc()
+    check("Hint and Show answer keep your place on the keyboard", f1 == ["pHint", True] and f2[1], (f1, f2)); pg.context.close()
     check("no page errors", not errs, errs[:4])
     b.close()
 print("FAILS:", fails); sys.exit(1 if fails else 0)

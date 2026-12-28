@@ -424,12 +424,12 @@ def f_dead_buttons(r):
         for i in range(min(n, 40)):
             r.ev("__t.showTab('%s')" % tab); r.pg.wait_for_timeout(150)
             info = r.ev("""(i)=>{const bs=[...document.querySelectorAll('#tab-%s button')].filter(b=>b.offsetParent&&!b.disabled&&!b.closest('.board,.sq')&&b.getAttribute('aria-pressed')!=='true'&&b.getAttribute('aria-selected')!=='true'&&!b.classList.contains('on')&&!b.classList.contains('sel'));const b=bs[i];if(!b)return null;
-              window.__h=document.body.innerHTML.length+'|'+document.body.innerText.length+'|'+scrollY+'|'+[...document.querySelectorAll('section[id^=tab-]')].filter(s=>!s.hidden).map(s=>s.id).join();
+              window.__h=document.body.innerHTML.replace(/pk\\d+/g,'pk').length+'|'+document.body.innerText.length+'|'+scrollY+'|'+[...document.querySelectorAll('section[id^=tab-]')].filter(s=>!s.hidden).map(s=>s.id).join();
               window.__lbl=(b.innerText||b.getAttribute('aria-label')||b.id).trim().slice(0,40);window.__pe=null;b.click();return window.__lbl}""" % tab, i)
             c0 = len(r.console)
             if info is None: continue
             r.pg.wait_for_timeout(450)
-            same = r.ev("""()=>{const h=document.body.innerHTML.length+'|'+document.body.innerText.length+'|'+scrollY+'|'+[...document.querySelectorAll('section[id^=tab-]')].filter(s=>!s.hidden).map(s=>s.id).join();
+            same = r.ev("""()=>{const h=document.body.innerHTML.replace(/pk\\d+/g,'pk').length+'|'+document.body.innerText.length+'|'+scrollY+'|'+[...document.querySelectorAll('section[id^=tab-]')].filter(s=>!s.hidden).map(s=>s.id).join();
               const dlg=[...document.querySelectorAll('#setup,#acct,#onb')].some(d=>!d.hidden);return h===window.__h&&!dlg}""")
             if same: dead.append("%s: %s" % (tab, info))
             for kind, txt in r.console[c0:]:

@@ -4477,7 +4477,8 @@ function pDraw(){
   if(!P.solved)h='<button class="btn" id="pHint">Hint</button><button class="btn lblbtn" id="pShow" title="Reveal the solution">'+ic("best")+'<span>Show answer</span></button>'+(P.set==="daily"?'<small style="color:var(--mute);font-size:13px;flex-basis:100%">Using Show answer means today won\'t count toward your puzzle streak.</small>':'');
   else if(P.set==="trap")h='<button class="btn primary" id="pNext">Next puzzle</button>';
   else h='<button class="btn primary" id="pTraps">Try opening traps</button>';
-  $("#pBtns").innerHTML=h;
+  var pb=$("#pBtns"),was=pb.contains(document.activeElement)&&document.activeElement.id;pb.innerHTML=h;
+  if(was){var fb=document.getElementById(was)||pb.querySelector("button");if(fb)fb.focus({preventScroll:true})}   /* the buttons are redrawn: keep keyboard focus on them */
 }
 function pEvalText(p){
   if(p.cp>=9000)return "Checkmate is forced.";
@@ -6643,7 +6644,11 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   if(t.dataset.node){var a=t.dataset.node.split(",").map(Number);openNode(a[0],a[1]);return}
   if(t.dataset.camp){openCamp(+t.dataset.camp);return}
   if(t.dataset.testout){openCamp(+t.dataset.testout);return}
-  if(t.dataset.tierx){var k=+t.dataset.tierx,o=store.get("ot_mtopen",{})||{};o[k]=!o[k];store.set("ot_mtopen",o);basicsList()}});
+  if(t.dataset.tierx){var k=+t.dataset.tierx,o=store.get("ot_mtopen",{})||{},was=t.getAttribute("aria-expanded")==="true",y=t.getBoundingClientRect().top;
+    o[k]=k===tierOf(curLv())?(was?"shut":false):!was;store.set("ot_mtopen",o);mtRedraw();
+    /* the camp you tapped stays under your finger, and keyboard focus stays on it */
+    var th=document.querySelector('[data-tierx="'+k+'"]');if(th){th.focus({preventScroll:true});window.scrollBy(0,th.getBoundingClientRect().top-y)}}});
+var MT_STAY=false;function mtRedraw(){MT_STAY=true;try{basicsList()}finally{MT_STAY=false}}
 /* shareable card for TikTok: 1080x1920 PNG */
 function shareTier(t){var T=TIERS[t],cv=document.createElement("canvas");cv.width=1080;cv.height=1920;var x=cv.getContext("2d"),cs=getComputedStyle(document.documentElement);
   function v(n,d){return (cs.getPropertyValue(n)||d).trim()||d}
@@ -6660,7 +6665,7 @@ function shareTier(t){var T=TIERS[t],cv=document.createElement("canvas");cv.widt
 /* ---- the map ---- */
 function dTitle(l){var ls=levels();if(dTitle.n!==ls.length){dTitle.n=ls.length;dTitle.m={};var seen={};ls.forEach(function(L){L.ch.forEach(function(c){c.lessons.forEach(function(x){var k=seen[x.title]=(seen[x.title]||0)+1;dTitle.m[x.id]=x.title+(k>1?" "+(["","","II","III","IV"][k]||k):"")})})})}return dTitle.m[l.id]||l.title}
 function mapHTML(){var p=bProg(),cur=curLv(),curT=tierOf(cur),open=store.get("ot_mtopen",{})||{},nx=bFirstOpen(),camp=campAll(),h='<ol class="mtn" aria-label="Your path, from the summit down to the trailhead">';
-  for(var t=TIERS.length-1;t>=0;t--){var T=TIERS[t],un=tierUnlocked(t),dc=tierDoneCount(t),ex=t===curT||!!open[t],state=camp[t]?"earned":un?"open":"locked";
+  for(var t=TIERS.length-1;t>=0;t--){var T=TIERS[t],un=tierUnlocked(t),dc=tierDoneCount(t),ex=t===curT?open[t]!=="shut":!!open[t]&&open[t]!=="shut",state=camp[t]?"earned":un?"open":"locked";
     h+='<li class="mt-tier '+state+(t===curT?" here":"")+'" id="mtTier'+t+'"><button class="mt-th" type="button" data-tierx="'+t+'" aria-expanded="'+ex+'">'+badgeSVG(t,!!camp[t])+'<span class="mt-tn"><b>'+esc(T.name)+'</b><small>Rated '+(t===TIERS.length-1?T.min+"+":T.min+"–"+T.max)+'. '+dc[0]+' of '+dc[1]+' lessons'+(camp[t]?', badge earned':un?'':', locked')+'</small></span>'+(un?ic("chev"):ic("lock"))+'</button>';
     if(ex){h+='<ol class="mt-body">';
       if(!un)h+='<li class="mt-lock"><p>Pass the '+esc(TIERS[t-1].name)+' camp check to open '+esc(T.name)+', or test out now if you already know this.</p><button class="btn" type="button" data-testout="'+(t-1)+'">Test out: '+esc(TIERS[t-1].name)+' camp check</button></li>';
@@ -6683,7 +6688,7 @@ var basicsList13=basicsList;basicsList=function(){basicsList13();
   else if(lastLv&&!camp[Lv.tier])cont.innerHTML='<button class="btn primary" type="button" data-camp="'+Lv.tier+'" style="width:100%">Take the '+esc(T.name)+' camp check</button>';
   else if(cur<levels().length)cont.innerHTML='<button class="btn primary" type="button" data-node="'+(cur+1)+',0" style="width:100%">Start '+esc(levels()[cur].name)+'</button>';
   else cont.innerHTML='<p style="color:var(--accent);margin:0">You reached the summit. Every lesson is done.</p>';
-  setTimeout(function(){var n=document.querySelector(".mt-node.next")||document.querySelector(".mt-tier.here");if(n&&!$("#tab-basics").hidden&&!$("#bList").hidden){try{var r=n.getBoundingClientRect();if(r.top>innerHeight*0.8||r.top<0)n.scrollIntoView({block:"center"})}catch(x){}}},60)};
+  if(!MT_STAY)setTimeout(function(){var n=document.querySelector(".mt-node.next")||document.querySelector(".mt-tier.here");if(n&&!$("#tab-basics").hidden&&!$("#bList").hidden){try{var r=n.getBoundingClientRect();if(r.top>innerHeight*0.8||r.top<0)n.scrollIntoView({block:"center"})}catch(x){}}},60)};
 /* the old level tabs are gone; keep their click handler from changing levels by accident */
 basicsHomeCard=function(){var el=$("#startHereSub");if(!el)return;var cur=curLv(),Lv=levels()[cur-1],p=bProg(),n=0,d=0;Lv.ch[0].lessons.forEach(function(l){n++;if(p[l.id])d++});
   var nx=bFirstOpen();el.textContent=Lv.name+(nx?", next: "+curCh()[nx[0]].lessons[nx[1]].title:", every lesson done");$("#learnV").innerHTML='<span class="num">'+d+'</span> of <span class="num">'+n+'</span>';$("#learnV").className="v"};
@@ -7516,7 +7521,7 @@ function mtSide(){var ch=$("#bChapters");if(!ch)return;var cur=tierOf(curLv()),c
   var el=$("#mtSide");if(!el){el=document.createElement("div");el.id="mtSide";el.setAttribute("role","group");el.setAttribute("aria-label","The six camps");ch.parentNode.insertBefore(el,ch)}
   el.innerHTML=h}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-mmcamp]");if(!b)return;var t=+b.dataset.mmcamp,open=store.get("ot_mtopen",{})||{};
-  if(t!==tierOf(curLv())&&!open[t]){open[t]=1;store.set("ot_mtopen",open);basicsList()}
+  if(!document.querySelector('[data-tierx="'+t+'"][aria-expanded="true"]')){open[t]=t===tierOf(curLv())?false:1;store.set("ot_mtopen",open);mtRedraw()}
   setTimeout(function(){var li=$("#mtTier"+t);if(li)li.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})},80)});
 (function(){var prev=basicsList;basicsList=function(){var x=prev.apply(this,arguments);try{mtSide()}catch(e){}return x}})();
 try{homeThumbs();mbFill()}catch(e){}
@@ -7962,7 +7967,7 @@ if(window.__OT_TEST){var __sh={statsOpen:function(){statsOpen()},statsSeed:funct
      traps:[{n,m,who,lesson}], ends:{<lineId>:"plan from here"}, slips:[common mistakes]}, fetched when a course opens (docs/DATA.md).
    Source: src/openings/<id>.json, compiled by src/tools/optools.py build (docs/OPENINGS-AUTHORING.md).
    Test hooks (window.__OT_TEST): __p.opCatalog() promise; __p.opState(); __p.opNote(); __p.opPlayable(). */
-var OPV="d0716c41",OPX={p:null,ok:false,has:{},c:{},cp:{},back:null};
+var OPV="553c7191",OPX={p:null,ok:false,has:{},c:{},cp:{},back:null};
 function opFetch(u){return fetch(u+"?v="+OPV).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})}
 function opMerge(cat){
   Object.keys(cat.ext||{}).forEach(function(id){var o=OPENINGS.filter(function(x){return x.id===id})[0],e=cat.ext[id];if(!o)return;OPX.has[id]=1;

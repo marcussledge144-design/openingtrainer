@@ -30,7 +30,7 @@ The 37 original courses are kept and deepened. 63 new courses are added. Batch l
 
 **Refuted or close to it, no course:** Grob 1.g4 (-1.3), Halloween (-1.6), Fajarowicz (-1.2), Old Benoni ...e5 (-1.3), Latvian (-1.6), Damiano (-1.9), Borg 1...g5 (-2.0). The answer to them can still be a trap or common mistake in another course.
 
-**Batches**, most-played first. The ids of the finished ones: 1 `antiadvcaro`, `anticaronc3`, `frenchexchange`, `antialekhine`; 2 `carofantasy`, `maxlange`, `antibudapest`, `austrian`, `tartakower`, `symenglish`; 3 `antigrunfeld`, `milnerbarry`, `bowdler`, `barry`, `sicfourknights`, `carond7`, `hungarian`, `frenchburn`. Read every note and test the closing advice with the engine before adding a course: each finished draft so far had 15 to 25 wrong or empty claims that `check` can't see.
+**Batches**, most-played first. The ids of the finished ones: 1 `antiadvcaro`, `anticaronc3`, `frenchexchange`, `antialekhine`; 2 `carofantasy`, `maxlange`, `antibudapest`, `austrian`, `tartakower`, `symenglish`; 3 `antigrunfeld`, `milnerbarry`, `bowdler`, `barry`, `sicfourknights`, `carond7`, `hungarian`, `frenchburn`; 4 `goring`, `veresov`, `botvinnik`, `samnimzo`, `sicclassical`, `kalashnikov`, `scheveningen`, `openruy`, `birddefense`. Read every note and test the closing advice with the engine before adding a course: each finished draft so far had 15 to 25 wrong or empty claims that `check` can't see.
 
 How to work: Two courses per agent, `check --engine 16` must say OK, then `py src/tools/slips.py <ids>` for common mistakes and `optools.py build`.
 
@@ -39,7 +39,7 @@ How to work: Two courses per agent, `check --engine 16` must say OK, then `py sr
 | 1 (done) | Caro-Kann Advance · Caro-Kann Classical and Two Knights · French Exchange · against the Alekhine (Four Pawns) | |
 | 2 (done) | Caro-Kann Fantasy · Max Lange · against the Budapest · Austrian Attack against the Pirc | QGD Tartakower and Cambridge Springs · Symmetrical English |
 | 3 (done) | against the Grunfeld (Exchange) · Milner-Barry Gambit · Bowdler Attack 2.Bc4 · Barry Attack | Sicilian Four Knights · Caro-Kann ...Nd7 · Hungarian Defense · French Burn and McCutcheon |
-| 4 | Goring Gambit · Veresov · Botvinnik English · Samisch against the Nimzo | Sicilian Classical · Kalashnikov · Scheveningen · Open Ruy Lopez · Bird's Defense |
+| 4 (done) | Goring Gambit · Veresov · Botvinnik English · Samisch against the Nimzo | Sicilian Classical · Kalashnikov · Scheveningen · Open Ruy Lopez · Bird's Defense |
 | 5 | Rosentreter · Urusov · Belgrade · French Wing · Sicilian Wing | Classical Ruy · Schliemann · Modern Steinitz · Arkhangelsk · Smyslov ...g6 |
 | 6 | Polish 1.b4 · 1.g3 · Van Geet 1.Nc3 · Saragossa 1.c3 · 1.d3 | Vienna QGD · Noteboom · Chebanenko · Schlechter · Austrian 2...c5 · Hennig-Schara |
 | 7 | Bishop's Gambit · Cochrane | Keres 1...e6 2...Bb4+ · Tango · Classical Dutch · Blumenfeld · English Defense · Owen · O'Kelly · Nimzowitsch Sicilian · Pin |

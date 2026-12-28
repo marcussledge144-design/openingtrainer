@@ -27,7 +27,7 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_camp` | passed camp checks `{tierIndex: 1}` |
 | `ot_lvpass` | old 5-level checks (kept for migration) |
 | `ot_lvmap` | 1 = old 5 levels already migrated to the 20 new ones (old 1→1, 2→7, 3→11, 4→14, 5→18) |
-| `ot_mtopen` | which tiers are expanded on the Learn map |
+| `ot_mtopen` | which tiers are expanded on the Learn map, `{tierIndex: true|false|"shut"}`. Your current tier is open unless you closed it (`"shut"`) |
 | `ot_rl` | spaced review of lessons (intervals 1/3/7/21/60 days) |
 | `ot_seen` | puzzle ids already shown |
 | `ot_placed` | skills check done |
