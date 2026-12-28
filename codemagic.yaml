@@ -44,5 +44,5 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        submit_to_testflight: false             # only sends builds to Apple's beta review for outside testers; the upload reaches our own TestFlight either way
         submit_to_app_store: false               # Marcus submits for review by hand in App Store Connect
