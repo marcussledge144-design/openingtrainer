@@ -68,6 +68,39 @@ with sync_playwright() as pw:
     tt = tp.evaluate("document.body.innerText")
     check("terms page loads with the owner, refund rule and law", all(k in tt for k in ["Marcus Sledge", "within 7 days of any charge", "Washington", "Effective"]) and "[CHECK]" not in tt and "[DATE]" not in tt, tt[:200])
     tp.close()
+
+    # live checkout, with a made-up account; nothing reaches Stripe or Supabase
+    LIVE = {"month": "https://buy.stripe.com/6oU4gBezG6UXerJbMu5ZC01", "year": "https://buy.stripe.com/dRm7sNezG9356Zh3fY5ZC02"}
+    PORTAL = "https://billing.stripe.com/p/login/6oU3cxezGgvx3N58Ai5ZC00"
+    ctx = br.new_context(viewport={"width": 390, "height": 844})
+    lp = ctx.new_page(); lp.on("pageerror", lambda e: errs.append(str(e)))
+    went = []
+    ctx.route("**://*.supabase.co/**", lambda r: r.fulfill(status=200, content_type="application/json", body="[]"))
+    ctx.route("**://buy.stripe.com/**", lambda r: (went.append(r.request.url), r.fulfill(status=200, content_type="text/html", body="checkout"))[1])
+    lp.goto(URL); src = lp.content()
+    check("no test-mode Stripe links left in the page", "stripe.com/test_" not in src and "login/test_" not in src)
+    SEED = """()=>{localStorage.clear();localStorage.setItem('ot_setup',JSON.stringify({lvl:1,name:'T'}));localStorage.setItem('ot_code',JSON.stringify('CHESS10'));
+      localStorage.setItem('ot_owner','u1');localStorage.setItem('ot_sess',JSON.stringify({access_token:'a',refresh_token:'r',exp:Date.now()+36e5,uid:'u1',email:'t@example.com'}))}"""
+    for plan in ("month", "year"):
+        lp.goto(URL); lp.evaluate(SEED); lp.reload(); lp.wait_for_timeout(1800)
+        lp.evaluate("document.getElementById('tiStart')||__t.openTrialIntro()"); lp.wait_for_timeout(300)
+        lp.click("[data-tp=%s]" % plan); lp.wait_for_timeout(200)
+        if plan == "month":
+            b = lp.evaluate("document.getElementById('setup').innerText")
+            check("an old demo code changes nothing: 7 days, no 20% off", "Start 7-day free trial" in b and "14" not in b and "20%" not in b, b[:400])
+            check("the test-card note is hidden", lp.evaluate("document.getElementById('demoNote').parentNode.hidden"))
+            bill = lp.evaluate("document.getElementById('billNote').textContent")
+            check("no promise of an email before the trial ends", "email you before your trial" not in bill and "Cancel before the trial ends" in bill, bill)
+        lp.click("#tiStart"); lp.wait_for_timeout(1200)
+        u = went[-1] if went else ""
+        check("%s opens its live checkout, tied to the account, with no code" % plan, u.startswith(LIVE[plan] + "?") and "client_reference_id=u1" in u and "promo" not in u, u)
+    for plan in ("month", "year"):
+        lp.goto(URL); lp.evaluate(SEED); lp.goto(URL + "?paid=1&plan=" + plan); lp.wait_for_timeout(1500)
+        lp.evaluate("__t.showTab('goal')"); lp.wait_for_timeout(300)
+        m = lp.evaluate("""(()=>{const e=document.getElementById('myPlan');return {shown:!e.hidden,text:e.textContent,links:[...e.querySelectorAll('a')].map(a=>a.href),
+          fake:e.querySelectorAll('#cancelPlan,#renewSw,#undoCancel').length,days:Math.round((JSON.parse(localStorage.getItem('ot_sub')).trial))}})()""")
+        check("just paid (%s): only Stripe can cancel, 7-day trial" % plan, m["shown"] and m["links"] == [PORTAL] and m["fake"] == 0 and m["days"] == 7 and "email you before your trial" not in m["text"], m)
+    ctx.close()
     check("no page errors", not errs, errs)
     br.close()
 

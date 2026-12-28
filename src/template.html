@@ -1267,22 +1267,24 @@ function boardTheme(){return (SETUP&&SETUP.board)||"sage"}
 function applyStyle(){document.body.className=document.body.className.replace(/\b(ps|bt)-\w+/g,"").trim()+" ps-"+pieceStyle()+" bt-"+boardTheme()}
 /* ===== STRIPE SETUP: paste your Payment Link and customer portal URLs here ===== */
 var STRIPE={
-  monthly:"https://buy.stripe.com/test_14AfZae1OcW3bdNfnV3AY00",   // TEST MODE: $4/month, 7-day trial
-  yearly:"https://buy.stripe.com/test_aFa8wIaPC09hdlVdfN3AY01",    // TEST MODE: $35/year, 7-day trial
-  portal:"https://billing.stripe.com/p/login/test_14AfZae1OcW3bdNfnV3AY00",     // TEST MODE customer portal login
-  creatorMonthly:"https://buy.stripe.com/test_8x200caPCaNVbdNdfN3AY02",  // TEST MODE: $4/month, 14-day trial (creator codes)
-  creatorYearly:"https://buy.stripe.com/test_6oU14gbTG1dl5Tt7Vt3AY03"    // TEST MODE: $35/year, 14-day trial (creator codes)
+  monthly:"https://buy.stripe.com/6oU4gBezG6UXerJbMu5ZC01",         // $4/month, 7-day trial
+  yearly:"https://buy.stripe.com/dRm7sNezG9356Zh3fY5ZC02",          // $35/year, 7-day trial
+  portal:"https://billing.stripe.com/p/login/6oU3cxezGgvx3N58Ai5ZC00", // customer portal login
+  creatorMonthly:"https://buy.stripe.com/6oU5kF8bicfh1EXcQy5ZC03",  // $4/month, 14-day trial (creator codes)
+  creatorYearly:"https://buy.stripe.com/6oU3cxezGgvx3N58Ai5ZC00"    // $35/year, 14-day trial (creator codes)
 };
-// Test-mode Stripe links contain "/test_". Once the live links are pasted above, the test-card note and demo wording hide by themselves.
+// LIVE since Dec 27, 2026. Test-mode Stripe links contain "/test_"; with those in place the test-card note shows again by itself.
 var STRIPE_TEST=/\/test_/.test([STRIPE.monthly,STRIPE.yearly,STRIPE.creatorMonthly,STRIPE.creatorYearly].join(" "));
 (function(){var n=document.getElementById("demoNote");if(n&&!STRIPE_TEST)n.parentNode.hidden=true})();
-var CREATOR_CODES={"CHESS10":{text:"14-day free trial + 20% off your first payment",pack:"classics",by:"Demo creator"}}; // each code is also a Stripe promotion code
+// One entry per creator, e.g. "NAME10":{text:"14-day free trial + 20% off your first payment",pack:"classics",by:"Creator name"}.
+// Create the same code as a promotion code in LIVE Stripe first, or checkout will not give the discount promised here.
+var CREATOR_CODES={};
 function codeOK(){return !!(state.code&&CREATOR_CODES[state.code])}
 function trialDays(){return codeOK()?14:7}
 // Stripe checkout needs an account, so the payment is tied to it. Returns true if it took over.
 function goCheckout(plan,retry){var link=payLink(plan);if(!link){acctOpen("Checkout isn't available right now",null,"Please try again in a few minutes.");return true}
   if(!signedIn()){acctOpen("Create your account first",retry,"Pro is tied to your account, so it works on every device and you can manage it anytime.");return true}
-  var qs=[],ss=sess();if(state.code)qs.push("prefilled_promo_code="+encodeURIComponent(state.code));qs.push("client_reference_id="+encodeURIComponent(ss.uid));if(ss.email)qs.push("prefilled_email="+encodeURIComponent(ss.email));
+  var qs=[],ss=sess();if(codeOK())qs.push("prefilled_promo_code="+encodeURIComponent(state.code));qs.push("client_reference_id="+encodeURIComponent(ss.uid));if(ss.email)qs.push("prefilled_email="+encodeURIComponent(ss.email));
   try{if(window.__otVisit)window.__otVisit("trial_start")}catch(e){}
   location.href=link+(link.indexOf("?")<0?"?":"&")+qs.join("&");return true}
 function payLink(plan){return codeOK()?(plan==="year"?STRIPE.creatorYearly:STRIPE.creatorMonthly):(plan==="year"?STRIPE.yearly:STRIPE.monthly)}
@@ -2696,8 +2698,8 @@ function drawPlan(){
   [].forEach.call(document.querySelectorAll("#plans .plan"),function(b){var on=b.dataset.plan===PLAN;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
   var disc=codeOK()?'<b>'+money(firstPay(PLAN))+'</b> for your first '+(PLAN==="year"?"year":"month")+' (20% off with your code), then ':'';
   $("#billNote").innerHTML=PLAN==="month"
-   ?trialDays()+' days free, then '+disc+'<b>$4 every month</b> (plus sales tax where it applies). Cancel any time and you stop paying from the next month. We email you before your trial ends.'
-   :trialDays()+' days free, then '+disc+'<b>$35 a year</b>, charged when the trial ends and once a year after that (plus sales tax where it applies). That is $13 less than 12 months at $4. Turn off renewal any time; we email you a week before it renews.';
+   ?trialDays()+' days free, then '+disc+'<b>$4 every month</b> (plus sales tax where it applies). Cancel before the trial ends and you pay nothing. After that, cancel any time and you stop paying from the next month.'
+   :trialDays()+' days free, then '+disc+'<b>$35 a year</b>, charged when the trial ends and once a year after that (plus sales tax where it applies). That is $13 less than 12 months at $4. Cancel before the trial ends and you pay nothing. Turn off renewal any time; we email you before it renews.';
   $("#startTrial").textContent="Start "+trialDays()+"-day free trial · then "+(codeOK()?money(firstPay(PLAN))+" first "+(PLAN==="year"?"year":"month"):(PLAN==="month"?"$4/month":"$35/year"));
   var nt=$("#tab-goal .notricks b");if(nt)nt.textContent="No charge for "+trialDays()+" days.";
 }
@@ -2708,7 +2710,7 @@ drawPlan();
 function fmtD(d){return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}
 function subInfo(){var s=store.get("ot_sub",null);if(!s)return null;if(s.server)return {s:s,server:true};var st=new Date(s.start),trialEnd=new Date(st.getTime()+(s.trial||7)*864e5),next=new Date(trialEnd);
   if(s.plan==="year"){var now=new Date();while(next<now)next.setFullYear(next.getFullYear()+1)}else{var now2=new Date();while(next<now2)next.setMonth(next.getMonth()+1)}
-  var remind=new Date(next.getTime()-7*864e5);return {s:s,trialEnd:trialEnd,next:next,remind:remind}}
+  return {s:s,trialEnd:trialEnd,next:next}}
 function drawMyPlan(){
   var el=$("#myPlan"),I=state.pro?subInfo():null;if(!I){el.hidden=true;return}
   if(I.server){var sv=I.s;el.hidden=false;if(sv.plan==="comp"){el.innerHTML='<b>Your plan: Pro · complimentary</b><div style="color:var(--mute);margin-top:4px">Full access at no charge. Signed in as '+esc((sess()||{}).email||"")+'.</div>';return}
@@ -2718,11 +2720,11 @@ function drawMyPlan(){
   if(s.cancelled)status=(new Date()<I.trialEnd?'Cancelled during your free trial. You will not be charged. Pro ends on <b>'+fmtD(I.trialEnd)+'</b>.':'Cancelled. You keep Pro until <b>'+fmtD(I.next)+'</b> and will not be charged again.');
   else if(yr&&!s.renew)status='Auto-renew is off. Pro ends on <b>'+fmtD(I.next)+'</b>. No more charges.';
   else if(new Date()<I.trialEnd){var rn=new Date(I.trialEnd);if(yr)rn.setFullYear(rn.getFullYear()+1);else rn.setMonth(rn.getMonth()+1);
-    status='Free trial until <b>'+fmtD(I.trialEnd)+'</b>. First charge: <b>'+(yr?"$35":"$4")+' on '+fmtD(I.trialEnd)+'</b>. We email you before your trial ends.'+(yr?' Then it renews on '+fmtD(rn)+', and we email you a reminder a week before, on '+fmtD(new Date(rn.getTime()-7*864e5))+'.':' Then $4 on the same date each month.')}
-  else status='Next charge: <b>'+(yr?"$35":"$4")+' on '+fmtD(I.next)+'</b>.'+(yr?' We email you a reminder on '+fmtD(I.remind)+', a week before.':'');
+    status='Free trial until <b>'+fmtD(I.trialEnd)+'</b>. First charge: <b>'+(yr?"$35":"$4")+' on '+fmtD(I.trialEnd)+'</b>. Cancel before then and you pay nothing.'+(yr?' Then it renews on '+fmtD(rn)+', and we email you before it does.':' Then $4 on the same date each month.')}
+  else status='Next charge: <b>'+(yr?"$35":"$4")+' on '+fmtD(I.next)+'</b>.'+(yr?' We email you before it renews.':'');
   el.setAttribute("aria-live","polite");el.innerHTML='<b>Your subscription: Pro · '+price+'</b><div style="color:var(--mute);margin-top:4px">'+status+'</div>'
-   +(yr&&!s.cancelled?'<div class="row"><span>Auto-renew yearly</span><button class="switch'+(s.renew?" on":"")+'" id="renewSw" role="switch" aria-checked="'+(!!s.renew)+'" aria-label="Auto-renew yearly"></button></div>':'')
-   +(s.cancelled?'<div class="row"><span style="color:var(--mute);font-size:13px">Changed your mind?</span><button class="btn primary" id="undoCancel">Keep my plan</button></div>':'<div class="row"><span style="color:var(--mute);font-size:13px">'+(yr?'Turning off renewal keeps Pro until the date above.':'Cancel and you stop paying from next month.')+'</span><button class="btn" id="cancelPlan">Cancel plan</button></div>')
+   +(yr&&!s.cancelled&&!s.stripe?'<div class="row"><span>Auto-renew yearly</span><button class="switch'+(s.renew?" on":"")+'" id="renewSw" role="switch" aria-checked="'+(!!s.renew)+'" aria-label="Auto-renew yearly"></button></div>':'')
+   +(s.stripe?'':s.cancelled?'<div class="row"><span style="color:var(--mute);font-size:13px">Changed your mind?</span><button class="btn primary" id="undoCancel">Keep my plan</button></div>':'<div class="row"><span style="color:var(--mute);font-size:13px">'+(yr?'Turning off renewal keeps Pro until the date above.':'Cancel and you stop paying from next month.')+'</span><button class="btn" id="cancelPlan">Cancel plan</button></div>')
    +(STRIPE.portal&&s.stripe?'<div class="row"><span style="color:var(--mute);font-size:13px">Cancel, turn off renewal, change card or get receipts in the secure Stripe portal.</span><a class="btn primary" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a></div>':(STRIPE_TEST?'<div style="color:var(--mute);font-size:11px;margin-top:8px">Demo: changes are saved on this device only. No real charges.</div>':''));
 }
 document.addEventListener("click",function(e){var s=store.get("ot_sub",null);if(!s)return;
@@ -3109,7 +3111,7 @@ function dailyCard(){var el=$("#dailyCard");if(!el)return;var st=dailyState(),do
   el.innerHTML='<span class="gl">'+ic(done?"check":"today")+'</span><span><b>Today\'s 10</b><small id="dailySub">'+(done?"Done for today. Run it again any time.":"10 positions picked for your level")+'</small></span><span class="v">'+(live&&st.streak?'<span class="num">'+st.streak+'</span> day streak':NIL_HTML)+'</span><span class="dt">'+lastDelta("daily")+'</span>';}
 
 /* ---------- creator packs: branded puzzles from a creator's own games ---------- */
-var PACKS=[{id:"classics",name:"Classic masters",by:"Free pack",code:"CHESS10"}];
+var PACKS=[{id:"classics",name:"Classic masters",by:"Free pack"}];
 function packsHTML(){var mine=codeOK()?CREATOR_CODES[state.code].pack:null;
   return '<div class="bch"><h3><span>Creator packs</span></h3><p style="color:var(--mute);font-size:13px;margin:0 0 8px">Find the winning moves your favorite players found in their own games.</p><div class="bls">'+PACKS.map(function(p){return '<button data-pack="'+p.id+'"'+(p.id===mine?' class="done"':'')+'>'+(p.id===mine?"★ ":"")+esc(p.name)+' <small style="opacity:.7">'+esc(p.by)+'</small></button>'}).join("")+'</div></div>'}
 function openPack(id){$("#bBack").textContent="← All lessons";BZ0=Date.now();var path="puzzles/packs/"+id+".json";
@@ -3372,7 +3374,7 @@ if(!location.search.match(/paid=1/)){if(!SETUP)setTimeout(openOnboard,0);else if
 
 renderList();renderStarter();renderGoalGate();showTab("home");
 (function(){try{var q=new URLSearchParams(location.search);if(q.get("paid")==="1"&&!signedIn()){history.replaceState(null,"",location.pathname);setTimeout(function(){acctOpen("Sign in to finish setting up Pro",null,"Use the email you paid with. Your subscription is tied to that account.")},50)}
-  else if(q.get("paid")==="1"){var pl=q.get("plan")==="year"?"year":"month";state.pro=true;try{sessionStorage.setItem("ot_justpaid","1")}catch(x){}store.set("ot_pro",true);store.set("ot_sub",{plan:pl,start:new Date().toISOString(),renew:true,cancelled:false,stripe:true,trial:(q.get("code")||state.code)?14:7});history.replaceState(null,"",location.pathname);try{localStorage.setItem("ot_paidat",String(Date.now()))}catch(x){}[4000,12000,30000].forEach(function(t){setTimeout(proPull,t)});try{localStorage.setItem("ot_trialseen","1")}catch(x){}setTimeout(function(){renderGoalGate();if(!SETUP)openSetup(true);else showTab("goal")},50)}}catch(e){}})();
+  else if(q.get("paid")==="1"){var pl=q.get("plan")==="year"?"year":"month";state.pro=true;try{sessionStorage.setItem("ot_justpaid","1")}catch(x){}store.set("ot_pro",true);store.set("ot_sub",{plan:pl,start:new Date().toISOString(),renew:true,cancelled:false,stripe:true,trial:trialDays()});history.replaceState(null,"",location.pathname);try{localStorage.setItem("ot_paidat",String(Date.now()))}catch(x){}[4000,12000,30000].forEach(function(t){setTimeout(proPull,t)});try{localStorage.setItem("ot_trialseen","1")}catch(x){}setTimeout(function(){renderGoalGate();if(!SETUP)openSetup(true);else showTab("goal")},50)}}catch(e){}})();
 window.__ot={state:state,OPENINGS:OPENINGS,runLeaks:runLeaks,runGoal:runGoal,T:T,tryMove:tryMove,ms:ms,bz:function(){return BZ},bsol:function(){return bSolution()},sfx:sfx,moveSound:moveSound};
 /* ---------- accounts (Supabase): email-code sign-in, synced progress, Pro from Stripe ---------- */
 var SB={url:"https://yjrdzbxigktpqspdiqzm.supabase.co",key:"sb_publishable_OOX4TCVROZly0qi_sbNRBw_3Tw9RG-I"};
