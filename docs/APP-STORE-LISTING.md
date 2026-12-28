@@ -18,7 +18,9 @@ Security Assessment and an AI-content declaration), and build 4 attached to vers
 - Last step: add version 1.0, Pro Monthly and Pro Yearly to the draft submission (each has its own "Add for Review"; the group is
   already in it), then Submit for Review. Do this after the yearly offer is settled.
 - Recommended: Apple's server notifications are off, so RevenueCat (and our webhook) hears about subscription changes late.
-  RevenueCat > Apps > the iOS app > "Apple Server to Server notification settings" > "Apply in App Store Connect".
+  Marcus copies the "Apple Server Notification URL" (RevenueCat > Apps > ChessSplits (App Store); press Reveal; it holds a private
+  token, so don't print it) into App Information > App Store Server Notifications, both Production and Sandbox. RevenueCat's
+  one-click "Apply in App Store Connect" button isn't on our page (no App Store Connect API key is uploaded there).
 - Version 1.0 is set to release automatically once approved.
 - Optional: a Vietnam game license can be added on App Compliance (the app is listed under Games).
 
