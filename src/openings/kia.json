@@ -33,7 +33,7 @@
    "id": "kia-french-dxe4",
    "n": "vs ...dxe4",
    "m": "e4 e6 d3 d5 Nd2 dxe4 dxe4 Nf6 Ngf3 Nc6 e5 Nd7 Bb5 Be7 O-O a6 Bxc6 bxc6 Nc4",
-   "end": "Black has doubled c-pawns, so aim at them with Qe2 and Nc4, and use your lead in development and space."
+   "end": "Watch for ...Nb6 trying to trade your c4 knight. Play Qe2, recapture with the queen, then swing it to g4 to eye g7."
   },
   {
    "id": "kia-sicilian-e6",
@@ -51,7 +51,7 @@
    "id": "kia-caro-e5",
    "n": "vs the Caro-Kann with ...e5",
    "m": "e4 c6 d3 d5 Nd2 e5 Ngf3 Nd7 g3 Ngf6 Bg2 Bd6 O-O O-O Re1 Re8 c3",
-   "end": "Play c3, then Qc2 and Nf1. You keep a solid center while Black's pawns on d5 and e5 are a target for a later exd5 or a pawn break."
+   "end": "Play a4 to gain queenside space and hold back ...b5. Then Qc2 supports your e4 pawn."
   },
   {
    "id": "kia-d5-e5",
@@ -69,7 +69,7 @@
    "id": "kia-d5-c5",
    "n": "1.Nf3 d5 2.g3 c5",
    "m": "Nf3 d5 g3 c5 Bg2 Nf6 O-O e6 d3 Nc6 Nbd2 Be7 e4 O-O Re1",
-   "end": "Build the center with e4 and Re1, then play e5 or c3 and aim your pieces at the kingside."
+   "end": "Play c3 next and keep the tension. If Black trades on e4, take back with the d3 pawn and bring your queen to e2."
   },
   {
    "id": "kia-d5-e6",
@@ -81,19 +81,19 @@
    "id": "kia-d5-nf6-e6",
    "n": "1.Nf3 d5 2.g3 Nf6 3.Bg2 e6",
    "m": "Nf3 d5 g3 Nf6 Bg2 e6 O-O Be7 d3 O-O Nbd2 c5 e4 Nc6 Re1",
-   "end": "Support e4 with Re1 and c3, and push e5 when it kicks the knight."
+   "end": "Play c3 to hold the d4 square. If Black trades on e4, recapture with your d pawn, then bring the queen to e2."
   },
   {
    "id": "kia-d5-bf5",
    "n": "1.Nf3 d5 2.g3 Bf5",
    "m": "Nf3 d5 g3 Bf5 Bg2 e6 O-O Nf6 d3 Be7 Nbd2 O-O Qe1 h6 e4",
-   "end": "Push the center with e4 and e5 when it helps, and use Nh4 against the bishop on f5."
+   "end": "Play b3 so your c1 bishop can go to b2, then put a knight on e5 to use your open diagonals."
   },
   {
    "id": "kia-d5-bg4",
    "n": "1.Nf3 d5 2.g3 Bg4",
    "m": "Nf3 d5 g3 Bg4 Bg2 Nd7 O-O e6 d3 Ngf6 Nbd2 Bc5 h3 Bh5 e4",
-   "end": "Take the bishop pair if the bishop retreats, and open the center with e4."
+   "end": "Push g4 to chase the h5 bishop, then e5 to kick the f6 knight. Your pawns will grab lots of space."
   },
   {
    "id": "kia-d5-c6",
@@ -105,7 +105,7 @@
    "id": "kia-d5-g6",
    "n": "1.Nf3 d5 2.g3 g6",
    "m": "Nf3 d5 g3 g6 Bg2 Bg7 O-O Nf6 d3 O-O Nbd2 Nc6 e4 e5 c3",
-   "end": "Hold the center with c3 and Re1, and keep building toward kingside play."
+   "end": "Watch for ...a5 and stop its advance with a4. Then push d4 to challenge the e5 pawn."
   },
   {
    "id": "kia-d5-nc6",
@@ -527,10 +527,10 @@
    "lesson": "b3 looks like a normal fianchetto move, but the bishop on g7 already eyes the long diagonal. Once the b2 pawn moves, 4...Bxa1 wins the rook, and the c1 bishop blocks your queen from recapturing."
   },
   {
-   "n": "4.Ng5? Qxg5: the queen sees g5",
+   "n": "3.Ng5? Qxg5: the queen sees g5",
    "m": "Nf3 d5 g3 e5 Ng5 Qxg5",
    "who": "them",
-   "lesson": "Pushing the knight toward h7 and f7 looks active, but with the e-pawn gone from e7, the black queen on d8 already attacks g5. 4.Ng5 Qxg5 just loses a knight."
+   "lesson": "Pushing the knight toward h7 and f7 looks active, but with the e-pawn gone from e7, the black queen on d8 already attacks g5. 3.Ng5 Qxg5 just loses a knight."
   }
  ],
  "plans": {

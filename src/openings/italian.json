@@ -82,8 +82,8 @@
   {
    "id": "italian-giuoco-d6",
    "n": "Giuoco Piano: 4...d6",
-   "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Bg5 h6 Bh4 Bg4 Qd3 Bxf3 gxf3",
-   "end": "Play Kh1 and Rg1 to use the open g-file, and keep your d4 and e4 pawns side by side. Your center gives you more space for the rest of the game."
+   "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Nd5 Ba5 Bg5 Be6 Bxf6 gxf6 Qc1",
+   "end": "Bring the queen to f4 or h6 and aim at the king. If Black trades on d5, take back with the e-pawn and hit the knight on c6."
   },
   {
    "id": "italian-blackburne",
@@ -167,7 +167,7 @@
    "id": "italian-h6-qxd4-d6",
    "n": "vs 3...h6 4.d4 exd4 5.Nxd4 Nxd4 6.Qxd4 d6",
    "m": "e4 e5 Nf3 Nc6 Bc4 h6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Nc3 Nf6 Bf4 Be7 O-O-O O-O e5",
-   "end": "You lead in development and have a safe, comfortable game. Keep pieces active and use the open d-file."
+   "end": "You lead in development and have a safe, comfortable game. Keep pieces active and use the half-open d-file."
   },
   {
    "id": "italian-pian-oo",
@@ -360,13 +360,6 @@
   "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6": "Black develops and attacks e4, which your c3 knight guards.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O": "Castle. With your king off e1, the c3 knight is no longer pinned.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O": "Black castles too. The fight is now about your strong center.",
-  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Bg5": "Pin the f6 knight to Black's queen. That knight guards Black's king, so the pin is annoying.",
-  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Bg5 h6": "Black asks the bishop to decide: trade on f6 or keep the pin.",
-  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Bg5 h6 Bh4": "Keep the pin. Bxf6 is fine too, but holding the pin keeps Black tied up.",
-  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Bg5 h6 Bh4 Bg4": "Black pins your f3 knight to your queen in return.",
-  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Bg5 h6 Bh4 Bg4 Qd3": "Step out of the pin and support e4. Your queen is safe and active on d3.",
-  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Bg5 h6 Bh4 Bg4 Qd3 Bxf3": "Black gives up the bishop to damage your kingside pawns.",
-  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Bg5 h6 Bh4 Bg4 Qd3 Bxf3 gxf3": "Recapture with the g-pawn. The open g-file can help your rooks, and your center stays strong.",
   "e4 e5 Nf3 Nc6 Bc4 Nd4": "The Blackburne Shilling Gambit, a trap opening. It leaves e5 hanging on purpose, and grabbing it is exactly what Black wants.",
   "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4": "The best answer: trade knights. You get rid of the tricky knight and risk nothing.",
   "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4": "Black recaptures. The d4 pawn cramps you a little, but Black is behind in development.",
@@ -507,7 +500,7 @@
   "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 O-O Nf6 d4 Bb6 Re1": "The rook protects e4 and pressures e5. Black can take on d4.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 O-O Nf6 d4 Bb6 Re1 d6": "Black protects e5. Add queenside space with a4.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 O-O Nf6 d4 Bb6 Re1 d6 a4": "a4 threatens a5, which would harass the bishop on b6. Black must respond.",
-  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 O-O Nf6 d4 Bb6 Re1 d6 a4 a6": "Black takes a break from the pressure. Bring your last piece into play with Na3.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 O-O Nf6 d4 Bb6 Re1 d6 a4 a6": "Black gives the b6 bishop a square on a7, in case you push a5. Bring your last knight out with Na3.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 O-O Nf6 d4 Bb6 Re1 d6 a4 a6 Na3": "The knight heads to c4 or b5, where it can hit the bishop on b6 and the d6 pawn.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qf6": "Black's queen comes out early and attacks your f3 knight. Do not waste time: hit the center with d4 and gain tempi.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qf6 d4": "d4 hits the bishop on c5 and opens the center. Black has to take or move the bishop.",
@@ -536,7 +529,14 @@
   "e4 e5 Nf3 Nc6 Bc4 h6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Nc3 Nf6 Bf4 Be7": "Black prepares to castle. Castle too and bring your rooks to the center.",
   "e4 e5 Nf3 Nc6 Bc4 h6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Nc3 Nf6 Bf4 Be7 O-O-O": "White castles long, so the rooks reach the center files quickly. Black has to watch the d-file.",
   "e4 e5 Nf3 Nc6 Bc4 h6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Nc3 Nf6 Bf4 Be7 O-O-O O-O": "Black castles. Now push e5 to attack the knight and the d6 pawn.",
-  "e4 e5 Nf3 Nc6 Bc4 h6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Nc3 Nf6 Bf4 Be7 O-O-O O-O e5": "The pawn attacks the knight on f6 and the d6 pawn. Black has to give up material or space."
+  "e4 e5 Nf3 Nc6 Bc4 h6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Nc3 Nf6 Bf4 Be7 O-O-O O-O e5": "The pawn attacks the knight on f6 and the d6 pawn. Black has to give up material or space.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Nd5": "Jump to d5. The knight attacks the bishop on b4 and leans on the knight on f6.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Nd5 Ba5": "Black saves the bishop, but it is now far from the kingside.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Nd5 Ba5 Bg5": "Pin the knight on f6 to the queen. Your knight on d5 attacks it too.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Nd5 Ba5 Bg5 Be6": "Black develops and attacks your knight on d5.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Nd5 Ba5 Bg5 Be6 Bxf6": "Take on f6 now. Black has to break up the pawns in front of the king.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Nd5 Ba5 Bg5 Be6 Bxf6 gxf6": "The queen can't take back, because your knight on d5 covers f6.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O O-O Nd5 Ba5 Bg5 Be6 Bxf6 gxf6 Qc1": "Head for h6 with the queen. With the g-pawn gone, the squares around Black's king are weak."
  },
  "plans": {
   "summary": "You build a strong center with c3 and d4, aim your bishop at f7, and castle early. Black wants to hit back with ...d5 or pressure your e4 pawn.",

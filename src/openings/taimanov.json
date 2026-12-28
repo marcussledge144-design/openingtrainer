@@ -119,7 +119,7 @@
   },
   {
    "id": "taimanov-qxd4",
-   "n": "vs 3.d4 cxd4 4.Qxd4",
+   "n": "vs 2.d4 cxd4 3.Qxd4",
    "m": "e4 c5 d4 cxd4 Qxd4 Nc6 Qd1 Nf6 Nc3 e6 Nf3 d5 exd5 exd5",
    "end": "You are ahead in development. Develop with ...Be7 and ...O-O, and the isolated d-pawn is no concern for you."
   },
@@ -133,11 +133,11 @@
    "id": "taimanov-smith-deferred",
    "n": "vs Smith-Morra, delayed 4.c3",
    "m": "e4 c5 Nf3 e6 d4 cxd4 c3 dxc3 Nxc3 Nc6 Bc4 a6 O-O Nf6 Bg5 Be7",
-   "end": "Your pieces are well placed for the extra pawn. Play ...Nf6, ...b5 and ...Bb7."
+   "end": "If e5 hits your knight, jump to g4, then challenge the pawn with ...f6. You're a pawn up, so trades are welcome."
   },
   {
    "id": "taimanov-be3",
-   "n": "Taimanov 6.Be3",
+   "n": "Taimanov 5.Be3",
    "m": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Be3 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O O-O",
    "end": "Your isolated pawn is fine. Play ...Bb7 and ...Qd6 to pressure White's center."
   },
@@ -169,7 +169,7 @@
    "id": "taimanov-bc4-d3",
    "n": "vs Bowdler 3.d3",
    "m": "e4 c5 Bc4 e6 d3 Nc6 Nf3 Nf6 O-O d5 exd5 exd5 Bb3 Be7",
-   "end": "You hold the center with ...d5. Castle and keep an eye on White's attack."
+   "end": "Bring your bishop to e6 to support d5, then get your king castled. A rook on c8 can later back up the c5 pawn."
   },
   {
    "id": "taimanov-bc4-c3",
@@ -229,7 +229,7 @@
    "id": "taimanov-na3",
    "n": "vs 2.Na3",
    "m": "e4 c5 Na3 Nc6 Nf3 e6 c3 d5 exd5 exd5",
-   "end": "White's knight on a3 is badly placed. Take the center with ...d5."
+   "end": "Develop with ...Nf6 and ...Bd6. If White trades on c5, take back with the bishop and use your active pieces to support d5."
   },
   {
    "id": "taimanov-ne2",
@@ -247,13 +247,13 @@
    "id": "taimanov-closed-nf3",
    "n": "vs Closed 3.Nf3",
    "m": "e4 c5 Nc3 e6 Nf3 Nc6 d4 cxd4 Nxd4 Qc7 Be3 a6 Qd2 Nf6 O-O-O Bb4",
-   "end": "You reach the Taimanov by transposition. Play ...Nf6 and ...Bb4 or ...Be7 and be ready for the English Attack plans."
+   "end": "White's king went to the queenside. Strike with ...d5, and be ready to take on c3 if a3 pokes your bishop."
   },
   {
    "id": "taimanov-closed-d3",
    "n": "vs Closed 3.d3",
    "m": "e4 c5 Nc3 e6 d3 Nc6 Nf3 Nf6 g3 d5 Bg2 Be7 O-O O-O",
-   "end": "You take the center with ...d5 and the position is balanced. Play ...Qc7, ...b6 and ...Bb7."
+   "end": "If White takes on d5, recapture with the e6 pawn. Then ...d4 can push White's knight off c3 and claim more space."
   },
   {
    "id": "taimanov-closed-nge2",
@@ -263,21 +263,21 @@
   },
   {
    "id": "taimanov-qxd4-qe3",
-   "n": "vs 4.Qxd4 Nc6 5.Qe3",
+   "n": "vs 3.Qxd4 Nc6 4.Qe3",
    "m": "e4 c5 d4 cxd4 Qxd4 Nc6 Qe3 Nf6 Nc3 e6 Nf3 Bb4 Bd2 O-O",
-   "end": "The queen has lost time. Castle and play ...d5 or ...Re8 to take the center."
+   "end": "If a3 pokes your bishop, it can step to a5. When e5 hits your knight, take on c3 and hop to d5."
   },
   {
    "id": "taimanov-qxd4-qa4",
-   "n": "vs 4.Qxd4 Nc6 5.Qa4",
+   "n": "vs 3.Qxd4 Nc6 4.Qa4",
    "m": "e4 c5 d4 cxd4 Qxd4 Nc6 Qa4 Nf6 Nc3 d6 Bg5 Bd7",
    "end": "Develop calmly and your lead in development will tell. Castle and play ...Rc8."
   },
   {
    "id": "taimanov-qxd4-qd3",
-   "n": "vs 4.Qxd4 Nc6 5.Qd3",
+   "n": "vs 3.Qxd4 Nc6 4.Qd3",
    "m": "e4 c5 d4 cxd4 Qxd4 Nc6 Qd3 Nf6 Nc3 g6 Bg5 Bg7 O-O-O O-O",
-   "end": "You lead in development. Take the center and castle quickly."
+   "end": "Bring your queen to b6 to press on b2. If Na4 attacks it, ...Qa5 offers a queen trade that keeps you comfortable."
   },
   {
    "id": "taimanov-mengarini",
@@ -301,7 +301,7 @@
    "id": "taimanov-staunton-nf3",
    "n": "vs 2.c4 Nc6 3.Nf3",
    "m": "e4 c5 c4 Nc6 Nf3 g6 d4 cxd4 Nxd4 Bg7 Be3 Nf6 Nc3 O-O",
-   "end": "You reach a Maroczy-like structure. Castle and aim for ...d6 and ...Nxd4."
+   "end": "Trade knights on d4, then play ...d6 and ...Bd7. From d7 the bishop can go to c6 and press on e4."
   },
   {
    "id": "taimanov-bowdler-qxd4",
@@ -580,7 +580,7 @@
   "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Be3 Nf6 Nc3": "White defends e4 and develops. Normal moves, nothing forced.",
   "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Be3 Nf6 Nc3 Bb4": "Pin the knight and use the c3 pressure. You keep the center under watch.",
   "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Be3 Nf6 Nc3 Bb4 Nxc6": "White trades knights and your bishop on b4 is loose, so recapture at once.",
-  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Be3 Nf6 Nc3 Bb4 Nxc6 bxc6": "Recapture with the pawn toward the center. You get a central pawn and an open b-file.",
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Be3 Nf6 Nc3 Bb4 Nxc6 bxc6": "Recapture with the pawn toward the center. You get a central pawn and a half-open b-file.",
   "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Be3 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3": "White develops and eyes h7. Keep a calm mind.",
   "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Be3 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3 d5": "Strike in the center. Open the position for your bishops.",
   "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Be3 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3 d5 exd5": "White takes the pawn, and your pawn on c6 is now loose, so recapture.",
@@ -738,7 +738,7 @@
   "e4 c5 Ne2 Nc6 Nbc3 e6 g3 d5 exd5": "White takes the pawn and attacks the knight. Recapture.",
   "e4 c5 Ne2 Nc6 Nbc3 e6 g3 d5 exd5 exd5": "Recapture and you have an equal center. Develop with ...Nf6 and ...Be7.",
   "e4 c5 b4": "The Wing Gambit. White gives a pawn for quick development. Take it and hold on.",
-  "e4 c5 b4 cxb4": "Take the pawn. You are a pawn up and the c-file is open.",
+  "e4 c5 b4 cxb4": "Take the pawn. You are a pawn up and the c-file is half-open.",
   "e4 c5 b4 cxb4 a3": "White tries to open the a-file and hit b4. You can strike in the center.",
   "e4 c5 b4 cxb4 a3 d5": "Strike back with ...d5. The pawn attacks e4, and you are ready to defend your extra pawn.",
   "e4 c5 b4 cxb4 a3 d5 exd5": "White takes the pawn. Recapture with the queen.",
@@ -801,7 +801,7 @@
   "e4 c5 d4 cxd4 Qxd4 Nc6 Qd3 Nf6 Nc3 g6 Bg5 Bg7 O-O-O O-O": "Castle and your king is safe. Plan ...d6 and ...Be6 or ...Qa5.",
   "e4 c5 a3 Nc6 b4": "White gambits a pawn to open the b-file. Take it.",
   "e4 c5 a3 Nc6 b4 cxb4": "Take the pawn. Your pawn on b4 is attacked by the a-pawn.",
-  "e4 c5 a3 Nc6 b4 cxb4 axb4": "White retakes, and now the a-file is open. Your knight can take the pawn.",
+  "e4 c5 a3 Nc6 b4 cxb4 axb4": "White retakes, and now the a-file is half-open. Your knight can take the pawn.",
   "e4 c5 a3 Nc6 b4 cxb4 axb4 Nxb4": "Take the pawn. The knight on b4 attacks c2, d3 and a2. You are a pawn up.",
   "e4 c5 a3 Nc6 b4 cxb4 axb4 Nxb4 c3": "White attacks the knight, so it must move.",
   "e4 c5 a3 Nc6 b4 cxb4 axb4 Nxb4 c3 Nc6": "Retreat to c6, the best square. The knight watches d4 and e5.",

@@ -46,13 +46,13 @@
    "id": "bird-e6",
    "n": "1...d5 2.Nf3 e6: Stonewall setup",
    "m": "f4 d5 Nf3 e6 e3 Nf6 b3 Be7 Bb2 O-O Bd3 b6 O-O Bb7 Nc3",
-   "end": "Use your bishop on d3 and knight on e5 to aim at the kingside. If Black plays ...c5, Ne5 and Nc3 keep the center under pressure."
+   "end": "Swing your c3 knight to e2 and then g3, toward Black's king. Watch for ...c5 and ...Nc6 fighting for the center."
   },
   {
    "id": "bird-c5",
    "n": "1...d5 2.Nf3 c5",
    "m": "f4 d5 Nf3 c5 e3 Nc6 b3 Nf6 Bb2 e6 Be2 Be7 O-O O-O Ne5",
-   "end": "Take space with Ne5 and c4, or trade the knights and open the f-file. Your bishop on b2 and pawn on f4 give you a nice grip on e5."
+   "end": "Strike with c4 to challenge d5, and move your e2 bishop to f3 to add pressure. Watch for ...d4, which grabs space."
   },
   {
    "id": "bird-froms-g5",
@@ -76,7 +76,7 @@
    "id": "bird-nf6-g6",
    "n": "1...Nf6 2.Nf3 g6",
    "m": "f4 Nf6 Nf3 g6 e3 Bg7 Be2 O-O O-O d6 d3 c5 Nc3",
-   "end": "Play Qe1, Nc3 and e4 or a4 and a good fight. The f4 pawn stops ...e5 and gives you a central edge when you finish development."
+   "end": "Bring your queen to e1 and push e4. From there the queen can swing to h4, close to Black's king."
   },
   {
    "id": "bird-e6-nf6",
@@ -94,7 +94,7 @@
    "id": "bird-c5-nc6",
    "n": "1...c5 2.Nf3 Nc6",
    "m": "f4 c5 Nf3 Nc6 e4 d6 Nc3 Nf6 Bb5 g6 O-O Bg7 d3",
-   "end": "Treat it like a reversed Sicilian. Castle, keep d3 and use the f-file for kingside pressure."
+   "end": "If ...Bd7, pull your bishop back to c4. Then bring the queen to e1, heading for h4 to go after the kingside."
   },
   {
    "id": "bird-nc6-e6",
@@ -124,17 +124,17 @@
    "id": "bird-dutch-nc6-bg4",
    "n": "Dutch Variation: 2...Nc6 3.e3 Bg4",
    "m": "f4 d5 Nf3 Nc6 e3 Bg4 Be2 e6 O-O Nf6 h3 Bh5 b3 Bd6 Bb2 O-O Ne5",
-   "end": "Break the pin with h3, then play Ne5 or g4 to hit the bishop. Your pieces are better placed."
+   "end": "If ...Bxe2, take back with the queen. Then play d3 and Nd2, so your pieces back up the strong knight on e5."
   },
   {
    "id": "bird-froms-qh4",
    "n": "From's Gambit: 2...Qh4+",
    "m": "f4 e5 fxe5 Qh4+ g3 Qh5 Nf3 Nc6 d4 d6 Bg2",
-   "end": "Keep your extra pawn, develop quickly with Bg2 and O-O, and watch the f-file. Do not rush with e4."
+   "end": "If ...dxe5, push d5 to kick the c6 knight, then support it with e4. You'll own the center while Black regroups."
   },
   {
    "id": "bird-froms-bg4",
-   "n": "From's Gambit: 5...Bg4",
+   "n": "From's Gambit: 4...Bg4",
    "m": "f4 e5 fxe5 d6 exd6 Bxd6 Nf3 Bg4 e4 Bxf3 Qxf3 Nc6 Bb5",
    "end": "Black has given up the bishop pair and you are a pawn up. Castle and tidy up the center with c3 and d4."
   },
@@ -148,7 +148,7 @@
    "id": "bird-lasker",
    "n": "Lasker Variation: ...c5",
    "m": "f4 d5 Nf3 Nf6 e3 c5 b3 Nc6 Bb2 e6 Bb5 Bd6 O-O O-O Ne5",
-   "end": "Place a bishop on the long diagonal and push Ne5. You have the usual pressure on the center."
+   "end": "Pull your b5 bishop back to d3, aiming at h7. Then strike with c4 and bring out your last knight to c3."
   }
  ],
  "notes": {
@@ -222,7 +222,7 @@
   "f4 d5 Nf3 c5 e3 Nc6 b3 Nf6 Bb2 e6 Be2 Be7 O-O O-O": "Black castles. Both kings are safe, so now it is time to fight in the center.",
   "f4 d5 Nf3 c5 e3 Nc6 b3 Nf6 Bb2 e6 Be2 Be7 O-O O-O Ne5": "The knight lands on e5, supported by f4, and attacks the knight on c6 and the pawn on f7. If Black trades with ...Nxe5, fxe5 opens the f-file and hits the knight on f6.",
   "f4 e5": "This is From's Gambit. Black offers the e-pawn to open lines, and the pawn on e5 attacks the f4 pawn. Take it: fxe5 is correct.",
-  "f4 e5 fxe5": "White takes the pawn and is a pawn up. The f-file is open now, so White's king needs care. Black wants quick development and an attack.",
+  "f4 e5 fxe5": "White takes the pawn and is a pawn up. The f-file is half-open now, so White's king needs care. Black wants quick development and an attack.",
   "f4 e5 fxe5 d6": "Black attacks the pawn on e5 and opens the bishop on f8. If White tries to hold the pawn, Black gets a fast attack, so White just takes again.",
   "f4 e5 fxe5 d6 exd6": "White takes again. The pawn on d6 attacks c7, but Black will recapture, and White stays a pawn up.",
   "f4 e5 fxe5 d6 exd6 Bxd6": "Black recaptures, and the bishop on d6 attacks the pawn on h2. Black also hopes for ...Qh4+ ideas, so White must develop with care.",
@@ -385,7 +385,7 @@
   "f4 g5": "A gambit pawn: Black hits f4 and wants to open the g-file. Take it.",
   "f4 g5 fxg5": "Take the pawn. You are a pawn up and the f-file opens for your rook.",
   "f4 g5 fxg5 h6": "Black offers a second pawn to open lines for the rook and bishop.",
-  "f4 g5 fxg5 h6 gxh6": "Another pawn. Taking it is fine, though d4 is also strong. Watch the open g-file toward your king.",
+  "f4 g5 fxg5 h6 gxh6": "Another pawn. Taking it is fine, though d4 is also strong. Watch the half-open g-file toward your king.",
   "f4 g5 fxg5 h6 gxh6 Bxh6": "Black takes back a pawn and the bishop eyes your d2 pawn.",
   "f4 g5 fxg5 h6 gxh6 Bxh6 Nf3": "Develop the knight; it guards h2 and d4 and heads for the center.",
   "f4 g5 fxg5 h6 gxh6 Bxh6 Nf3 Nc6": "Black develops the knight and prepares to challenge with ...e5.",

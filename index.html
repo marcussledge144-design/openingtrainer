@@ -7,7 +7,7 @@
 <link rel="preload" href="fonts/rubik-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rubik-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <title>ChessSplits: chess lessons, puzzles and game review for beginners</title>
-<meta name="description" content="Learn chess step by step: 140 lessons, 2.6 million rated puzzles, 100 opening courses and a coach that reviews your own games. 7-day free trial, then $4 a month.">
+<meta name="description" content="Learn chess step by step: 140 lessons, 2.6 million rated puzzles, 100+ opening courses and a coach that reviews your own games. 7-day free trial, then $4 a month.">
 <link rel="canonical" href="https://chesssplits.com/">
 <meta name="twitter:title" content="ChessSplits: anyone can learn chess">
 <meta name="twitter:description" content="Lessons, 2.6 million rated puzzles and a coach that walks you through your own games. $4 a month.">
@@ -26,7 +26,7 @@
 <meta property="og:url" content="https://chesssplits.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://chesssplits.com/og-image.png?v=42">
-<meta name="claude:search" content="ChessSplits is a chess trainer for adult beginners: a 20-level Learn path of 140 lessons, 2.6 million rated puzzles, a daily set of 10, 100 opening courses with drills and a repertoire builder, an opening explorer, play any position against the engine, and guided review of your own Lichess or Chess.com games. 7-day free trial, then $4 a month or $35 a year.">
+<meta name="claude:search" content="ChessSplits is a chess trainer for adult beginners: a 20-level Learn path of 140 lessons, 2.6 million rated puzzles, a daily set of 10, 100+ opening courses with drills and a repertoire builder, an opening explorer, play any position against the engine, and guided review of your own Lichess or Chess.com games. 7-day free trial, then $4 a month or $35 a year.">
 <style id="bootcss">
 /* Plain page with the pawn until every style and the first screen are ready: the newest styles are at the end of the file, so without this a slow phone shows an older look and then jumps. */
 html.boot{background:#eef1ee}html.boot.bootdark{background:#121619}
@@ -3258,7 +3258,7 @@ var OPENINGS = [
   {"id":"grunfeld","name":"Grünfeld Defense","side":"black","level":"Advanced","style":"Hypermodern","idea":"Strike the big white center with ...d5, ...c5 and the g7 bishop.",
    "lines":[
     {"n":"Exchange Variation","m":"d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O Be2 cxd4 cxd4 Qa5+"},
-    {"n":"vs 5.Bf4","m":"d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 c5 dxc5 Qa5 Rc1 dxc4 Bxc4 O-O Nf3 Qxc5 Bb3 Nc6 O-O Qa5 h3"},
+    {"n":"vs 4.Bf4","m":"d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 c5 dxc5 Qa5 Rc1 dxc4 Bxc4 O-O Nf3 Qxc5 Bb3 Nc6 O-O Qa5 h3"},
     {"n":"vs Fianchetto","m":"d4 Nf6 c4 g6 g3 d5 Bg2 Bg7 cxd5 Nxd5 Nf3 O-O O-O c5 dxc5 Na6 c6 bxc6"},
     {"n":"vs Russian Qb3","m":"d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 a6 e5 b5 Qb3 Nfd7 e6 fxe6 Be3"},
     {"n":"vs 3.f3","m":"d4 Nf6 c4 g6 f3 d5 cxd5 Nxd5 e4 Nb6 Nc3 Bg7 Be3 O-O f4 Nc6 d5 Na5"}]},
@@ -3487,7 +3487,7 @@ function eid(e){var t=e&&e.target,c=t&&t.closest&&t.closest("[id]");return c?c.i
 function fkey(fen){return fen.split(" ").slice(0,3).join(" ")}
 function ms(m){return m.replace(/[+#]/g,"")}
 function castle(s){return String(s).replace(/0-0(-0)?/g,function(m){return m.replace(/0/g,"O")})}
-function plyName(ply,san){return Math.ceil(ply/2)+(ply%2?". ":"… ")+castle(san)}
+function plyName(ply,san){return Math.ceil(ply/2)+(ply%2?".":"...")+castle(san)}
 function movesText(arr,upto){var out="";for(var i=0;i<arr.length;i++){if(i%2===0)out+=(i?"</span> ":"")+'<span class="mv">'+(i/2+1)+". ";else out+=" ";var t=castle(arr[i]);out+=(i===upto-1?"<b>"+esc(t)+"</b>":esc(t))}return out+(arr.length?"</span>":"")}
 
 /* ---------- tabs ---------- */
@@ -5443,7 +5443,7 @@ function openTrialIntro(){
     var fp=firstPay(plan),full=plan==="year"?35:4;
     box.innerHTML='<div class="box sbox"><h2 id="trialH">Start your '+trialDays()+'-day free trial</h2>'
     +'<p class="ti-lead">Every lesson, puzzle and game review, set to your level.</p>'+tiShow()
-    +'<ul class="ti-list"><li><b>A plan for your rating</b>, one step a day</li><li><b>140 lessons</b>, from your first moves up</li><li><b>2.6 million puzzles</b>, picked for your level</li><li><b>100 openings</b>, with a reason for every move</li><li><b>Your Lichess or Chess.com games</b> reviewed</li></ul>'
+    +'<ul class="ti-list"><li><b>A plan for your rating</b>, one step a day</li><li><b>140 lessons</b>, from your first moves up</li><li><b>2.6 million puzzles</b>, picked for your level</li><li><b>100+ openings</b>, with a reason for every move</li><li><b>Your Lichess or Chess.com games</b> reviewed</li></ul>'
     +'<div class="plans"><button class="plan'+(plan==="month"?" on":"")+'" data-tp="month" aria-pressed="'+(plan==="month")+'"><b>Monthly</b><span class="amt">$4<span class="per">/month</span></span><small>billed every month</small><small class="tiny">&nbsp;</small></button>'
     +'<button class="plan'+(plan==="year"?" on":"")+'" data-tp="year" aria-pressed="'+(plan==="year")+'"><b>Yearly <span class="save">Save $13</span></b><span class="amt">$35<span class="per">/year</span></span><small>billed once a year</small><small class="tiny">about $2.92 a month</small></button></div>'
     +'<div class="notricks">'+ic("check")+'<span><b>No charge for '+trialDays()+' days.</b> '+(plan==="month"?"Cancel anytime, before or after the trial ends.":"Then one charge a year. Turn off renewal anytime.")+(trialDays()===7&&!NATIVE?" We'll email you 3 days before your trial ends.":"")+'</span></div>'
@@ -6894,7 +6894,7 @@ function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,port
    +moreRow("games","Guess the move","Famous short games. Guess the winner's moves")
    +moreRow("vision","Board vision","Find or name squares against the clock")
    +'</div><h2 class="more-h">Openings</h2><div class="more-list">'
-   +moreRow("openings","Opening courses","100 openings with drills, plans and traps")
+   +moreRow("openings","Opening courses","100+ openings with traps, common mistakes and plans")
    +moreRow("rep","My repertoire","Build your own lines and drill them until they stick")
    +moreRow("explorer","Explorer","Pick an opening family and see where each move leads")
    +'</div><h2 class="more-h">Your games</h2><div class="more-list">'
@@ -7953,7 +7953,7 @@ if(window.__OT_TEST){var __sh={statsOpen:function(){statsOpen()},statsSeed:funct
   var __pd=Object.getOwnPropertyDescriptor(window,"__p");
   if(__pd&&__pd.set){Object.defineProperty(window,"__p",{configurable:true,get:__pd.get,set:function(v){__pd.set.call(window,v);Object.assign(__pd.get.call(window),__sh)}});Object.assign(window.__p,__sh)}}
 /* ---------- end Prompt 17 screen ---------- */
-/* ---------- Prompt 19: opening catalog (100 courses), notes, plans, traps ----------
+/* ---------- Prompt 19: opening catalog (100+ courses), notes, plans, traps ----------
    openings/catalog.json = {v, courses:[{id,name,side,level,style,idea,family,eco,lichess,pop,lines:[{id,n,m,gambit?}]}],
      ext:{<inline id>:{family,eco,lichess,pop,lines}}}. Fetched once and merged into OPENINGS. Existing lines keep their
      index (progress is keyed by it) and may only grow at the end; new lines are appended.
@@ -7961,7 +7961,7 @@ if(window.__OT_TEST){var __sh={statsOpen:function(){statsOpen()},statsSeed:funct
      traps:[{n,m,who,lesson}], ends:{<lineId>:"plan from here"}, slips:[common mistakes]}, fetched when a course opens (docs/DATA.md).
    Source: src/openings/<id>.json, compiled by src/tools/optools.py build (docs/OPENINGS-AUTHORING.md).
    Test hooks (window.__OT_TEST): __p.opCatalog() promise; __p.opState(); __p.opNote(); __p.opPlayable(). */
-var OPV="3ae883d9",OPX={p:null,ok:false,has:{},c:{},cp:{},back:null};
+var OPV="22276cec",OPX={p:null,ok:false,has:{},c:{},cp:{},back:null};
 function opFetch(u){return fetch(u+"?v="+OPV).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})}
 function opMerge(cat){
   Object.keys(cat.ext||{}).forEach(function(id){var o=OPENINGS.filter(function(x){return x.id===id})[0],e=cat.ext[id];if(!o)return;OPX.has[id]=1;
@@ -7986,7 +7986,7 @@ var OPTOK=0,openTrainer19=openTrainer;openTrainer=function(id){
   var done=false,fin=function(){if(done)return;done=true;go()};setTimeout(fin,5000);
   opCatalog().then(function(){return opContent(id)}).then(fin,fin)};
 function opEnd(){var c=opC(),l=T.o&&T.o.lines[T.li];return c&&c.ends&&l&&l.id?c.ends[l.id]||"":""}
-var playOpen19=playOpen;playOpen=function(f,o){playOpen19(f,o);if(PL&&PL.from==="course")$("#yBack").textContent="Back to the course"};
+var playOpen19=playOpen;playOpen=function(f,o){playOpen19(f,o);if(PL&&PL.from==="course")$("#yBack").textContent="Back to the lesson"};
 $("#yBack").addEventListener("click",function(e){if(!PL||PL.from!=="course")return;e.stopImmediatePropagation();PL.over=true;var bk=OPX.back,tp=$("#tab-play");if(tp)tp.hidden=true;if(!bk){showTab("openings");return}openTrainer(bk.id)});
 /* Openings tab: grouped by side and family, most played first; search also matches ECO codes and Lichess names */
 function opFamPop(a){return a.reduce(function(m,o){return Math.max(m,o.pop||0)},0)}
@@ -8496,8 +8496,8 @@ function olBar(){var b=$("#olFill");if(!b)return;var L=olCur(),n=(T.toks||[]).le
   if(ph==="page")f=(OL.pg+1)/olPages(L).length;else if(ph==="end")f=1;else if(ph==="ask")f=.5;else if(ph==="slip")f=.4;else if(two&&!OL.rev&&OL.start)f=(T.ply-OL.start)/(n-OL.start);
   if(ph==="see")f=f/2;else if(ph==="mem"&&OL.old)f=.5+f/2;b.style.transform="scaleX("+Math.max(.02,Math.min(1,f)).toFixed(3)+")"}
 function olHead(){var L=olCur(),c=OL.ls.filter(function(x){return x.c===L.c});
-  $("#olTop").innerHTML='<button class="ol-pick" id="olPick" type="button" aria-expanded="'+OL.open+'" aria-controls="olList"><span class="ol-n"><b>'+esc(L.n)+'</b>'+ic("chev")+'</span><small>'+esc(T.o.name)+' · '+
-    (OL.rev?"Review":OL_CH[L.c]+(c.length>1?' <span class="num">'+(c.indexOf(L)+1)+'</span> of <span class="num">'+c.length+'</span>':''))+'</small></button><div class="ol-bar" aria-hidden="true"><i id="olFill"></i></div>';olBar()}
+  $("#olTop").innerHTML='<button class="ol-pick" id="olPick" type="button" aria-expanded="'+OL.open+'" aria-controls="olList"><span class="ol-n"><b>'+esc(L.n)+'</b>'+ic("chev")+'</span><small>'+
+    (OL.rev?"Review":OL_CH[L.c]+(c.length>1?' <span class="num">'+(c.indexOf(L)+1)+'</span> of <span class="num">'+c.length+'</span>':''))+' · '+esc(T.o.name)+'</small></button><div class="ol-bar" aria-hidden="true"><i id="olFill"></i></div>';olBar()}
 /* every lesson, one chapter open at a time */
 function olList(){var el=$("#olList"),cur=olCur(),du=olDueLines().length,h="";el.hidden=!OL.open;
   OL_ORD.forEach(function(c){var a=OL.ls.filter(function(x){return x.c===c});if(!a.length)return;var d=a.filter(olDone).length;

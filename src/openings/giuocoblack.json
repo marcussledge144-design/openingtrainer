@@ -91,13 +91,13 @@
   },
   {
    "id": "giuocoblack-c3-oo",
-   "n": "4.c3 Nf6 5.O-O d6 6.d4 Bb6",
+   "n": "4.c3 Nf6 5.O-O Nxe4 6.d4 d5",
    "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 O-O Nxe4 d4 d5 dxc5 dxc4 Qxd8+ Kxd8 Re1 Nxc5 Nxe5 Nxe5 Rxe5 b6",
    "end": "The queens are off and your pieces are active; your king is safe in the endgame. Develop with ...Be6 and ...Kc7 and look for a way to use your active pieces."
   },
   {
    "id": "giuocoblack-oo-c3",
-   "n": "4.O-O Nf6 5.c3 d6 6.d4 Bb6",
+   "n": "4.O-O Nf6 5.c3 Nxe4 6.d4 d5",
    "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 c3 Nxe4 d4 d5 dxc5 dxc4 Qxd8+ Kxd8 Re1 Nxc5 Nxe5 Nxe5 Rxe5 b6",
    "end": "Same as the 4.c3 lines: you take on e4 and hit the bishop with ...d5. The queens are off, so connect your rooks with ...Kc7 and ...Be6."
   },
@@ -111,7 +111,7 @@
    "id": "giuocoblack-nc3-oo",
    "n": "4.O-O Nf6 5.Nc3 d6 6.d3 Na5",
    "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 Nc3 d6 d3 Na5 Bb3 Nxb3 axb3 a5",
-   "end": "You traded White's dangerous bishop. Build slowly with ...a5, ...c6, ...O-O and ...Be6 and use the open a-file for counterplay."
+   "end": "Play ...c6 and castle. Your pawn on a5 and rook on a8 give you queenside play, and ...h6 can chase a bishop on g5."
   },
   {
    "id": "giuocoblack-re1",
@@ -123,13 +123,13 @@
    "id": "giuocoblack-oo-ng5",
    "n": "4.O-O Nf6 5.Ng5 O-O 6.Nc3",
    "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 Ng5 O-O Nc3 Nd4 d3 d6 h3 h6",
-   "end": "White's early knight move is not a real threat once you castle. Kick it with ...h6, then develop with ...Be6 and ...c6."
+   "end": "Play ...c6 and keep your knight on d4 ready. If White trades it, take back with the bishop on d4."
   },
   {
    "id": "giuocoblack-bg5",
    "n": "4.d3 Nf6 5.Bg5 h6 6.Be3 Bxe3",
    "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Bg5 h6 Be3 Bxe3 fxe3 d6 a4 Be6",
-   "end": "White has doubled pawns on e3 and f-file pressure. Play ...Qd7, ...O-O-O or ...O-O and fight against the open f-file."
+   "end": "White has doubled pawns on e3 and f-file pressure. Play ...Qd7, ...O-O-O or ...O-O and fight against the half-open f-file."
   },
   {
    "id": "giuocoblack-be3",
@@ -165,13 +165,13 @@
    "id": "giuocoblack-evans-slow",
    "n": "4.b4 Bxb4 5.c3 Ba5 6.O-O d6 7.d4 Bb6",
    "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 O-O d6 d4 Bb6 dxe5 dxe5 Qxd8+ Nxd8 Nxe5 Nf6",
-   "end": "Black has returned material for a simple position. Develop with ...O-O, ...Ne6 and ...Bb6, and keep the pieces coordinated."
+   "end": "You're level on material. Grab the e4 pawn with ...Nxe4 when White allows it, then castle and finish developing the c8 bishop."
   },
   {
    "id": "giuocoblack-evans-sok",
    "n": "4.b4 Bxb4 5.c3 Ba5 6.d4 d6 7.Bg5 f6",
    "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 d6 Bg5 f6 Be3 Nge7 O-O Bb6 Nbd2 Na5",
-   "end": "You gained the bishop pair and White has little compensation. Trade the dangerous bishop with ...Na5 and develop with ...O-O."
+   "end": "Take the c4 bishop with ...Nxc4 to get the bishop pair, two bishops against a knight and bishop. Then ...Be6 develops."
   },
   {
    "id": "giuocoblack-bird",
@@ -189,7 +189,7 @@
    "id": "giuocoblack-jerome",
    "n": "4.Bxf7+ Kxf7 5.Nxe5+: Jerome Gambit",
    "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 Bxf7+ Kxf7 Nxe5+ Nxe5 d4 Bxd4 Qxd4 Nc6 Qc4+ d5 exd5 Ne5 Qb3 Nf6",
-   "end": "Rare: Jerome Gambit. White gave away two pieces for two pawns, so you are well ahead in material. Develop with ...Nf6 and ...Re8 and trade pieces.",
+   "end": "You have a piece for two pawns, so trades help you. Put a rook on e8, then tuck your king away on g8.",
    "rare": true
   }
  ],
@@ -323,7 +323,7 @@
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Ng5 O-O Nxf7 Rxf7 Bxf7+": "White takes the rook with check, ending the sequence.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Ng5 O-O Nxf7 Rxf7 Bxf7+ Kxf7": "Take back. You have a knight and bishop for a rook and a pawn, which is better for you.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Ng5 O-O Nxf7 Rxf7 Bxf7+ Kxf7 Nc3": "White develops the knight and hopes to use d5 later.",
-  "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Ng5 O-O Nxf7 Rxf7 Bxf7+ Kxf7 Nc3 Kg8": "The king walks back to safety on g8, away from the open f-file.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Ng5 O-O Nxf7 Rxf7 Bxf7+ Kxf7 Nc3 Kg8": "The king walks back to safety on g8, away from the half-open f-file.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Ng5 O-O Nxf7 Rxf7 Bxf7+ Kxf7 Nc3 Kg8 O-O": "White castles, and the king is tucked away on g1.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Ng5 O-O Nxf7 Rxf7 Bxf7+ Kxf7 Nc3 Kg8 O-O d6": "Support e5 and open the c8 bishop. Your pieces now come out quickly.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d4": "White strikes the center at once and attacks the c5 bishop. This offers a pawn, the Rosentreter Gambit.",
@@ -410,13 +410,13 @@
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Bg5 h6": "Ask the bishop on g5 what it wants to do.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Bg5 h6 Be3": "The bishop attacks the bishop on c5, so a trade is coming.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Bg5 h6 Be3 Bxe3": "Take the bishop so White has to recapture and get doubled pawns.",
-  "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Bg5 h6 Be3 Bxe3 fxe3": "White recaptures and has doubled pawns and an open f-file.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Bg5 h6 Be3 Bxe3 fxe3": "White recaptures and has doubled pawns and a half-open f-file.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Bg5 h6 Be3 Bxe3 fxe3 d6": "Black supports the pawn on e5 and opens the bishop on c8.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Bg5 h6 Be3 Bxe3 fxe3 d6 a4": "White gains space on the queenside and prepares Nc3.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Bg5 h6 Be3 Bxe3 fxe3 d6 a4 Be6": "Attack the bishop on c4 and offer a bishop trade.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Be3": "White challenges the bishop on c5 and will double pawns if you take.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Be3 Bxe3": "Take the bishop; White must recapture with the f-pawn.",
-  "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Be3 Bxe3 fxe3": "White recaptures and has an open f-file with doubled pawns on e3 and e4.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Be3 Bxe3 fxe3": "White recaptures and has a half-open f-file with doubled pawns on e3 and e4.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Be3 Bxe3 fxe3 d6": "Black supports the pawn on e5 and opens the bishop on c8.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Be3 Bxe3 fxe3 d6 a3": "White prepares b4 and gains space on the queenside.",
   "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Be3 Bxe3 fxe3 d6 a3 Be6": "Attack the bishop on c4 and offer a trade.",

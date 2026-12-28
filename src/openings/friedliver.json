@@ -74,7 +74,7 @@
    "id": "friedliver-traxler-kf8",
    "n": "vs Traxler: 5...Kf8",
    "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Bxf7+ Kf8 Bb3 Qe7 d3 d6 h3 h6 Nf3 Be6 Nc3 Bxb3 axb3",
-   "end": "Play Be3 and castle. You are a pawn up, Black's king can't castle, and your rook already works on the open a-file."
+   "end": "Play Be3 and castle. You are a pawn up, Black's king can't castle, and your rook already works on the half-open a-file."
   },
   {
    "id": "friedliver-nxe4",
@@ -86,7 +86,7 @@
    "id": "friedliver-bishop-check",
    "n": "vs 5...Na5 6.Bb5+ Bd7: ...Bxb5 drops a piece",
    "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ Bd7 Qe2 Bxb5 Qxb5+ Qd7 Qxa5",
-   "end": "If Black grabs the bishop with ...Bxb5, win the knight on a5 with check and a loose queen. Any other 6th move is a quiet game where you keep your extra pawn."
+   "end": "You're well ahead, so trade pieces when you can. Watch ...Nxd5, then bring out the b1 knight and castle."
   },
   {
    "id": "friedliver-main-qf6",
@@ -104,7 +104,7 @@
    "id": "friedliver-kloss",
    "n": "vs 5...Nb4 (Kloss Gambit)",
    "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nb4 O-O h6 Nf3 e4 Re1",
-   "end": "You are a piece up temporarily for pressure, so trade pieces and neutralize the threats against your center."
+   "end": "You're a pawn up. Move your f3 knight to e5, bring out the b1 knight, then push d4 to challenge the e4 pawn."
   },
   {
    "id": "friedliver-pincus",
@@ -122,7 +122,7 @@
    "id": "friedliver-nd4",
    "n": "vs 3...Nd4: Blackburne",
    "m": "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O Nf6 Re1",
-   "end": "Do not grab the e5 pawn: after Nxe5 Qg5 Black wins with a mating threat on f3. Trade the knight and castle, and you keep a safe, easy edge."
+   "end": "Play c3 to challenge Black's pawn on d4 and open lines. Your rook on e1 and bishop on c4 are already well placed."
   },
   {
    "id": "friedliver-giuoco",

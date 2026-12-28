@@ -102,7 +102,7 @@
    "id": "antilondon-bf5-nh4",
    "n": "3.e3 Bf5 4.Nf3 e6 5.Nh4",
    "m": "d4 d5 Bf4 Nf6 e3 Bf5 Nf3 e6 Nh4 Bg4 Be2 Bxe2 Qxe2 Bb4+ c3 Bd6",
-   "end": "You keep the bishop pair question in check and your bishop was well placed. Trade the London bishop with ...Bxf4 or ...Bd6 and aim for ...Nbd7."
+   "end": "You're fine here. Castle next, then strike at White's d4 pawn with ...c5 and bring your b8 knight out."
   },
   {
    "id": "antilondon-c3-bf5",
@@ -121,7 +121,7 @@
    "id": "antilondon-nf6-nc6",
    "n": "2.Bf4 c5 3.e3 cxd4 4.exd4 d5",
    "m": "d4 Nf6 Bf4 c5 e3 cxd4 exd4 d5 Nf3 Nc6 c3 Bf5 Qb3 Qd7",
-   "end": "Your pieces are active and the open a-file gives White nothing. Play ...e6 and ...Be7, then use ...Rc8 on the c-file."
+   "end": "Your pieces are active. Play ...e6 and ...Be7 and castle, then put a rook on c8, where the c-file is half-open."
   }
  ],
  "notes": {
@@ -168,7 +168,7 @@
   "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nf3 Qb6 Qb3 c4 Qc2 Bf5 Qc1 e6 Nbd2 Nh5 Be5 Nxe5 Nxe5 Nf6 Be2 Bd6 O-O": "White castles. Black has more space on the queenside and the better minor pieces, so you are slightly better.",
   "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nf3 Qb6 Qb3 c4 Qc2 Bf5 Qc1 e6 Nbd2 Nh5 Be5 Nxe5 Nxe5 Nf6 Be2 Bd6 O-O O-O": "Castle and finish development. Next come ...b5 and ...b4 on the queenside, or ...Ne4 to trade more pieces.",
   "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nf3 Qb6 Qb3 c4 Qxb6": "White trades queens. Without queens the game is about pawns and space, and your queenside pawns are already ahead.",
-  "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nf3 Qb6 Qb3 c4 Qxb6 axb6": "Take back with the a-pawn, toward the center. Your rook on a8 now looks down the open a-file at a2.",
+  "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nf3 Qb6 Qb3 c4 Qxb6 axb6": "Take back with the a-pawn, toward the center. Your rook on a8 now looks down the half-open a-file at a2.",
   "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nf3 Qb6 Qb3 c4 Qxb6 axb6 Nbd2": "White's knight attacks c4. The d5 pawn guards it already, and you can add a second guard.",
   "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nf3 Qb6 Qb3 c4 Qxb6 axb6 Nbd2 b5": "Now c4 is rock solid and you have more space. Later ...b4 can open lines against White's c3 pawn.",
   "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nf3 Qb6 Qb3 c4 Qxb6 axb6 Nbd2 b5 Be2": "White develops quietly. The bishop can't go to d3 because your c4 pawn covers it.",
@@ -236,7 +236,7 @@
   "d4 Nf6 Bf4 c5 e3 Qb6 Nc3 cxd4 exd4 a6 Nf3 Qxb2 Na4 Qb4+ c3 Qa5": "The queen is safe and still eyes the a4 knight and c3. You are a pawn up, and White has some activity in return.",
   "d4 Nf6 Bf4 c5 e3 Qb6 Nc3 cxd4 exd4 a6 Nf3 Qxb2 Na4 Qb4+ c3 Qa5 Bd3": "White develops and aims at h7. Stay calm and finish your development.",
   "d4 Nf6 Bf4 c5 e3 Qb6 Nc3 cxd4 exd4 a6 Nf3 Qxb2 Na4 Qb4+ c3 Qa5 Bd3 Nc6": "Develop the knight and hit d4. Your queen, knight and the a6 pawn all help on the queenside.",
-  "d4 Nf6 Bf4 c5 e3 Qb6 Nc3 cxd4 exd4 a6 Nf3 Qxb2 Na4 Qb4+ c3 Qa5 Bd3 Nc6 O-O": "White castles and hopes to use the open b-file with Rb1. Get your own king safe soon.",
+  "d4 Nf6 Bf4 c5 e3 Qb6 Nc3 cxd4 exd4 a6 Nf3 Qxb2 Na4 Qb4+ c3 Qa5 Bd3 Nc6 O-O": "White castles and hopes to use the half-open b-file with Rb1. Get your own king safe soon.",
   "d4 Nf6 Bf4 c5 e3 Qb6 Nc3 cxd4 exd4 a6 Nf3 Qxb2 Na4 Qb4+ c3 Qa5 Bd3 Nc6 O-O e6": "Open the dark-squared bishop and prepare to castle. Next come ...Be7 and ...O-O, keeping your extra pawn.",
   "d4 Nf6 Bf4 c5 c3": "White supports d4 with a pawn. The b2 pawn has no defender, so the queen comes to b6.",
   "d4 Nf6 Bf4 c5 c3 Qb6": "Hit b2. White's most common answer is to block with the queen on b3.",

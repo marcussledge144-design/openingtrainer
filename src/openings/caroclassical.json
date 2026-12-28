@@ -91,7 +91,7 @@
   },
   {
    "id": "caroclassical-nd2",
-   "n": "4.Nd2 dxe4 5.Nxe4 Bf5",
+   "n": "3.Nd2 dxe4 4.Nxe4 Bf5",
    "m": "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7",
    "end": "This reaches the main line of the Classical, so you use the same plan: trade the light bishops, play ...e6 and ...Ngf6, and castle once your pieces are out."
   },
@@ -103,7 +103,7 @@
   },
   {
    "id": "caroclassical-h5",
-   "n": "Main Line: 8.h5 Bh7 9.Nf3",
+   "n": "Main Line: 7.h5 Bh7 8.Nf3",
    "m": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 h5 Bh7 Nf3 Nd7 Bd3 Bxd3 Qxd3 e6",
    "end": "The same structure as the main line: trade the bishops, then ...Ngf6 and ...Be7 with a solid game."
   },
@@ -111,23 +111,23 @@
    "id": "caroclassical-exd5",
    "n": "2.Nc3 d5 3.exd5 cxd5 4.d4",
    "m": "e4 c6 Nc3 d5 exd5 cxd5 d4 Nf6 h3 Nc6 Nf3 Ne4 Bb5 Bd7",
-   "end": "Black has hit d4 and developed freely. Keep trading the active pieces, castle and aim at the isolated d4 pawn."
+   "end": "Your knights are active and hit the d4 pawn. Play ...e6, get castled, and trade pieces when White lets you."
   },
   {
    "id": "caroclassical-nc3-e5",
    "n": "2.Nc3 d5 3.e5",
    "m": "e4 c6 Nc3 d5 e5 Bf5 d4 e6 g4 Bg6 Nge2 c5",
-   "end": "An Advance Variation with an early Nc3. Get the bishop out, then attack with ...c5 and use the pressure on d4."
+   "end": "Trade on d4 with ...cxd4. If h4 is chasing your g6 bishop, give it room with ...h5 so it can't get trapped."
   },
   {
    "id": "caroclassical-vonhennig",
-   "n": "4.Nc3 dxe4 5.Bc4: von Hennig Gambit",
+   "n": "3.Nc3 dxe4 4.Bc4: von Hennig Gambit",
    "m": "e4 c6 d4 d5 Nc3 dxe4 Bc4 Nf6 f3 exf3 Nxf3 Bf5 O-O e6",
    "end": "You are a pawn up. Develop quickly, keep your king safe and return the pawn only if you must."
   },
   {
    "id": "caroclassical-rasa",
-   "n": "4.Nc3 dxe4 5.f3: Rasa-Studier Gambit",
+   "n": "3.Nc3 dxe4 4.f3: Rasa-Studier Gambit",
    "m": "e4 c6 d4 d5 Nc3 dxe4 f3 exf3 Nxf3 Bf5 Bd3 Bxd3 Qxd3 Nf6",
    "end": "You trade the light bishops and have an extra pawn. Develop with ...e6 and ...Be7, then castle and keep the structure solid."
   },
@@ -155,7 +155,7 @@
    "id": "caroclassical-breyer",
    "n": "2.d3: Breyer Variation",
    "m": "e4 c6 d3 d5 Nd2 e5 Ngf3 Bd6 d4 exd4 Bd3 Ne7",
-   "end": "White has chosen a quiet system. Take space with ...e5 and ...Bd6, then castle and use the pawn on d4."
+   "end": "You're a pawn up for now. Castle, and if exd5 comes, take back with ...Nxd5. Then bring your other knight to d7."
   },
   {
    "id": "caroclassical-exd5-nf3",
@@ -177,21 +177,21 @@
   },
   {
    "id": "caroclassical-f3",
-   "n": "5.Nxe4 Bf5 6.f3",
+   "n": "4.Nxe4 Bf5 5.f3",
    "m": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 f3 e6 Bf4 Nd7 Nd6+ Bxd6 Bxd6 Qb6",
    "end": "White has spent time on pawn moves. Go after the pawns on b2 and d4 with the queen and finish development."
   },
   {
    "id": "caroclassical-nd2-ng5",
-   "n": "4.Nd2 dxe4 5.Nxe4 Bf5 6.Ng5",
+   "n": "3.Nd2 dxe4 4.Nxe4 Bf5 5.Ng5",
    "m": "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng5 e6 N1f3 h6 Nh3 Nf6 Nf4 Nbd7 Bd3 Bxd3 Nxd3 Bd6 O-O O-O",
-   "end": "This is the same Classical position, reached by 4.Nd2. Bring the pieces out calmly and keep the light-squared bishop trade in mind."
+   "end": "This is the same Classical position, reached by 3.Nd2. Bring the pieces out calmly and keep the light-squared bishop trade in mind."
   },
   {
    "id": "caroclassical-nd2-nf3",
-   "n": "4.Nd2 dxe4 5.Nxe4 Bf5 6.Ng3 Bg6 7.Nf3",
+   "n": "3.Nd2 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.Nf3",
    "m": "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 Bd3 Bxd3 Qxd3 e6 O-O Ngf6 c4 Be7 Bf4 O-O Rfe1 Re8 Rad1 Qa5",
-   "end": "The same plan as the main line: trade the light bishops, then ...e6 and ...Ngf6, and castle."
+   "end": "Bring your a8 rook to d8, then play ...Bf8 and ...h6. Stay solid and watch for Ne5 jumping into your half."
   },
   {
    "id": "caroclassical-acc-cxd5",
@@ -298,7 +298,7 @@
   "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 Bd3 Bxd3 Qxd3": "White recaptures with the queen, which now eyes the h7 pawn and Black's kingside.",
   "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5": "White grabs space on the kingside and pushes the bishop back. This pawn on h5 will cramp Black's kingside for the rest of the game.",
   "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 e6 N1f3 h6 Nh3 Nf6 Nf4": "The knight comes back to an active square, aiming at e6, g6 and d5.",
-  "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 c4 Qxb2 Nbd2": "The knight develops, and now White's queen guards the rook on a1. White hopes to use the open b-file against Black's queen.",
+  "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 c4 Qxb2 Nbd2": "The knight develops, and now White's queen guards the rook on a1. White hopes to use the half-open b-file against Black's queen.",
   "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2": "White develops the queenside knight. The other knight will come to f3 next.",
   "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4 cxd5 Nxd5 Bd2": "White breaks the pin by covering c3 with the bishop.",
   "e4 c6 d4 d5 f3 e6 Nc3 Bb4 Bf4 Ne7 Qd3 b6 Ne2 Ba6 Qe3": "The queen steps away from the bishop and still guards the c3 knight.",
@@ -363,7 +363,7 @@
   "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Ngf6": "The second knight comes to its best square. It hits the h5 pawn and keeps an eye on e4 and d5.",
   "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bf4 Qa5+": "A useful check. White blocks with Bd2, so the bishop has spent an extra move getting there.",
   "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 e6 N1f3 h6 Nh3 Nf6 Nf4 Nbd7 Bd3 Bxd3 Nxd3 Bd6 O-O O-O": "Black castles. Black is fully developed, slightly better, and ready for ...c5 or ...e5.",
-  "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 c4 Qxb2 Nbd2 Ne7 O-O Nbc6 Nb3 dxc4 Bxc4 Rd8": "The rook comes to the open d-file and puts pressure on d4.",
+  "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 c4 Qxb2 Nbd2 Ne7 O-O Nbc6 Nb3 dxc4 Bxc4 Rd8": "The rook comes to the half-open d-file and puts pressure on d4.",
   "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2 e6 Ngf3 Bd6 Bxd6 Qxd6 O-O O-O": "Black castles too. Black's main plan now is the minority attack: pushing ...b5 and ...b4 against White's c3 pawn.",
   "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4 cxd5 Nxd5 Bd2 Nc6 Bd3 O-O O-O Be7 Nxd5 exd5": "Black takes back with the e-pawn. Now both sides have an isolated d-pawn, and the position is symmetrical and calm.",
   "e4 c6 d4 d5 f3 e6 Nc3 Bb4 Bf4 Ne7 Qd3 b6 Ne2 Ba6 Qe3 O-O O-O-O c5 exd5 exd5 a3 Bxc3": "Black takes the knight rather than retreat, which also keeps White's pawns from gaining time.",
@@ -372,7 +372,7 @@
   "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Ngf6 O-O-O": "White castles queenside. With kings on opposite sides, each player will look for play near the other king.",
   "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bf4 Qa5+ Bd2": "White blocks the check with the bishop. Now the queen on a5 is attacked.",
   "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 c4 Qxb2 Nbd2 Ne7 O-O Nbc6 Nb3 dxc4 Bxc4 Rd8 Nxc5": "White wins the pawn back. Material is level again, but Black has very active pieces.",
-  "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2 e6 Ngf3 Bd6 Bxd6 Qxd6 O-O O-O Rfe1": "White puts a rook on the open e-file. Ne5 is coming.",
+  "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2 e6 Ngf3 Bd6 Bxd6 Qxd6 O-O O-O Rfe1": "White puts a rook on the half-open e-file. Ne5 is coming.",
   "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4 cxd5 Nxd5 Bd2 Nc6 Bd3 O-O O-O Be7 Nxd5 exd5 h3": "White takes the g4 square away from Black's bishop.",
   "e4 c6 d4 d5 f3 e6 Nc3 Bb4 Bf4 Ne7 Qd3 b6 Ne2 Ba6 Qe3 O-O O-O-O c5 exd5 exd5 a3 Bxc3 Nxc3": "White takes back with the knight, which now hits d5.",
   "e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 e6 d4 Nf6 Bd3 dxe4 Nxe4 Qxd4 c3 Qd8 O-O Nxe4 Bxe4 Bd6 Rd1 Qc7": "The queen leaves the d-file, so the bishop is no longer pinned. Black is ready for ...Nd7 and castling.",
@@ -606,7 +606,11 @@
   "e4 c6 g4 d5 exd5 Qxd5 Nf3": "White guards the rook with the knight, but now the g4 pawn has no defender left.",
   "e4 c6 g4 d5 exd5 Qxd5 Nf3 Bxg4": "Grab the g4 pawn with the bishop. Now you are a pawn up and your bishop pins pressure onto the f3 knight.",
   "e4 c6 g4 d5 exd5 Qxd5 Nf3 Bxg4 Be2": "White develops and breaks the pin idea, getting ready to castle.",
-  "e4 c6 g4 d5 exd5 Qxd5 Nf3 Bxg4 Be2 Qe6": "Step the queen to e6, eyeing the pinned bishop on e2 and keeping out of reach of White's knights."
+  "e4 c6 g4 d5 exd5 Qxd5 Nf3 Bxg4 Be2 Qe6": "Step the queen to e6, eyeing the pinned bishop on e2 and keeping out of reach of White's knights.",
+  "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 e6 N1f3 Nf6 Ne5 h6": "Kicking the knight now comes one move too late.",
+  "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 e6 N1f3 Nf6 Ne5 h6 Ngxf7": "Forks the queen on d8 and the rook on h8. The knight on e5 guards f7, so your king can't take.",
+  "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 e6 N1f3 Nf6 Ne5 h6 Ngxf7 Qd5": "Saves the queen and leaves the rook.",
+  "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 e6 N1f3 Nf6 Ne5 h6 Ngxf7 Qd5 Nxh8": "Takes the rook. You are down a rook and a pawn."
  },
  "plans": {
   "summary": "Black builds a solid center with ...c6 and ...d5, takes on e4, and brings the light bishop out to f5 before playing ...e6. White gets a bit more space. Black gets a position with no weaknesses, trades pieces, and later frees the game with ...c5 or ...e5.",
@@ -635,7 +639,7 @@
  "traps": [
   {
    "n": "Two knights on f7",
-   "m": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 e6 N1f3 Nf6 Ne5",
+   "m": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 e6 N1f3 Nf6 Ne5 h6 Ngxf7 Qd5 Nxh8",
    "who": "them",
    "lesson": "After 5.Ng5 e6 6.N1f3, play ...h6 before ...Nf6. If two knights can jump to f7, guard f7 or chase one knight away first."
   },

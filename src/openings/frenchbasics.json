@@ -58,7 +58,7 @@
       "id": "frenchbasics-qe2",
       "n": "Rare: 2.Qe2",
       "m": "e4 e6 Qe2 c5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O d3 d6",
-      "end": "Keep a solid setup with ...d6, ...b6 and ...Bb7, and look for ...e5 or ...d5 when White lets you. White's queen is on a slightly awkward square.",
+      "end": "If e5 hits your knight, hop into d5. If exd6 follows, take back with the queen and your pieces come out easily.",
       "rare": true
     },
     {
@@ -83,13 +83,13 @@
       "id": "frenchbasics-nc3-nf3",
       "n": "2.Nc3 d5 3.Nf3 Nf6 4.e5",
       "m": "e4 e6 Nc3 d5 Nf3 Nf6 e5 Nfd7 d4 c5 dxc5 Nc6 Bf4 Bxc5 Qd2 O-O",
-      "end": "Develop the pieces quickly, hit e5 with ...f6 or ...Nxe5 ideas, and castle. You have an easy game."
+      "end": "Break with ...f6 to knock out the e5 pawn. If White takes on f6, recapture with your queen, which also hits the f4 bishop."
     },
     {
       "id": "frenchbasics-nf3-nc3-dxe4",
       "n": "2.Nf3 d5 3.Nc3 dxe4",
       "m": "e4 e6 Nf3 d5 Nc3 dxe4 Nxe4 Nd7 d4 Ngf6 Nxf6+ Nxf6 Bd3 c5",
-      "end": "Strike at the center with ...c5. Your pieces are active and the pawn structure is healthy."
+      "end": "Bring your queen to c7, then your bishops to d7 and d6, and castle. Your c5 pawn can trade off White's d4 pawn."
     },
     {
       "id": "frenchbasics-bc4",
@@ -102,7 +102,7 @@
       "id": "frenchbasics-advance-nf3",
       "n": "Advance: 4.Nf3",
       "m": "e4 e6 d4 d5 e5 c5 Nf3 Nc6 Bd3 cxd4 O-O Bc5 Nbd2 f6",
-      "end": "Break White's e5 pawn with ...f6 and keep pressure on d4."
+      "end": "You're a pawn up for now. If Nb3 comes, drop your bishop to b6 to keep guarding d4, then bring out the g8 knight."
     },
     {
       "id": "frenchbasics-exchange-nc3",
@@ -137,8 +137,8 @@
     {
       "id": "frenchbasics-advance-qg4",
       "n": "Advance: 4.Qg4",
-      "m": "e4 e6 d4 d5 e5 c5 Qg4 cxd4 Nf3 Nc6 Bd3 Nge7",
-      "end": "Keep an eye on the g7 pawn. Develop and castle."
+      "m": "e4 e6 d4 d5 e5 c5 Qg4 cxd4 Nf3 Nc6 Bd3 h5",
+      "end": "If the queen goes to g3, chase it again with ...h4. Then hit the e5 pawn with ...f6. You are a pawn up, and White has to spend time winning it back."
     },
     {
       "id": "frenchbasics-kia-exd5",
@@ -150,13 +150,13 @@
       "id": "frenchbasics-kia-e5",
       "n": "2.d3 d5 3.e5",
       "m": "e4 e6 d3 d5 e5 c5 Nf3 Nc6 g3 Nge7 Bg2 Ng6",
-      "end": "Hit e5 with ...Ng6, push ...f6 when ready, and castle. Your pieces work well together here."
+      "end": "Check with ...Qa5+, then pull the queen back to c7. Together with your knights, it piles up on the e5 pawn."
     },
     {
       "id": "frenchbasics-tarrasch-c3",
       "n": "3.Nd2 c5 4.c3",
       "m": "e4 e6 d4 d5 Nd2 c5 c3 Nc6 Ngf3 Nf6 e5 Nd7 Bd3 cxd4 cxd4 Qb6",
-      "end": "Keep pressure on d4 with ...Qb6 ideas and castle. Black is comfortable in this open structure."
+      "end": "Gain space with ...a5, then put your bishop on e7 and castle. Your queen on b6 already leans on d4."
     },
     {
       "id": "frenchbasics-schlechter",
@@ -379,7 +379,7 @@
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Bb5": "White attacks the knight that is pressing d4. It is defended by the b7 pawn, so stay calm.",
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Bb5 Qb6": "Hits the bishop on b5, which has no defender, and the b2 pawn. White needs to react.",
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Bb5 Qb6 a4": "White defends the bishop with the a-pawn. Take on d4 to open lines against the center.",
-    "e4 e6 d4 d5 e5 c5 c3 Nc6 Bb5 Qb6 a4 cxd4": "Win the pawn. Now the c-file is open and White's e5 pawn is loose.",
+    "e4 e6 d4 d5 e5 c5 c3 Nc6 Bb5 Qb6 a4 cxd4": "Win the pawn. Now the c-file is half-open and White's e5 pawn is loose.",
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Bb5 Qb6 a4 cxd4 cxd4": "White recaptures. Your knight keeps pressure on d4.",
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Be3": "White defends d4 with the bishop. Keep up the pressure with ...Qb6, which hits b2 and d4.",
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Be3 Qb6": "Attacks b2 and d4 at once. White has to deal with the loose b2 pawn.",
@@ -398,7 +398,6 @@
     "e4 e6 d4 d5 e5 c5 Qg4 cxd4 Nf3": "White attacks your d4 pawn. Defend it with ...Nc6.",
     "e4 e6 d4 d5 e5 c5 Qg4 cxd4 Nf3 Nc6": "Defends d4 and attacks e5, the pawn that blocks White's pieces.",
     "e4 e6 d4 d5 e5 c5 Qg4 cxd4 Nf3 Nc6 Bd3": "White points the bishop at h7, near the queen. Develop calmly with ...Nge7 and ...Ng6 to keep your king safe.",
-    "e4 e6 d4 d5 e5 c5 Qg4 cxd4 Nf3 Nc6 Bd3 Nge7": "Develops with an eye on g6 and f5. Next comes ...Ng6 or ...O-O to look after your king.",
     "e4 e6 d3 d5 exd5": "White takes the pawn. Retake with the e-pawn to keep a central pawn.",
     "e4 e6 d3 d5 exd5 exd5": "The pawn recapture keeps your center solid, and now d5 is protected.",
     "e4 e6 d3 d5 exd5 exd5 Nf3": "White develops. Bring out your knight to f6.",
@@ -439,7 +438,12 @@
     "e4 e6 d4 d5 e5 c5 Nf3 Nc6 Bb5 Bd7 Bxc6": "White trades the bishop for your knight. Retake with the pawn, which opens the b-file and keeps your center.",
     "e4 e6 d4 d5 e5 c5 Nf3 Nc6 Bb5 Bd7 Bxc6 bxc6": "Retaking with the pawn keeps your d5 pawn strong and your pieces safe.",
     "e4 e6 d4 d5 e5 c5 Nf3 Nc6 Bb5 Bd7 Bxc6 bxc6 c3": "White supports d4 with the c-pawn. Take on d4 to open the c-file.",
-    "e4 e6 d4 d5 e5 c5 Nf3 Nc6 Bb5 Bd7 Bxc6 bxc6 c3 cxd4": "Opens the c-file and trades off White's d4 pawn. You have a healthy position."
+    "e4 e6 d4 d5 e5 c5 Nf3 Nc6 Bb5 Bd7 Bxc6 bxc6 c3 cxd4": "Opens the c-file and trades off White's d4 pawn. You have a healthy position.",
+    "e4 e6 d4 d5 Bd3 dxe4 Bxe4 Nf6 Bd3 Qxd4": "Grabs a pawn that only looks free. The bishop on d3 hides the white queen behind it.",
+    "e4 e6 d4 d5 Bd3 dxe4 Bxe4 Nf6 Bd3 Qxd4 Bb5+": "Moves the bishop with check and opens the d-file, so the queen on d1 now attacks yours on d4.",
+    "e4 e6 d4 d5 Bd3 dxe4 Bxe4 Nf6 Bd3 Qxd4 Bb5+ Bd7": "Blocks the check. Whatever you play here, the queen on d4 is lost.",
+    "e4 e6 d4 d5 Bd3 dxe4 Bxe4 Nf6 Bd3 Qxd4 Bb5+ Bd7 Qxd4": "Takes the queen. You can take the bishop on b5, but a bishop is a poor price for a queen.",
+    "e4 e6 d4 d5 e5 c5 Qg4 cxd4 Nf3 Nc6 Bd3 h5": "Chase the queen with a pawn. It costs White another move, and you are already a pawn up in the center."
   },
   "plans": {
     "summary": "You build a solid wall with ...e6 and ...d5, then hit White's center with ...c5 and ...Nc6. Your light-squared bishop on c8 is the tricky piece, so many plans are about freeing it. White's best tries are to gain space or to simplify.",
@@ -476,6 +480,12 @@
       "m": "e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6 O-O O-O Bg5 Bg4 Nbd2 Nbd7 c3 c6 Qc2 Re8 Bxh7+ Kh8 Bd3",
       "who": "them",
       "lesson": "With the white bishop on d3 and queen on c2 both aiming at h7, a casual move like ...Re8 drops the h7 pawn. Hit the bishop with ...h6 first."
+    },
+    {
+      "n": "5...Qxd4? 6.Bb5+: the hidden queen",
+      "m": "e4 e6 d4 d5 Bd3 dxe4 Bxe4 Nf6 Bd3 Qxd4 Bb5+ Bd7 Qxd4",
+      "who": "them",
+      "lesson": "A pawn on d4 with the bishop on d3 and the queen on d1 is bait. If you take it, Bb5+ is check and the queen on d1 takes yours. Hit d4 with a pawn instead: 5...c5."
     }
   ]
 }

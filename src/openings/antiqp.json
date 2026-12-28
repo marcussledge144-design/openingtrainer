@@ -142,7 +142,7 @@
    "id": "antiqp-bdg-be3",
    "n": "Blackmar-Diemer: 3.Be3",
    "m": "d4 d5 e4 dxe4 Be3 Nf6 Nc3 e6 Qd2 Nc6 O-O-O Be7 Bg5 Bd7",
-   "end": "Take the pawn, stay solid and complete development. Do not rush kingside attacks."
+   "end": "You're a pawn up. Think about ...Nb4 to lean on c2, and if White takes your f6 knight, take back with the g pawn and keep your pieces active."
   },
   {
    "id": "antiqp-bdg-bc4",
@@ -165,8 +165,8 @@
   {
    "id": "antiqp-zurich",
    "n": "Zurich Gambit: 2.g4",
-   "m": "d4 d5 g4 Bxg4 Bg2 Nf6 c4 c6 Nc3 e6 Nf3 Nbd7",
-   "end": "Keep the pawn, develop and stay out of the long diagonal. White has little for the pawn."
+   "m": "d4 d5 g4 Bxg4 Bg2 Nf6 c4 c6 Nc3 dxc4 Nf3 Nbd7",
+   "end": "Play ...e6 and ...Be7 and castle. If White wins the c4 pawn back, you still have one extra."
   },
   {
    "id": "antiqp-e3-bg4-be2",
@@ -457,9 +457,6 @@
   "d4 d5 g4 Bxg4 Bg2 Nf6 c4": "White adds more pressure on the d5 pawn; defend it.",
   "d4 d5 g4 Bxg4 Bg2 Nf6 c4 c6": "Support the d5 pawn so that White cannot win it.",
   "d4 d5 g4 Bxg4 Bg2 Nf6 c4 c6 Nc3": "White adds another attacker on d5, so keep it defended.",
-  "d4 d5 g4 Bxg4 Bg2 Nf6 c4 c6 Nc3 e6": "Solid support for d5. Your king is still safe in the center.",
-  "d4 d5 g4 Bxg4 Bg2 Nf6 c4 c6 Nc3 e6 Nf3": "White develops the knight and prepares to castle.",
-  "d4 d5 g4 Bxg4 Bg2 Nf6 c4 c6 Nc3 e6 Nf3 Nbd7": "Develop the knight; you are a pawn up and your position is solid.",
   "d4 d5 e3 Nf6 Nf3 Bg4 Be2": "White supports the f3 knight and prepares to castle, the quieter way to meet the pin.",
   "d4 d5 e3 Nf6 Nf3 Bg4 Be2 e6": "Support the d5 pawn and open the diagonal for your f8 bishop.",
   "d4 d5 e3 Nf6 Nf3 Bg4 Be2 e6 O-O": "White castles and the knight on f3 is now well protected.",
@@ -468,7 +465,16 @@
   "d4 d5 e3 Nf6 Nf3 Bg4 Be2 e6 O-O Nbd7 Nbd2 Bd6": "Develop the bishop toward the kingside and prepare to castle.",
   "d4 d5 e3 Nf6 Nf3 Bg4 Be2 e6 O-O Nbd7 Nbd2 Bd6 c4": "White hits d5, but your center is well supported.",
   "d4 d5 e3 Nf6 Nf3 Bg4 Be2 e6 O-O Nbd7 Nbd2 Bd6 c4 c6": "Support d5 solidly. You have a Slav-like structure and are fully equal.",
-  "d4 d5 Bg5 f6 Bh4 c5 e3 Nc6 c3 Qb6 Qb3 Qxb3 axb3 cxd4": "Take on d4 and open lines for your pieces. White's doubled b-pawns give you the better structure."
+  "d4 d5 Bg5 f6 Bh4 c5 e3 Nc6 c3 Qb6 Qb3 Qxb3 axb3 cxd4": "Take on d4 and open lines for your pieces. White's doubled b-pawns give you the better structure.",
+  "d4 d5 e4 dxe4 f3 e5 fxe4": "Takes the pawn back, but nothing guards e4 now, and there is no f-pawn left to shield the king.",
+  "d4 d5 e4 dxe4 f3 e5 fxe4 Qh4+": "Checks the king on the open diagonal. White has to block with g3 or move the king, and both cost something.",
+  "d4 d5 e4 dxe4 f3 e5 fxe4 Qh4+ g3": "Blocks the check and attacks your queen, but opens the long diagonal to the rook on h1.",
+  "d4 d5 e4 dxe4 f3 e5 fxe4 Qh4+ g3 Qxe4+": "Takes the pawn with check. Your queen attacks the king on e1 and the rook on h1 at once.",
+  "d4 d5 e4 dxe4 f3 e5 fxe4 Qh4+ g3 Qxe4+ Qe2": "Blocks the check, which leaves no time to save the rook.",
+  "d4 d5 e4 dxe4 f3 e5 fxe4 Qh4+ g3 Qxe4+ Qe2 Qxh1": "Takes the rook. White gets the e5 pawn with check, but you are still far ahead.",
+  "d4 d5 g4 Bxg4 Bg2 Nf6 c4 c6 Nc3 dxc4": "Take on c4 too. White has to spend time winning a pawn back.",
+  "d4 d5 g4 Bxg4 Bg2 Nf6 c4 c6 Nc3 dxc4 Nf3": "White develops and keeps an eye on e5.",
+  "d4 d5 g4 Bxg4 Bg2 Nf6 c4 c6 Nc3 dxc4 Nf3 Nbd7": "Develop and cover e5. You are two pawns up, and White has little to show for them."
  },
  "plans": {
   "summary": "These systems let White set up the same way every game: a bishop on d3 aimed at your king and a push with e4 or f4 later. You bring your light-squared bishop out before ...e6, trade it for White's attacking bishop, and then hit the center with ...c5 or ...e5.",
@@ -500,6 +506,12 @@
    "m": "d4 d5 Nf3 Nf6 e3 Bf5 Bd3 Bxd3 Qxd3 Nbd7 O-O e6 Nbd2 Be7 e4 dxe4 Nxe4 O-O Nxf6+ Nxf6 c4 c5 dxc5 Qxd3",
    "who": "you",
    "lesson": "In the Colle with c4, ...c5 sets a trap: dxc5 opens the d-file and ...Qxd3 wins the queen, because nothing guards it."
+  },
+  {
+   "n": "4.fxe4? Qh4+: the fork on e4",
+   "m": "d4 d5 e4 dxe4 f3 e5 fxe4 Qh4+ g3 Qxe4+ Qe2 Qxh1",
+   "who": "you",
+   "lesson": "When White plays f3 and takes back with fxe4, look for ...Qh4+. If White blocks with g3, ...Qxe4+ hits the king and the rook on h1. If the king moves, you still win the e4 pawn."
   }
  ]
 }

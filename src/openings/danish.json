@@ -22,7 +22,7 @@
    "id": "danish-bb4",
    "n": "Accepted: 5...Bb4+ 6.Nc3",
    "m": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6 Qb3 Qe7 Ne2 Nc6 O-O",
-   "end": "Use your lead in development: bring the queen to b3, castle and look for Bxf7+ or e5. If Black trades pieces and castles, you are just a pawn down, so keep making threats.",
+   "end": "You're two pawns down, so act fast. If ...Na5 hits your queen and bishop, check with Bxf7+ first to drag the king out.",
    "gambit": true
   },
   {
@@ -75,43 +75,43 @@
    "id": "danish-nxc3",
    "n": "Quiet option: 4.Nxc3",
    "m": "e4 e5 d4 exd4 c3 dxc3 Nxc3 Nc6 Bc4 d6 Nf3 Nf6 Qb3 Qd7 O-O Na5 Qb4 Nxc4 Qxc4",
-   "end": "Castle, develop all your pieces and look for a break with e5 or d5. This is a sound opening with no gambit."
+   "end": "You're a pawn down but better developed. Put a rook on d1, and if queens come off on c6, push e5 to hit the f6 knight."
   },
   {
    "id": "danish-d6-nxc3",
-   "n": "6...d6 7.Nxc3",
+   "n": "4...d6 5.Nxc3",
    "m": "e4 e5 d4 exd4 c3 dxc3 Bc4 d6 Nxc3 Nc6 f4 Be6 Bxe6 fxe6 Qb3",
    "end": "Black has a solid position, but you still have the open lines and a lead in development. Hit e6 and b7 with the queen."
   },
   {
    "id": "danish-nf6-nxc3",
-   "n": "6...Nf6 7.Nxc3",
+   "n": "4...Nf6 5.Nxc3",
    "m": "e4 e5 d4 exd4 c3 dxc3 Bc4 Nf6 Nxc3 Nc6 Nf3 d6 Qb3 Qd7 Be2",
    "end": "You have regained the pawn with a comfortable position. Keep developing and castle before you open the center."
   },
   {
    "id": "danish-qe7",
-   "n": "7...Qe7 Chigorin",
+   "n": "5...Qe7 Chigorin",
    "m": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Qe7 Nc3 d6 Nf3 Be6 Nd5 Bxd5 Bxd5",
    "end": "The bishops stare at the black king side and f7 is under pressure. Castle and bring the rook to e1 to keep the initiative."
   },
   {
    "id": "danish-f6",
-   "n": "Rare: 7...f6",
+   "n": "Rare: 5...f6",
    "m": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 f6 Nc3 Nc6 Nh3 Ne5 Bb3",
    "end": "The f6 move weakens the king. Keep developing, trade the knight on e5 only when you gain something, and aim at f7 and the black king.",
    "rare": true
   },
   {
    "id": "danish-c6-nxc3",
-   "n": "Rare: 6...c6 7.Nxc3",
+   "n": "Rare: 4...c6 5.Nxc3",
    "m": "e4 e5 d4 exd4 c3 dxc3 Bc4 c6 Nxc3 d5 exd5 Nf6 Nge2 Be7 O-O",
-   "end": "Rare: Black gave the pawn back with a slow move. Castle, develop with tempo and use your lead in development.",
+   "end": "Move your e2 knight to f4 to support the d5 pawn. If ...b5 hits your bishop, drop it back to b3.",
    "rare": true
   },
   {
    "id": "danish-nxc3-bb4",
-   "n": "5.Nxc3 Bb4",
+   "n": "4.Nxc3 Bb4",
    "m": "e4 e5 d4 exd4 c3 dxc3 Nxc3 Bb4 Bc4 Bxc3+ bxc3 d6 Nf3 Nc6 Qb3",
    "end": "Black gave up the bishop pair, but you have a strong pawn center and active pieces. Hit f7 and b7 and castle soon."
   },
@@ -279,7 +279,11 @@
   "e4 e5 d4 exd4 c3 Ne7 cxd4 d5 Bd3 Nbc6": "The knight attacks your d4 pawn, which is undefended. Defend it with Ne2 or develop with Nc3.",
   "e4 e5 d4 exd4 c3 Ne7 cxd4 d5 Bd3 Nbc6 Nc3": "Nc3 attacks the d5 pawn and invites a trade. Black will take on e4 and you will recapture.",
   "e4 e5 d4 exd4 c3 Ne7 cxd4 d5 Bd3 Nbc6 Nc3 dxe4": "Black takes on e4 and attacks your bishop. Take back with the bishop to keep the activity.",
-  "e4 e5 d4 exd4 c3 Ne7 cxd4 d5 Bd3 Nbc6 Nc3 dxe4 Bxe4": "Bxe4 recaptures and attacks the knight on c6 and the h7 pawn. You have active pieces and a healthy center."
+  "e4 e5 d4 exd4 c3 Ne7 cxd4 d5 Bd3 Nbc6 Nc3 dxe4 Bxe4": "Bxe4 recaptures and attacks the knight on c6 and the h7 pawn. You have active pieces and a healthy center.",
+  "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6 Qb3 Nxe4": "Takes a center pawn, but the bishop on b4 is still attacked by your queen, and f7 is weak too.",
+  "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6 Qb3 Nxe4 Bxf7+": "Takes on f7 with check before you collect the bishop. The king can't take back, because your queen on b3 guards f7.",
+  "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6 Qb3 Nxe4 Bxf7+ Kf8": "Moves out of the check. The bishop on b4 is still hanging.",
+  "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6 Qb3 Nxe4 Bxf7+ Kf8 Qxb4+": "Takes the bishop with check. If Black now takes on f7, you take the knight on e4 and stay a piece up for two pawns."
  },
  "plans": {
   "summary": "White gives up one, two or even three pawns to get open lines and fast development. Black wants to hand some material back at the right moment, trade pieces and get the king safe.",
@@ -310,6 +314,12 @@
    "m": "e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Bg4 Be2 Bxf3 Bxf3 Qxd4 Bxc6+ bxc6 Qxd4",
    "who": "you",
    "lesson": "After Bxf3 your bishop attacks Black's queen. If Black grabs d4 with ...Qxd4, Bxc6+ breaks the guard and Qxd4 wins the queen."
+  },
+  {
+   "n": "7...Nxe4? 8.Bxf7+ wins the b4 bishop",
+   "m": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6 Qb3 Nxe4 Bxf7+ Kf8 Qxb4+",
+   "who": "you",
+   "lesson": "7.Qb3 backs up the bishop on c4 and attacks the one on b4. If Black ignores that and takes on e4, start with 8.Bxf7+ and then pick up the bishop with check."
   }
  ]
 }

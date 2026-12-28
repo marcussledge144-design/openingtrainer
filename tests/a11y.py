@@ -45,7 +45,12 @@ SCREENS = [("home", "document.querySelector('#homeBtn').hidden||document.querySe
            ("settings", "document.querySelector('#gearBtn').click()"),
            ("rated", "document.querySelector('#setup').hidden=true;document.querySelector('#homeBtn').click();document.querySelector('#tbar [data-nav=puzzles]').click();[...document.querySelectorAll('#tab-puzzles button')].find(b=>/Start rated/.test(b.textContent)).click()"),
            ("lesson", "document.querySelector('#homeBtn').click();document.querySelector('#goBtn').click();setTimeout(()=>{var b=[...document.querySelectorAll('#lintro button')].find(b=>/Start/.test(b.textContent));b&&b.click()},200)"),
-           ("tour", "document.querySelector('#setup').hidden=true;document.querySelector('#homeBtn').hidden||document.querySelector('#homeBtn').click();__nav.tour(false)")]
+           ("opening", "document.querySelector('#homeBtn').click();__t.openTrainer('italian')"),
+           ("opening list", "document.querySelector('#olList').offsetParent||document.querySelector('#olPick').click()"),
+           ("opening wrong move", "__ol.go(0,'mem');setTimeout(()=>{['h2','h4'].forEach(q=>document.querySelector('#board .sq[data-sq='+q+']').click())},350)"),
+           ("opening mistake", "__ol.go(__ol.ls().findIndex(l=>l.k==='slip'))"),
+           ("opening end", "__ol.speed(0);__ol.act('hint');__ol.act('hint');setTimeout(()=>__ol.play(),60)"),
+           ("tour", "__t.showTab('home');document.querySelector('#setup').hidden=true;document.querySelector('#homeBtn').hidden||document.querySelector('#homeBtn').click();__nav.tour(false)")]
 
 problems = {}
 with sync_playwright() as pw:

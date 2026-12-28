@@ -39,7 +39,7 @@
    "id": "stafford-d3-be2",
    "n": "5.d3 Bc5 6.Be2 Ng4",
    "m": "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 Ng4 Bxg4 Qh4 g3 Qxg4 Qxg4 Bxg4",
-   "end": "Develop with ...O-O-O, hit the e4 and d3 pawns with your rooks, and keep your bishop pair active. You are a pawn down but have no weaknesses beyond the c-pawns.",
+   "end": "If Be3 offers a bishop trade, take it to leave White with doubled e pawns. You're a pawn down, so target them.",
    "gambit": true
   },
   {
@@ -79,8 +79,8 @@
   {
    "id": "stafford-italian",
    "n": "Italian 3.Bc4 Nxe4",
-   "m": "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3 f6 Nh4 g6 f4 Nc6 O-O Qe7",
-   "end": "Your center is solid and the extra pawn is yours. Trade pieces, hold the d5 pawn and keep your king safe."
+   "m": "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3 f6 Nh4 g6 f4 Qe7 f5 Qg7",
+   "end": "The queen on g7 holds the kingside. Play ...c6 and ...d5 to build a center, and keep your extra pawn."
   },
   {
    "id": "stafford-threeknights",
@@ -90,13 +90,13 @@
   },
   {
    "id": "stafford-d4",
-   "n": "4.Nxe5 Nc6 5.d4 Qe7",
+   "n": "3.Nxe5 Nc6 4.d4 Qe7",
    "m": "e4 e5 Nf3 Nf6 Nxe5 Nc6 d4 Qe7 Nc3 Nxe5 dxe5 Qxe5 f4 Qe6 e5 Bb4 Qd4 c5",
    "end": "You have won back the pawn and your queen and bishop are active. Keep making threats, and watch your king in the center."
   },
   {
    "id": "stafford-nf3",
-   "n": "4.Nxe5 Nc6 5.Nf3 Nxe4",
+   "n": "3.Nxe5 Nc6 4.Nf3 Nxe4",
    "m": "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Bc5 Bg5 f6",
    "end": "White gave you the center for free. Trade pieces, develop the bishop and castle, and you are simply better."
   },
@@ -196,9 +196,6 @@
   "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3 f6 Nh4": "White eyes g6 and f5 and prepares Qh5+. Block that check before it happens.",
   "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3 f6 Nh4 g6": "The pawn stops Qh5+ and frees the dark-squared bishop to go to g7 later. White now has to attack e5 with f4.",
   "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3 f6 Nh4 g6 f4": "White hits the e5 pawn so you cannot sit still. Defend it with development.",
-  "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3 f6 Nh4 g6 f4 Nc6": "The knight defends e5 and develops with tempo. Black is solid and a pawn up in the center.",
-  "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3 f6 Nh4 g6 f4 Nc6 O-O": "White castles to speed up the attack on e5. Black should take care of the king and the f4 pawn.",
-  "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3 f6 Nh4 g6 f4 Nc6 O-O Qe7": "The queen defends e5 and gets ready to castle long. Keep the center solid and trade pieces when you can.",
   "e4 e5 Nf3 Nf6 Nc3": "White develops the knight and guards e4. This sidesteps the Stafford and leads to a normal Four Knights game, so you play it as plain chess.",
   "e4 e5 Nf3 Nf6 Nc3 Nc6": "The knight defends e5 and takes control of d4 and b4. Develop and put pressure on the center.",
   "e4 e5 Nf3 Nf6 Nc3 Nc6 Bb5": "White pins the knight and puts pressure on e5. Break the pin with tempo.",
@@ -238,7 +235,10 @@
   "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nf3 Nxe4 Nc3 Nxc3 dxc3": "White recaptures and opens the d-file for the queen. You have won the center pawn.",
   "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Bc5": "Your bishop attacks f2 and develops. Black is a pawn up and easy to play.",
   "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Bc5 Bg5": "White pins your queen against the king's side with the bishop on g5, which attacks the queen on d8. Kick the bishop with a pawn.",
-  "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Bc5 Bg5 f6": "The pawn attacks the bishop and gives your king some room. After the bishop retreats, finish your development and castle."
+  "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Bc5 Bg5 f6": "The pawn attacks the bishop and gives your king some room. After the bishop retreats, finish your development and castle.",
+  "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3 f6 Nh4 g6 f4 Qe7": "Guard e5 with the queen. You are a pawn up, so there is no hurry.",
+  "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3 f6 Nh4 g6 f4 Qe7 f5": "White pushes to break open the kingside around your king.",
+  "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3 f6 Nh4 g6 f4 Qe7 f5 Qg7": "Tuck the queen in on g7, where it guards both f6 and g6. It looks odd, but it holds everything together."
  },
  "traps": [
   {

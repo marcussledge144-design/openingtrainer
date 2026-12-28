@@ -57,21 +57,21 @@
   },
   {
    "id": "antikid-mdp",
-   "n": "Normal 5...O-O: 6.Nf3 d6 7.Be2 e5 8.O-O Nc6 9.d5 Ne7 10.Ne1",
+   "n": "Normal 4...O-O: 5.Nf3 d6 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.Ne1",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 O-O Nf3 d6 Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 f3 f5 Be3 a5 Nd3 b6 a3 Nc5 b4",
-   "end": "Black plays for ...f5 and a kingside attack, so you hit on the queenside with a3, b4 and c5. Your knight on d3 helps on both wings, so keep it there and win the race."
+   "end": "Black's c5 knight is under attack from your b4 pawn. Expect a trade on the a-file, then keep your queen active and aim for the c5 break."
   },
   {
    "id": "antikid-classical-na6",
    "n": "Classical: 7...Na6 (Glek)",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Na6 Bg5 h6 Be3 Ng4 Bc1 c6 d5 cxd5 cxd5",
-   "end": "You gained space with d5 and the c-file is open. Improve your pieces with Nd2 and Bf3 and keep pressure on the d6 pawn."
+   "end": "Your d5 pawn gives you space. If Black pushes ...f5, step your f3 knight back to d2, then play f3 to chase the g4 knight."
   },
   {
    "id": "antikid-classical-c6",
    "n": "Classical: 7...c6 (Donner)",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O c6 d5 Na6 h3 Nc5 Qc2 a5 Be3 Ne8 Rfd1",
-   "end": "Black's pieces are pushed to passive squares like e8 and c5. Keep your space edge with a3 and b4, and use the open d-file for your rooks."
+   "end": "You have more space, and the e8 knight is passive. Play a3 and b4 next to push the c5 knight away. If Black trades on d5, take back with the c-pawn."
   },
   {
    "id": "antikid-classical-a5",
@@ -123,32 +123,32 @@
   },
   {
    "id": "antikid-averbakh",
-   "n": "Averbakh: 6.Be2 O-O 7.Bg5",
+   "n": "Averbakh: 5.Be2 O-O 6.Bg5",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5 c5 d5 e6 Qd2 exd5 exd5 a6 a4 Re8 Nf3 Bg4 O-O Bxf3 Bxf3",
    "end": "You kept your bishop pair after the trade on f3. Improve your rooks and play for a slow, safe space edge."
   },
   {
    "id": "antikid-bg4",
-   "n": "Rare: 5...d6 6.Nf3 Bg4",
+   "n": "Rare: 4...d6 5.Nf3 Bg4",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 Bg4 Be3 Nc6 Be2 Bxf3 Bxf3 e5 d5 Nd4 Bxd4",
    "end": "Black will recapture on d4. Keep your center solid and use the bishop pair.",
    "rare": true
   },
   {
    "id": "antikid-averbakh-h6",
-   "n": "Averbakh: 7...h6",
+   "n": "Averbakh: 6...h6",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5 h6 Be3 c5 d5 e6 Qd2 Kh7 dxe6 Bxe6 h3 Nfd7 Nf3",
    "end": "The d6 pawn is weak and your pieces are active. Castle next and aim at d6 and the c-file."
   },
   {
    "id": "antikid-averbakh-nbd7",
-   "n": "Averbakh: 7...Nbd7 (Geller)",
+   "n": "Averbakh: 6...Nbd7 (Geller)",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5 Nbd7 Qc2 a6 Nf3 c5 Rd1 cxd4 Nxd4 Nc5 O-O",
    "end": "You castled and keep e4 protected with the queen, with a space edge. Watch the bishop trade on g4 and keep your pieces coordinated."
   },
   {
    "id": "antikid-four-pawns-na6",
-   "n": "Four Pawns: 6.f4 Na6",
+   "n": "Four Pawns: 5.f4 Na6",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 Na6 Nf3 O-O Bd3 e5 fxe5 dxe5 d5 c6 O-O Bd7 h3",
    "end": "Black's pawn on e5 is loose, so use Nd2 or Qe2 to target it. Keep your pieces active."
   }
@@ -463,7 +463,15 @@
   "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 Na6 Nf3 O-O Bd3 e5 fxe5 dxe5 d5 c6": "Black attacks our d5 pawn and opens the c-file. The pawn on e5 stays weak.",
   "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 Na6 Nf3 O-O Bd3 e5 fxe5 dxe5 d5 c6 O-O": "We castle and put the king to safety. The pawn on e5 remains loose and a target.",
   "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 Na6 Nf3 O-O Bd3 e5 fxe5 dxe5 d5 c6 O-O Bd7": "Black develops the bishop. The knight on a6 is on the rim.",
-  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 Na6 Nf3 O-O Bd3 e5 fxe5 dxe5 d5 c6 O-O Bd7 h3": "We stop ...Ng4 and give the king room. Our space edge remains."
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 Na6 Nf3 O-O Bd3 e5 fxe5 dxe5 d5 c6 O-O Bd7 h3": "We stop ...Ng4 and give the king room. Our space edge remains.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 Qf6": "The queen helps the h5 knight but steps onto a line where your bishop can hit it. It has no safe square.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 Qf6 Bg5": "Attack the queen. Every square it could run to is covered, so Black has to give it up for the bishop.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 Qf6 Bg5 Qxg5": "Black takes the bishop because the queen is lost anyway.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 Qf6 Bg5 Qxg5 Qxg5": "Recapture with your queen. You have won a queen for a bishop.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 O-O-O": "Castling looks natural, but it gives Black time to push d4 and fork two of your pieces. Recapture on d5 first.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 O-O-O d4": "The pawn attacks your e3 bishop and c3 knight at once. One of them will fall.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 O-O-O d4 Bh6": "You move the bishop and offer to trade, which leaves the knight to be taken.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 O-O-O d4 Bh6 dxc3": "Black takes the knight with the pawn and is a piece up. Settle the center before castling."
  },
  "plans": {
   "summary": "We take the big center and keep it. Against ...e5 we close with d5 and attack the side where Black's king lives; against ...c5 we get a Benoni structure and stop ...b5 with a4; against the Panno we meet ...b5 with calm queenside moves.",
@@ -499,6 +507,18 @@
    "who": "you",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 Nxc4 Bxc4",
    "lesson": "After 9.Ng3 in the 6...c5 line, the f1 bishop guards c4. If Black's knight grabs the pawn, take it with the bishop and you are a piece up."
+  },
+  {
+   "n": "8...Qf6 9.Bg5: the queen has no squares",
+   "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 Qf6 Bg5 Qxg5 Qxg5",
+   "who": "you",
+   "lesson": "8...Qf6 supports the h5 knight but walks into 9.Bg5. The queen has no safe square, so Black gives it up for your bishop."
+  },
+  {
+   "n": "9.O-O-O d4: the pawn forks two pieces",
+   "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 O-O-O d4 Bh6 dxc3",
+   "who": "them",
+   "lesson": "9.O-O-O leaves the d5 recapture for later, but 9...d4 forks your e3 bishop and c3 knight. You lose a piece. Recapture with 9.cxd5 first."
   }
  ]
 }

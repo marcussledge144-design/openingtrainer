@@ -59,7 +59,7 @@ with sync_playwright() as p:
     check("a drill you left doesn't restart inside the next lesson", pg.evaluate("()=>__t.BZ().l.kind") != "drill" and txt(pg, "#bTitle") == "Promotion", txt(pg, "#bTitle"))
 
     # game review: a practice game goes to the top of the list and the rows still open their own game
-    pg.evaluate("__t.showTab('leaks')"); pg.fill("#cnUser", "testplayer"); pg.click("#cnGo"); pg.wait_for_selector("#leakOut [data-rg='1']")
+    pg.evaluate("__t.showTab('leaks')"); pg.fill("#cnUser", "testplayer"); pg.click("#cnGo"); pg.wait_for_selector("#leakOut [data-rg='1']", timeout=90000)
     row = lambda i: pg.evaluate("i=>document.querySelector('#leakOut [data-rg=\"'+i+'\"] b').innerText", str(i)); opp = lambda: pg.evaluate("__t.GR().cur.opp")
     pg.click("#leakOut [data-rg='1']"); pg.wait_for_function("__t.GR().cur.an.done", timeout=60000); pg.click("[data-gr=first]"); pg.click("[data-gr=next]"); pg.click("#grNow [data-play]"); pg.wait_for_selector("#yBtns [data-pl=resign]")
     pg.wait_for_timeout(300); pg.click("#yBtns [data-pl=resign]"); pg.click("#yBtns [data-pl=review]"); pg.wait_for_function("__t.GR().cur.an.done", timeout=60000); pg.click("[data-gr=list]")

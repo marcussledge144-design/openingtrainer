@@ -108,7 +108,7 @@ with sync_playwright() as p:
       const onPlay=!document.querySelector('#tab-play').hidden,lbl=document.querySelector('#yBack').textContent;
       document.querySelector('#yBack').click();await sleep(600);
       return {onPlay,lbl,trainer:document.querySelector('#trainer').classList.contains('on'),playHidden:document.querySelector('#tab-play').hidden}}""")
-    check("play it out opens the game and comes back to the course", back["onPlay"] and "course" in back["lbl"] and back["trainer"] and back["playHidden"], back)
+    check("play it out opens the game and comes back to the course", back["onPlay"] and "lesson" in back["lbl"] and back["trainer"] and back["playHidden"], back)
     check("no page errors", not errs, errs[:5])
     b.close()
 print("FAILS:", fails)

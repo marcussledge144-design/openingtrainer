@@ -102,7 +102,7 @@
     },
     {
       "id": "opensicilian-nxd4",
-      "n": "Open Sicilian: 5...Nxd4",
+      "n": "Open Sicilian: 4...Nxd4",
       "m": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Nf6 Nc3 e6 Bg5 Be7 O-O-O O-O Bxf6 Bxf6 Qxd6",
       "end": "Your king is safe and your pieces are active, with an easy plan of f4 or Kb1 and a kingside attack."
     },
@@ -110,7 +110,7 @@
       "id": "opensicilian-french",
       "n": "2...e6 and 4...Nf6: Scheveningen setup",
       "m": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be2 Be7 O-O O-O f4 Nc6 Be3 Bd7 Kh1",
-      "end": "Gain space with f4 and Qe1 or Nb3. Then push g4 and a kingside attack."
+      "end": "Play Qe1 and swing the queen to g3 to attack on the kingside. A move like a4 slows Black's queenside pawns."
     },
     {
       "id": "opensicilian-marshall",
@@ -138,7 +138,7 @@
     },
     {
       "id": "opensicilian-nf6-ndb5",
-      "n": "5...Nf6 6.Nc3 e6 7.Ndb5 Bb4",
+      "n": "4...Nf6 5.Nc3 e6 6.Ndb5 Bb4",
       "m": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Ndb5 Bb4 a3 Bxc3+ Nxc3 d5 exd5 exd5 Bd3 O-O O-O Bg4 f3",
       "end": "Pin the knight and play Nxd5 or Re1 ideas. Black has an isolated pawn to worry about."
     },
@@ -325,7 +325,7 @@
     "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7": "Black breaks the pin and prepares to castle.",
     "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3": "The queen supports e4 and f4, and adds pressure on the f6 knight that the bishop already attacks.",
     "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7": "Black's queen watches the c-file and prepares ...Nbd7 and ...b5.",
-    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O": "White castles long and puts a rook on the open d-file, so every piece joins the attack.",
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O": "White castles long and puts a rook on the half-open d-file, so every piece joins the attack.",
     "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7": "Black develops the last knight, which guards f6 and e5 and prepares castling.",
     "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7 g4": "White starts the pawn storm with g4, aiming for g5 to chase the f6 knight away.",
     "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7 g4 b5": "Black strikes first on the queenside. The b5 pawn looks loose, but White does better with Bxf6 and g5 than with taking it.",
@@ -381,7 +381,7 @@
     "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Nf6 Nc3 e6": "Black opens the dark-squared bishop and covers d5.",
     "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Nf6 Nc3 e6 Bg5": "Attacks the f6 knight, which guards d5, and prepares long castling.",
     "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Nf6 Nc3 e6 Bg5 Be7": "Black develops and breaks the pin on the knight.",
-    "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Nf6 Nc3 e6 Bg5 Be7 O-O-O": "Castle long and put the rook on the open d-file, aiming at d6.",
+    "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Nf6 Nc3 e6 Bg5 Be7 O-O-O": "Castle long and put the rook on the half-open d-file, aiming at d6.",
     "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Nf6 Nc3 e6 Bg5 Be7 O-O-O O-O": "Black castles. The d6 pawn is a target for your queen and bishop.",
     "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Nf6 Nc3 e6 Bg5 Be7 O-O-O O-O Bxf6": "Trades the f6 knight, a key defender of Black's king. Your queen on d4 will be attacked after the recapture.",
     "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nxd4 Qxd4 d6 Bc4 Nf6 Nc3 e6 Bg5 Be7 O-O-O O-O Bxf6 Bxf6": "Black recaptures and attacks your queen.",
@@ -455,7 +455,11 @@
     "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 a6 Nd6+ Bxd6 Qxd6 Qf6": "Black offers a queen trade and eyes f2, while your queen is loose. Retreat to d1.",
     "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 a6 Nd6+ Bxd6 Qxd6 Qf6 Qd1": "Retreat to safety. The d7 pawn is now under pressure.",
     "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 a6 Nd6+ Bxd6 Qxd6 Qf6 Qd1 Nge7": "Black develops and keeps the position under control.",
-    "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 a6 Nd6+ Bxd6 Qxd6 Qf6 Qd1 Nge7 Nc3": "Develops and adds pressure on d5. You lead in development."
+    "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 a6 Nd6+ Bxd6 Qxd6 Qf6 Qd1 Nge7 Nc3": "Develops and adds pressure on d5. You lead in development.",
+    "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Ndb5 Bb4 a3 Nxe4": "Leaves the bishop on b4 to your a-pawn and hopes to win something on c3.",
+    "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Ndb5 Bb4 a3 Nxe4 axb4": "Takes the bishop. Count it out: Black gets a pawn and a trade of knights, and you get a whole piece.",
+    "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Ndb5 Bb4 a3 Nxe4 axb4 Nxc3": "Takes the knight, and you can take straight back.",
+    "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Ndb5 Bb4 a3 Nxe4 axb4 Nxc3 Nxc3": "Recaptures with the knight from b5. You are a bishop up for a pawn."
   },
   "plans": {
     "summary": "White opens the center with d4 and trades a pawn for the c-file. In return White has more space and faster development. The kings usually castle on opposite sides, so the game becomes a race: White pushes g and h pawns, Black attacks on the c-file and queenside.",
@@ -487,6 +491,12 @@
       "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7 g4 b5 Bxb5",
       "who": "them",
       "lesson": "With long castling, ...b5 can look like it hangs a pawn. But Bxb5 axb5 Ndxb5 only gets two pawns for a bishop, and Black's rook then looks down the open a-file at your king. Play Bxf6 and g5 first."
+    },
+    {
+      "n": "7...Nxe4? 8.axb4",
+      "m": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Ndb5 Bb4 a3 Nxe4 axb4 Nxc3 Nxc3",
+      "who": "you",
+      "lesson": "When 7.a3 attacks the bishop on b4, Black has to trade it on c3. Taking on e4 instead just leaves the bishop to your a-pawn."
     }
   ]
 }

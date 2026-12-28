@@ -64,38 +64,38 @@
     },
     {
       "id": "catalan-hungarian",
-      "n": "Rare: Hungarian Gambit: 4...e5",
+      "n": "Rare: Hungarian Gambit: 3...e5",
       "m": "d4 Nf6 c4 e6 g3 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bc5 e3",
-      "end": "Develop with e3 and castle, and keep your extra pawn. Watch for ...Bxf2+ tricks, but you are safe if you stay calm.",
+      "end": "If ...Bb4+, stepping up with Ke2 is fine here, and a3 then chases the bishop. You're a pawn up, so keep an eye on e5.",
       "rare": true
     },
     {
       "id": "catalan-open-classical",
       "n": "Open Classical: 5.Nf3 Be7",
       "m": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Be7 Qa4+ Nbd7 Qxc4 c5 dxc5 Nxc5 O-O",
-      "end": "Castle and pressure the long diagonal and the queenside. Keep the c-pawn and take the d-file when it opens."
+      "end": "Your king is already safe. Bring the b1 knight to c3 and a rook to d1, and look for Ne5."
     },
     {
       "id": "catalan-open-c5",
       "n": "Open: 5.Nf3 c5",
       "m": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 c5 Qa4+ Nc6 dxc5 Bxc5 O-O",
-      "end": "Castle and win back the c4 pawn when you can. The bishop on g2 is strong and your pieces are well placed."
+      "end": "Take the c4 pawn back with your queen to level the game. Then get your b1 knight out to c3 and keep using the g2 bishop."
     },
     {
       "id": "catalan-open-a6",
       "n": "Open: 5.Nf3 a6",
       "m": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 a6 O-O Nc6 Nbd2 b5 Ne5 Nxe5 Bxa8 Qxd4 a4",
-      "end": "You traded your knight for a rook, but Black took on d4. Play a4 to break up the queenside pawns and keep your pieces safe."
+      "end": "You have a rook for a knight, so trades help. Move your knight to e4, and if ...Qxd1 comes, take on f6 with check before you recapture."
     },
     {
       "id": "catalan-open-nbd7",
       "n": "Open: 5.Nf3 Nbd7",
       "m": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Nbd7 O-O Rb8 a4 b6 Nfd2 Bb7 Nxc4",
-      "end": "Regain the pawn on c4 and keep a small edge. Your bishop on g2 and rook on a1 press the queenside."
+      "end": "Bring your queen to b3 and your last knight to c3. You have more room in the center, so press on Black's queenside."
     },
     {
       "id": "catalan-c5",
-      "n": "4...c5",
+      "n": "3...c5",
       "m": "d4 Nf6 c4 e6 g3 c5 d5 d6 Nc3 Be7 e4",
       "end": "You have a big center and more space. Develop with Nge2 and O-O and aim at f4 and e5."
     },
@@ -107,15 +107,15 @@
     },
     {
       "id": "catalan-bb4-qe7",
-      "n": "Early 4...Bb4+: 5.Bd2 Qe7",
+      "n": "Early 3...Bb4+: 4.Bd2 Qe7",
       "m": "d4 Nf6 c4 e6 g3 Bb4+ Bd2 Qe7 Bg2 Bxd2+ Nxd2",
-      "end": "Bring the knight to f3 or c3 and castle. The bishop pair is gone, but the Catalan bishop on g2 keeps pressing on the long diagonal."
+      "end": "If ...e5, take it with dxe5 and put your queen on b3. Then bring out the g1 knight and castle."
     },
     {
       "id": "catalan-qi-b6",
-      "n": "Queen's Indian setup: 4...b6",
+      "n": "Queen's Indian setup: 3...b6",
       "m": "d4 Nf6 c4 e6 g3 b6 Nf3 Bb7 Bg2 Be7 O-O O-O Nc3 Ne4 Qc2 Nxc3 Qxc3 c5 Rd1 cxd4 Nxd4",
-      "end": "The bishop on g2 and the open c-file give White a lasting edge. Trade a pair of pieces and build pressure on the long diagonal."
+      "end": "The bishop on g2 and the half-open c-file give White a lasting edge. Trade a pair of pieces and build pressure on the long diagonal."
     },
     {
       "id": "catalan-open-b5",
@@ -145,7 +145,7 @@
       "id": "catalan-open-b5-5",
       "n": "Open: 5.Nf3 b5",
       "m": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5 a4 c6 Ne5",
-      "end": "Black cannot hold the pawn for long. Hit the queenside with a4 or Qa4+ and recapture on c4 later."
+      "end": "You're a pawn down, so chip at Black's pawns. Block ...Bb4+ with Bd2, then take on b5 to break the chain guarding c4."
     }
   ],
   "notes": {
@@ -373,7 +373,21 @@
     "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5": "Black tries to keep the extra pawn. The queenside is looser because the b-pawn has left.",
     "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5 a4": "White attacks b5 and fights for the queenside.",
     "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5 a4 c6": "Black defends b5 with the c-pawn and keeps a pawn chain.",
-    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5 a4 c6 Ne5": "White takes control of the center and attacks c4, c6 and f7. The knight on e5 is hard to dislodge."
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5 a4 c6 Ne5": "White takes control of the center and attacks c4, c6 and f7. The knight on e5 is hard to dislodge.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5 Ne5": "Ne5 leaves f3 and opens your g2 bishop's view all the way to a8.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5 Ne5 a6": "a6 guards b5 but forgets the rook. The long diagonal is open. 6...c6 was needed.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5 Ne5 a6 Bxa8": "Bxa8 wins the rook. This is the trap the Catalan bishop is waiting for.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5 Ne5 a6 Bxa8 c6": "c6 tries to shut the bishop in on a8.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5 Ne5 a6 Bxa8 c6 O-O": "Castle and bring your bishop out later. It is not easy for Black to round it up.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5 Ne5 a6 Bxa8 c6 O-O Qc7": "Qc7 hits your knight, but you are a full rook ahead. Just keep developing.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Bb4+ Bd2 a5 Ne5": "Ne5 is too early. It leaves d4 guarded only by the queen. Castle first.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Bb4+ Bd2 a5 Ne5 Qxd4": "Qxd4 takes the pawn and hits e5 and b2. The black queen is very active now.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Bb4+ Bd2 a5 Ne5 Qxd4 Qa4+": "Qa4 gives check and hits the b4 bishop. It is your only way to get something back.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Bb4+ Bd2 a5 Ne5 Qxd4 Qa4+ Nfd7": "Nfd7 blocks the check and attacks your e5 knight.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Bb4+ Bd2 a5 Ne5 Qxd4 Qa4+ Nfd7 Bxb4": "Bxb4 takes the bishop. The d7 knight is pinned, so it can't take on e5.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Bb4+ Bd2 a5 Ne5 Qxd4 Qa4+ Nfd7 Bxb4 axb4": "axb4 recaptures, and now the a8 rook attacks your queen.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Bb4+ Bd2 a5 Ne5 Qxd4 Qa4+ Nfd7 Bxb4 axb4 Qxa8": "Qxa8 wins the rook, but your queen is far away and b2 has no guard.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Bb4+ Bd2 a5 Ne5 Qxd4 Qa4+ Nfd7 Bxb4 axb4 Qxa8 Qxb2": "Qxb2 hits the a1 rook and the knight. Black is clearly on top."
   },
   "plans": {
     "summary": "White puts the bishop on g2 to look down the long diagonal while the d4 and c4 pawns hold the center. There is rarely a quick attack: the bishop slowly squeezes Black's queenside and a small edge keeps growing.",
@@ -410,6 +424,18 @@
       "m": "d4 Nf6 c4 e6 g3 d5 Bg2 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nf3 c6 O-O Nbd7 Qc2 dxc4 Qxc4 b5 Qxc6",
       "who": "you",
       "lesson": "When Black attacks your queen with ...b5, the c6 pawn is left behind. Take it with Qxc6 and you win a pawn. Always check what a pawn push leaves unprotected."
+    },
+    {
+      "n": "6...a6? 7.Bxa8: the long diagonal wins a rook",
+      "m": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5 Ne5 a6 Bxa8 c6 O-O Qc7",
+      "who": "you",
+      "lesson": "Black defends b5 with 6...a6 and forgets that the knight has left f3. The g2 bishop now sees all the way to a8, so 7.Bxa8 wins a rook."
+    },
+    {
+      "n": "7.Ne5? Qxd4: jumping in too early",
+      "m": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Bb4+ Bd2 a5 Ne5 Qxd4 Qa4+ Nfd7 Bxb4 axb4 Qxa8 Qxb2",
+      "who": "them",
+      "lesson": "Jumping to e5 too early leaves d4 with only the queen behind it. 7...Qxd4 wins the pawn, and even after you take the a8 rook, ...Qxb2 keeps Black ahead. Castle first."
     }
   ]
 }

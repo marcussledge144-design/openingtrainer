@@ -92,13 +92,13 @@
    "id": "kan-3nc3",
    "n": "3.Nc3 a6 4.g3",
    "m": "e4 c5 Nf3 e6 Nc3 a6 g3 b5 Bg2 Bb7 d4 cxd4 Nxd4 Nf6 O-O b4",
-   "end": "Your bishop on b7 hits e4 and ...b4 gains a tempo. Keep your pieces active."
+   "end": "Watch for Nd5, a knight sacrifice. Take it with ...exd5, then develop with ...Bc5 and ...d6 and get your king safe."
   },
   {
    "id": "kan-3qxd4",
    "n": "3.d4 cxd4 4.Qxd4",
    "m": "e4 c5 Nf3 e6 d4 cxd4 Qxd4 Nc6 Qe3 Nf6 Nc3 d6 Be2 Be7 O-O O-O Rd1 Qc7",
-   "end": "You get easy development with ...d6, ...Be7 and ...O-O, and you hit the queen's side with ...b6 or ...Qc7."
+   "end": "Watch for Nb5 hitting your queen, and drop it back to b8. Then ...a6 and ...Bd7 finish your setup."
   },
   {
    "id": "kan-3c3",
@@ -122,7 +122,7 @@
    "id": "kan-bowdler-nc3",
    "n": "2.Bc4 e6 3.Nc3",
    "m": "e4 c5 Bc4 e6 Nc3 a6 a4 Nc6 Nf3 Nf6 O-O d5",
-   "end": "Take the center with ...d5 and complete development. Your position is healthy and comfortable."
+   "end": "Take back on d5 with ...exd5. If a check comes on e1, block with ...Be7 and then castle."
   },
   {
    "id": "kan-bowdler-d3",

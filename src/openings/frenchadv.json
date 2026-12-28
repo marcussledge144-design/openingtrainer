@@ -80,21 +80,21 @@
    "id": "frenchadv-nf3-cxd4",
    "n": "Paulsen: 5.Nf3 cxd4 6.cxd4 Nge7",
    "m": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 cxd4 cxd4 Nge7 Na3 Qb6 Nc2 Bd7 Bd3",
-   "end": "Black has a solid but passive setup. Bring the knight to c2, protect d4 and use your space, and look for kingside play with Bd3, O-O, and h4.",
+   "end": "Castle, then gain kingside space with h4 and h5. Your d3 bishop aims at h7, and d4 stays well covered.",
    "rare": true
   },
   {
    "id": "frenchadv-qb6-nf3",
    "n": "4...Qb6 5.Nf3 Nc6",
    "m": "e4 e6 d4 d5 e5 c5 c3 Qb6 Nf3 Nc6 a3 Nge7 Bd3 Bd7 dxc5 Qxc5 O-O",
-   "end": "Black attacks d4 with the queen. Use a3 and Bd3, then trade on c5 so Black's queen and pieces get pushed around before you castle.",
+   "end": "Back up e5 with Re1, then grab queenside space with b4 and hit the d5 pawn with c4.",
    "rare": true
   },
   {
    "id": "frenchadv-cxd4-nc6",
    "n": "4...cxd4 5.cxd4 Nc6",
    "m": "e4 e6 d4 d5 e5 c5 c3 cxd4 cxd4 Nc6 Nf3 Nge7 Nc3 Nf5 Bb5 Bd7 O-O",
-   "end": "Black's knight goes to f5 to attack d4. Develop with Nc3 and Bb5, trade the light-squared bishop when you can, and keep d4 protected.",
+   "end": "Play h3, then g4 to chase away the knight on f5. Your pawns on d4 and e5 already give you more room.",
    "rare": true
   },
   {
@@ -115,7 +115,7 @@
    "id": "frenchadv-bd7-ext",
    "n": "Extended Bishop Swap: 3...Bd7",
    "m": "e4 e6 d4 d5 e5 Bd7 Nf3 c5 c3 Nc6 Be2",
-   "end": "Black has played ...Bd7 and ...c5 in one go. You can continue as in the main line with Be2 and O-O, and keep your space advantage.",
+   "end": "Develop with Nbd2 or castle next. If ...cxd4, take back with the c-pawn to keep your strong pawns on d4 and e5.",
    "rare": true
   },
   {
@@ -306,7 +306,9 @@
   "e4 e6 d4 d5 e5 c5 c3 cxd4 cxd4 Ne7 Nf3 Nbc6": "Black attacks d4 and e5. Protect d4 with Na3 and Nc2.",
   "e4 e6 d4 d5 e5 c5 c3 cxd4 cxd4 Ne7 Nf3 Nbc6 Na3": "Heads to c2 to guard d4 and stays away from pins.",
   "e4 e6 d4 d5 e5 c5 c3 cxd4 cxd4 Ne7 Nf3 Nbc6 Na3 Ng6": "Black attacks the pawn on e5 with the knight. Push h4 to gain time.",
-  "e4 e6 d4 d5 e5 c5 c3 cxd4 cxd4 Ne7 Nf3 Nbc6 Na3 Ng6 h4": "Threatens h5 to kick the knight on g6. It also gains kingside space with tempo."
+  "e4 e6 d4 d5 e5 c5 c3 cxd4 cxd4 Ne7 Nf3 Nbc6 Na3 Ng6 h4": "Threatens h5 to kick the knight on g6. It also gains kingside space with tempo.",
+  "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nge7 Nc3 Nf5 Na4 Qa5+ Bd2 Bb4 Bc3 b5 a3 Bxc3+ Nxc3 b4 axb4 Nxb4": "Takes back with the wrong piece. The a-file is open now, and the queen on a5 faces your rook on a1.",
+  "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nge7 Nc3 Nf5 Na4 Qa5+ Bd2 Bb4 Bc3 b5 a3 Bxc3+ Nxc3 b4 axb4 Nxb4 Rxa5": "Takes the queen. Nothing guards a5, because the knight on b4 doesn't reach it."
  },
  "plans": {
   "summary": "You grab space with e5 and keep a pawn chain on c3, d4 and e5. Black attacks the chain at its base with ...c5 and later at its head with ...f6. Keep d4 safe, then use your extra space.",
@@ -342,6 +344,12 @@
    "m": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4 Nxd4 Qxd4 Bb5+",
    "who": "you",
    "lesson": "With your bishop on d3, d4 looks weak, so Black may grab it. After ...Nxd4 Nxd4 Qxd4, Bb5+ gives check and uncovers your queen on Black's queen."
+  },
+  {
+   "n": "14...Nxb4? 15.Rxa5: the open a-file",
+   "m": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nge7 Nc3 Nf5 Na4 Qa5+ Bd2 Bb4 Bc3 b5 a3 Bxc3+ Nxc3 b4 axb4 Nxb4 Rxa5",
+   "who": "you",
+   "lesson": "When your a-pawn captures on b4, it opens the file for the rook on a1, and the queen on a5 is attacked. Black has to take back with the queen, 14...Qxb4."
   }
  ]
 }

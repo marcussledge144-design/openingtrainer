@@ -101,7 +101,7 @@
    "id": "morra-g6-h4",
    "n": "Accepted: 4...g6 5.h4",
    "m": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 g6 h4 Nc6 h5 Nf6 hxg6 fxg6 Bc4",
-   "end": "Black skipped development for a fianchetto, so the open h-file helps you. Trade on g6, put your bishop on c4 and aim at f7 before Black gets castled."
+   "end": "Black skipped development for a fianchetto, so the half-open h-file helps you. Trade on g6, put your bishop on c4 and aim at f7 before Black gets castled."
   },
   {
    "id": "morra-nc6-d6-g6",
@@ -119,13 +119,13 @@
    "id": "morra-e6-bc5",
    "n": "Accepted: ...Nc6 ...e6 ...Bc5",
    "m": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Bc5 O-O a6 e5 d5 exd6",
-   "end": "Black's bishop on c5 is active but leaves d6 and f6 weak. Castle, then push e5 to open lines before Black finishes development."
+   "end": "Black will win the pawn back with ...Bxd6. Jump to e4 with your c3 knight to hit that bishop, then bring the c1 bishop out to f4."
   },
   {
    "id": "morra-e6-bb4",
    "n": "Accepted: ...Nc6 ...e6 ...Bb4 pin",
    "m": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Bb4 O-O Nge7 Nb5 O-O a3",
-   "end": "Black pins your knight on c3. Castle and use the Nb5 jump to make the bishop decide. Your lead in development covers the pawn you gave up."
+   "end": "Your a3 pawn is kicking the b4 bishop. If it drops back to c5, play Nd6 to land a knight deep in Black's position, then chase again with b4."
   },
   {
    "id": "morra-e6-qc7",
@@ -149,13 +149,13 @@
    "id": "morra-qa5-declined",
    "n": "Declined: 3...Qa5",
    "m": "e4 c5 d4 cxd4 c3 Qa5 Nf3 Nc6 Be2 Nf6 b4",
-   "end": "Black's queen on a5 is loose. Develop with Nf3 and Be2, then use b4 to gain time against the queen while keeping central control."
+   "end": "Your b4 pawn is attacking the queen. Once it moves, push b5 to chase the c6 knight too, then win back the pawn and castle."
   },
   {
    "id": "morra-a6-be3",
    "n": "Accepted: 4...a6 5.Be3",
    "m": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 a6 Be3 e6 Nf3 b5 Bd3 Bb7 O-O",
-   "end": "After ...a6 you have the time for a calm setup. Develop, castle, and keep your bishop on d3 pointed at the kingside while Black's queenside play is still slow."
+   "end": "You gave up a pawn to get your pieces out faster. If ...Nf6 comes, push e5 to chase the knight, then play a4 to hit Black's b5 pawn."
   },
   {
    "id": "morra-nc6-e5",
@@ -167,7 +167,7 @@
    "id": "morra-nc6-a6",
    "n": "Accepted: ...Nc6 ...a6",
    "m": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 a6 Bc4 e6 O-O Nge7 Bg5 f6 Be3 b5 Bb3 Na5 Nd4",
-   "end": "Black plays ...a6 before ...e6, but you reach the same setup. Castle, keep developing, and use the bishop and Nd4 to attack the queenside pieces."
+   "end": "You gave up a pawn, but Black's king is still in the middle. Look for Qh5+ to loosen the kingside, then bring a rook to d1."
   }
  ],
  "notes": {
@@ -185,9 +185,9 @@
   "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6": "Black blocks your bishop's path to f7. The d6 pawn is now a target, because no pawn can ever defend it.",
   "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O": "Castle first. Your king is safe, and the f1 rook can join the game.",
   "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6": "Black develops and hits e4. Your c3 knight guards it for now.",
-  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2": "The queen guards e4 a second time and clears d1, so a rook can go to the open d-file.",
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2": "The queen guards e4 a second time and clears d1, so a rook can go to the half-open d-file.",
   "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7": "Black gets ready to castle. The bishop on e7 also guards the d6 pawn.",
-  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1": "The rook lands on the open d-file and stares at the d6 pawn. This is exactly what the gambit pawn paid for.",
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1": "The rook lands on the half-open d-file and stares at the d6 pawn. This is exactly what the gambit pawn paid for.",
   "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1 e5": "Black blocks the center to stop e5. The price: the d5 square has no Black pawn to guard it anymore.",
   "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1 e5 Bg5": "The bishop attacks the f6 knight, the piece that guards d5. Your plan is to remove it and take over d5.",
   "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1 e5 Bg5 O-O": "Black castles and leaves the knight on f6. Time to trade it off.",
@@ -208,7 +208,7 @@
   "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6 Bc4": "Develop with a threat: the bishop attacks the d5 knight, which has no defender.",
   "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6 Bc4 Nb6": "The knight retreats and hits your bishop back.",
   "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5": "The bishop moves with purpose: it pins the c6 knight to Black's king, so that knight can't help on e5 or d4.",
-  "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5": "Black takes on e5. Now the d-file is open.",
+  "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5": "Black takes on e5. Now the d-file is half-open.",
   "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5": "Take back with the knight. It joins the attack on the pinned c6 knight and also eyes f7.",
   "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7": "Black adds a defender to c6 and breaks the pin.",
   "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7 Nxd7": "Trade the knight for Black's bishop. You keep both of your bishops, which is a small long-term plus.",

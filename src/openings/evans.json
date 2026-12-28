@@ -65,7 +65,7 @@
    "id": "evans-be7-d6",
    "n": "5...Be7 6...d6",
    "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 d6 Qb3 Na5 Bxf7+ Kf8 Qa4 Kxf7 Qxa5 exd4 O-O",
-   "end": "Material is level and Black's king sits on f7. Retake on d4 with the c-pawn, then bring a rook to e1 and aim at the king.",
+   "end": "Win back the d4 pawn with cxd4 and get your b1 knight to c3. Black's king on f7 can't castle, so open lines toward it.",
    "gambit": true
   },
   {
@@ -83,19 +83,19 @@
   },
   {
    "id": "evans-hungarian",
-   "n": "Hungarian: 4...Be7 5.d4",
+   "n": "Hungarian: 3...Be7 4.d4",
    "m": "e4 e5 Nf3 Nc6 Bc4 Be7 d4 exd4 Nxd4 Nf6 Nxc6 dxc6 Qxd8+ Bxd8 Nc3",
-   "end": "Castle, then use the open d-file and your lead in development. The black bishop on e7 is passive."
+   "end": "Queens are off. Develop your c1 bishop to f4 to hit c7, and bring a rook to the open d-file."
   },
   {
    "id": "evans-paris",
-   "n": "Paris: 4...d6 5.d4",
+   "n": "Paris: 3...d6 4.d4",
    "m": "e4 e5 Nf3 Nc6 Bc4 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 O-O O-O Re1",
    "end": "Build up with Bf4 or Bg5 and Qd2. White has the freer game and both bishops aim at the kingside."
   },
   {
    "id": "evans-blackburne",
-   "n": "Rare: Blackburne: 4...Nd4",
+   "n": "Rare: Blackburne: 3...Nd4",
    "m": "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O c6 Re1",
    "end": "Play d3 and Nd2 or c3 with a nice lead in space. Black's d4 pawn is weak and your pieces come out with tempo.",
    "rare": true
@@ -111,7 +111,7 @@
    "id": "evans-fontaine",
    "n": "Rare: Fontaine Countergambit: 4...b5",
    "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 b5 Bxf7+ Kxf7 bxc5 Nf6 O-O",
-   "end": "Your extra piece for a pawn gives you a big edge. Castle, play d4 or d3 and keep the king of Black safe from checks.",
+   "end": "You're a pawn up and Black's king can't castle. Back up e4 with d3, then bring the knight to c3 to hit b5.",
    "rare": true
   },
   {
@@ -143,7 +143,7 @@
    "id": "evans-compromised",
    "n": "Compromised Defense: 7...dxc3",
    "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O dxc3 Qb3 Qf6 e5 Qg6 Nxc3 Nge7 Ba3",
-   "end": "Your lead in development gives big pressure. Play Bd3 and Qb3 ideas and aim for Rad1 with a strong attack."
+   "end": "You're two pawns down but far more active. Bring your a1 rook to d1, keep pieces on, and aim at d7 and the black king."
   },
   {
    "id": "evans-dufresne",

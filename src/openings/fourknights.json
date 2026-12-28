@@ -41,7 +41,7 @@
       "id": "fourknights-scotch-bc5",
       "n": "5...Bc5 6.Nxc6 bxc6 7.Bd3",
       "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3 d5 Bf4 O-O O-O h6 Qf3",
-      "end": "Keep your pawn structure healthy, trade Black's active pieces, and hit the c6 pawn with Na4 or Qf3."
+      "end": "If ...Bg4 hits your queen, step to g3. Then bring a rook to e1 and keep the pressure on Black's center."
     },
     {
       "id": "fourknights-scotch-be3",
@@ -59,7 +59,7 @@
       "id": "fourknights-spanish-nd4",
       "n": "4.Bb5 Nd4 5.Nxd4 exd4 6.e5",
       "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2",
-      "end": "Trade queens if you can, then develop with Be3, Bf4 or Bc4 and castle. Fix the c3 pawn and use your open d-file."
+      "end": "Trade queens if you can, then develop with Be3, Bf4 or Bc4 and castle. Fix the c3 pawn and use your half-open d-file."
     },
     {
       "id": "fourknights-spanish-d6",
@@ -89,13 +89,13 @@
       "id": "fourknights-three-d6",
       "n": "3...d6: Three Knights",
       "m": "e4 e5 Nf3 Nc6 Nc3 d6 d4 exd4 Nxd4 Nxd4 Qxd4 Nf6 Bf4 Be7 O-O-O O-O f3 a6 g4 Be6 h4",
-      "end": "Open the center with d4, trade knights and castle long when it fits. White has more space and easy development while Black's pieces stay passive."
+      "end": "Your king is on the queenside, so attack on the other side with h5 and g5. If ...b5 comes, step your queen to d2."
     },
     {
       "id": "fourknights-three-bb4",
       "n": "3...Bb4: Three Knights",
       "m": "e4 e5 Nf3 Nc6 Nc3 Bb4 Nd5 Nf6 Nxb4 Nxb4 c3 Nc6 d4 exd4 e5 Qe7 cxd4 d6 Bb5",
-      "end": "Break the pin with Nd5 and trade the knights, then play d4 or c3 to claim the center. White's pieces are more active, so open the position quickly."
+      "end": "If ...dxe5, castle right away. Then a rook can come to e1, lined up against Black's queen and king."
     },
     {
       "id": "fourknights-spanish-bc5",
@@ -113,20 +113,20 @@
       "id": "fourknights-scotch-d6",
       "n": "4.d4 d6: Scotch Variation",
       "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 d6 d5 Nd4 Nxd4 exd4 Qxd4 Be7 Bb5+ Bd7 Bxd7+ Qxd7 f3 Qd8 Be3",
-      "end": "Push d5 to win space and trade on d4, then develop with Be3 and Qd2. White's space gives a comfortable edge against the cramped Black pieces."
+      "end": "You're a pawn up with more space. Move your queen to d2 and castle, and let the d5 pawn keep Black cramped."
     },
     {
       "id": "fourknights-three-g6",
       "n": "Rare: 3...g6 Steinitz",
       "m": "e4 e5 Nf3 Nc6 Nc3 g6 d4 Bg7 Bg5 f6 Be3 d6 Bc4",
-      "end": "Open the center with d4, develop the bishop to c4 or e3 and castle. Black's fianchetto leaves the center undefended, so take space.",
+      "end": "If ...Bg4 pins your knight, play Qd2. If Black then takes on f3, recapture with the g-pawn and castle long.",
       "rare": true
     },
     {
       "id": "fourknights-three-f5",
       "n": "Rare: 3...f5 Winawer",
       "m": "e4 e5 Nf3 Nc6 Nc3 f5 exf5 Nf6 d4 e4 Ne5 Bb4 g4",
-      "end": "Capture on f5 and push d4 against the e-pawn. Black's king is exposed, so open lines toward it.",
+      "end": "If ...d6 hits your e5 knight, trade it on c6. Then push g5 to chase the f6 knight and look for Qh5+.",
       "rare": true
     },
     {
@@ -140,7 +140,7 @@
       "id": "fourknights-spanish-ne7",
       "n": "4.Bb5 Bb4 5.O-O O-O 6.d3 d6 7.Bg5 Ne7",
       "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Ne7 Ne2 Ng6 Nh4",
-      "end": "Black unpins with ...Ne7 and keeps the structure. White takes the bishop pair and presses with Bc4 or Ne2."
+      "end": "Trade your h4 knight on g6, then take on f6. If the f-pawn has left f7, Bc4+ puts your bishop on a great diagonal."
     },
     {
       "id": "fourknights-spanish-metger",
@@ -152,7 +152,7 @@
       "id": "fourknights-scotch-bb4-early",
       "n": "4.d4 Bb4: Scotch Variation",
       "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5 Bxc3+ bxc3 Qe7 Nxc6 Qxe4+ Qe2 dxc6 Qxe4+ Nxe4 c4",
-      "end": "White grabs the e5 pawn, wrecks Black's structure on c3 and trades queens. The bishop pair is not worth the weak pawns."
+      "end": "If ...O-O, kick the e4 knight with f3, then develop your bishops. You have two against one, so open lines help you."
     }
   ],
   "notes": {
@@ -382,7 +382,11 @@
     "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5 Bxc3+ bxc3 Qe7 Nxc6 Qxe4+ Qe2 dxc6": "Black takes the knight with the pawn because the queens will come off.",
     "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5 Bxc3+ bxc3 Qe7 Nxc6 Qxe4+ Qe2 dxc6 Qxe4+": "White trades queens with check, simplifying while keeping the structural edge.",
     "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5 Bxc3+ bxc3 Qe7 Nxc6 Qxe4+ Qe2 dxc6 Qxe4+ Nxe4": "Black recaptures with the knight, which attacks the pawn on c3 and f2.",
-    "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5 Bxc3+ bxc3 Qe7 Nxc6 Qxe4+ Qe2 dxc6 Qxe4+ Nxe4 c4": "White gets a solid center and the bishops against the active knight."
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5 Bxc3+ bxc3 Qe7 Nxc6 Qxe4+ Qe2 dxc6 Qxe4+ Nxe4 c4": "White gets a solid center and the bishops against the active knight.",
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 Nxe4": "Takes a pawn instead of recapturing on c6, so your knight is free to take something else.",
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 Nxe4 Nxb4": "Takes the bishop with the knight Black forgot to capture. That is two pieces won.",
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 Nxe4 Nxb4 Nxc3": "Trades one pair of knights, but Black is already two pieces behind.",
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 Nxe4 Nxb4 Nxc3 bxc3": "Takes back. You have three minor pieces against one, for a single pawn."
   },
   "traps": [
     {
@@ -390,6 +394,12 @@
       "m": "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bb6 dxe5",
       "who": "you",
       "lesson": "The pawn on d4 forks the bishop and knight. If Black retreats the bishop with ...Bb6 and leaves the knight, dxe5 wins a whole piece."
+    },
+    {
+      "n": "6...Nxe4? 7.Nxb4: a second piece",
+      "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 Nxe4 Nxb4 Nxc3 bxc3",
+      "who": "you",
+      "lesson": "After 6.Nxc6 Black has to recapture with 6...bxc6. If Black grabs e4 instead, your knight takes the bishop on b4 and gets away with it."
     }
   ],
   "plans": {

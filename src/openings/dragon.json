@@ -45,7 +45,7 @@
    "id": "dragon-yugoslav-ooo",
    "n": "Yugoslav: 9.O-O-O d5",
    "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O d5 exd5 Nxd5 Nxc6 bxc6 Bd4 Bxd4 Qxd4 Qb6 Na4 Qa5",
-   "end": "Put rooks on b8 and d8 and use the open b-file against White's king. Your pawns on c6 and d5 control the center, so the game is easy to play."
+   "end": "Put rooks on b8 and d8 and use the half-open b-file against White's king. Your pawns on c6 and d5 control the center, so the game is easy to play."
   },
   {
    "id": "dragon-classical",
@@ -70,7 +70,7 @@
    "id": "dragon-bg5",
    "n": "vs 6.Bg5",
    "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Bg5 Bg7 Qd2 Nc6 O-O-O Nxd4 Qxd4 O-O f3 Be6 Kb1 Rc8",
-   "end": "If White grabs a7, take on c3 and go after the king with ...Qa5 and ...Rc8. Otherwise ...Qa5 and ...Rfc8 build pressure on the c-file."
+   "end": "If Qxa7 grabs your pawn, hit back with ...Rxc3. After bxc3 White's king has less cover, so bring your pieces toward it."
   },
   {
    "id": "dragon-bc4",
@@ -130,17 +130,17 @@
    "id": "dragon-mcdonnell",
    "n": "vs 2.f4 McDonnell Attack",
    "m": "e4 c5 f4 Nc6 Nf3 g6 Bc4 Bg7 O-O d6 d3 Nf6 Nc3 O-O Qe1 e6",
-   "end": "Set up a solid Dragon with ...Nc6, ...g6 and ...d6. Answer White's kingside play with ...e6 and ...Nd4 or ...b5 ideas, and keep f6 and e5 under control."
+   "end": "Jump into d4 with your c6 knight. If White trades there, take back with the c-pawn, then look at ...Ng4."
   },
   {
    "id": "dragon-delayed-alapin",
    "n": "vs 3.c3 Delayed Alapin",
    "m": "e4 c5 Nf3 d6 c3 Nf6 Be2 Nc6 d4 cxd4 cxd4 d5 e5 Ne4 Nc3 Nxc3 bxc3 e6",
-   "end": "Strike the center with ...d5 and trade the active knight. Then play ...Be7 and ...O-O, and aim your pieces at White's pawn center."
+   "end": "Get your bishop to d7 and your queen to c7, then break with ...f6 to knock out the e5 pawn."
   },
   {
    "id": "dragon-chekhover",
-   "n": "vs 5.Qxd4 Chekhover",
+   "n": "vs 4.Qxd4 Chekhover",
    "m": "e4 c5 Nf3 d6 d4 cxd4 Qxd4 a6 Bg5 Nf6 Nc3 e6 O-O-O Be7 Qd3 Nc6 Bxf6 Bxf6",
    "end": "Develop quickly and gain time against the early queen. You have the bishop pair and a solid structure, so castle and play ...Qa5 or ...Bd7 and ...Rc8."
   },
@@ -160,11 +160,11 @@
    "id": "dragon-morra-bc4",
    "n": "vs Morra 5.Bc4",
    "m": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Bc4 e6 Nf3 a6 O-O Nf6",
-   "end": "Keep the extra pawn by developing calmly with ...e6, ...Nf6 and ...Be7. Castle quickly and answer pressure on the d-file with ...Qc7 and ...d6."
+   "end": "You're a pawn up. If e5 hits your knight, answer with ...d5, and if exf6 follows, take the bishop with ...dxc4."
   },
   {
    "id": "dragon-alapin-nf3",
-   "n": "vs Alapin 3.Nf3 and an early Bc4",
+   "n": "vs Alapin with Nf3 and an early Bc4",
    "m": "e4 c5 c3 Nf6 e5 Nd5 Nf3 e6 d4 d6 Bc4 Nb6 Bb3 dxe5",
    "end": "Trade White's attackers and keep your structure healthy. Finish with ...Be7 and ...O-O, and look for ...Nb4 or ...Rc8 ideas."
   },
@@ -172,13 +172,13 @@
    "id": "dragon-bowdler-nc3",
    "n": "vs Bowdler 3.Nc3",
    "m": "e4 c5 Bc4 e6 Nc3 a6 Nf3 b5 Be2 Bb7 d3 Nf6 O-O Nc6",
-   "end": "Gain space on the queenside with ...a6 and ...b5, and let the bishop on b7 hit e4. Keep ...d6 and ...Nbd7 ready, and watch the weakened e6 pawn."
+   "end": "Bring your queen to c7 and your f8 bishop to d6, then castle. Your b7 bishop and queenside space are already doing good work."
   },
   {
    "id": "dragon-bowdler-d3",
    "n": "vs Bowdler 3.d3",
    "m": "e4 c5 Bc4 e6 d3 Nc6 Nf3 Nf6 O-O d5 exd5 exd5 Bb3 Be7 Re1 O-O",
-   "end": "You get a healthy center with ...d5 against a slow setup. Develop calmly and meet Bg5 with ...Be6; the position is comfortable for Black."
+   "end": "Play ...h6 to keep pieces off g5. If Bf4 shows up, you can challenge that bishop with ...Nh5 or ...Bd6."
   },
   {
    "id": "dragon-closed-nf3",
@@ -190,7 +190,7 @@
    "id": "dragon-closed-bc4",
    "n": "vs Closed with Bc4",
    "m": "e4 c5 Nc3 d6 Bc4 Nf6 Qe2 e6 Nf3 a6 Bb3 Nc6 O-O Be7 d3 b5",
-   "end": "Play ...e6, ...a6 and ...b5 to gain queenside space while White's pieces are on the wrong squares. Keep ...Nd4 in mind as a trade."
+   "end": "Get ready to castle. If White's c3 knight drops back to d1, play ...Na5 to go after the b3 bishop."
   },
   {
    "id": "dragon-closed-bb5",
@@ -208,7 +208,7 @@
    "id": "dragon-dragon-bd3",
    "n": "vs 6.Bd3 Dragon",
    "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Bd3 Bg7 O-O O-O Nb3 Nc6 Re1 a6",
-   "end": "Play ...Nc6, ...Be6 and ...Rc8 to put pressure on the c-file, then challenge with ...d5 at the right time. Avoid early trades of your dark bishop."
+   "end": "Bring your c8 bishop to g4 to bother the queen, then put a rook on c8 to use the half-open c-file."
   }
  ],
  "notes": {
@@ -529,7 +529,7 @@
   "e4 c5 Nf3 d6 d4 cxd4 Qxd4 a6 Bg5 Nf6": "Developing the knight and attacking e4 keeps the initiative. The queen on d4 also eyes g7, so be sure that pawn is safe.",
   "e4 c5 Nf3 d6 d4 cxd4 Qxd4 a6 Bg5 Nf6 Nc3": "White defends e4 and adds a developing move. You still have a healthy position and the bishop pair is not yet in danger.",
   "e4 c5 Nf3 d6 d4 cxd4 Qxd4 a6 Bg5 Nf6 Nc3 e6": "...e6 solidifies d5 and e7. It opens the bishop and prepares ...Be7 and castling.",
-  "e4 c5 Nf3 d6 d4 cxd4 Qxd4 a6 Bg5 Nf6 Nc3 e6 O-O-O": "White castles long and puts the rook on the open d-file. The queen on d4 is somewhat exposed, so mind your development.",
+  "e4 c5 Nf3 d6 d4 cxd4 Qxd4 a6 Bg5 Nf6 Nc3 e6 O-O-O": "White castles long and puts the rook on the half-open d-file. The queen on d4 is somewhat exposed, so mind your development.",
   "e4 c5 Nf3 d6 d4 cxd4 Qxd4 a6 Bg5 Nf6 Nc3 e6 O-O-O Be7": "The bishop develops and prepares to castle. You do not want to lose time here.",
   "e4 c5 Nf3 d6 d4 cxd4 Qxd4 a6 Bg5 Nf6 Nc3 e6 O-O-O Be7 Qd3": "The queen retreats to d3 and avoids tempo losses. The queen is now away from your knights, and ...Nc6 will follow.",
   "e4 c5 Nf3 d6 d4 cxd4 Qxd4 a6 Bg5 Nf6 Nc3 e6 O-O-O Be7 Qd3 Nc6": "The knight develops and aims at d4 and b4. It also blocks the c-pawn so White can never open the c-file easily.",

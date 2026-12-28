@@ -25,7 +25,7 @@
    "id": "nimzowitschdef-advance",
    "n": "Advance: 3.e5 Bf5 4.Nf3 e6",
    "m": "e4 Nc6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nge7 O-O f6 exf6 gxf6 Nh4 Bg6 Nxg6 hxg6 c3 Qd6 h3 Nf5 Nd2 e5",
-   "end": "Hit the white center with ...f6 and ...e5, and keep your light bishop active outside the pawn chain. After the trades your pieces work well together."
+   "end": "If White takes on e5, recapture with the f pawn, then castle long. Your queen can later take on d5."
   },
   {
    "id": "nimzowitschdef-exd5",
@@ -37,7 +37,7 @@
    "id": "nimzowitschdef-kennedy-c4",
    "n": "Kennedy: 3.d5 Nce7 4.c4 Ng6",
    "m": "e4 Nc6 d4 e5 d5 Nce7 c4 Ng6 a3 Bc5 b4 Be7 Nf3 d6 Nc3 Nf6 h4 a5 b5 Bg4 g3 c6",
-   "end": "Break the clamp with ...c6 and ...a5, and put pressure on the long white pawn chain. Keep the g6 knight safe from h5."
+   "end": "Bring the a8 rook to c8 behind your c6 pawn, ready for the c file to open. ...h5 helps keep your g6 knight safe."
   },
   {
    "id": "nimzowitschdef-kennedy-nf3",
@@ -101,27 +101,27 @@
   },
   {
    "id": "nimzowitschdef-bogoljubow",
-   "n": "Bogoljubow: 3.d4 d5 4.Nc3",
+   "n": "Bogoljubow: 2.d4 d5 3.Nc3",
    "m": "e4 Nc6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nb4 Bd3 Nxd3+ cxd3 e6",
    "end": "You traded White's strong bishop and have a healthy position. Finish with ...Nf6, ...Be7 and castle."
   },
   {
    "id": "nimzowitschdef-kennedy-f4",
    "n": "Linksspringer: 3.d5 Nce7 4.f4",
-   "m": "e4 Nc6 d4 e5 d5 Nce7 f4 exf4 Nf3 Ng6 Nc3 Bc5 Bd3 Nh6 Qe2 O-O",
+   "m": "e4 Nc6 d4 e5 d5 Nce7 f4 exf4 Nf3 Ng6 Nc3 Bc5 Bd3 Nh6 Qe2 Ng4",
    "end": "You have won a pawn on f4 and your pieces are active. Keep the pawn or give it back for solid development."
   },
   {
    "id": "nimzowitschdef-kennedy-nc3",
    "n": "Linksspringer: 3.d5 Nce7 4.Nc3",
    "m": "e4 Nc6 d4 e5 d5 Nce7 Nc3 Ng6 Nf3 Bb4 Qd3 h6 h4 Bxc3+ Qxc3 d6 b3 f5",
-   "end": "White has more space but your structure is solid. Break with ...f5 or ...Nf6 and aim for counterplay in the center."
+   "end": "If White trades on f5, take back with the c8 bishop. Meet a check on b5 with ...Bd7."
   },
   {
    "id": "nimzowitschdef-advance-c3",
    "n": "Advance: 3.e5 Bf5 4.c3",
    "m": "e4 Nc6 d4 d5 e5 Bf5 c3 e6 Bd3 Bxd3 Qxd3 f6 f4 Be7 Nf3 Nh6",
-   "end": "The center is locked, so you attack White's pawn chain from the side. Hit it with ...f6 and ...g5 ideas, and place the knight on f5."
+   "end": "Castle, and if White takes on f6, recapture with the bishop. Then ...Qd7 connects your rooks."
   },
   {
    "id": "nimzowitschdef-paulsen",
@@ -133,7 +133,7 @@
    "id": "nimzowitschdef-kennedy-bg5",
    "n": "Linksspringer: 3.d5 Nce7 4.Bg5",
    "m": "e4 Nc6 d4 e5 d5 Nce7 Bg5 d6 c4 g6 Nc3 h6 Be3 f5 f3 Nf6 h3 c5",
-   "end": "The bishop retreated and you have good kingside play. Keep the center closed and attack with ...f5 and ...Nf6."
+   "end": "Bring your f8 bishop to g7, then use ...a6 and ...b5 to chip at White's pawns on the queenside."
   },
   {
    "id": "nimzowitschdef-declined-c3",
@@ -389,7 +389,6 @@
   "e4 Nc6 d4 e5 d5 Nce7 f4 exf4 Nf3 Ng6 Nc3 Bc5 Bd3": "White develops the bishop and prepares to castle.",
   "e4 Nc6 d4 e5 d5 Nce7 f4 exf4 Nf3 Ng6 Nc3 Bc5 Bd3 Nh6": "Develop the knight and clear the f-pawn so you can castle.",
   "e4 Nc6 d4 e5 d5 Nce7 f4 exf4 Nf3 Ng6 Nc3 Bc5 Bd3 Nh6 Qe2": "White develops the queen toward the kingside.",
-  "e4 Nc6 d4 e5 d5 Nce7 f4 exf4 Nf3 Ng6 Nc3 Bc5 Bd3 Nh6 Qe2 O-O": "Castle. You are a pawn up with a safe king.",
   "e4 Nc6 d4 e5 d5 Nce7 Nc3": "White develops and supports e4.",
   "e4 Nc6 d4 e5 d5 Nce7 Nc3 Ng6": "Reroute the knight to g6, where it eyes f4 and h4.",
   "e4 Nc6 d4 e5 d5 Nce7 Nc3 Ng6 Nf3": "White attacks e5, which your knight on g6 protects.",
@@ -447,7 +446,12 @@
   "e4 Nc6 Nf3 e5 c3 d5 Qa4 Bd7 exd5 Nd4 Qd1 Nxf3+ Qxf3": "White retakes with the queen.",
   "e4 Nc6 Nf3 e5 c3 d5 Qa4 Bd7 exd5 Nd4 Qd1 Nxf3+ Qxf3 Nf6": "Develop and attack the d5 pawn, which you can win back.",
   "e4 Nc6 Nf3 e5 c3 d5 Qa4 Bd7 exd5 Nd4 Qd1 Nxf3+ Qxf3 Nf6 Be2": "White develops and prepares to castle.",
-  "e4 Nc6 Nf3 e5 c3 d5 Qa4 Bd7 exd5 Nd4 Qd1 Nxf3+ Qxf3 Nf6 Be2 Bd6": "Develop the bishop and aim at the kingside. You will win the d5 pawn back with ...Nxd5."
+  "e4 Nc6 Nf3 e5 c3 d5 Qa4 Bd7 exd5 Nd4 Qd1 Nxf3+ Qxf3 Nf6 Be2 Bd6": "Develop the bishop and aim at the kingside. You will win the d5 pawn back with ...Nxd5.",
+  "e4 Nc6 Nf3 e5 c3 d5 Qa4 Bd7 exd5 Nd4 Nxd4": "Takes the knight, but your bishop on d7 is now looking straight at the queen on a4.",
+  "e4 Nc6 Nf3 e5 c3 d5 Qa4 Bd7 exd5 Nd4 Nxd4 Bxa4": "Takes the queen. Moving the knight from c6 opened this diagonal.",
+  "e4 Nc6 Nf3 e5 c3 d5 Qa4 Bd7 exd5 Nd4 Nxd4 Bxa4 Bb5+": "Gives a bishop to win a little back. After ...Bxb5 the knight on d4 recaptures.",
+  "e4 Nc6 Nf3 e5 c3 d5 Qa4 Bd7 exd5 Nd4 Nxd4 Bxa4 Bb5+ Bxb5": "Takes the bishop too. White gets one piece back on b5, and you still have a queen for a knight.",
+  "e4 Nc6 d4 e5 d5 Nce7 f4 exf4 Nf3 Ng6 Nc3 Bc5 Bd3 Nh6 Qe2 Ng4": "Jump in with the knight. It aims at f2 and e3, and your bishop on c5 already stops White from castling short."
  },
  "plans": {
   "summary": "Black plays ...Nc6 first and chooses the center fight later. Against 2.d4 you hit e4 with ...d5 or d4 with ...e5. White often gets more space, and Black gets pieces that work together and a position White may not know.",
@@ -478,6 +482,12 @@
    "m": "e4 Nc6 d4 d5 exd5 Qxd5 Nc3 Qxd4 Be3 Qe5 Nb5",
    "who": "them",
    "lesson": "After the queen grabs d4, trade queens with ...Qxd1+ at once. Retreating to e5 lets White play Nb5, threatening Nc7+ with a fork of king and rook."
+  },
+  {
+   "n": "6.Nxd4? Bxa4: the hidden bishop",
+   "m": "e4 Nc6 Nf3 e5 c3 d5 Qa4 Bd7 exd5 Nd4 Nxd4 Bxa4 Bb5+ Bxb5",
+   "who": "you",
+   "lesson": "5...Nd4 uncovers the bishop on d7 against the queen on a4. White has to move the queen, not take the knight."
   }
  ]
 }

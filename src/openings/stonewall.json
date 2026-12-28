@@ -44,7 +44,7 @@
    "id": "stonewall-g6",
    "n": "vs 3...g6",
    "m": "d4 d5 e3 Nf6 Bd3 g6 f4 Bg7 Nf3 O-O O-O c5 c3 b6 Nbd2 Ba6 Bxa6 Nxa6 Qe2",
-   "end": "Win back the light squares with Qe2, then play Ne5 and b3. With the light bishops gone, the game is calm and level, so improve your pieces slowly."
+   "end": "Put your knight on e5, then play b3 to get the c1 bishop going. With the light bishops gone, you can take your time."
   },
   {
    "id": "stonewall-bf5",
@@ -68,31 +68,31 @@
    "id": "stonewall-c6",
    "n": "vs 2...c6 (Slav setup)",
    "m": "d4 d5 e3 c6 Bd3 Nf6 f4 Bg4 Nf3 e6 O-O Bd6 Nbd2 Nbd7 Qe1",
-   "end": "Fix the center with the stonewall setup and aim for e5. The bishop pair is yours and the knight on e5 is the key piece."
+   "end": "Black may offer a bishop trade with ...Bf5. Play b3 and Bb2, then look for a chance to get a knight to e5."
   },
   {
    "id": "stonewall-bg6",
    "n": "vs 2...Bf5 3.Bd3 Bg6",
    "m": "d4 d5 e3 Bf5 Bd3 Bg6 Bxg6 hxg6 c4 e6 Nc3 Nf6 Nf3 Bd6 O-O O-O Qe2",
-   "end": "Trade the bishop for the one that guards their kingside and then play c4 for space. Black’s pawn on g6 is a small weakness."
+   "end": "If ...Ne4 comes, trade on d5 with your c4 pawn. Then your queen can go to b5 to hit both b7 and d5."
   },
   {
    "id": "stonewall-e6-bd6",
    "n": "vs 2...e6 and ...Bd6",
    "m": "d4 d5 e3 e6 Bd3 Nf6 f4 Bd6 Nf3 O-O O-O c5 c3 Nc6 Nbd2 Qc7 Ne5",
-   "end": "Same stonewall plan with a different order. Settle with Ne5, keep your pawns together and aim at the kingside."
+   "end": "Your e5 knight is strong. Play b3, and if ...cxd4 comes, take back with the e3 pawn to free your c1 bishop."
   },
   {
    "id": "stonewall-c5",
    "n": "vs 2...c5",
    "m": "d4 d5 e3 c5 c3 Nf6 Bd3 Nc6 f4 g6 Nf3 Bg7 O-O O-O Nbd2",
-   "end": "Answer 2...c5 with the usual Stonewall setup: c3, Bd3 and f4. The Stonewall pawns hold the center."
+   "end": "Jump in with Ne5. If ...Bf5 offers a bishop trade, taking it leaves Black with two pawns stacked on the f-file."
   },
   {
    "id": "stonewall-nbd7",
    "n": "vs 3...Nbd7",
    "m": "d4 d5 e3 Nf6 Bd3 Nbd7 f4 c5 c3 e6 Nf3 Be7 O-O O-O Nbd2",
-   "end": "Play f4 and c3 to build the wall. Black has a solid position, and you aim for a kingside attack."
+   "end": "If ...c4 comes, drop your bishop back to c2, then push e4 to open the center and get your pieces going."
   },
   {
    "id": "stonewall-e6-be7",
@@ -346,7 +346,11 @@
   "d4 g6 e3 Bg7 Bd3 d6 f4 Nf6 Nf3 O-O O-O c5": "Black attacks d4, so support the center with a quiet pawn move.",
   "d4 g6 e3 Bg7 Bd3 d6 f4 Nf6 Nf3 O-O O-O c5 c3": "Support d4 and keep a solid center. The pawn chain stays healthy.",
   "d4 g6 e3 Bg7 Bd3 d6 f4 Nf6 Nf3 O-O O-O c5 c3 Nc6": "More pressure on d4. You can answer by finishing development.",
-  "d4 g6 e3 Bg7 Bd3 d6 f4 Nf6 Nf3 O-O O-O c5 c3 Nc6 Nbd2": "Finish development while keeping d4 defended."
+  "d4 g6 e3 Bg7 Bd3 d6 f4 Nf6 Nf3 O-O O-O c5 c3 Nc6 Nbd2": "Finish development while keeping d4 defended.",
+  "d4 d5 e3 Nf6 Bd3 e6 f4 c5 c3 Nc6 Nf3 Bd6 O-O O-O Ne5 Nxe5": "Trades the knight and walks into a fork. You have two pawns that can take back on e5.",
+  "d4 d5 e3 Nf6 Bd3 e6 f4 c5 c3 Nc6 Nf3 Bd6 O-O O-O Ne5 Nxe5 dxe5": "Recaptures with the d-pawn and forks the bishop on d6 and the knight on f6. The f4 pawn guards it.",
+  "d4 d5 e3 Nf6 Bd3 e6 f4 c5 c3 Nc6 Nf3 Bd6 O-O O-O Ne5 Nxe5 dxe5 Bxe5": "Gives the bishop for a pawn, because Black can't save both pieces.",
+  "d4 d5 e3 Nf6 Bd3 e6 f4 c5 c3 Nc6 Nf3 Bd6 O-O O-O Ne5 Nxe5 dxe5 Bxe5 fxe5": "Takes the bishop and attacks the knight on f6 again. You are a bishop up for a pawn."
  },
  "plans": {
   "summary": "Your pawns on c3, d4, e3 and f4 make a wall Black can't easily break. The knight jumps to e5, the bishop on d3 aims at h7, and a rook can swing up to f3 and h3 to join the attack. The Stonewall works best against ...d5 and ...e6. When Black's light-squared bishop gets out early or Black plays ...d6, switch to a more flexible plan.",
@@ -377,6 +381,12 @@
    "m": "d4 d5 e3 Nf6 Bd3 e6 f4 c5 c3 Nc6 Nf3 Bd6 O-O O-O Ne5 Qc7 Nd2 b6 Rf3 Bb7 Rh3 a5 Bxh7+ Nxh7 Qh5",
    "who": "you",
    "lesson": "In the Stonewall, the d3 bishop and a rook on h3 both aim at h7. If Black makes a slow move instead of guarding h7, Bxh7+ followed by Qh5 breaks through."
+  },
+  {
+   "n": "8...Nxe5? 9.dxe5: the pawn fork",
+   "m": "d4 d5 e3 Nf6 Bd3 e6 f4 c5 c3 Nc6 Nf3 Bd6 O-O O-O Ne5 Nxe5 dxe5 Bxe5 fxe5",
+   "who": "you",
+   "lesson": "Your knight on e5 is backed by two pawns. If Black swaps it off while the bishop is on d6 and the knight is on f6, dxe5 forks them and wins a piece."
   }
  ]
 }

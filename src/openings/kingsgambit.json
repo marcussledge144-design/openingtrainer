@@ -127,13 +127,13 @@
    "id": "kingsgambit-declined-d6",
    "n": "Declined: 2...d6",
    "m": "e4 e5 f4 d6 Nf3 Nc6 Bc4 Be7 d3 Nf6 O-O O-O Nc3",
-   "end": "Black declines solidly. Develop your pieces, castle, and keep the f4 pawn ready to strike at e5 when the moment is right."
+   "end": "Watch for ...Na5 hitting your c4 bishop. A move like a4 gives you room, and after a trade on c4 you can recapture on f4 with the bishop."
   },
   {
    "id": "kingsgambit-accepted-bc5",
    "n": "Accepted: 3...Bc5 4.d4",
    "m": "e4 e5 f4 exf4 Nf3 Bc5 d4 Bb4+ c3 Be7 Bxf4 Nf6 Bd3",
-   "end": "You have a big center and the f4 pawn back. Develop, castle, and use the open f-file."
+   "end": "You have a big center and the f4 pawn back. Develop, castle, and use the half-open f-file."
   },
   {
    "id": "kingsgambit-becker",
@@ -151,13 +151,13 @@
    "id": "kingsgambit-falkbeer-qxd5",
    "n": "Falkbeer: 3.exd5 Qxd5 4.Nc3",
    "m": "e4 e5 f4 d5 exd5 Qxd5 Nc3 Qe6 fxe5 Qxe5+ Be2 Qg5 Nf3",
-   "end": "Black's queen came out early, so you gain time with Nc3. Open lines toward the black king while his queen is exposed."
+   "end": "Watch for ...Qxg2. Answer with Rg1 to gain time on the queen, then push d4 to open your bishops."
   },
   {
    "id": "kingsgambit-declined-bc5-nc6",
    "n": "Declined: 2...Nc6 3.Nf3 Bc5 4.Nxe5",
    "m": "e4 e5 f4 Nc6 Nf3 Bc5 Nxe5 Nf6 Nc3 O-O Be2 Nd4 Nf3",
-   "end": "Winning the pawn on e5 is a solid start. Develop calmly, castle, and answer the center play of Black with accurate moves."
+   "end": "You're a pawn up. If Black pushes ...d5, trade on d4, then play e5 to chase the f6 knight."
   },
   {
    "id": "kingsgambit-declined-nc6-d5",
@@ -175,7 +175,7 @@
    "id": "kingsgambit-accepted-bg4",
    "n": "Accepted: 3...d5 4.exd5 Bg4",
    "m": "e4 e5 f4 exf4 Nf3 d5 exd5 Bg4 d4 Nf6 Bb5+ Nbd7 O-O",
-   "end": "Black's bishop on g4 stays put but your d4 and bishop check give you tempo. Castle and pressure the pinned piece."
+   "end": "If Black takes on d5, check on e1 with the queen, then develop Nc3. Black's f4 pawn is a target."
   },
   {
    "id": "kingsgambit-kieseritzky-h5",
@@ -234,7 +234,7 @@
    "id": "kingsgambit-declined-d6-bg4",
    "n": "Declined: 2...d6 3.Nf3 Bg4",
    "m": "e4 e5 f4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Nc3",
-   "end": "You get the bishop pair. Develop with Nc3 and keep the f4 lever ready; the queen on f3 aims at f7 and b7."
+   "end": "Play b3 and Bb2, then castle long. Your queen on f3 and pawn on f4 give you room to push on the kingside."
   },
   {
    "id": "kingsgambit-accepted-bc5-bb6",
@@ -252,7 +252,7 @@
    "id": "kingsgambit-miles",
    "n": "Declined: Miles Defense 3...f5",
    "m": "e4 e5 f4 Nc6 Nf3 f5 exf5 e4 Ne5 Nf6 g4",
-   "end": "Black pushes pawns to hit your center. Take the f5 pawn and support it with g4; Black's king has few defenders."
+   "end": "You're a pawn up. Watch for ...Nh5 and ...Qh4+, and bring your queen to e2 to hit the e4 pawn."
   },
   {
    "id": "kingsgambit-declined-d6-bg4-bc4",
@@ -470,7 +470,7 @@
   "e4 e5 f4 exf4 Nf3 h6 d4 g5": "Black holds the pawn on f4 with ...g5. This is the usual idea, but it weakens the kingside.",
   "e4 e5 f4 exf4 Nf3 h6 d4 g5 g3": "g3 attacks the f4 pawn and opens the h-file for your rook. Black has to decide what to do.",
   "e4 e5 f4 exf4 Nf3 h6 d4 g5 g3 fxg3": "Black captures and opens lines. Recapture with the h-pawn to open the h-file.",
-  "e4 e5 f4 exf4 Nf3 h6 d4 g5 g3 fxg3 hxg3": "The h-file is open for your rook and the pawn on g5 is a target.",
+  "e4 e5 f4 exf4 Nf3 h6 d4 g5 g3 fxg3 hxg3": "The h-file is half-open for your rook and the pawn on g5 is a target.",
   "e4 e5 f4 exf4 Nf3 h6 d4 g5 g3 fxg3 hxg3 Bg7": "The bishop eyes d4. Guard it and develop; this line is about quick development.",
   "e4 e5 f4 exf4 Nf3 h6 d4 g5 g3 fxg3 hxg3 Bg7 Nc3": "Nc3 develops and adds control of the center. Your d4 pawn is defended by the queen and knight.",
   "e4 e5 f4 Nc6 Nf3 exf4": "Black takes the pawn and ignores development. Strike back in the center with d4.",
@@ -563,7 +563,7 @@
   "e4 e5 f4 Nf6 fxe5 Nxe4 Nf3 Ng5": "The knight challenges your knight on f3. Break with d4 and ask a question.",
   "e4 e5 f4 Nf6 fxe5 Nxe4 Nf3 Ng5 d4": "d4 supports e5 and builds the center. Black will take on f3.",
   "e4 e5 f4 Nf6 fxe5 Nxe4 Nf3 Ng5 d4 Nxf3+": "Black trades knights with check. Retake with the queen.",
-  "e4 e5 f4 Nf6 fxe5 Nxe4 Nf3 Ng5 d4 Nxf3+ Qxf3": "Qxf3 recaptures and attacks b7 and f7. You get a strong center and an open f-file.",
+  "e4 e5 f4 Nf6 fxe5 Nxe4 Nf3 Ng5 d4 Nxf3+ Qxf3": "Qxf3 recaptures and attacks b7 and f7. You get a strong center and a half-open f-file.",
   "e4 e5 f4 Nf6 fxe5 Nxe4 Nf3 Ng5 d4 Nxf3+ Qxf3 d6": "Black attacks e5. Bc4 attacks f7 and keeps the initiative.",
   "e4 e5 f4 Nf6 fxe5 Nxe4 Nf3 Ng5 d4 Nxf3+ Qxf3 d6 Bc4": "Bc4 attacks f7 and increases the pressure. Black's king is in danger.",
   "e4 e5 f4 g5": "Black's countergambit weakens the king. Take the pawn with fxe5.",

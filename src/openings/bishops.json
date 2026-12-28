@@ -76,19 +76,19 @@
    "id": "bishops-berlin-h6",
    "n": "Berlin: 3...h6",
    "m": "e4 e5 Bc4 Nf6 d3 h6 Nf3 d6 c3 Be7 O-O O-O Re1 c6 Bb3 Nbd7 Nbd2",
-   "end": "Build the Pianissimo setup: c3, Bb3, Nbd2 and Nf1. Then break with d4 when Black has no active plan, or play on the kingside with Nh4 and f4 ideas."
+   "end": "Push d4 to take more of the center, then play h3 so nothing can jump or pin on g4."
   },
   {
    "id": "bishops-berlin-be7",
    "n": "Berlin: 3...Be7",
    "m": "e4 e5 Bc4 Nf6 d3 Be7 Nf3 d6 O-O O-O c3 c6 Re1 Nbd7 Nbd2 Re8 Bb3",
-   "end": "Set up a slow center: Bb3, Nf1, Ng3 and then d4 or h3 and Nh2. You keep the bishop pair on a safe diagonal and wait for Black to commit."
+   "end": "Your pieces are ready for d4, so make that push. Add h3, and if ...b5 comes, hit it with a4."
   },
   {
    "id": "bishops-nc6-nf6",
    "n": "vs 2...Nc6: 3.d3 Nf6 4.Nf3 Bc5",
    "m": "e4 e5 Bc4 Nc6 d3 Nf6 Nf3 Bc5 c3 d6 O-O O-O Re1 a6 Bb3 Ba7 Nbd2 h6 h3",
-   "end": "You reach the Giuoco Pianissimo with a safe center. Play h3, Nf1 and Ng3, and push d4 only when Black cannot punish it."
+   "end": "Bring the d2 knight to f1, heading for g3 or e3. If the bishops come off on b3, take back with your queen and finish developing."
   },
   {
    "id": "bishops-boi-nc6",
@@ -106,7 +106,7 @@
    "id": "bishops-d6-h6",
    "n": "vs 2...d6 3.Nf3 h6",
    "m": "e4 e5 Bc4 d6 Nf3 h6 d4 exd4 Nxd4 Nf6 Nc3 Be7 O-O O-O Bf4 c6 Bb3",
-   "end": "You get an open center with active pieces. Aim the bishops at the kingside and use the extra space; castle and bring the rooks to the center."
+   "end": "Put a rook on e1 to back up the e4 pawn, then aim for e5. Your pieces have much more room than Black's."
   },
   {
    "id": "bishops-d6-be6",
@@ -124,7 +124,7 @@
    "id": "bishops-calabrese",
    "n": "Calabrese Countergambit: 2...f5",
    "m": "e4 e5 Bc4 f5 d3 Nf6 Nf3 Nc6 O-O Bc5 Nc3 fxe4 dxe4 d6 Ng5",
-   "end": "Black opened the f-file at the cost of the center. Castle, develop, and aim your pieces at e4, f7 and the weakened black king."
+   "end": "Black's king is still in the center. If ...Bg4 comes, move your queen to d3, then g3, and look for a knight jump to d5."
   },
   {
    "id": "bishops-khan",
@@ -141,8 +141,8 @@
   {
    "id": "bishops-d6-bg4",
    "n": "vs 2...d6 3.Nf3 Bg4",
-   "m": "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Nc3 c6 d3 Be7 Be3",
-   "end": "You gain the bishop pair by asking the bishop on g4 a question. Develop with Nc3, d3 and Be3, castle, and use your bishops in the open game."
+   "m": "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Qb3 d5 Qxb7 Nbd7 Bxd5",
+   "end": "You are two pawns up. Trade on d5 if Black offers it, bring the queen home and castle."
   },
   {
    "id": "bishops-d6-nc6",
@@ -194,7 +194,7 @@
   "e4 e5 Bc4 Nf6 d3 Nc6 Nc3 Bb4 Nf3 O-O O-O Bxc3 bxc3 d5": "Black strikes back in the center. The d5 pawn attacks your bishop and your e4 pawn.",
   "e4 e5 Bc4 Nf6 d3 Nc6 Nc3 Bb4 Nf3 O-O O-O Bxc3 bxc3 d5 exd5": "Take the pawn. This opens the e-file for your rook.",
   "e4 e5 Bc4 Nf6 d3 Nc6 Nc3 Bb4 Nf3 O-O O-O Bxc3 bxc3 d5 exd5 Nxd5": "Black recaptures with the knight. It sits in the center and eyes your c3 pawn.",
-  "e4 e5 Bc4 Nf6 d3 Nc6 Nc3 Bb4 Nf3 O-O O-O Bxc3 bxc3 d5 exd5 Nxd5 Re1": "Re1 puts the rook on the open e-file. Now e5 is attacked by your rook and your knight, so Black has to keep guarding it.",
+  "e4 e5 Bc4 Nf6 d3 Nc6 Nc3 Bb4 Nf3 O-O O-O Bxc3 bxc3 d5 exd5 Nxd5 Re1": "Re1 puts the rook on the half-open e-file. Now e5 is attacked by your rook and your knight, so Black has to keep guarding it.",
   "e4 e5 Bc4 Nf6 d3 Nc6 Nc3 Bc5": "Black puts the bishop on c5 instead, aiming at f2.",
   "e4 e5 Bc4 Nf6 d3 Nc6 Nc3 Bc5 Nf3": "Nf3 develops and attacks e5. It also guards your h2 pawn and gets you ready to castle.",
   "e4 e5 Bc4 Nf6 d3 Nc6 Nc3 Bc5 Nf3 O-O": "Black castles. Now the f6 knight is the main guard of Black's king.",
@@ -439,11 +439,6 @@
   "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3": "Black gives up the bishop for the knight, so you will have the two bishops.",
   "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3": "The queen recaptures and eyes f7 together with your bishop, so Black has to watch that pawn.",
   "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6": "Black attacks e4 and develops. Your queen on f3 defends the pawn for now.",
-  "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Nc3": "The knight adds a defender to e4 and develops. The queen and bishop still aim at f7.",
-  "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Nc3 c6": "Black prepares ...d5 to open the center and free the pieces.",
-  "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Nc3 c6 d3": "You solidify the center and open the c1 bishop. Black cannot easily open the position.",
-  "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Nc3 c6 d3 Be7": "Black prepares to castle and brings the bishop into play.",
-  "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Nc3 c6 d3 Be7 Be3": "The bishop develops and eyes the a7 pawn. You have the bishop pair and a solid center, and can castle long or play g4.",
   "e4 e5 Bc4 d6 Nf3 Nc6": "Black develops and defends e5, preparing to castle.",
   "e4 e5 Bc4 d6 Nf3 Nc6 c3": "You prepare d4 with the pawn, which also gives your bishop a retreat square.",
   "e4 e5 Bc4 d6 Nf3 Nc6 c3 Be7": "Black develops the bishop and prepares to castle.",
@@ -515,7 +510,16 @@
   "e4 e5 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bxd5": "Natural, since it takes a pawn. But Black's queen takes the bishop. Retreat with Bd3 instead.",
   "e4 e5 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bxd5 Qxd5": "The queen takes the bishop and attacks your knight on e4.",
   "e4 e5 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bxd5 Qxd5 Nc3": "Natural, since it attacks the queen. But it leaves g2 hanging.",
-  "e4 e5 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bxd5 Qxd5 Nc3 Qxg2": "The queen takes g2 and hits your rook on h1 and knight on g1. You are losing material."
+  "e4 e5 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bxd5 Qxd5 Nc3 Qxg2": "The queen takes g2 and hits your rook on h1 and knight on g1. You are losing material.",
+  "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Qb3": "Attack f7 and b7 together. With Black's light-squared bishop gone, nothing guards b7.",
+  "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Qb3 d5": "Black gives up a pawn to block your bishop.",
+  "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Qb3 d5 Qxb7": "Take on b7 anyway and attack the rook on a8.",
+  "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Qb3 d5 Qxb7 Nbd7": "Black develops, so the queen on d8 guards the rook.",
+  "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Qb3 d5 Qxb7 Nbd7 Bxd5": "Take the second pawn. You are two pawns up, and the bishop guards your queen.",
+  "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Qb3 Qd7": "Black guards f7 and forgets about b7.",
+  "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Qb3 Qd7 Qxb7": "Take the pawn and attack the rook on a8, which has no way out.",
+  "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Qb3 Qd7 Qxb7 Qc6": "Black offers a queen trade to save the rook.",
+  "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Qb3 Qd7 Qxb7 Qc6 Bb5": "Pin the queen to the king. It can't take your queen, and Black has to give it up for your bishop."
  },
  "plans": {
   "summary": "The Bishop's Opening puts your bishop on c4 at once and keeps your options open. You guard e4 with d3, bring the knights out to f3 and c3, castle, and then choose between a slow build up with c3 and Re1 or a quicker d4. Most games stay calm, with a few sharp tricks on f7.",
@@ -611,6 +615,12 @@
    "m": "e4 e5 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bxd5 Qxd5 Nc3 Qxg2",
    "who": "them",
    "lesson": "After 3...Nxe4 the recapture 4.Nxe4? runs into 4...d5, which forks your bishop and knight. Play 4.Qh5 instead. If you continue 5.Bxd5? Qxd5 6.Nc3 Qxg2, you lose a rook as well."
+  },
+  {
+   "n": "6...Qd7? 7.Qxb7",
+   "m": "e4 e5 Bc4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 Qb3 Qd7 Qxb7 Qc6 Bb5",
+   "who": "you",
+   "lesson": "After ...Bxf3 nothing guards b7. Qb3 hits f7 and b7 at once, and if Black only sees f7, you win the rook on a8 or the queen."
   }
  ]
 }

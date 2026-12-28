@@ -1,4 +1,4 @@
-# The 100 opening courses (Prompt 19)
+# The opening courses
 
 How the list was picked (Dec 19, 2026). We counted 366,572 rated blitz, rapid and classical games from players averaging 600 to 2000, taken from the first 645,272 games of the Lichess November 2026 database, which is public and free to use (CC0). We combined that with the main openings strong players use, so a learner can grow into them, and with "answer" courses for the annoying openings people meet most, such as the early queen attack, the Englund Gambit and the Stafford Gambit. The counts are in `src/tools/opcounts.json`, and the move trees the tools use are in `src/tools/optree_low.json` and `optree_high.json`.
 
@@ -30,12 +30,14 @@ The 37 original courses are kept and deepened. 63 new courses are added. Batch l
 
 **Refuted or close to it, no course:** Grob 1.g4 (-1.3), Halloween (-1.6), Fajarowicz (-1.2), Old Benoni ...e5 (-1.3), Latvian (-1.6), Damiano (-1.9), Borg 1...g5 (-2.0). The answer to them can still be a trap or common mistake in another course.
 
-**Batches**, most-played first. Two courses per agent, `check --engine 16` must say OK, then `py src/tools/slips.py <ids>` for common mistakes and `optools.py build`.
+**Batches**, most-played first. The ids of the finished ones: 1 `antiadvcaro`, `anticaronc3`, `frenchexchange`, `antialekhine`; 2 `carofantasy`, `maxlange`, `antibudapest`, `austrian`, `tartakower`, `symenglish`. Read every note and test the closing advice with the engine before adding a course: each finished draft so far had 15 to 25 wrong or empty claims that `check` can't see.
+
+How to work: Two courses per agent, `check --engine 16` must say OK, then `py src/tools/slips.py <ids>` for common mistakes and `optools.py build`.
 
 | Batch | White | Black |
 |---|---|---|
-| 1 | Caro-Kann Advance · Caro-Kann Classical and Two Knights · French Exchange · against the Alekhine (Four Pawns) | |
-| 2 | Caro-Kann Fantasy · Max Lange · against the Budapest · Austrian Attack against the Pirc | QGD Tartakower and Cambridge Springs · Symmetrical English |
+| 1 (done) | Caro-Kann Advance · Caro-Kann Classical and Two Knights · French Exchange · against the Alekhine (Four Pawns) | |
+| 2 (done) | Caro-Kann Fantasy · Max Lange · against the Budapest · Austrian Attack against the Pirc | QGD Tartakower and Cambridge Springs · Symmetrical English |
 | 3 | against the Grunfeld (Exchange) · Milner-Barry Gambit · Bowdler Attack 2.Bc4 · Barry Attack | Sicilian Four Knights · Caro-Kann ...Nd7 · Hungarian Defense · French Burn and McCutcheon |
 | 4 | Goring Gambit · Veresov · Botvinnik English · Samisch against the Nimzo | Sicilian Classical · Kalashnikov · Scheveningen · Open Ruy Lopez · Bird's Defense |
 | 5 | Rosentreter · Urusov · Belgrade · French Wing · Sicilian Wing | Classical Ruy · Schliemann · Modern Steinitz · Arkhangelsk · Smyslov ...g6 |

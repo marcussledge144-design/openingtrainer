@@ -44,7 +44,7 @@
    "id": "qga-a6-b5",
    "n": "...a6 and ...b5",
    "m": "d4 d5 c4 dxc4 Nf3 a6 e3 b5 a4 Bb7 b3 e6 bxc4 bxc4 Bxc4 Nf6 O-O Be7 Nc3 O-O Qe2 c5",
-   "end": "Your bishop on b7 rules the long diagonal and ...c5 challenges d4. Bring the knight to d7 or c6, and use the open b-file for your rook."
+   "end": "Bring your last knight to d7. If White pushes d5, trade it off with your e6 pawn and swap knights to ease the game."
   },
   {
    "id": "qga-e4-d5",
@@ -62,13 +62,13 @@
    "id": "qga-qa4",
    "n": "vs 3.Qa4+",
    "m": "d4 d5 c4 dxc4 Qa4+ c6 Qxc4 Bf5 Qb3 b5",
-   "end": "Black develops with ...Bf5 and ...b5 gains space on the queenside. You will play ...Nf6 and ...e6 next, with a comfortable game."
+   "end": "Play ...Nd7, then ...a5 and ...a4 to gain space and chase White's queen. Your king side pieces can follow."
   },
   {
    "id": "qga-somov",
    "n": "vs 3.e4 e5 4.Bxc4",
    "m": "d4 d5 c4 dxc4 e4 e5 Bxc4 Qxd4 Qxd4 exd4 Nf3 Nc6",
-   "end": "Trade queens and let the d4 pawn hold your extra material. Develop with ...Nf6 and ...Be7 and watch the e-file."
+   "end": "You're a pawn up thanks to the d4 pawn. A check with ...Bb4+ develops with gain of time. Then stay calm and welcome trades."
   },
   {
    "id": "qga-a6-e4",
@@ -96,13 +96,13 @@
   },
   {
    "id": "qga-classical-nc3",
-   "n": "Classical: 8.Nc3",
+   "n": "Classical: 7.Nc3",
    "m": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 Nc3 b5 Be2 Bb7 dxc5 Qxd1 Rxd1 Bxc5",
    "end": "Black's pieces are active and the queens are off. Play ...Nbd7 and castle, using the open d-file to your advantage."
   },
   {
    "id": "qga-classical-a4",
-   "n": "Classical: 8.a4 (Rubinstein)",
+   "n": "Classical: 7.a4 (Rubinstein)",
    "m": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 a4 Qc7 Qe2 Nc6 Nc3 Bd6 dxc5 Bxc5",
    "end": "Black develops freely and the bishops are active. Play ...O-O and ...Rd8 to finish development."
   },
@@ -286,7 +286,9 @@
   "d4 d5 c4 dxc4 Nf3 Nf6 g3 c5 Nc3": "White develops and adds pressure on d5 and e4. Capture on d4 when it helps.",
   "d4 d5 c4 dxc4 Nf3 Nf6 g3 c5 Nc3 e6": "...e6 supports the center and opens the f8 bishop. Next ...cxd4 or ...Nc6.",
   "d4 d5 c4 dxc4 Nf3 Nf6 g3 c5 Nc3 e6 Bg2": "The bishop eyes the long diagonal and the b7 pawn. Black develops and keeps the extra pawn.",
-  "d4 d5 c4 dxc4 Nf3 Nf6 g3 c5 Nc3 e6 Bg2 Nc6": "...Nc6 attacks d4 and develops a piece. Black will trade on d4 to ease the pressure."
+  "d4 d5 c4 dxc4 Nf3 Nf6 g3 c5 Nc3 e6 Bg2 Nc6": "...Nc6 attacks d4 and develops a piece. Black will trade on d4 to ease the pressure.",
+  "d4 d5 c4 dxc4 Nc3 Nf6 e4 e5 Nf3 exd4 Qxd4 Qxd4 Nxd4 Bc5 Bxc4": "Takes the pawn back and leaves the knight on d4 without a guard.",
+  "d4 d5 c4 dxc4 Nc3 Nf6 e4 e5 Nf3 exd4 Qxd4 Qxd4 Nxd4 Bc5 Bxc4 Bxd4": "Takes the knight. You are a clean piece up."
  },
  "plans": {
   "summary": "Black takes on c4 and gives the pawn back on good terms, using the time White spends to develop and hit the center with ...c5 or ...e5. White hopes for a big center and quick piece play.",
@@ -316,6 +318,12 @@
    "m": "d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3",
    "who": "them",
    "lesson": "Holding the c4 pawn with ...b5 and ...c6 against e3 and a4 opens the diagonal to your a8 rook, and Qf3 wins material. Give the pawn back and develop instead."
+  },
+  {
+   "n": "8.Bxc4? Bxd4: the loose knight",
+   "m": "d4 d5 c4 dxc4 Nc3 Nf6 e4 e5 Nf3 exd4 Qxd4 Qxd4 Nxd4 Bc5 Bxc4 Bxd4",
+   "who": "you",
+   "lesson": "7...Bc5 attacks the knight on d4. With the queens gone, nothing guards it, so 8.Bxc4 loses a piece. After a trade, check what was left without a guard."
   }
  ]
 }

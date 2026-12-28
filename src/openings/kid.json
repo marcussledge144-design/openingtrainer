@@ -45,7 +45,7 @@
    "id": "kid-fianchetto-classical",
    "n": "vs Fianchetto",
    "m": "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nbd7 Nc3 e5 e4 c6 h3 Qb6 Re1 exd4 Nxd4 Re8 Nc2 Nc5",
-   "end": "Keep piling up on e4 with ...Nc5, ...Re8 and ...Nfd7 or ...Be6, and use ...a5 to keep the c5 knight in place. Watch the d6 pawn: it is the one soft spot in Black's camp."
+   "end": "White wants b4 to chase your c5 knight, so have ...Ne6 ready. Then ...Qd8 and ...Nd7 regroup your pieces."
   },
   {
    "id": "kid-london",
@@ -75,7 +75,7 @@
    "id": "kid-bayonet",
    "n": "Bayonet Attack: 9.b4",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Nh5 Re1 f5 Ng5 Nf6 Bf3 c6 Bb2 cxd5 cxd5 Qb6 Qb3 h6 Ne6 Bxe6",
-   "end": "After 17.dxe6, the e6 pawn is cut off from White's other pawns. Aim your pieces at it, keep the f-pawn ready to open the f-file, and use the c-file. The engine calls the position level."
+   "end": "Watch for dxe6. Answer with ...fxe4, then take on e4 with your knight and bring a rook to c8."
   },
   {
    "id": "kid-gligoric",
@@ -159,7 +159,7 @@
    "id": "kid-vs-nc3",
    "n": "vs 2.Nc3 (Rare)",
    "m": "d4 Nf6 Nc3 d5 Bg5 h6 Bh4 c5 Bxf6 gxf6 e4 dxe4 dxc5 f5 Qxd8+ Kxd8",
-   "end": "Black has the open g-file and a sound structure for the endgame. Win back the c5 pawn with ...Nd7 or ...Na6 and keep the bishop pair in mind.",
+   "end": "Black has the half-open g-file and a sound structure for the endgame. Win back the c5 pawn with ...Nd7 or ...Na6 and keep the bishop pair in mind.",
    "rare": true
   },
   {
@@ -171,31 +171,31 @@
   },
   {
    "id": "kid-bd3",
-   "n": "Classical 6.Bd3 (Nge2)",
+   "n": "Classical 5.Bd3 (Nge2)",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Bd3 O-O Nge2 Nc6 O-O e5 d5 Nd4 f3 c5",
    "end": "The knight on d4 is strong and White's e2 knight is awkward. Play ...Nh5 and ...f5 next, or ...a6 and ...b5 on the queenside."
   },
   {
    "id": "kid-bg5-h6",
-   "n": "vs 5.Bg5 h6 (Averbakh style)",
-   "m": "d4 Nf6 c4 g6 Nc3 Bg7 Bg5 h6 Bh4 c5 d5 Qa5 Qd2 d6 e3 a6 Bd3 b5 cxb5 axb5",
-   "end": "Black has open lines on the queenside and good play for the pawn. The a-file and the b4 square give the rooks and knight targets."
+   "n": "vs 4.Bg5 h6 (Averbakh style)",
+   "m": "d4 Nf6 c4 g6 Nc3 Bg7 Bg5 h6 Bh4 c5 d5 Qa5 Qd2 d6 e3 a6 Bd3 b5 cxb5 Nbd7",
+   "end": "Castle, bring the knight to e5 and take back on a6 when it suits you. The a- and b-files are worth the pawn."
   },
   {
    "id": "kid-e3-d5",
-   "n": "vs 5.e3 (quiet)",
+   "n": "vs 4.e3 (quiet)",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e3 d5 Nf3 O-O h3 c5 dxc5 Ne4 Bd2 Na6 cxd5 Naxc5",
    "end": "Black has active pieces and good play against the isolated structure. Aim for ...Nxc3 and ...Qd6 and keep the center under watch."
   },
   {
    "id": "kid-bf4-d5",
-   "n": "vs 5.Bf4 (Grünfeld style)",
+   "n": "vs 4.Bf4 (Grünfeld style)",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 Bf4 d5 e3 O-O Rc1 c5 dxc5 Ne4 cxd5 Nxc3 bxc3 Qa5",
    "end": "Black has pressure on c3 and the center. Win back the c5 pawn with ...Qxc5 or ...Qxc3 and the bishop on g7 will dominate the long diagonal."
   },
   {
    "id": "kid-vs-g3-nf3",
-   "n": "vs 1.c4 and 3.g3",
+   "n": "vs 1.c4 and 2.g3",
    "m": "c4 Nf6 g3 g6 Bg2 Bg7 Nf3 O-O O-O d6 Nc3 Nbd7 d4 e5 e4 c6",
    "end": "Black has a solid King's Indian center. Play ...exd4 or ...Re8 and keep the e5 pawn supported."
   },
@@ -231,7 +231,7 @@
   },
   {
    "id": "kid-london-bd3",
-   "n": "vs London 6.Bd3",
+   "n": "vs London 4.Bd3",
    "m": "d4 Nf6 Bf4 g6 e3 Bg7 Bd3 c5 c3 cxd4 exd4 O-O Nf3 d6 O-O Nbd7",
    "end": "Black has an equal position with a solid structure. Aim for ...Nh5 to trade bishops or ...Qb6 on the queenside."
   },
@@ -249,43 +249,43 @@
   },
   {
    "id": "kid-santasiere",
-   "n": "vs 5.b4 (Santasiere)",
+   "n": "vs 4.b4 (Santasiere)",
    "m": "d4 Nf6 c4 g6 Nf3 Bg7 b4 d6 Bb2 O-O e3 c5 bxc5 dxc5",
    "end": "White has weakened the queen's side. Play ...Nc6 and ...Qa5 and push in the center with ...e5."
   },
   {
    "id": "kid-be3-ng4",
-   "n": "Classical 6.Be3 Ng4",
+   "n": "Classical 5.Be3 Ng4",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be3 Ng4 Bg5 h6 Bh4 c5",
    "end": "Black has gained a tempo and can fight for the center. Play ...Qb6 or ...Bxc3 next."
   },
   {
    "id": "kid-averbakh-h6",
-   "n": "Averbakh: 7.Bg5 h6",
+   "n": "Averbakh: 5.Bg5 h6",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Bg5 h6 Bc1 e5 d5 Na6",
    "end": "Black has an active setup with ...Nc5. Aim for ...Nh5 and ...f5."
   },
   {
    "id": "kid-kramer",
-   "n": "Kramer: 6.Nge2",
+   "n": "Kramer: 5.Nge2",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nge2 O-O h3 a6 Ng3 Nfd7 Be3 e5",
    "end": "Black has a solid setup. Push ...c5 and ...b5 when it works."
   },
   {
    "id": "kid-deferred-g3",
-   "n": "Deferred fianchetto: 6.g3",
+   "n": "Deferred fianchetto: 5.g3",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 g3 O-O Bg2 e5 Nge2 exd4 Nxd4 Re8",
    "end": "Black has an active game. Put pressure on e4 with ...Nc6 and ...Ng4."
   },
   {
    "id": "kid-semi-averbakh",
-   "n": "Semi-Averbakh: 7.Be3",
+   "n": "Semi-Averbakh: 6.Be3",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Be3 c5 d5 e6 Nf3 exd5",
    "end": "Black opens the position for the bishop on g7 and has equal chances."
   },
   {
    "id": "kid-averbakh-dxc5",
-   "n": "Averbakh: 7.Bg5 c5 8.dxc5",
+   "n": "Averbakh: 6.Bg5 c5 7.dxc5",
    "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5 c5 dxc5 Qa5 Bd2 Qxc5 Rc1 b6",
    "end": "Black wins the pawn back with a good game. Play ...Bb7 and ...Nbd7."
   },
@@ -297,13 +297,13 @@
   },
   {
    "id": "kid-smyslov-b4",
-   "n": "vs 3.g3 and b4 (Smyslov)",
+   "n": "vs 1.Nf3, g3 and b4 (Smyslov)",
    "m": "Nf3 Nf6 g3 g6 b4 Bg7 Bb2 O-O Bg2 d6 O-O Nbd7",
    "end": "Black has a solid setup. Play ...e5 and ...Re8 and strike in the center."
   },
   {
    "id": "kid-torre-e3",
-   "n": "vs Torre 5.e3",
+   "n": "vs Torre 4.e3",
    "m": "d4 Nf6 Nf3 g6 Bg5 Bg7 e3 O-O Nbd2 d6 c3 Nbd7 Be2 e5",
    "end": "Black has an active setup. Keep the center under pressure with ...Qe8 and ...h6."
   },
@@ -323,7 +323,7 @@
    "id": "kid-e3-bd3",
    "n": "vs 2.e3 and 3.Bd3",
    "m": "d4 Nf6 e3 g6 Bd3 Bg7 e4 d6 Nf3 c5 d5 e6",
-   "end": "Black strikes at the big center with ...c5 and ...e6, opening the position for the g7 bishop. Trade pawns and use the half-open files."
+   "end": "Trade with ...exd5 and castle. Then ...Bg4 pins the f3 knight and gets your last bishop out."
   }
  ],
  "notes": {
@@ -400,7 +400,7 @@
   "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Bg4 O-O Nbd7 h3": "White asks the bishop to decide. Taking on f3 is fine for Black.",
   "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Bg4 O-O Nbd7 h3 Bxf3": "Black gives up the bishop for the knight, which was the main helper for e4-e5. White's center is now easier to hold back.",
   "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Bg4 O-O Nbd7 h3 Bxf3 Bxf3": "White recaptures and has the bishop pair (two bishops against bishop and knight), but its center pawns are harder to push.",
-  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Bg4 O-O Nbd7 h3 Bxf3 Bxf3 Re8": "The rook goes to the open e-file and attacks e4. That makes e4-e5 even harder for White.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Bg4 O-O Nbd7 h3 Bxf3 Bxf3 Re8": "The rook goes to the half-open e-file and attacks e4. That makes e4-e5 even harder for White.",
   "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Bg4 O-O Nbd7 h3 Bxf3 Bxf3 Re8 Re1": "The rook defends e4 and gets ready for e5 later. White keeps everything protected before pushing.",
   "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Bg4 O-O Nbd7 h3 Bxf3 Bxf3 Re8 Re1 a6": "Black starts the queenside plan: ...a6 and ...b5 use Black's extra queenside pawn.",
   "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Bg4 O-O Nbd7 h3 Bxf3 Bxf3 Re8 Re1 a6 a4": "White stops ...b5 for now. Black answers by bringing a rook behind the b-pawn.",
@@ -812,7 +812,6 @@
   "d4 Nf6 c4 g6 Nc3 Bg7 Bg5 h6 Bh4 c5 d5 Qa5 Qd2 d6 e3 a6 Bd3": "The bishop develops and eyes b5 and the g6 pawn. White prepares Nf3.",
   "d4 Nf6 c4 g6 Nc3 Bg7 Bg5 h6 Bh4 c5 d5 Qa5 Qd2 d6 e3 a6 Bd3 b5": "Black pushes ...b5 to open the b-file and trade pawns. It also takes space on the queenside.",
   "d4 Nf6 c4 g6 Nc3 Bg7 Bg5 h6 Bh4 c5 d5 Qa5 Qd2 d6 e3 a6 Bd3 b5 cxb5": "White takes the pawn. Take back with the a-pawn and the a-file opens for your rook.",
-  "d4 Nf6 c4 g6 Nc3 Bg7 Bg5 h6 Bh4 c5 d5 Qa5 Qd2 d6 e3 a6 Bd3 b5 cxb5 axb5": "Black recaptures and opens the a-file for the rook. The pawn on b5 is a target but Black has active pieces.",
   "d4 Nf6 c4 g6 Nc3 Bg7 e3": "White plays a quiet move and prepares Nf3 and Be2. It also frees the f1 bishop.",
   "d4 Nf6 c4 g6 Nc3 Bg7 e3 d5": "Black strikes in the center at once, a Grünfeld idea. The pawn attacks c4.",
   "d4 Nf6 c4 g6 Nc3 Bg7 e3 d5 Nf3": "White develops the knight and watches the center. The pawn on c4 is still under attack.",
@@ -1028,7 +1027,8 @@
   "d4 Nf6 e3 g6 Bd3 Bg7 e4 d6 Nf3": "White develops the knight and covers the d4 and e5 squares. The kingside knight is out.",
   "d4 Nf6 e3 g6 Bd3 Bg7 e4 d6 Nf3 c5": "Black attacks the d4 pawn right away and opens the long diagonal. White has to decide how to meet it.",
   "d4 Nf6 e3 g6 Bd3 Bg7 e4 d6 Nf3 c5 d5": "White closes the center and gains space. The pawn on d5 shuts the g7 bishop from the queenside.",
-  "d4 Nf6 e3 g6 Bd3 Bg7 e4 d6 Nf3 c5 d5 e6": "Black challenges the d5 pawn and wants to open the position for the bishop. Trading on d5 gives Black active play."
+  "d4 Nf6 e3 g6 Bd3 Bg7 e4 d6 Nf3 c5 d5 e6": "Black challenges the d5 pawn and wants to open the position for the bishop. Trading on d5 gives Black active play.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 Bg5 h6 Bh4 c5 d5 Qa5 Qd2 d6 e3 a6 Bd3 b5 cxb5 Nbd7": "Develop before you take anything back. If White grabs a6, you get open lines on the queenside for the pawn."
  },
  "plans": {
   "summary": "Black lets White build a big center, then hits it with ...e5 or ...c5. When White closes the center with d5, the game becomes a race: Black storms the kingside with ...f5, ...f4, ...g5 and ...g4, while White breaks on the queenside with b4 and c5. Timing decides who gets there first.",

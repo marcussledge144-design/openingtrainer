@@ -30,7 +30,7 @@
    "id": "dutch-leningrad",
    "n": "Leningrad Variation",
    "m": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 Re1 e5 dxe5 dxe5 e4 Nc6 Nd5 fxe4 Ng5 Qd8 Nxe4 Nxe4 Bxe4 Nd4",
-   "end": "Your knight on d4 is a monster: no White pawn can ever chase it away. Follow up with ...c6 and ...Bf5 or ...Bh3, and use the open f-file for your rook."
+   "end": "Your knight on d4 is a monster: no White pawn can ever chase it away. Follow up with ...c6 and ...Bf5 or ...Bh3, and use the half-open f-file for your rook."
   },
   {
    "id": "dutch-bg5",
@@ -78,7 +78,7 @@
    "id": "dutch-nc3-bf4",
    "n": "vs 2.Nc3 and 3.Bf4",
    "m": "d4 f5 Nc3 Nf6 Bf4 d6 e3 g6 Nf3 Bg7 Bc4 e6 O-O O-O h3 Nc6 Re1 Kh8 Qd2 Ne4 Nxe4 fxe4 Nh2 e5",
-   "end": "You have the better game. The f-file is open for your rook and the f4 bishop is under fire. Follow with ...Qh4 or ...Qf6 and ...Bf5."
+   "end": "You have the better game. The f-file is half-open for your rook and the f4 bishop is under fire. Follow with ...Qh4 or ...Qf6 and ...Bf5."
   },
   {
    "id": "dutch-e3-nf3",
@@ -110,7 +110,7 @@
    "id": "dutch-fianchetto",
    "n": "vs 2.c4 and 3.g3",
    "m": "d4 f5 c4 Nf6 g3 g6 Bg2 Bg7 Nc3 O-O Nf3 d6 O-O c6 Qc2 a5 Rd1 Na6 a3 Nc7 b3 Rb8 Bb2 b5",
-   "end": "Play ...b5 to break on the queenside, and keep the f5 pawn solid. White is a bit more comfortable, but your position has no weaknesses."
+   "end": "Push ...a4 to crack open White's queenside, then trade on c4 and put your bishop on b7. Watch for d5."
   },
   {
    "id": "dutch-bf4-nf3",
@@ -122,7 +122,7 @@
    "id": "dutch-g3-nh3",
    "n": "vs 2.g3 and 3.Bg2 4.Nh3",
    "m": "d4 f5 g3 Nf6 Bg2 g6 Nh3 Bg7 O-O O-O c4 d6 d5 c6 Nc3 e5 dxe6 Bxe6 Qb3 Na6",
-   "end": "You have an open game after the e-pawn trade. Develop with ...Nc5 to hit the queen and use your bishop pair, but watch your b7 pawn."
+   "end": "If Qxb7 grabs a pawn, ...Nc5 hits the queen. If it then takes on c6, play ...Rc8 and keep chasing it."
   },
   {
    "id": "dutch-h3",
@@ -329,7 +329,7 @@
   "d4 f5 Nc3 Nf6 Bf4 d6 e3 g6 Nf3 Bg7 Bc4 e6 O-O O-O h3 Nc6 Re1 Kh8 Qd2 Ne4 Nxe4": "White trades the knight off to save the queen from the attack.",
   "d4 f5 Nc3 Nf6 Bf4 d6 e3 g6 Nf3 Bg7 Bc4 e6 O-O O-O h3 Nc6 Re1 Kh8 Qd2 Ne4 Nxe4 fxe4": "Take back with the pawn. The e4 pawn attacks the f3 knight, so it must move again.",
   "d4 f5 Nc3 Nf6 Bf4 d6 e3 g6 Nf3 Bg7 Bc4 e6 O-O O-O h3 Nc6 Re1 Kh8 Qd2 Ne4 Nxe4 fxe4 Nh2": "The knight has to retreat, and h2 is a passive square.",
-  "d4 f5 Nc3 Nf6 Bf4 d6 e3 g6 Nf3 Bg7 Bc4 e6 O-O O-O h3 Nc6 Re1 Kh8 Qd2 Ne4 Nxe4 fxe4 Nh2 e5": "Now ...e5 comes with a hit on the f4 bishop and the d4 pawn. Your rook on the open f-file also aims at f4.",
+  "d4 f5 Nc3 Nf6 Bf4 d6 e3 g6 Nf3 Bg7 Bc4 e6 O-O O-O h3 Nc6 Re1 Kh8 Qd2 Ne4 Nxe4 fxe4 Nh2 e5": "Now ...e5 comes with a hit on the f4 bishop and the d4 pawn. Your rook on the half-open f-file also aims at f4.",
   "d4 f5 Bg5 h6": "This kicks the bishop at once. It is playable, but now you must avoid a pile of pawn moves.",
   "d4 f5 Bg5 h6 Bh4": "The bishop stays on the diagonal and keeps an eye on e7.",
   "d4 f5 Bg5 h6 Bh4 g5": "Chasing the bishop again, but your kingside pawns are getting loose.",

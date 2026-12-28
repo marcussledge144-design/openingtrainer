@@ -36,7 +36,7 @@
    "id": "trompowsky-d5",
    "n": "vs ...d5",
    "m": "d4 Nf6 Bg5 d5 Bxf6 exf6 e3 c6 c4 dxc4 Bxc4 Bd6 Nc3 O-O Qc2 f5 Nge2",
-   "end": "Develop with Nf3 and O-O-O or O-O, then target Black's doubled f-pawns with Ng3 and Qd3. Watch for ...f5, which gives Black space."
+   "end": "Send your e2 knight back through g1 to f3, where it can watch e5. Then get your king castled."
   },
   {
    "id": "trompowsky-c5",
@@ -60,35 +60,35 @@
    "id": "trompowsky-e6-e3",
    "n": "vs ...e6 (quiet 3.e3)",
    "m": "d4 Nf6 Bg5 e6 e3 h6 Bh4 d5 Nd2 Be7 Ngf3 O-O Bd3",
-   "end": "Finish with c3, Bd3 and O-O, then look for e4 or a queenside plan. Black has to watch the bishop on h4 and your pressure on f6."
+   "end": "Meet ...c5 with c3 to keep your center firm. If ...cxd4 comes, take back with the e3 pawn to open the e-file."
   },
   {
    "id": "trompowsky-h6-bxf6",
-   "n": "vs ...h6: 4.Bxf6",
+   "n": "vs ...h6: 3.Bxf6",
    "m": "d4 Nf6 Bg5 h6 Bxf6 exf6 e3 d5 Bd3 Bd6 c3 O-O Ne2 Re8 Nd2 Nd7 O-O",
    "end": "White has a calm game: take the bishop pair away, then play on the king's side with f4 or a queen's side minority attack. The doubled f-pawns are Black's weakness."
   },
   {
    "id": "trompowsky-h6-bh4-g5",
-   "n": "vs ...h6: 4.Bh4 g5",
+   "n": "vs ...h6: 3.Bh4 g5",
    "m": "d4 Nf6 Bg5 h6 Bh4 g5 Bg3 Ne4 e3 d6 Bd3 Nxg3 hxg3 Bg7 c3",
-   "end": "The bishop pair and the open h-file are the prize. Aim for Qf3 or Ne2, castle long, and use the h-file against the weakened black king."
+   "end": "The bishop pair and the half-open h-file are the prize. Aim for Qf3 or Ne2, castle long, and use the h-file against the weakened black king."
   },
   {
    "id": "trompowsky-d6",
    "n": "vs ...d6",
    "m": "d4 Nf6 Bg5 d6 Bxf6 exf6 e3 Be6 Nf3 Nd7 Bd3 g6 O-O Bg7 c4",
-   "end": "Black has doubled f-pawns, so play for control of the center with c4 and Nc3. Keep pieces on and use the better pawn structure."
+   "end": "You have more space and Black has doubled f-pawns. Bring the b1 knight to c3, and support c4 with b3 if ...Nb6 comes."
   },
   {
    "id": "trompowsky-big-center",
    "n": "vs ...Be7: Big Center",
    "m": "d4 Nf6 Bg5 e6 e4 Be7 e5 Nd5 Bxe7 Qxe7 Nf3 Nc6 c4 Nb6 Nc3",
-   "end": "Black has traded a bishop for a knight but White has the extra center. Develop with Qd2 and Nf3 and watch the h-file."
+   "end": "Develop with Qd2 and Bd3, then castle long. Your pawns on d4 and e5 give you room, so expect ...d6 to challenge them."
   },
   {
    "id": "trompowsky-borg",
-   "n": "vs ...Ne4 4...g5 (Borg)",
+   "n": "vs ...Ne4 3...g5 (Borg)",
    "m": "d4 Nf6 Bg5 Ne4 Bf4 g5 Bc1 d5 f3 Nd6 Bxg5",
    "end": "White has won a pawn and the bishop on g5 hits the kingside. Finish development with e3, Nc3 and Nd2, and keep Black from using the g-file."
   },
@@ -96,7 +96,7 @@
    "id": "trompowsky-nc6",
    "n": "vs ...Nc6",
    "m": "d4 Nf6 Bg5 Nc6 Nc3 d5 Bxf6 exf6 e3 Be6 Bd3 Bd6 Nge2",
-   "end": "Remove the knight, keep your center solid and develop the kingside. Black has the bishop pair but weak pawns."
+   "end": "Black may jump to b4 to chase your d3 bishop. Push e4 to challenge the center, then get your king castled."
   },
   {
    "id": "trompowsky-ne4-d5-f3",
@@ -108,13 +108,13 @@
    "id": "trompowsky-ne4-e6",
    "n": "vs ...Ne4 and ...e6",
    "m": "d4 Nf6 Bg5 Ne4 Bf4 e6 Nd2 Bb4 c3 Nxd2 Qxd2 Be7 e4 d6 Nf3",
-   "end": "Challenge the knight with Nd2 and take the center with e4 once the pieces trade. You keep more space."
+   "end": "Your two center pawns give you space. Develop with Bd3, castle, and if ...b5 comes, hit it with a4."
   },
   {
    "id": "trompowsky-e6-d6",
    "n": "vs ...e6 and ...d6",
    "m": "d4 Nf6 Bg5 e6 e4 d6 Nc3 Nbd7 Qd2 h6 Bf4 Be7 O-O-O O-O Nf3",
-   "end": "Build the full center with e4 and Nc3. After the bishop retreats to f4, castle long and push the kingside pawns."
+   "end": "If ...c5 hits your d4 pawn, push e5 to attack the f6 knight and open up Black's d6 pawn."
   },
   {
    "id": "trompowsky-d5-gxf6",
@@ -126,19 +126,19 @@
    "id": "trompowsky-g6-nc3",
    "n": "vs ...g6: 3.Nc3",
    "m": "d4 Nf6 Bg5 g6 Nc3 d5 Bxf6 exf6 e3 Bg7 Bd3 c6 Nge2",
-   "end": "Develop with Nc3 first and exchange on f6 when Black commits to ...d5. Black gets doubled pawns and no easy break."
+   "end": "Castle, then look to gain queenside space with a4 and a5. Black's doubled f-pawns are a long term weakness."
   },
   {
    "id": "trompowsky-c6",
    "n": "vs ...c6",
    "m": "d4 Nf6 Bg5 c6 Bxf6 exf6 e3 d5 c4 dxc4 Bxc4 Bd6 Nc3 O-O Nf3",
-   "end": "Trade the knight, build a solid center with e3 and c4, and develop naturally. Black has the bishop pair idea but a flawed structure."
+   "end": "Castle now. Black's doubled f-pawns are a weakness, and a later d5 push can open the game for your bishop."
   },
   {
    "id": "trompowsky-e6-h6-bb4",
    "n": "vs ...e6 and ...h6: 5...Bb4",
    "m": "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 Bb4 e5 Qe7 Qd3 Nc6 Nf3",
-   "end": "Take the bishop pair away and develop with Nc3. Black pins the knight, so build with Bd3 and Nge2 and castle."
+   "end": "If ...Bxc3+ comes, take back with your queen. After a queen trade on b4, Kd2 guards c2 and keeps your king active."
   }
  ],
  "notes": {
@@ -258,7 +258,7 @@
   "d4 Nf6 Bg5 h6 Bh4 g5 Bg3 Ne4 e3 d6 Bd3 Nxg3": "Black trades the strong knight for the bishop. This opens the h-file for White's rook.",
   "d4 Nf6 Bg5 h6 Bh4 g5 Bg3 Ne4 e3 d6 Bd3 Nxg3 hxg3": "White recaptures and opens the h-file. The rook on h1 now eyes the weak h6 pawn.",
   "d4 Nf6 Bg5 h6 Bh4 g5 Bg3 Ne4 e3 d6 Bd3 Nxg3 hxg3 Bg7": "Black develops the bishop to the long diagonal and hits d4. White should support that pawn.",
-  "d4 Nf6 Bg5 h6 Bh4 g5 Bg3 Ne4 e3 d6 Bd3 Nxg3 hxg3 Bg7 c3": "Supports the d4 pawn so the bishop on g7 cannot win it. White keeps a safe center and the open h-file.",
+  "d4 Nf6 Bg5 h6 Bh4 g5 Bg3 Ne4 e3 d6 Bd3 Nxg3 hxg3 Bg7 c3": "Supports the d4 pawn so the bishop on g7 cannot win it. White keeps a safe center and the half-open h-file.",
   "d4 Nf6 Bg5 d6": "Black blocks the e-pawn plans and prepares ...e5 or ...Nbd7. White can still take on f6 to damage the pawns.",
   "d4 Nf6 Bg5 d6 Bxf6": "Trades the bishop for the knight to double Black's pawns. Black's structure will stay a little loose.",
   "d4 Nf6 Bg5 d6 Bxf6 exf6": "Black recaptures and opens the f8 bishop. The doubled f-pawns are a weakness but control e5 and g5.",
@@ -345,7 +345,7 @@
   "d4 Nf6 Bg5 g6 Nc3 d5 Bxf6 exf6 e3 Bg7 Bd3 c6 Nge2": "Develop and keep options open for f4 or Ng3 later.",
   "d4 Nf6 Bg5 c6": "Black prepares ...d5 and a solid Slav-style setup. Your bishop is not in danger, but you can trade it at the right moment.",
   "d4 Nf6 Bg5 c6 Bxf6": "Trade the bishop for the knight. Black gets the bishop pair, but the recapture on f6 gives Black doubled f-pawns that are hard to use.",
-  "d4 Nf6 Bg5 c6 Bxf6 exf6": "Black recaptures with the e-pawn to keep the center pawns, but the f-pawns are doubled and the e-file is open.",
+  "d4 Nf6 Bg5 c6 Bxf6 exf6": "Black recaptures with the e-pawn to keep the center pawns, but the f-pawns are doubled and the e-file is half-open.",
   "d4 Nf6 Bg5 c6 Bxf6 exf6 e3": "Support d4 and open the diagonal of the f1 bishop. You will build the center with c4 and Nc3.",
   "d4 Nf6 Bg5 c6 Bxf6 exf6 e3 d5": "Black takes space in the center and aims for a solid structure.",
   "d4 Nf6 Bg5 c6 Bxf6 exf6 e3 d5 c4": "Attack the d5 pawn right away so Black has to decide what to do with the center.",
@@ -360,7 +360,18 @@
   "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 Bb4 e5 Qe7": "The queen retreats and still guards the bishop on b4.",
   "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 Bb4 e5 Qe7 Qd3": "Protect d4 and prepare to develop the kingside. The queen also guards the pinned knight.",
   "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 Bb4 e5 Qe7 Qd3 Nc6": "Black attacks d4 and e5 with the knight, so bring up a defender.",
-  "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 Bb4 e5 Qe7 Qd3 Nc6 Nf3": "Develop the knight to guard d4 and e5. A later a3 can break the pin."
+  "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 Bb4 e5 Qe7 Qd3 Nc6 Nf3": "Develop the knight to guard d4 and e5. A later a3 can break the pin.",
+  "d4 Nf6 Bg5 h6 Bh4 g5 Bg3 Ne4 e3 f6": "Black pushes to shoo your pieces, but this opens the diagonal from h5 to the king. Nothing can block on f7.",
+  "d4 Nf6 Bg5 h6 Bh4 g5 Bg3 Ne4 e3 f6 Qh5#": "Checkmate. The queen reaches h5 along the open line, and the king has no square and no defender.",
+  "d4 Nf6 Bg5 e6 e4 Nxe4": "The knight grabs the e4 pawn, forgetting that your g5 bishop looks through to d8. The queen is left undefended.",
+  "d4 Nf6 Bg5 e6 e4 Nxe4 Bxd8": "Take the queen. The knight on e4 moved out of the way, so your bishop captures on d8.",
+  "d4 Nf6 Bg5 e6 e4 Nxe4 Bxd8 Bb4+": "Black throws in a check to get something back before taking your bishop.",
+  "d4 Nf6 Bg5 e6 e4 Nxe4 Bxd8 Bb4+ c3": "Block with the pawn, which also attacks the checking bishop. You keep a queen against Black's smaller pieces.",
+  "d4 Nf6 Bg5 e6 e4 Nxe4 Bxd8 Bb4+ c3 Kxd8": "Black takes your bishop back. You have won a queen for a bishop and a pawn, and your c3 pawn can take the b4 bishop next.",
+  "d4 Nf6 Bg5 c6 e3": "A quiet pawn move leaves g5 undefended and the a5 to e1 line open. Black can check and hit the bishop at once.",
+  "d4 Nf6 Bg5 c6 e3 Qa5+": "The queen gives check and also looks along the fifth rank at your g5 bishop. You can only answer one threat.",
+  "d4 Nf6 Bg5 c6 e3 Qa5+ c3": "You block the check. The bishop on g5 has no more time.",
+  "d4 Nf6 Bg5 c6 e3 Qa5+ c3 Qxg5": "Black takes the bishop. Trading it on f6 before playing e3 keeps everything defended."
  },
  "plans": {
   "summary": "You get your bishop out early with Bg5 and aim to either damage Black's pawns with Bxf6 or gain time when the knight jumps to e4. You then take the center with e3, c4 or e4 and develop calmly.",
@@ -391,6 +402,24 @@
    "m": "d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nxc3 Nxc3",
    "who": "you",
    "lesson": "After f3 and c3, if Black's knight takes the pawn on c3, simply recapture with your b1 knight. Black has given up a knight for a pawn."
+  },
+  {
+   "n": "5...f6 6.Qh5#: the open diagonal",
+   "m": "d4 Nf6 Bg5 h6 Bh4 g5 Bg3 Ne4 e3 f6 Qh5#",
+   "who": "you",
+   "lesson": "Black's ...g5 has loosened the king. 5...f6 opens the line from h5 to e8, and 6.Qh5 is mate. The knight on e4 cannot help."
+  },
+  {
+   "n": "3...Nxe4 4.Bxd8: the pin was on the queen",
+   "m": "d4 Nf6 Bg5 e6 e4 Nxe4 Bxd8 Bb4+ c3 Kxd8",
+   "who": "you",
+   "lesson": "3...Nxe4 grabs a pawn and forgets the g5 bishop is aimed at d8. 4.Bxd8 takes the queen. Black gets back only a bishop, and your c3 pawn hits another one."
+  },
+  {
+   "n": "3.e3 Qa5+: check and the g5 bishop falls",
+   "m": "d4 Nf6 Bg5 c6 e3 Qa5+ c3 Qxg5",
+   "who": "them",
+   "lesson": "3.e3 looks normal but lets Black's queen come to a5 with check. The same queen looks along the fifth rank at g5, so you lose the bishop. Take on f6 with Bxf6 first."
   }
  ]
 }

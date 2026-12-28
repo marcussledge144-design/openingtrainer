@@ -77,7 +77,7 @@
    "id": "slav-e3-nf6",
    "n": "3.e3 Nf6: Meran setup",
    "m": "d4 d5 c4 c6 e3 Nf6 Nc3 e6 Nf3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7 O-O a6 e4 c5",
-   "end": "The Meran: after ...a6 and ...c5, your queenside majority breaks the center. Black has a good game."
+   "end": "If White pushes d5, ...Bd6 develops your last bishop and gets ready to castle. Your b5 and c5 pawns take space."
   },
   {
    "id": "slav-exchange-bf4",
@@ -89,7 +89,7 @@
    "id": "slav-exchange-nf3",
    "n": "Exchange: 4.Nf3 Nc6",
    "m": "d4 d5 c4 c6 cxd5 cxd5 Nf3 Nc6 Nc3 Nf6 Bg5 Bf5 e3 e6 Qb3 Bb4",
-   "end": "Develop with pressure on d4 and c3. The position is level."
+   "end": "The c3 knight is pinned, so pile on with ...Qa5. Then castle, and your king is safe while you keep the pressure."
   },
   {
    "id": "slav-geller",
@@ -144,14 +144,14 @@
   {
    "id": "slav-exchange-bg5",
    "n": "Exchange: 5.Bg5",
-   "m": "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bg5 Nc6 e3 e6 Nf3 Be7",
+   "m": "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bg5 e6 e3 Nc6 Nf3 Be7",
    "end": "Develop calmly and unpin with ...O-O, then use the open c-file and the d5 pawn pressure on d4."
   },
   {
    "id": "slav-g3-dxc4",
    "n": "vs 4.g3: 4...dxc4",
    "m": "d4 d5 c4 c6 Nf3 Nf6 g3 dxc4 Bg2 Nbd7 O-O Nb6",
-   "end": "Hold the c4 pawn with ...Nb6 and ...e6 or ...Bf5. White has to find enough compensation for the pawn."
+   "end": "You're a pawn up, and your b6 knight guards c4. Play ...g6 and ...Bg7, castle, and trade pieces when you can."
   }
  ],
  "notes": {
@@ -197,7 +197,7 @@
   "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 Bf5 Nf3 e6 Bb5 Nd7 O-O Be7": "The bishop comes out and you are one move from castling.",
   "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 Bf5 Nf3 e6 Bb5 Nd7 O-O Be7 Bxc6": "White gives up the bishop to change your pawn structure.",
   "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 Bf5 Nf3 e6 Bb5 Nd7 O-O Be7 Bxc6 bxc6": "Take toward the center. Your pawns on c6 and d5 hold the center and the b-file opens for your rook.",
-  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 Bf5 Nf3 e6 Bb5 Nd7 O-O Be7 Bxc6 bxc6 Rc1": "The rook lines up against your c6 pawn on the open c-file.",
+  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 Bf5 Nf3 e6 Bb5 Nd7 O-O Be7 Bxc6 bxc6 Rc1": "The rook lines up against your c6 pawn on the half-open c-file.",
   "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 Bf5 Nf3 e6 Bb5 Nd7 O-O Be7 Bxc6 bxc6 Rc1 Rc8": "Guard c6 with the rook so it never becomes a free target.",
   "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 Bf5 Nf3 e6 Bb5 Nd7 O-O Be7 Bxc6 bxc6 Rc1 Rc8 Re1": "White prepares the e3-e4 push to open the center.",
   "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 Bf5 Nf3 e6 Bb5 Nd7 O-O Be7 Bxc6 bxc6 Rc1 Rc8 Re1 O-O": "Castle. Your king is safe and both sides have finished developing.",
@@ -412,17 +412,31 @@
   "d4 d5 c4 c6 Nf3 Nf6 Qb3 dxc4 Qxc4 Bf5 Nc3 e6 Bg5": "The bishop attacks your f6 knight.",
   "d4 d5 c4 c6 Nf3 Nf6 Qb3 dxc4 Qxc4 Bf5 Nc3 e6 Bg5 Be7": "Break the pin and prepare to castle.",
   "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bg5": "The bishop attacks your f6 knight and prepares to pin it.",
-  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bg5 Nc6": "Attack d4 and develop with tempo. The knight on c6 also eyes b4 and e5 and keeps the c-file in your hands.",
-  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bg5 Nc6 e3": "White defends d4 and prepares Nf3 and Bd3.",
-  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bg5 Nc6 e3 e6": "Support d5 and free the f8 bishop.",
-  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bg5 Nc6 e3 e6 Nf3": "White completes development and supports d4.",
-  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bg5 Nc6 e3 e6 Nf3 Be7": "Prepare to castle and unpin the knight.",
+  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bg5 e6": "Support d5 and free the f8 bishop.",
+  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bg5 e6 e3": "White defends d4 and prepares Nf3 and Bd3.",
+  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bg5 e6 e3 Nc6": "Develop and add pressure on d4. The knight on c6 also eyes b4 and e5.",
+  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bg5 e6 e3 Nc6 Nf3": "White completes development and supports d4.",
+  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bg5 e6 e3 Nc6 Nf3 Be7": "Prepare to castle and unpin the knight.",
   "d4 d5 c4 c6 Nf3 Nf6 g3 dxc4": "Take the pawn. White has to show enough compensation for it.",
   "d4 d5 c4 c6 Nf3 Nf6 g3 dxc4 Bg2": "The bishop on g2 pressures c6 and the long diagonal.",
   "d4 d5 c4 c6 Nf3 Nf6 g3 dxc4 Bg2 Nbd7": "Develop and prepare ...Nb6 to hold the c4 pawn.",
   "d4 d5 c4 c6 Nf3 Nf6 g3 dxc4 Bg2 Nbd7 O-O": "White castles and keeps developing.",
   "d4 d5 c4 c6 Nf3 Nf6 g3 dxc4 Bg2 Nbd7 O-O Nb6": "The knight defends c4, so you keep the extra pawn.",
-  "d4 d5 c4 c6 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Bg4": "Pin the f3 knight to the queen and develop at the same time. Follow with ...e6 and ...Nbd7 and castle; you are a pawn up."
+  "d4 d5 c4 c6 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Bg4": "Pin the f3 knight to the queen and develop at the same time. Follow with ...e6 and ...Nbd7 and castle; you are a pawn up.",
+  "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e3 b5 a4 a6": "a6 supports b5 and looks sensible, but the a-file pin makes it fail. 6...b4 was right.",
+  "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e3 b5 a4 a6 axb5": "axb5 strikes. If ...axb5 next, your rook on a8 hangs.",
+  "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e3 b5 a4 a6 axb5 cxb5": "cxb5 is forced to keep material, but b5 is now a target.",
+  "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e3 b5 a4 a6 axb5 cxb5 Nxb5": "Nxb5 wins the pawn back. Your a6 pawn cannot take on b5 without losing the a8 rook.",
+  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3": "Nf3 develops and keeps the position symmetrical.",
+  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6": "Nc6 develops and pressures d4.",
+  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bg5": "Bg5 pins the f6 knight and aims at d5.",
+  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bg5 Ne4": "Ne4 moves out of the pin and attacks the g5 bishop.",
+  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bg5 Ne4 Nxd5": "Nxd5 takes a pawn your queen still guards. White loses a knight.",
+  "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bg5 Ne4 Nxd5 Qxd5": "Qxd5 wins the knight. You have a piece for a pawn.",
+  "d4 d5 c4 c6 Nc3 Nf6 e3 Bf5 cxd5 cxd5 Qb3 Bc8 Nxd5": "Nxd5 counts your defenders wrong. Your queen and knight both cover d5.",
+  "d4 d5 c4 c6 Nc3 Nf6 e3 Bf5 cxd5 cxd5 Qb3 Bc8 Nxd5 Nxd5": "Nxd5 takes the knight, the right recapture.",
+  "d4 d5 c4 c6 Nc3 Nf6 e3 Bf5 cxd5 cxd5 Qb3 Bc8 Nxd5 Nxd5 Qxd5": "Qxd5 grabs the second knight with the queen, but your queen still sees d5.",
+  "d4 d5 c4 c6 Nc3 Nf6 e3 Bf5 cxd5 cxd5 Qb3 Bc8 Nxd5 Nxd5 Qxd5 Qxd5": "Qxd5 wins the queen. White got only a knight and a pawn for it."
  },
  "plans": {
   "summary": "Black backs up d5 with ...c6 and gets the light bishop out to f5 or g4 before playing ...e6. Often Black takes on c4 and makes White spend time winning the pawn back. White wants e4 and a big center.",
@@ -453,6 +467,24 @@
    "m": "d4 d5 c4 c6 Nf3 Nf6 Qc2 dxc4 Qxc4 Bf5 Nc3 e6 g3 Nbd7 Bg2 Be7 O-O O-O e4 Nxe4 Nxe4 Bxe4",
    "who": "you",
    "lesson": "When your knight on f6 and bishop on f5 both hit e4, an early e4 push often just loses a pawn. Count attackers and defenders, then take."
+  },
+  {
+   "n": "6...a6? 7.axb5: the b5 pawn cannot be held",
+   "m": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e3 b5 a4 a6 axb5 cxb5 Nxb5",
+   "who": "them",
+   "lesson": "Supporting b5 with ...a6 fails because of the pin on the a file. 7.axb5 cxb5 8.Nxb5 wins the pawn back, since ...axb5 would lose the a8 rook. Play 6...b4 instead."
+  },
+  {
+   "n": "7.Nxd5? Qxd5: White drops a knight",
+   "m": "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bg5 Ne4 Nxd5 Qxd5",
+   "who": "you",
+   "lesson": "White grabs d5 thinking the pawn is loose, but your queen guards it. 7...Qxd5 wins a knight for a pawn."
+  },
+  {
+   "n": "7.Nxd5? Qxd5: the d5 pawn was guarded",
+   "m": "d4 d5 c4 c6 Nc3 Nf6 e3 Bf5 cxd5 cxd5 Qb3 Bc8 Nxd5 Nxd5 Qxd5 Qxd5",
+   "who": "you",
+   "lesson": "White takes on d5 with knight and queen, counting one defender too few. After 7...Nxd5 8.Qxd5 Qxd5 you have won the queen for a knight."
   }
  ]
 }

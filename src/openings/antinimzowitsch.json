@@ -28,23 +28,23 @@
    "id": "antinimzowitsch-advance-e6",
    "n": "Advance: 2...d5 3.e5 e6 4.Nf3",
    "m": "e4 Nc6 d4 d5 e5 e6 Nf3 Nge7 h4 f6 Nc3 Bd7 Bd3 Nb4 Be2 Nbc6 h5 Nf5 Bf4",
-   "end": "Castle, keep e5 defended and use h5 and Nc3 to squeeze Black. You have more space and the more active pieces."
+   "end": "Watch for ...fxe5 and take back with your d-pawn. Your c3 knight can then grab the d5 pawn if Black leaves it loose."
   },
   {
    "id": "antinimzowitsch-advance-f6",
    "n": "Advance: 2...d5 3.e5 f6 4.f4",
    "m": "e4 Nc6 d4 d5 e5 f6 f4 fxe5 fxe5 Bf5 Nf3 e6 Bd3 Nge7 O-O Qd7 c3 Nd8 Be2 Ng6 h4",
-   "end": "Castle, keep e5 and d4 defended and use h4-h5 to chase the knight. You have more space and more active pieces."
+   "end": "Your king is safe and you have more space. If Black pins with ...Bg4, jump your knight to g5, and use h5 to chase the g6 knight."
   },
   {
    "id": "antinimzowitsch-kennedy-c4",
-   "n": "3...e5 4.d5 Nce7 5.c4",
+   "n": "2...e5 3.d5 Nce7 4.c4",
    "m": "e4 Nc6 d4 e5 d5 Nce7 c4 Ng6 a3 Bc5 b4 Be7 Nf3 d6 Nc3 Nf6 h4 a5 b5 Bg4 g3",
    "end": "Keep the center closed, support h4-h5, and play Be2 and O-O. You have a big space advantage and Black has to break through with a lever."
   },
   {
    "id": "antinimzowitsch-kennedy-nd4",
-   "n": "3...e5 4.d5 Nd4 5.c3",
+   "n": "2...e5 3.d5 Nd4 4.c3",
    "m": "e4 Nc6 d4 e5 d5 Nd4 c3 Nb5 Bxb5 c6 Ba4 cxd5 exd5 Bc5 b4",
    "end": "You are a full piece ahead. Develop your pieces, castle and trade when you can; keep your king safe and avoid unnecessary risks."
   },
@@ -58,7 +58,7 @@
    "id": "antinimzowitsch-e6-nf3",
    "n": "2...e6 3.Nf3 d5 4.e5",
    "m": "e4 Nc6 d4 e6 Nf3 d5 e5 Nge7 h4 f6 Nc3 Bd7 Bd3 Nb4 Be2",
-   "end": "Castle and keep e5 defended. Use h5 to squeeze Black and play Nc3, Be3 and Qd2 to finish the setup."
+   "end": "If the b4 knight drops to f5, push g4 to chase it back. Keep your e5 pawn supported, since it cramps Black's whole game."
   },
   {
    "id": "antinimzowitsch-d6",
@@ -232,7 +232,26 @@
   "e4 Nc6 d4 d5 exd5 Qxd5 Nf3 e5 Nc3 Bb4": "Black pins the knight on c3 to the king. The queen is safe for now because of the pin.",
   "e4 Nc6 d4 d5 exd5 Qxd5 Nf3 e5 Nc3 Bb4 Bd2": "White unpins and protects the knight. The bishop also prepares castling.",
   "e4 Nc6 d4 d5 exd5 Qxd5 Nf3 e5 Nc3 Bb4 Bd2 Bxc3": "Black takes the knight and White takes back. Black gives up its bishop for a knight.",
-  "e4 Nc6 d4 d5 exd5 Qxd5 Nf3 e5 Nc3 Bb4 Bd2 Bxc3 Bxc3": "You retake with the bishop. White has the bishop pair and a healthy position."
+  "e4 Nc6 d4 d5 exd5 Qxd5 Nf3 e5 Nc3 Bb4 Bd2 Bxc3 Bxc3": "You retake with the bishop. White has the bishop pair and a healthy position.",
+  "e4 Nc6 d4 Nf6 e5 Ne4": "The knight jumps into e4 looking active. It has no safe retreat, so this loses a piece.",
+  "e4 Nc6 d4 Nf6 e5 Ne4 f3": "f3 hits the knight. Look at its squares: none are safe.",
+  "e4 Nc6 d4 Nf6 e5 Ne4 f3 e6": "e6 opens a line for the queen. Black's only hope is a check on h4.",
+  "e4 Nc6 d4 Nf6 e5 Ne4 f3 e6 fxe4": "Take the knight. A queen check is coming, but you can handle it.",
+  "e4 Nc6 d4 Nf6 e5 Ne4 f3 e6 fxe4 Qh4+": "Qh4+ is the point of Black's idea, hoping to win e4 and get activity.",
+  "e4 Nc6 d4 Nf6 e5 Ne4 f3 e6 fxe4 Qh4+ Ke2": "Ke2 steps out of check. The king is safe enough, and you keep the extra knight.",
+  "e4 Nc6 d4 Nf6 e5 Ne4 f3 e6 fxe4 Qh4+ Ke2 d6": "d6 opens the game, but Black is still a piece down.",
+  "e4 Nc6 d4 Nf6 e5 Ne4 f3 e6 fxe4 Qh4+ Ke2 d6 Nf3": "Nf3 develops and attacks the queen. You are a whole knight up.",
+  "e4 Nc6 d4 d5 exd5 Qxd5 c4": "c4 hits the queen, but d4 is attacked twice and guarded only once. Play 4.Nf3 first.",
+  "e4 Nc6 d4 d5 exd5 Qxd5 c4 Qxd4": "Qxd4 takes the pawn for free and keeps the queen active.",
+  "e4 Nc6 d4 d5 exd5 Qxd5 c4 Qxd4 Qe2": "Qe2 keeps the queens on and hits e7. You do not get the pawn back.",
+  "e4 Nc6 d4 d5 exd5 Qxd5 c4 Qxd4 Qe2 Bf5": "Black develops, eyes the c2 square and prepares to castle long.",
+  "e4 Nc6 d4 d5 exd5 Qxd5 c4 Qxd4 Qe2 Bf5 Nf3": "Nf3 attacks the queen and develops. It is the best way to get some play.",
+  "e4 Nc6 d4 d5 exd5 Qxd5 c4 Qxd4 Qe2 Bf5 Nf3 Qd7": "Qd7 steps back and keeps everything guarded. Black is a clean pawn up.",
+  "e4 Nc6 d4 e5 d5 Nd4 c3 Bc5": "Bc5 develops behind the knight and ignores that it is under attack. The d4 knight is simply lost.",
+  "e4 Nc6 d4 e5 d5 Nd4 c3 Bc5 cxd4": "cxd4 takes the knight. The pawn also hits the bishop on c5.",
+  "e4 Nc6 d4 e5 d5 Nd4 c3 Bc5 cxd4 Bxd4": "Bxd4 takes a pawn back, but only a pawn for a knight.",
+  "e4 Nc6 d4 e5 d5 Nd4 c3 Bc5 cxd4 Bxd4 Nf3": "Nf3 attacks the bishop and develops with tempo.",
+  "e4 Nc6 d4 e5 d5 Nd4 c3 Bc5 cxd4 Bxd4 Nf3 Bb6": "Bb6 saves the bishop. You are a knight up for a pawn, with an easy game."
  },
  "plans": {
   "summary": "You answer 1...Nc6 with 2.d4, taking a big center. Black can attack it with ...d5 or ...e5, but each time you have a clear reply and the extra space.",
@@ -263,6 +282,24 @@
    "m": "e4 Nc6 d4 e5 d5 Nd4 c3 Nb5 Bxb5",
    "who": "you",
    "lesson": "When Black jumps ...Nd4, hit it with c3. The knight has almost no safe square, and Bxb5 wins a full piece."
+  },
+  {
+   "n": "3...Ne4? 4.f3: the knight has no safe way back",
+   "m": "e4 Nc6 d4 Nf6 e5 Ne4 f3 e6 fxe4 Qh4+ Ke2 d6 Nf3",
+   "who": "you",
+   "lesson": "The knight on e4 has no retreat, so 4.f3 wins it. Black gets one check with 5...Qh4+, but 6.Ke2 and 7.Nf3 keep the extra piece."
+  },
+  {
+   "n": "4.c4? Qxd4: the d4 pawn drops",
+   "m": "e4 Nc6 d4 d5 exd5 Qxd5 c4 Qxd4 Qe2 Bf5 Nf3 Qd7",
+   "who": "them",
+   "lesson": "Hitting the queen with 4.c4 looks like free time, but it leaves d4 loose. 4...Qxd4 takes a clean pawn. Play 4.Nf3 first."
+  },
+  {
+   "n": "4...Bc5? 5.cxd4: a knight for nothing",
+   "m": "e4 Nc6 d4 e5 d5 Nd4 c3 Bc5 cxd4 Bxd4 Nf3 Bb6",
+   "who": "you",
+   "lesson": "Black leaves the knight on d4 and develops the bishop behind it. 5.cxd4 takes the knight, and Black gets only a pawn back."
   }
  ]
 }

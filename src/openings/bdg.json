@@ -81,7 +81,7 @@
    "id": "bdg-e6",
    "n": "3...e6: Nxe4",
    "m": "d4 d5 e4 dxe4 Nc3 e6 Nxe4 Bd7 Nf3 Be7 Bd3 Bc6 c3 Nd7 O-O Ngf6 Nxf6+ Bxf6 Re1",
-   "end": "Develop with Nf3 and Bd3 and aim at the black king. You have good development against a slightly passive black setup."
+   "end": "You have open lines and active pieces. Bring the c1 bishop to f4, and use the e-file with your rook against e6."
   },
   {
    "id": "bdg-albin",
@@ -94,7 +94,7 @@
    "id": "bdg-vienna",
    "n": "Declined: 4.f3 Bf5",
    "m": "d4 d5 e4 dxe4 Nc3 Nf6 f3 Bf5 Bg5 Nbd7 g4 Bg6 Qe2 c6 h4 h6 Bxf6 Nxf6 O-O-O e6 fxe4",
-   "end": "Develop with Bg5 and Qe2 and break with g4 when the bishop is loose. You have an active development lead."
+   "end": "Black may pin your c3 knight with ...Bb4. Push h5 to chase the g6 bishop, then gain more ground with e5."
   },
   {
    "id": "bdg-elbert",
@@ -107,7 +107,7 @@
    "id": "bdg-brombacher",
    "n": "Rare: 4...c5 Brombacher",
    "m": "d4 d5 e4 dxe4 Nc3 Nf6 f3 c5 d5 exf3 Nxf3 g6 Bf4 Bg7 Qd2 O-O O-O-O",
-   "end": "Push d5 and open the position; your development lead matters more than the pawn.",
+   "end": "You're behind in material but your d5 pawn is strong. Push it to d6 or bring your bishop to h6 to trade off Black's g7 bishop.",
    "rare": true
   },
   {
@@ -133,43 +133,43 @@
    "id": "bdg-weinsbach",
    "n": "Declined: 4...e6 Weinsbach",
    "m": "d4 d5 e4 dxe4 Nc3 Nf6 f3 e6 fxe4 Bb4 a3 Bxc3+ bxc3 O-O e5 Ne4 Bd3 c5 Nf3",
-   "end": "Recapture on e4, then develop with Bd3 and Nf3. Black has to find a good plan against your space."
+   "end": "Black may hit your center with ...f5. Capture it in passing with your e5 pawn, then get castled and bring out your c1 bishop."
   },
   {
    "id": "bdg-gunderam",
    "n": "Accepted: 5...Bf5 Gunderam",
    "m": "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Bf5 Bd3 Bxd3 Qxd3 Nbd7 Bg5 c6 O-O-O e6 Kb1",
-   "end": "Trade bishops on d3 and develop with Bg5. Your lead in development is still your compensation."
+   "end": "You're behind in material, so stay active. If ...h6 asks your g5 bishop, step back, then push g4 to start a kingside attack."
   },
   {
    "id": "bdg-holwell",
    "n": "Accepted: 5...Qd6 Holwell",
    "m": "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Qd6 Bc4 Be6 d5 Bg4 Qd3 a6 Bg5 Nbd7 O-O-O",
-   "end": "The queen came out early. Develop with Bc4 and d5, and chase the queen."
+   "end": "You're behind in material, but your pieces are all out. Put your h1 rook on e1 to lean on Black's e7 pawn, and keep your king safe."
   },
   {
    "id": "bdg-kaulich",
    "n": "Accepted: 5...c5 Kaulich",
    "m": "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 c5 dxc5 Qxd1+ Kxd1 Bg4 Nb5 Na6 a3",
-   "end": "Trade queens only if the endgame is good for you; keep developing quickly."
+   "end": "Watch for castling with check, and step your king to e1. Then a knight check on a7 lets you grab a pawn back."
   },
   {
    "id": "bdg-pietrowsky",
    "n": "Accepted: 5...Nc6 Pietrowsky",
    "m": "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Nc6 Bb5 e6 Bg5 Be7 Bxc6+ bxc6 Qe2 O-O O-O-O",
-   "end": "Pin the knight with Bb5 and develop. Black has to be careful with the d5 pawn."
+   "end": "You're behind in material, but Black's c6 and c7 pawns are weak. Keep pieces active, bring a knight to e4 and push g4."
   },
   {
    "id": "bdg-ritter",
    "n": "Accepted: 5...b6 Ritter",
    "m": "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 b6 Ne5 a6 Qf3 Ra7 Be3",
-   "end": "Ne5 and Bc4 give quick development. Black has weakened the long diagonal."
+   "end": "You're behind in material but way ahead in development. Castle long, on the queen side, then push d5 to open lines at Black's king."
   },
   {
    "id": "bdg-schlutter",
    "n": "Accepted: 5...Nbd7 Schlutter",
    "m": "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Nbd7 Bc4 e6 Qe2 Be7 Bd2 a6 Ne5",
-   "end": "Bc4 and Qe2 set up the attack. Black is a bit passive; keep developing."
+   "end": "You're behind in material, but your pieces are active. Castle long, then use your e5 knight and c4 bishop to press Black's king."
   }
  ],
  "notes": {
@@ -181,7 +181,7 @@
   "d4 d5 e4 dxe4 Nc3 Nf6": "Black develops the knight and defends the e4 pawn.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3": "The key gambit move. You offer a second pawn to open the f-file and get your pieces out fast.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3": "Black accepts the gambit and takes the second pawn.",
-  "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3": "Take back with the knight. You are a pawn down, but your pieces come out quickly and the f-file is open.",
+  "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3": "Take back with the knight. You are a pawn down, but your pieces come out quickly and the f-file is half-open.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Bg4": "The Teichmann Defense. Black pins your knight to your queen.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Bg4 h3": "Ask the bishop right away: take the knight or step back.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Bg4 h3 Bh5": "Black keeps the pin by retreating to h5.",
@@ -291,7 +291,7 @@
   "d4 d5 e4 dxe4 Nc3 e6 Nxe4 Bd7 Nf3 Be7 Bd3 Bc6 c3 Nd7 O-O Ngf6": "Black attacks the knight on e4 again. Trade the knights on f6.",
   "d4 d5 e4 dxe4 Nc3 e6 Nxe4 Bd7 Nf3 Be7 Bd3 Bc6 c3 Nd7 O-O Ngf6 Nxf6+": "Trade the knights with check and remove a defender of Black's center.",
   "d4 d5 e4 dxe4 Nc3 e6 Nxe4 Bd7 Nf3 Be7 Bd3 Bc6 c3 Nd7 O-O Ngf6 Nxf6+ Bxf6": "Black recaptures with the bishop, which now attacks the pawn on d4.",
-  "d4 d5 e4 dxe4 Nc3 e6 Nxe4 Bd7 Nf3 Be7 Bd3 Bc6 c3 Nd7 O-O Ngf6 Nxf6+ Bxf6 Re1": "Put a rook on the open e-file. It attacks the pawn on e6 and keeps the pressure.",
+  "d4 d5 e4 dxe4 Nc3 e6 Nxe4 Bd7 Nf3 Be7 Bd3 Bc6 c3 Nd7 O-O Ngf6 Nxf6+ Bxf6 Re1": "Put a rook on the half-open e-file. It attacks the pawn on e6 and keeps the pressure.",
   "d4 d5 e4 dxe4 Nc3 c5": "Black strikes at d4 with the c-pawn. Check on b5 to disrupt Black's play.",
   "d4 d5 e4 dxe4 Nc3 c5 Bb5+": "Check. Black must block or move the king.",
   "d4 d5 e4 dxe4 Nc3 c5 Bb5+ Bd7": "Black blocks with the bishop. Take on c5 to win back material.",
@@ -367,11 +367,11 @@
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 c6 Nxe4 Nbd7 Qe2 Nxe4 fxe4 e5 Be3 Qa5+ Bd2 Qa4": "The queen attacks a2, c2 and d4. Black keeps up the pressure.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 c6 Nxe4 Nbd7 Qe2 Nxe4 fxe4 e5 Be3 Qa5+ Bd2 Qa4 Qc4": "Offer a queen trade. The queen eyes c6 and f7.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 e6": "Black solidifies the center and prepares ...Bb4. Take back the pawn on e4.",
-  "d4 d5 e4 dxe4 Nc3 Nf6 f3 e6 fxe4": "Recapture. The f-file is open and White has a big center.",
+  "d4 d5 e4 dxe4 Nc3 Nf6 f3 e6 fxe4": "Recapture. The f-file is half-open and White has a big center.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 e6 fxe4 Bb4": "Pin the knight on c3. Black develops with tempo.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 e6 fxe4 Bb4 a3": "Ask the bishop a question. The pawn attacks b4 and the bishop is undefended.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 e6 fxe4 Bb4 a3 Bxc3+": "Black trades the bishop for the knight. The bishop gives check.",
-  "d4 d5 e4 dxe4 Nc3 Nf6 f3 e6 fxe4 Bb4 a3 Bxc3+ bxc3": "Recapture. White gets the bishop pair and an open b-file.",
+  "d4 d5 e4 dxe4 Nc3 Nf6 f3 e6 fxe4 Bb4 a3 Bxc3+ bxc3": "Recapture. White gets the bishop pair and a half-open b-file.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 e6 fxe4 Bb4 a3 Bxc3+ bxc3 O-O": "Black castles. The pawn on e4 is loose.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 e6 fxe4 Bb4 a3 Bxc3+ bxc3 O-O e5": "Attack the knight on f6 and gain space. It also defends d4.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 e6 fxe4 Bb4 a3 Bxc3+ bxc3 O-O e5 Ne4": "The knight lands on e4 and attacks c3. White has to be careful.",
@@ -385,7 +385,7 @@
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Bf5 Bd3 Bxd3 Qxd3 Nbd7": "Black develops and defends. White needs a good plan.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Bf5 Bd3 Bxd3 Qxd3 Nbd7 Bg5": "The bishop attacks the knight on f6 and adds pressure.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Bf5 Bd3 Bxd3 Qxd3 Nbd7 Bg5 c6": "Black solidifies d5. Castle long and attack.",
-  "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Bf5 Bd3 Bxd3 Qxd3 Nbd7 Bg5 c6 O-O-O": "Castle long. The rook on d1 is on the open d-file.",
+  "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Bf5 Bd3 Bxd3 Qxd3 Nbd7 Bg5 c6 O-O-O": "Castle long. The rook on d1 is on the half-open d-file.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Bf5 Bd3 Bxd3 Qxd3 Nbd7 Bg5 c6 O-O-O e6": "Black opens the f8 bishop. The black king is safe.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Bf5 Bd3 Bxd3 Qxd3 Nbd7 Bg5 c6 O-O-O e6 Kb1": "Tuck the king away. White prepares for the middlegame.",
   "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Qd6": "The queen attacks d4 and h2. Develop with Bc4 to gain time.",

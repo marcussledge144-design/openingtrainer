@@ -212,6 +212,15 @@ def load_src(cid):
 def all_ids():
     return sorted(os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(SRC, '*.json')))
 
+def wrong_numbers(text, sans):
+    """Move numbers like 9...e4 in a text about these moves that don't match where the move is really played."""
+    ms = [x.rstrip('+#') for x in sans]; out = []
+    for q in re.finditer(r"\b(\d+)(\.\.\.|\.)([NBRQK]?[a-h]?[1-8]?x?[a-h][1-8]|O-O(?:-O)?)", text):
+        black = q.group(2) == '...'
+        at = [i for i, x in enumerate(ms) if x == q.group(3) and (i % 2 == 1) == black]
+        if at and 2 * (int(q.group(1)) - 1) + black not in at: out.append('%s is played as %d%s%s' % (q.group(0), at[0] // 2 + 1, q.group(2), q.group(3)))
+    return out
+
 def check_course(c, inline, names, line_ids, eng_depth=None, eng=None, quiet=False):
     errs, warns = [], []
     E = errs.append; W = warns.append
@@ -250,6 +259,7 @@ def check_course(c, inline, names, line_ids, eng_depth=None, eng=None, quiet=Fal
         sans, err = parse_line(l.get('m', ''))
         if err: E('line %s: %s' % (lid, err)); continue
         parsed[lid] = sans
+        for bad in wrong_numbers(l['n'], sans): E('line name %r: %s' % (l['n'], bad))
         if len(sans) < 16 and not l.get('short'): W('line %s is only %d plies; aim for 24-36 (move 12-18)' % (lid, len(sans)))
         if (len(sans) % 2 == 0) != (c['side'] == 'black') and len(sans) > 0:
             E('line %s must end on the learner\'s move (%s), it has %d plies' % (lid, c['side'], len(sans)))
@@ -262,6 +272,9 @@ def check_course(c, inline, names, line_ids, eng_depth=None, eng=None, quiet=Fal
         if not t.get('lesson') or len(t['lesson']) < 40: E('trap %r needs a "lesson" sentence' % t.get('n'))
         if t.get('who') not in ('you', 'them'): E('trap %r: who must be "you" (you spring it) or "them" (avoid it)' % t.get('n'))
         for k in range(1, len(sans) + 1): prefixes.add(' '.join(sans[:k]))
+    for t, sans in tparsed:
+        for bad in wrong_numbers(t['n'], sans): E('trap title %r: %s' % (t['n'], bad))
+        for bad in wrong_numbers(t['lesson'], sans): W('trap %r, lesson text: %s (fine only if it means another move)' % (t['n'], bad))
     if not (1 <= len(c['traps']) <= 30): E('give 1-30 traps')
     notes = c['notes']
     missing = sorted((p for p in prefixes if p not in notes), key=lambda x: (len(x.split()), x))

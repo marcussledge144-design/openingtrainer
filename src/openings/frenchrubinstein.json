@@ -52,7 +52,7 @@
    "id": "frenchrubinstein-fortknox",
    "n": "Fort Knox: 4...Bd7",
    "m": "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Bd7 Nf3 Bc6 Bd3 Nd7 O-O Ngf6 Ng3 Be7 c4 Bxf3 Qxf3 c5 d5 Ne5 Qe2 Nxd3 Qxd3 O-O",
-   "end": "Your king is safe and White has lost the bishop pair. Trade on d5 when it helps, then pile up on the d-file with ...Qd7 or ...Qd6 and ...Rad8."
+   "end": "Trade on d5 when White lets you, then bring a rook to e8 and your queen to d7. White's d5 pawn will have a clear road after that, so keep a piece in front of it."
   },
   {
    "id": "frenchrubinstein-fortknox-nd2",
@@ -64,7 +64,7 @@
    "id": "frenchrubinstein-5qe2",
    "n": "vs 5.Qe2",
    "m": "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6 Nf3 Be7 Nxf6+ Nxf6 Bg5 O-O",
-   "end": "Castle, then play ...c5 and ...b6 or ...Qd5 ideas. The knight trade has left White without a quick attack, so your position is solid."
+   "end": "Play ...h6 to ask the g5 bishop what it wants, then strike with ...c5. ...Qa5 is a good follow-up if White castles long."
   },
   {
    "id": "frenchrubinstein-5bd3",
@@ -88,7 +88,7 @@
    "id": "frenchrubinstein-7ne5",
    "n": "vs 7.Ne5 (Capablanca line)",
    "m": "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Ne5 a6 Be3 b6 Bd3 Bb7 Qe2 Nd7",
-   "end": "Kick the knight with ...Nd7 or ...c5 and castle. The knight on e5 is White's only active piece, so trade it off and your solid game is easy to play."
+   "end": "Play ...g6, then ...f5 to stop White's kingside pawns. Trading your d7 knight for the one on e5 makes life easier."
   },
   {
    "id": "frenchrubinstein-5ng5",
@@ -101,13 +101,13 @@
    "id": "frenchrubinstein-7bd3-be3",
    "n": "7.Bd3 c5 8.Be3",
    "m": "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bd3 c5 Be3 cxd4 Nxd4 Bd6 O-O O-O",
-   "end": "Your pieces are active and you have no weaknesses. Follow with ...Qc7 and ...e5, or ...Bd7 and ...Rc8 to use the open c-file."
+   "end": "Your pieces are active and you have no weaknesses. Follow with ...Qc7 and ...e5, or ...Bd7 and ...Rc8 to use the half-open c-file."
   },
   {
    "id": "frenchrubinstein-7qe2",
    "n": "7.Qe2 Be7",
    "m": "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Qe2 Be7 Bg5 O-O O-O-O c5",
-   "end": "Hit the center with ...c5 and ...Qa5 or ...b6, while keeping an eye on the h-file in case White attacks with h4 and g4."
+   "end": "Play ...Qa5 to win back the pawn on c5 if White takes it. Then ...b6 gives your c8 bishop a home on b7."
   },
   {
    "id": "frenchrubinstein-5bd3-nxf6",
@@ -119,7 +119,7 @@
    "id": "frenchrubinstein-fortknox-qe2",
    "n": "Fort Knox: 7.Qe2 Ngf6",
    "m": "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Bd7 Nf3 Bc6 Bd3 Nd7 Qe2 Ngf6 Nxf6+ Nxf6 Bg5 Be7 c3 Bxf3 Qxf3 O-O",
-   "end": "Your bishop on c6 hits the long diagonal. Play ...c5 or ...Qa5, and trade pieces when you can, since White has little space edge to use."
+   "end": "Play ...Qd5 to offer a queen trade, which calms things down. Then ...h6 asks the g5 bishop to move."
   }
  ],
  "notes": {

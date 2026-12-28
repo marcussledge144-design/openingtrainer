@@ -24,13 +24,13 @@
    "id": "antioffbeat-owen-e6",
    "n": "Owen: 1...b6 2.d4 Bb7 3.Bd3 e6",
    "m": "e4 b6 d4 Bb7 Bd3 e6 Nf3 Nf6 Qe2 d5 e5 Nfd7 O-O c5 c3 Be7 Na3 a6 Ne1 Nc6 Qg4",
-   "end": "Keep your chain d4-e5 solid and aim at the kingside: the queen on g4 and the pieces behind it point at Black's king. Support d4 with c3 and Nf3."
+   "end": "Your queen on g4 is eyeing g7. Bring the a3 knight to c2 to support your d4 pawn, and keep building toward Black's king."
   },
   {
    "id": "antioffbeat-owen-g6",
    "n": "Owen: 3.Bd3 g6 4.Nf3 Bg7",
    "m": "e4 b6 d4 Bb7 Bd3 g6 Nf3 Bg7 O-O e6 Nc3 Ne7 e5 d6 Bf4 dxe5 Bxe5 O-O Be4 c6 Bxg7 Kxg7 Qd2",
-   "end": "Develop with Rad1 and Rfe1, and keep playing in the center. Black has traded off the bishop that guarded the king, so look for chances to attack."
+   "end": "Black's king can't castle now, so keep it in mind. Put a rook on e1, then push a4 and a5 to open lines on the queenside."
   },
   {
    "id": "antioffbeat-owen-nf6",
@@ -78,13 +78,13 @@
    "id": "antioffbeat-owen-d6",
    "n": "Owen: 3.Bd3 d6 4.f4",
    "m": "e4 b6 d4 Bb7 Bd3 d6 f4 e6 Nf3 c5 Nc3 cxd4 Nxd4 a6 Qe2 Nd7 Be3 Ngf6 O-O-O",
-   "end": "Take space with f4 and Nf3. Develop and castle; your big center keeps Black cramped."
+   "end": "Both your rooks are ready to join. Watch for ...b5, and meet it by pushing e5 to open lines while Black's king is still in the middle."
   },
   {
    "id": "antioffbeat-stgeorge-h6",
    "n": "St. George: 2.d4 h6 3.Bd3",
    "m": "e4 a6 d4 h6 Bd3 d6 f4 e5 Nf3 exd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Qd2",
-   "end": "You have taken the center while Black made pawn moves. Develop with Nf3 and Bd3, and castle."
+   "end": "You have a big center and all your minor pieces out. Castle long, on the queen side, then push your kingside pawns while watching for ...Ng4."
   },
   {
    "id": "antioffbeat-zilb-borg",
@@ -97,21 +97,21 @@
    "id": "antioffbeat-zilb-carr",
    "n": "Rare: Carr Zilbermints Gambit 1...h6 2.d4 e5",
    "m": "e4 h6 d4 e5 dxe5 d6 Bf4 Qh4 Qf3 dxe5 Bxe5 Nc6 Bb5 Qg5 Bxc6+",
-   "end": "Take the pawn on e5 and develop. Black has spent time on pawn moves.",
+   "end": "Watch for ...bxc6 taking your bishop. Then develop the b1 knight to c3, keep your e5 bishop safe and look after g2 from Black's queen.",
    "rare": true
   },
   {
    "id": "antioffbeat-zilb-stg",
    "n": "Rare: St. George Zilbermints 1...a6 2.d4 e5",
    "m": "e4 a6 d4 e5 dxe5 d6 Nf3 Nc6 Bg5 Be7 Bf4 g5 Bg3 g4 exd6",
-   "end": "Take on e5 and develop with Nf3. Black has used moves on edge pawns.",
+   "end": "Black's g4 pawn is hitting your f3 knight, and ...Bxd6 will win the d6 pawn back. Stay calm, trade on d6 and save the knight.",
    "rare": true
   },
   {
    "id": "antioffbeat-owen-ba6",
-   "n": "Rare: Owen 3...Ba6",
+   "n": "Rare: Owen 2...Ba6",
    "m": "e4 b6 d4 Ba6 Bxa6 Nxa6 Nf3 g6 c4 Bg7 Nc3 c6 Bf4 Qc8 O-O",
-   "end": "Trade the bishop on a6 and develop with Nf3 and c4. Your center is better.",
+   "end": "You're well developed and Black isn't. Push e5 to grab space, then put a rook on e1 and keep Black's king stuck in the middle.",
    "rare": true
   },
   {
@@ -371,7 +371,11 @@
   "e4 a5 d4 Nc6 d5 Nb8 Nc3 e6 Bd3 Nf6 Nf3 d6": "Black prepares to hold the center. Keep developing.",
   "e4 a5 d4 Nc6 d5 Nb8 Nc3 e6 Bd3 Nf6 Nf3 d6 dxe6": "Take on e6 to open lines. The pawn attacks f7.",
   "e4 a5 d4 Nc6 d5 Nb8 Nc3 e6 Bd3 Nf6 Nf3 d6 dxe6 Bxe6": "Recapture. The bishop attacks the pawn on a2, but you can ignore it.",
-  "e4 a5 d4 Nc6 d5 Nb8 Nc3 e6 Bd3 Nf6 Nf3 d6 dxe6 Bxe6 Nd4": "Attack the bishop on e6. The knight is well placed in the center."
+  "e4 a5 d4 Nc6 d5 Nb8 Nc3 e6 Bd3 Nf6 Nf3 d6 dxe6 Bxe6 Nd4": "Attack the bishop on e6. The knight is well placed in the center.",
+  "e4 b6 d4 Bb7 Bd3 g6 Nf3 Bg7 O-O e6 Nc3 Ne7 e5 d6 Bf4 dxe5 Bxe5 O-O Be4 Bxe5": "Takes your bishop on e5 and forgets the one on b7, which your bishop on e4 is attacking.",
+  "e4 b6 d4 Bb7 Bd3 g6 Nf3 Bg7 O-O e6 Nc3 Ne7 e5 d6 Bf4 dxe5 Bxe5 O-O Be4 Bxe5 Bxb7": "Takes on b7 before recapturing. Now the rook on a8 and the bishop on e5 are both attacked.",
+  "e4 b6 d4 Bb7 Bd3 g6 Nf3 Bg7 O-O e6 Nc3 Ne7 e5 d6 Bf4 dxe5 Bxe5 O-O Be4 Bxe5 Bxb7 Bg7": "Saves the bishop, so the rook in the corner falls.",
+  "e4 b6 d4 Bb7 Bd3 g6 Nf3 Bg7 O-O e6 Nc3 Ne7 e5 d6 Bf4 dxe5 Bxe5 O-O Be4 Bxe5 Bxb7 Bg7 Bxa8": "Takes the rook. You are a full rook ahead."
  },
  "plans": {
   "summary": "Against every odd reply to 1.e4 you play the same simple setup: pawns on e4 and d4, bishop to d3, knight to f3, then castle. Black's unusual first moves waste time, so your center and your development decide the game.",
@@ -402,6 +406,12 @@
    "m": "e4 b6 d4 Bb7 Bd3 f5 exf5 Bxg2 Qh5+ g6 fxg6 Nf6 gxh7+ Nxh5 Bg6#",
    "who": "you",
    "lesson": "If Black plays 3...f5, take the pawn and answer ...Bxg2 with Qh5+. After ...g6 fxg6 Black must not play ...Nf6, because gxh7+ and Bg6 is mate."
+  },
+  {
+   "n": "10...Bxe5? 11.Bxb7: look before you recapture",
+   "m": "e4 b6 d4 Bb7 Bd3 g6 Nf3 Bg7 O-O e6 Nc3 Ne7 e5 d6 Bf4 dxe5 Bxe5 O-O Be4 Bxe5 Bxb7 Bg7 Bxa8",
+   "who": "you",
+   "lesson": "When both sides have a piece hanging, you don't have to recapture at once. 11.Bxb7 takes a bishop and hits the rook on a8, while Black's bishop on e5 still hangs."
   }
  ]
 }

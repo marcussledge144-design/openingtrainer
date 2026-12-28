@@ -65,7 +65,7 @@
    "id": "torre-d6",
    "n": "2...d6: Wade-Tartakower setup",
    "m": "d4 Nf6 Nf3 d6 Bg5 h6 Bxf6 exf6 e4 g6 Bd3 Bg7 c3 O-O O-O c5 d5",
-   "end": "Develop with e3, Nbd2 and c3, then play e4 to take the center. Black has chosen a flexible setup."
+   "end": "Your d5 and e4 pawns give you space. If a Black knight heads to e5, Nfd2 and Bc2 keep things solid before f4."
   },
   {
    "id": "torre-h6",
@@ -75,7 +75,7 @@
   },
   {
    "id": "torre-euwe",
-   "n": "Fianchetto: 3...c5 Euwe",
+   "n": "Fianchetto: 4...c5 Euwe",
    "m": "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 c5 Bxf6 Bxf6 Ne4 Bxd4 Nxd4 cxd4 Qxd4",
    "end": "Take care of the center and develop with e3 and c3. Black has gone for quick counterplay."
   },
@@ -83,7 +83,7 @@
    "id": "torre-czech",
    "n": "2...c6 Czech: 3.Bg5",
    "m": "d4 Nf6 Nf3 c6 Bg5 Qb6 Nbd2 d5 e3 Bf5 Bd3 Bxd3 cxd3 e6 O-O",
-   "end": "Develop with e3 and Nbd2 and build the Torre setup. Black is solid but passive."
+   "end": "Black's queen eyes b2, so guard it with Rb1 or Qc2. Later your rooks can use the c-file, where you have no pawn."
   },
   {
    "id": "torre-a6",

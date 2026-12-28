@@ -63,7 +63,7 @@
    "id": "modern-e5-nf3",
    "n": "vs 3.e5 and 4.Nf3",
    "m": "e4 g6 d4 Bg7 e5 d6 Nf3 dxe5 Nxe5 Nd7 Nxd7 Qxd7 c3 e5 Qe2 Ne7 dxe5 O-O Nd2 Nc6 f4 f6 Qc4+ Kh8 exf6 Rxf6",
-   "end": "Material is level and your pieces are more active. Bring the bishop to f5 or e6, add the other rook to the f-file and aim at the f4 pawn."
+   "end": "You're a pawn down, but your pieces are active. Move your f6 rook to e6 to use the open e-file, then get your c8 bishop out."
   },
   {
    "id": "modern-bc4",
@@ -81,79 +81,79 @@
    "id": "modern-nf3-main",
    "n": "3.Nf3 d6: Main Line",
    "m": "e4 g6 d4 Bg7 Nf3 d6 Nc3 Nf6 Be2 O-O O-O c6 a4 Nbd7 Be3 e5",
-   "end": "Your pawns on d6 and c6 are solid. Strike the center with ...e5 once your pieces are ready, and keep the bishop on g7 pointed at the middle."
+   "end": "If White takes on e5, recapture with the knight, trade on e5, and then on d8. The even position is easy to play."
   },
   {
    "id": "modern-nf3-c4",
    "n": "3.Nf3 d6 4.c4",
    "m": "e4 g6 d4 Bg7 Nf3 d6 c4 Nf6 Nc3 O-O Be2 e5 O-O Nbd7 Be3 c6",
-   "end": "White grabs space with c4, so break it up with ...e5. Keep ...c6 and ...Qe7 ideas in mind, and trade pieces when you can."
+   "end": "If White pushes d5, drop your f6 knight to e8. After a swap on c6, take back with the b pawn and play ...Bb7."
   },
   {
    "id": "modern-be3",
    "n": "3.Be3 d6",
    "m": "e4 g6 d4 Bg7 Be3 d6 Qd2 Nf6 f3 O-O Bh6 c5",
-   "end": "White plans Bh6 to trade your bishop. Castle, let the trade happen, then hit d4 with ...c5 right away."
+   "end": "If White trades on g7, take back with your king. Then meet d5 with ...e6 to break up the center."
   },
   {
    "id": "modern-f4-3",
    "n": "3.f4 d6 (Three Pawns Attack)",
    "m": "e4 g6 d4 Bg7 f4 d6 Nf3 Nf6 Bd3 O-O O-O Nc6",
-   "end": "White has a big center, so attack it. Pressure d4 with ...Nc6 and ...c5, and keep an eye on e5."
+   "end": "Watch for e5 kicking your f6 knight. Jump to d5, then b6, and hold the queenside with ...a5."
   },
   {
    "id": "modern-bc4-d4",
    "n": "3.Bc4 (Bishop Attack)",
    "m": "e4 g6 d4 Bg7 Bc4 d6 Nf3 Nf6 Qe2 O-O O-O Nc6",
-   "end": "Watch f7, since White's bishop is aimed there. Develop, castle, and pressure d4 with ...Nc6."
+   "end": "Play ...Nh5 and then ...e5 to challenge White's center. Your queen can follow to e8."
   },
   {
    "id": "modern-2nc3",
    "n": "2.Nc3 Bg7 3.f4",
    "m": "e4 g6 Nc3 Bg7 f4 d6 Nf3 Nf6 Bc4 O-O O-O c5",
-   "end": "White builds a Pirc-style attack. Castle, then hit the center with ...c5 before the pawns roll."
+   "end": "Bring your b8 knight to c6 and your c8 bishop to g4. Trading it for the f3 knight eases your game."
   },
   {
    "id": "modern-2f4",
    "n": "2.f4 Bg7",
    "m": "e4 g6 f4 Bg7 Nf3 c5 c3 Nc6 Bb5 Nf6",
-   "end": "White lacks a d4 pawn here, so ...c5 hits the center at once. Develop with ...Nf6 and castle."
+   "end": "Castle next, then play ...d6 and ...Qc7. Your c5 pawn and g7 bishop keep pressure on White's center."
   },
   {
    "id": "modern-3nf3-bc4",
    "n": "2.Nf3 Bg7 3.Bc4 e6 4.d3",
    "m": "e4 g6 Nf3 Bg7 Bc4 e6 d3 Ne7 O-O O-O",
-   "end": "Your ...e6 pawn blocks the bishop's diagonal to f7. Castle and prepare ...d5 or ...c5 to challenge White's center."
+   "end": "Strike with ...c5 and then ...d5 to take on White's center. Your b8 knight can follow to c6."
   },
   {
    "id": "modern-bc4-d3",
    "n": "2.Bc4 Bg7 3.d3",
    "m": "e4 g6 Bc4 Bg7 d3 e6 Nf3 Ne7 O-O O-O",
-   "end": "You are safe from f7 tricks once ...e6 is in. Castle, then break with ...d5 or ...c5."
+   "end": "Play ...c5, then ...d5 to challenge the center. After that your b8 knight goes to c6."
   },
   {
    "id": "modern-e5-exd6",
    "n": "3.e5 d6 4.exd6",
    "m": "e4 g6 d4 Bg7 e5 d6 exd6 cxd6 Nf3 Nf6 Bd3 O-O O-O Nc6",
-   "end": "White's e-pawn is gone, so your center is fine. Develop quickly and attack d4 with ...Nc6 and ...Bg4."
+   "end": "Push ...e5 to break up White's d4 pawn. After a trade there, ...h6 keeps White's pieces off g5."
   },
   {
    "id": "modern-nf3-bc4",
    "n": "3.Nf3 d6 4.Bc4",
    "m": "e4 g6 d4 Bg7 Nf3 d6 Bc4 Nf6 Qe2 O-O O-O Nc6",
-   "end": "Black keeps f7 covered and attacks d4. Develop, castle, and pressure d4 with ...Nc6 and ...Bg4."
+   "end": "Jump ...Nh5 and follow with ...e5 to hit d4. Your queen can then come to e8."
   },
   {
    "id": "modern-nf3-h3",
    "n": "3.Nf3 d6 4.h3",
    "m": "e4 g6 d4 Bg7 Nf3 d6 h3 Nf6 Nc3 O-O Be2 c6",
-   "end": "White spends a move on h3 to stop ...Bg4. Castle and play ...c6, then ...Nbd7 and the break ...e5."
+   "end": "Bring your b8 knight to d7, then play ...b6 and ...Bb7. That finishes your queenside before you pick a pawn break."
   },
   {
    "id": "modern-bc4-c3",
    "n": "2.Bc4 Bg7 3.c3",
    "m": "e4 g6 Bc4 Bg7 c3 e6 d4 d5 exd5 exd5 Bb3 Ne7",
-   "end": "White builds a center, but your ...e6 and ...d5 break it down. Develop with ...Ne7 and castle."
+   "end": "Castle, then develop the c8 bishop to e6. A later ...h6 keeps White's pieces off g5."
   }
  ],
  "notes": {

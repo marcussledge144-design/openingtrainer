@@ -286,7 +286,22 @@
   "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Qa4 Bd7 Qd1 Bb4+ Nbd2 f6 exf6": "White takes the pawn and attacks g7. The pawn on f6 attacks g7.",
   "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Qa4 Bd7 Qd1 Bb4+ Nbd2 f6 exf6 Nxf6": "We recapture and develop the knight with tempo. It hits the e4 square.",
   "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Qa4 Bd7 Qd1 Bb4+ Nbd2 f6 exf6 Nxf6 g3": "White prepares to fianchetto the bishop and keep control of f3.",
-  "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Qa4 Bd7 Qd1 Bb4+ Nbd2 f6 exf6 Nxf6 g3 Qe7": "We attack the pawn on e2 and prepare ...O-O-O. The queen eyes e2."
+  "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Qa4 Bd7 Qd1 Bb4+ Nbd2 f6 exf6 Nxf6 g3 Qe7": "We attack the pawn on e2 and prepare ...O-O-O. The queen eyes e2.",
+  "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Nbd2 Nge7 Nb3 Ng6 Nbxd4 Ngxe5 Qb3": "The queen leaves d1 to hit b7, and the d4 knight loses its guard. A check on b4 takes advantage.",
+  "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Nbd2 Nge7 Nb3 Ng6 Nbxd4 Ngxe5 Qb3 Bb4+": "Check first. White has to deal with it before the d4 knight can be defended again.",
+  "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Nbd2 Nge7 Nb3 Ng6 Nbxd4 Ngxe5 Qb3 Bb4+ Bd2": "White blocks with the bishop, which you can simply trade.",
+  "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Nbd2 Nge7 Nb3 Ng6 Nbxd4 Ngxe5 Qb3 Bb4+ Bd2 Bxd2+": "Trade on d2 with check. When the f3 knight takes back, it stops guarding d4.",
+  "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Nbd2 Nge7 Nb3 Ng6 Nbxd4 Ngxe5 Qb3 Bb4+ Bd2 Bxd2+ Nxd2": "White takes back with the knight, and the knight on d4 is now undefended.",
+  "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Nbd2 Nge7 Nb3 Ng6 Nbxd4 Ngxe5 Qb3 Bb4+ Bd2 Bxd2+ Nxd2 Qxd4": "Take the knight on d4. You are a piece up thanks to the check in between.",
+  "d4 d5 c4 e5 cxd5 Qxd5 Nf3 e4 Nc3 Bb4 Nd2 Qe6": "The queen guards e4 but steps into trouble, since White can check on a4 and push d5. Take on d4 instead.",
+  "d4 d5 c4 e5 cxd5 Qxd5 Nf3 e4 Nc3 Bb4 Nd2 Qe6 Qa4+": "The check also attacks your b4 bishop, so you have to block with something that covers it.",
+  "d4 d5 c4 e5 cxd5 Qxd5 Nf3 e4 Nc3 Bb4 Nd2 Qe6 Qa4+ Nc6": "You block and defend the bishop, but the knight is now pinned to your king.",
+  "d4 d5 c4 e5 cxd5 Qxd5 Nf3 e4 Nc3 Bb4 Nd2 Qe6 Qa4+ Nc6 d5": "The pawn attacks the pinned knight and your queen at the same time.",
+  "d4 d5 c4 e5 cxd5 Qxd5 Nf3 e4 Nc3 Bb4 Nd2 Qe6 Qa4+ Nc6 d5 e3": "You counter by hitting the d2 knight. It gets material back, but not enough to save the queen.",
+  "d4 d5 c4 e5 cxd5 Qxd5 Nf3 e4 Nc3 Bb4 Nd2 Qe6 Qa4+ Nc6 d5 e3 dxe6": "White takes your queen with the d5 pawn. It was attacked and you chose to counter instead of saving it.",
+  "d4 d5 c4 e5 cxd5 Qxd5 Nf3 e4 Nc3 Bb4 Nd2 Qe6 Qa4+ Nc6 d5 e3 dxe6 exd2+": "You take the d2 knight with check in return.",
+  "d4 d5 c4 e5 cxd5 Qxd5 Nf3 e4 Nc3 Bb4 Nd2 Qe6 Qa4+ Nc6 d5 e3 dxe6 exd2+ Bxd2": "White recaptures and keeps a queen for much less.",
+  "d4 d5 c4 e5 cxd5 Qxd5 Nf3 e4 Nc3 Bb4 Nd2 Qe6 Qa4+ Nc6 d5 e3 dxe6 exd2+ Bxd2 Bxe6": "You pick up the last loose pawn, but the queen is gone. Next time grab d4 with 6...Qxd4."
  },
  "plans": {
   "summary": "Black gives a pawn so the d4 pawn can cramp White. Black's pieces come out fast, and in many lines Black wins the e5 pawn back with ...Nge7-g6. Against an early e3, ...Bb4+ is the key move.",
@@ -322,6 +337,18 @@
    "m": "d4 d5 c4 e5 cxd5 Qxd5 Nf3 e4 Nc3 Bb4 Bd2 Bxc3 Bxc3 exf3",
    "who": "you",
    "lesson": "After ...e4 the f3 knight is attacked. If White breaks your pin with Bd2 instead of moving the knight, trade on c3 and take the knight on f3."
+  },
+  {
+   "n": "8.Qb3 Bb4+: check, then d4 falls",
+   "m": "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Nbd2 Nge7 Nb3 Ng6 Nbxd4 Ngxe5 Qb3 Bb4+ Bd2 Bxd2+ Nxd2 Qxd4",
+   "who": "you",
+   "lesson": "8.Qb3 removes the queen's guard from the d4 knight. 8...Bb4+ forces a trade on d2, and when the f3 knight takes back, nothing guards d4."
+  },
+  {
+   "n": "6...Qe6 7.Qa4+: the queen is the target",
+   "m": "d4 d5 c4 e5 cxd5 Qxd5 Nf3 e4 Nc3 Bb4 Nd2 Qe6 Qa4+ Nc6 d5 e3 dxe6 exd2+ Bxd2 Bxe6",
+   "who": "them",
+   "lesson": "6...Qe6 guards e4 but lets White check on a4. After ...Nc6, d5 attacks the pinned knight and your queen, and you lose the queen. Take on d4 with 6...Qxd4 instead."
   }
  ]
 }

@@ -53,7 +53,7 @@
    "id": "antienglishb-4k-d4",
    "n": "Four Knights: 4.d4 e4",
    "m": "c4 e5 Nc3 Nf6 Nf3 Nc6 d4 e4 Nd2 Bb4 e3 Bxc3 bxc3 d6 Be2 O-O O-O Re8",
-   "end": "Bring the knight to e7 and g6 and keep the e4 pawn guarded. If White plays f3, take on f3 and use the open e-file."
+   "end": "Bring the knight to e7 and g6 and keep the e4 pawn guarded. If White plays f3, take on f3, and your rook gets the half-open e-file."
   },
   {
    "id": "antienglishb-4k-e4",
@@ -89,7 +89,7 @@
    "id": "antienglishb-e4",
    "n": "2.e4: Bc5",
    "m": "c4 e5 e4 Bc5 Nf3 Nc6 a3 a5 Nxe5 Qh4 Nd3 Qxe4+ Qe2 Qxe2+ Bxe2 d6 Nxc5 Nd4",
-   "end": "Develop with ...Nc6 and ...Nf6. Aim for ...d6 and castling."
+   "end": "You're behind in material, so look for tricks. If White grabs the b7 pawn, check with ...Nc2+ to hit the king and the a1 rook at once."
   },
   {
    "id": "antienglishb-nf3",
@@ -99,13 +99,13 @@
   },
   {
    "id": "antienglishb-f4",
-   "n": "3.Nc3 Nf6 4.f4",
+   "n": "2.Nc3 Nf6 3.f4",
    "m": "c4 e5 Nc3 Nf6 f4 exf4 d4 Bb4 Bxf4 d6 e3 Bxc3+ bxc3 Bf5 Bd3 Bxd3",
    "end": "Take on f4 and meet d4 with ...Bb4. Keep the extra pawn and develop."
   },
   {
    "id": "antienglishb-a3",
-   "n": "Four Knights: 5.a3 d5",
+   "n": "Four Knights: 4.a3 d5",
    "m": "c4 e5 Nc3 Nf6 Nf3 Nc6 a3 d5 cxd5 Nxd5 Qc2 Be6 e3 f6 b4 Qd7 Be2 O-O-O",
    "end": "White spent a move on a3. Strike with ...d5 and develop quickly."
   },
@@ -113,11 +113,11 @@
    "id": "antienglishb-2e3",
    "n": "2.e3 Nf6",
    "m": "c4 e5 e3 Nf6 Nc3 Nc6 Nf3 Bb4 d4 exd4 exd4 d5 cxd5 Nxd5 Bd2 O-O Be2 Be7 O-O Bf6",
-   "end": "Play ...d5 and ...Nc6 and grab space in the center. Develop your pieces and castle."
+   "end": "If White trades knights on d5, take back with your queen. Then bring the c8 bishop to e6 and watch for Bf4 eyeing your c7 pawn."
   },
   {
    "id": "antienglishb-4k-d3",
-   "n": "Four Knights: 5.d3 d5",
+   "n": "Four Knights: 4.d3 d5",
    "m": "c4 e5 Nc3 Nf6 Nf3 Nc6 d3 d5 cxd5 Nxd5 g3 Be7 Nxd5 Qxd5 Bg2 Be6 O-O Qd7 Be3 O-O",
    "end": "Strike with ...d5. You get a Reversed Sicilian type position with good play."
   }
@@ -157,7 +157,7 @@
   "c4 e5 g3 Nf6 Bg2 d5 cxd5 Nxd5 Nc3 Nb6 d3 Be7": "Develop and get ready to castle. Don't rush ...Be6 yet: with the bishop on g2, the b7 pawn needs a guard first.",
   "c4 e5 g3 Nf6 Bg2 d5 cxd5 Nxd5 Nc3 Nb6 d3 Be7 Be3": "White's bishop attacks your knight on b6. The knight is safe, because the a7 and c7 pawns both guard it.",
   "c4 e5 g3 Nf6 Bg2 d5 cxd5 Nxd5 Nc3 Nb6 d3 Be7 Be3 O-O": "Castle first. Your king is safe, and now you can think about where the light-squared bishop goes.",
-  "c4 e5 g3 Nf6 Bg2 d5 cxd5 Nxd5 Nc3 Nb6 d3 Be7 Be3 O-O Rc1": "The rook comes to the open c-file and aims at c7.",
+  "c4 e5 g3 Nf6 Bg2 d5 cxd5 Nxd5 Nc3 Nb6 d3 Be7 Be3 O-O Rc1": "The rook comes to the half-open c-file and aims at c7.",
   "c4 e5 g3 Nf6 Bg2 d5 cxd5 Nxd5 Nc3 Nb6 d3 Be7 Be3 O-O Rc1 Nc6": "Develop the knight. It guards e5 and blocks the long diagonal, so the g2 bishop no longer sees b7.",
   "c4 e5 g3 Nf6 Bg2 d5 cxd5 Nxd5 Nc3 Nb6 d3 Be7 Be3 O-O Rc1 Nc6 Nf3": "White develops the last knight, which attacks e5. Your knight on c6 guards it.",
   "c4 e5 g3 Nf6 Bg2 d5 cxd5 Nxd5 Nc3 Nb6 d3 Be7 Be3 O-O Rc1 Nc6 Nf3 Be6": "Now ...Be6 is safe, because the knight on c6 blocks the bishop on g2.",

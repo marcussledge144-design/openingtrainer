@@ -95,12 +95,12 @@
    "id": "antipetrov-bc5",
    "n": "Rare: 3...Bc5 4.d4",
    "m": "e4 e5 Nf3 Nf6 Nxe5 Bc5 d4 Bb6 Nc3 Nc6 Bc4 O-O Nxf7 Rxf7 Bxf7+ Kxf7 e5",
-   "end": "Black hangs the e4 pawn and the f7 square. Hit the bishop, develop with tempo, and cash in the knight sacrifice only when the e5 follow-up keeps the extra material.",
+   "end": "Black's king has lost the right to castle. Castle yourself, then bring the knight to d5 and use your e5 pawn to push Black's pieces back.",
    "rare": true
   },
   {
    "id": "antipetrov-qe7-nxe4",
-   "n": "3...Qe7 5.d4 Nxe4",
+   "n": "3...Qe7 4.d4 Nxe4",
    "m": "e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 Nxe4 Bd3 d6 Bxe4 dxe5 O-O f5 Bd5 c6 Bb3 Be6 dxe5",
    "end": "Black grabbed a pawn but your bishop pair and open lines are worth more. Take back on e5 and keep developing while Black's king is still in the middle.",
    "rare": true
@@ -109,7 +109,7 @@
    "id": "antipetrov-d4-nc6",
    "n": "Option: 3.d4 Nc6",
    "m": "e4 e5 Nf3 Nf6 d4 Nc6 d5 Nb8 Nxe5 Qe7 Nd3 Qxe4+ Be2 Qxd5 O-O Be7 Bf3",
-   "end": "Black's knight was driven back and you are a pawn up. Finish development, trade the dangerous queen if you can, and use the open e-file against Black's king.",
+   "end": "You're behind in material but ahead in development. Hit the queen with b4, then put a rook on e1 to use the open e-file against Black's king.",
    "rare": true
   },
   {
@@ -123,14 +123,14 @@
    "id": "antipetrov-d4-nxe4-nc6",
    "n": "Option: 3.d4 Nxe4 4.Bd3 Nc6",
    "m": "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 Nc6 d5 Nf6 Nc3 Nb4 Nxe5 Nxd3+ Nxd3 Be7 Qf3",
-   "end": "Black's knight on c6 is pushed around and your pieces get active squares. Finish with Qf3 and castling. The d5 pawn and strong knight on d3 give you a small, lasting edge.",
+   "end": "Your d5 pawn takes space from Black. Develop the c1 bishop to d2 and castle long, then use the open e-file for a rook.",
    "rare": true
   },
   {
    "id": "antipetrov-d4-d5",
    "n": "Option: 3.d4 d5",
    "m": "e4 e5 Nf3 Nf6 d4 d5 exd5 exd4 Qxd4 Qxd5 Nc3 Qxd4 Nxd4 Bc5 Nb3 Bb6 a4",
-   "end": "After the queens come off you have a lead in development. Use the bishop on c4 or d3, castle early, and play against the weak squares around Black's king.",
+   "end": "Queens are off. Bring the c1 bishop to g5 to pressure the f6 knight, then castle long to put a rook on the open d-file.",
    "rare": true
   },
   {
@@ -144,14 +144,14 @@
    "id": "antipetrov-damiano-d6",
    "n": "Rare: 3...Nxe4 4.Qe2 d6",
    "m": "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 d6 Nxf7 Kxf7 Qxe4 c6 d4",
-   "end": "Black ignored the pin on the e-file. The knight sacrifice on f7 drags the king out and your queen then picks up the loose knight on e4.",
+   "end": "Black's king is out on f7 and can't castle. Give a check with Qf3+, bring the b1 knight to d2 and the f1 bishop to d3.",
    "rare": true
   },
   {
    "id": "antipetrov-damiano-f5",
    "n": "Rare: 3...Nxe4 4.Qe2 f5",
    "m": "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 f5 Qh5+ g6 Nxg6 hxg6 Qxh8",
-   "end": "The check on h5 wins material by force. Black's pawn on g6 gets taken and your queen grabs the rook on h8.",
+   "end": "You've won material, but your queen is deep in Black's camp. Bring out pieces with d3 and Be2, and keep an eye on a way home for the queen.",
    "rare": true
   }
  ],
@@ -172,7 +172,7 @@
   "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O": "Black castles kingside. With your king heading the other way, your pawns can run at Black's king.",
   "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2": "The queen links up with the bishop and clears the last square for castling queenside.",
   "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7": "Black regroups. The knight can go to f6 to guard the king, or to c5 and e5.",
-  "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O": "Castle long. Your rook lands on the open d-file at once, facing the d6 pawn.",
+  "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O": "Castle long. Your rook lands on the half-open d-file at once, facing the d6 pawn.",
   "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O c6": "Black gets ...d5 ready, to claim the center and close the d-file.",
   "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O c6 Bd3": "The bishop points at h7, the soft spot in front of Black's castled king.",
   "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O c6 Bd3 d5": "Black grabs space in the center and blocks the d-file.",

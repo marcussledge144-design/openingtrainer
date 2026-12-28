@@ -146,7 +146,7 @@
    "id": "e5sidelines-vienna-nf3",
    "n": "Vienna Game: 3.Nf3 Nc6 4.Bb5 Nd4",
    "m": "e4 e5 Nc3 Nf6 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6",
-   "end": "Material is balanced. Finish development with ...Bc5 and ...O-O, and watch the open f-file."
+   "end": "The e-file is open, so watch for Qe2+. Answer it with ...Be7, then castle and bring out the c8 bishop."
   },
   {
    "id": "e5sidelines-center-nf3",
@@ -156,7 +156,7 @@
   },
   {
    "id": "e5sidelines-scotch-ng5",
-   "n": "Scotch Game: 4.Ng5 Nh6",
+   "n": "Scotch Game: 4.Ng5 Be7",
    "m": "e4 e5 Nf3 Nc6 d4 exd4 Ng5 Be7 Nf3 Nf6",
    "end": "You are a pawn up and White lost time with the knight. Castle, support d4 with ...Nc5 or ...d5, and trade pieces.",
    "rare": true
@@ -171,7 +171,7 @@
    "id": "e5sidelines-bishop-nc3",
    "n": "Bishop's Opening: 3.Nc3 Nxe4",
    "m": "e4 e5 Bc4 Nf6 Nc3 Nxe4 Qh5 Nd6 Qxe5+ Qe7 Qxe7+ Bxe7",
-   "end": "You are a pawn up and the queen trade removed White's attack. Chase the bishop with ...Nc6 and ...Nxc4 and your extra pawn will tell."
+   "end": "Queens are off and material is even. Jump to f5 with your d6 knight, and if Nd5 comes, drop your bishop to d8 to guard c7."
   },
   {
    "id": "e5sidelines-scotch-goring",
@@ -187,9 +187,9 @@
   },
   {
    "id": "e5sidelines-center-qd1",
-   "n": "Center Game: 4.Qxd4 Nc6 5.Qd1",
+   "n": "Center Game: 3.Qxd4 Nc6 4.Qd1",
    "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qd1 Nf6 Nc3 Bb4 Bd3 Bxc3+ bxc3 d5",
-   "end": "White retreated, so you are already ahead in development. Strike with ...d5 and play against the doubled c-pawns.",
+   "end": "If exd5, take back with ...Qxd5, then castle and bring your bishop to g4. White's doubled c-pawns are your target.",
    "rare": true
   },
   {
@@ -202,19 +202,19 @@
    "id": "e5sidelines-scotch-potter",
    "n": "Scotch: 5.Nb3 Bb6",
    "m": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 Nf6 Qe2 O-O Bg5 h6",
-   "end": "Your bishop stays on the strong diagonal even after the retreat. Castle and break with ...d6 and ...Re8 to meet White's slow setup."
+   "end": "Put a rook on e8 to eye the e4 pawn, then play ...d6 and bring your c6 knight to e5."
   },
   {
    "id": "e5sidelines-ponziani-d3",
    "n": "Ponziani: 4.d3 d5",
    "m": "e4 e5 Nf3 Nc6 c3 Nf6 d3 d5 Nbd2 h6 Be2 Bd6 O-O O-O",
-   "end": "White is slow, so claim the center with ...d5. Your bishop on d6 and castled king are comfortable, and ...Re8 follows."
+   "end": "If exd5, take back with ...Nxd5. Then put a rook on e8 to guard e5 and bring your c8 bishop to f5."
   },
   {
    "id": "e5sidelines-center-qa4",
-   "n": "Center Game: 5.Qa4 Nf6",
+   "n": "Center Game: 4.Qa4 Nf6",
    "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qa4 Nf6 Nf3 Bc5 Nc3 d6 Bg5 h6",
-   "end": "The queen on a4 is offside. Develop with tempo, play ...d6 to hold the center, and use the bishop pair as White's pieces come out."
+   "end": "If Bxf6, take back with your queen. When e5 comes, step to ...Qg6, which hits g2, and then castle."
   },
   {
    "id": "e5sidelines-center-f4",
@@ -234,28 +234,28 @@
    "id": "e5sidelines-d3-nc3",
    "n": "2.d3 Nf6 3.Nc3 Bb4",
    "m": "e4 e5 d3 Nf6 Nc3 Bb4 a3 Bxc3+ bxc3 O-O c4 c6",
-   "end": "Pin the knight and give White doubled pawns. Castle, and use ...d6 and ...Nbd7 to keep your center solid.",
+   "end": "Put a rook on e8, then push ...d5 to open the center while White's king is still there. The doubled c-pawns are weak.",
    "rare": true
   },
   {
    "id": "e5sidelines-f3",
    "n": "King's Head: 2.f3 Nf6",
    "m": "e4 e5 f3 Nf6 d4 exd4 Qxd4 Nc6 Qf2 d5",
-   "end": "White's f3 weakened the king and blocked the knight. Hit the center with ...d5 and develop your pieces.",
+   "end": "If Nc3 arrives, push ...d4 to kick it. Then bring your bishop to c5 and your queen to e7.",
    "rare": true
   },
   {
    "id": "e5sidelines-qh5",
    "n": "Wayward Queen: 2.Qh5 Nc6",
    "m": "e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 Ne2 Bg7",
-   "end": "Chase the queen with ...g6 and develop with tempo. Your bishop on g7 and knights are active, so castle and play ...d6.",
+   "end": "Support e5 with ...d6, then bring your c8 bishop to g4 to bother the queen. Castle once your king needs shelter.",
    "rare": true
   },
   {
    "id": "e5sidelines-c3",
    "n": "MacLeod Attack: 2.c3 Nf6",
    "m": "e4 e5 c3 Nf6 Nf3 Nc6 d4 Nxe4 Bd3 d5",
-   "end": "Take the e4 pawn and defend it with ...d5. Your center is solid and your pieces are ready to develop.",
+   "end": "If Nxe5, develop with ...Bd6. If White then trades on c6, take back with the b-pawn and castle.",
    "rare": true
   }
  ],
@@ -294,7 +294,7 @@
   "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 c5 Bd3 Nxc3 bxc3 c4": "Gain space and kick the bishop. It has to leave d3.",
   "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 c5 Bd3 Nxc3 bxc3 c4 Be2": "The bishop steps back to e2 and stays out of the way.",
   "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 c5 Bd3 Nxc3 bxc3 c4 Be2 O-O": "Castle. Your queenside pawns have space and your king is safe.",
-  "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3": "The queen attacks your e4 knight and looks down the open f-file at f7.",
+  "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3": "The queen attacks your e4 knight and looks down the half-open f-file at f7.",
   "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 Nc6": "Develop and hit the e5 pawn. The d5 pawn keeps your e4 knight protected.",
   "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 Nc6 Bb5": "The bishop attacks your c6 knight, which defends e5.",
   "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 Nc6 Bb5 Nxc3": "Take the knight. This also opens the way for a queen check on h4.",
@@ -628,7 +628,9 @@
   "e4 e5 c3 Nf6 Nf3 Nc6 d4 Nxe4 Bd3 d5": "Support the knight and hit the bishop. White must be careful.",
   "e4 e5 Nf3 Nc6 d4 exd4 Ng5 Be7": "The bishop defends f7 from behind and prepares ...O-O. It also keeps your extra pawn on d4 safe from a knight hit on f7.",
   "e4 e5 Nf3 Nc6 d4 exd4 Ng5 Be7 Nf3": "White retreats the knight after the lost tempo. You are a pawn up, so develop quickly.",
-  "e4 e5 Nf3 Nc6 d4 exd4 Ng5 Be7 Nf3 Nf6": "Develop and attack e4. Next castle and play ...d5 or ...O-O, keeping your extra pawn on d4 under protection."
+  "e4 e5 Nf3 Nc6 d4 exd4 Ng5 Be7 Nf3 Nf6": "Develop and attack e4. Next castle and play ...d5 or ...O-O, keeping your extra pawn on d4 under protection.",
+  "e4 e5 Bc4 Nf6 Nc3 Nxe4 Qh5 Nxc3": "Takes a knight and misses the threat. The queen on h5 and the bishop on c4 both aim at f7.",
+  "e4 e5 Bc4 Nf6 Nc3 Nxe4 Qh5 Nxc3 Qxf7#": "Gives checkmate. The bishop on c4 guards the queen, so your king can't take it."
  },
  "plans": {
   "summary": "White's sidelines after 1.e4 e5 try to catch you with early threats or quick development. Black answers each one by developing fast, guarding f7, and striking at the center with ...d5 when it is safe. In most lines Black gets an equal game with no risk.",
@@ -659,6 +661,12 @@
    "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 e5 Ng4 Qe4 Ngxe5",
    "who": "you",
    "lesson": "If White pushes e5 too early, ...Ng4 hits the queen and the pawn. Two knights attack e5 and only the queen defends it, so you win a pawn."
+  },
+  {
+   "n": "4...Nxc3? 5.Qxf7#",
+   "m": "e4 e5 Bc4 Nf6 Nc3 Nxe4 Qh5 Nxc3 Qxf7#",
+   "who": "them",
+   "lesson": "After 4.Qh5, leave the knight on c3 alone. White threatens mate on f7. 4...Nd6 guards f7 and attacks the bishop on c4."
   }
  ]
 }

@@ -62,7 +62,7 @@
    "id": "antiflank-bird-g3",
    "n": "Bird 1...d5: against g3",
    "m": "f4 d5 Nf3 Nf6 g3 g6 Bg2 Bg7 O-O O-O d3 c5 Qe1 Nc6 e4 dxe4 dxe4 e5",
-   "end": "Play ...Nd4 and ...Be6. Your knight on d4 is strong, and White's f4 pawn is under pressure."
+   "end": "The center is tense. Watch for White's knight coming to b5, then bring your queen to e7 and your a8 rook to e8 to back up the e5 pawn."
   },
   {
    "id": "antiflank-from",
@@ -101,7 +101,7 @@
    "id": "antiflank-bird-d4",
    "n": "Bird 2.d4: the ...g6 setup",
    "m": "f4 d5 d4 Nf6 Nf3 g6 e3 Bg7 Bd3 O-O O-O c5 c3 Nc6 Nbd2 Qc7",
-   "end": "Castle, hit the center with ...c5 and ...Nc6, and aim for ...e5 to take the space the Bird move gave away."
+   "end": "You're set up well. Put a rook on d8 and play ...b6 so the c8 bishop can come to b7, keeping an eye on White's knight jumping to e5."
   },
   {
    "id": "antiflank-bird-nf3-d4",
@@ -113,37 +113,37 @@
    "id": "antiflank-bird-e3",
    "n": "Bird 2.e3 Nf6",
    "m": "f4 d5 e3 Nf6 Nf3 g6 b3 Bg7 Bb2 O-O Be2 c5 O-O Nc6",
-   "end": "Same ...g6 plan as the main Bird line. Your bishop on g7 eyes the long diagonal, so keep ...c5 and ...Nc6 coming."
+   "end": "Both kings are safe. If White's knight jumps to e5, challenge it with the c8 bishop on d7, and bring your queen to c7."
   },
   {
    "id": "antiflank-from-2nf3",
    "n": "From Gambit: 2.Nf3 e4",
    "m": "f4 e5 Nf3 e4 Nd4 c5 Nb5 d5 d3 a6",
-   "end": "You grab space with ...e4 and ...d5. Next the knight must leave b5, and you keep the space."
+   "end": "Your pawns on c5, d5 and e4 give you lots of space. Chase the b5 knight back, then look for ...e3 to cramp White's development."
   },
   {
    "id": "antiflank-from-d3",
    "n": "From Gambit: 2.d3",
    "m": "f4 e5 d3 exf4 e4 fxe3 Bxe3 Nf6 Nc3 Bb4",
-   "end": "Take the pawn, and when e4 hits your pawn, take on e3 to stay a pawn up. Pin the knight with ...Bb4 and castle."
+   "end": "You're a pawn up, so castle now and put a rook on e8 on the open file. Trades will help you, so don't rush."
   },
   {
    "id": "antiflank-vk-nf3",
    "n": "Van't Kruijs 2.Nf3",
    "m": "e3 e5 Nf3 e4 Nd4 c5 Nb3 d5 d3 Nf6 dxe4 dxe4 Qxd8+ Kxd8",
-   "end": "Trade queens and keep the e4 pawn for space. Your king is fine in the endgame; develop your bishops to g4 or e6."
+   "end": "Queens are off, so your king is fine in the center. Bring the c8 bishop to e6, the b8 knight to d7, and use your e4 pawn's extra space."
   },
   {
    "id": "antiflank-vk-d3",
    "n": "Van't Kruijs 2.d3",
    "m": "e3 e5 d3 d5 Nd2 Nf6 Ngf3 Bd6 b3 O-O Bb2 Nc6",
-   "end": "You hold the center with ...e5 and ...d5, so just develop. Break with ...e4 when it fits, since White has little to hit it with."
+   "end": "You hold the center with your d5 and e5 pawns. Put your queen on e7 and a rook on e8, then push ...e4 when White is ready to be squeezed."
   },
   {
    "id": "antiflank-vk-c3",
    "n": "Van't Kruijs 2.c3",
    "m": "e3 e5 c3 d5 d4 e4 Nd2 Nf6 b3 Bd6 Bb2 O-O",
-   "end": "Push ...e4 right away to gain space, like a French Advance with an extra tempo. Then castle and aim for ...c5."
+   "end": "You have more space thanks to your e4 pawn. Support your center with ...c6, put a rook on e8, and think about ...h5 to gain kingside room."
   },
   {
    "id": "antiflank-vk-qh5",
@@ -155,31 +155,31 @@
    "id": "antiflank-vk-bc4",
    "n": "Van't Kruijs 2.Bc4",
    "m": "e3 e5 Bc4 Nf6 Nf3 e4 Nd4 d5 Be2 Bd6",
-   "end": "Gain space with ...e4 and ...d5. The bishop on d6 and your center pawns limit the White pieces."
+   "end": "Your center pawns give you space. If White's knight hops to b5, pull your bishop back to e7, then use ...a6 to send the knight away."
   },
   {
    "id": "antiflank-vk-d4-qxd4",
-   "n": "Van't Kruijs 2.d4 exd4 3.exd4",
+   "n": "Van't Kruijs 2.d4 exd4 3.Qxd4",
    "m": "e3 e5 d4 exd4 Qxd4 Nc6 Qd1 Nf6 Nf3 d5 c4 Be6",
-   "end": "The queen stepped out early, so you lead in development. Play ...d5 and ...Bd6 and use the extra move."
+   "end": "If White takes on d5, take back with your f6 knight. Then develop your queen to d6 and castle long, on the queen side."
   },
   {
    "id": "antiflank-vk-ne2",
    "n": "Van't Kruijs 2.Ne2",
    "m": "e3 e5 Ne2 d5 d4 Nc6 dxe5 Nxe5 Nd4 Nf6",
-   "end": "White blocked the bishop, so take the center with ...d5, win the pawn back on e5 and develop."
+   "end": "Your d5 pawn holds the center. Bring the f8 bishop to d6 and get castled, and if White plays f4, drop the e5 knight back to c6."
   },
   {
    "id": "antiflank-vk-c4",
    "n": "Van't Kruijs 2.c4",
    "m": "e3 e5 c4 Nf6 Nc3 Bb4 Nge2 O-O a3 Bxc3 Nxc3 d5",
-   "end": "A reversed English where you have tempo. Hit the center with ...d5 and develop."
+   "end": "If White takes on d5, recapture with your knight. Then bring the c8 bishop to e6 and the b8 knight to d7 to finish developing."
   },
   {
    "id": "antiflank-nl-nf3",
-   "n": "Nimzo-Larsen 4.Nf3",
+   "n": "Nimzo-Larsen 3.Nf3",
    "m": "b3 e5 Bb2 Nc6 Nf3 e4 Nd4 Nxd4 Bxd4 d5 e3 Nf6 Be2 Bd6 O-O O-O",
-   "end": "Gain space with ...e4 and trade the knight on d4. Your pawn chain on d5 and e4 cramps the bishops."
+   "end": "Your pawns on d5 and e4 give you space. Push ...c5 to hit White's d4 bishop and grab even more of the center."
   },
   {
    "id": "antiflank-nl-e4",
@@ -197,7 +197,7 @@
    "id": "antiflank-hu-b3",
    "n": "Hungarian 1.g3 e5 2.Bg2 d5 3.b3",
    "m": "g3 e5 Bg2 d5 b3 Nf6 Bb2 Nc6 e3 Bd6 Ne2 O-O",
-   "end": "You hold the center with ...e5 and ...d5. Develop and prepare ...e4 to cramp the bishop on b2."
+   "end": "You have a strong center with pawns on d5 and e5. Bring the c8 bishop to e6 and your queen to d7, then try ...Bh3 to trade off White's g2 bishop."
   },
   {
    "id": "antiflank-hu-e3",
@@ -209,19 +209,19 @@
    "id": "antiflank-hu-nf3",
    "n": "Hungarian 3.Nf3",
    "m": "g3 e5 Bg2 d5 Nf3 e4 Nd4 Nf6 O-O Bc5 Nb3 Bb6",
-   "end": "Gain space with ...e4. The bishop on c5 hits d4 and keeps the knight from establishing itself."
+   "end": "Your e4 pawn gives you space, but White will poke it with d3. Trade on d3, get castled, and be ready to develop the b8 knight."
   },
   {
    "id": "antiflank-hu-nf3-early",
    "n": "Reversed Alekhine 2.Nf3",
    "m": "g3 e5 Nf3 e4 Nd4 c5 Nb3 Nf6 d3 exd3 exd3 d5 Bg2 Be7",
-   "end": "Gain space and tempo against the knight, then challenge with ...d5."
+   "end": "Your d5 and c5 pawns hold the center. Castle next, then bring the b8 knight to d7 to support your f6 knight."
   },
   {
    "id": "antiflank-vk-nc3",
    "n": "Van't Kruijs 2.Nc3",
    "m": "e3 e5 Nc3 d5 d4 e4 Nge2 Nf6 Ng3 h5 Be2 Bd6",
-   "end": "Take space with ...d5 and ...e4, like a French Advance with an extra tempo. Your h5 pawn threatens to harass the knight on g3, and ...c5 comes next."
+   "end": "Your h5 pawn is ready to hit the g3 knight with ...h4. If White's knight takes your d6 bishop, recapture with the queen."
   },
   {
    "id": "antiflank-hu-c3",
@@ -239,7 +239,7 @@
    "id": "antiflank-hu-c4",
    "n": "Hungarian 3.c4",
    "m": "g3 e5 Bg2 d5 c4 d4 d3 Nc6 Nd2 Nf6 Ngf3 Bd6 O-O O-O",
-   "end": "Gain space with ...d4. White has no easy break, so castle and play ...Re8 and ...e4 or ...Bg4."
+   "end": "Your d4 pawn cramps White. If the knight comes to g5, step your d6 bishop back, then look for ...f5 to gain more space."
   },
   {
    "id": "antiflank-polish-b5",

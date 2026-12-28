@@ -85,64 +85,64 @@
   },
   {
    "id": "caroadv-nf3-bd3",
-   "n": "6.Nf3 e6 7.Bd3",
+   "n": "4.Nf3 e6 5.Bd3",
    "m": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Bd3 Bxd3 cxd3 Ne7 Nc3 Nf5",
    "end": "Black has traded off the bad bishop. Aim for ...c5 and ...Nd7, and put the knight on f5 to hit the d4 pawn."
   },
   {
    "id": "caroadv-nf3-nc3",
-   "n": "6.Nf3 e6 7.Nc3",
+   "n": "4.Nf3 e6 5.Nc3",
    "m": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Nc3 Nd7 Bd3 Bxd3 Qxd3 c5",
-   "end": "Trade the bishop, then break with ...c5 to hit the center. Your queen on d3 is slightly exposed to ...Ne7."
+   "end": "Trade on d4 with ...cxd4, then bring your g8 knight to e7 and on to g6, where it hits the e5 pawn."
   },
   {
    "id": "caroadv-nf3-c3",
-   "n": "6.Nf3 e6 7.c3",
+   "n": "4.Nf3 e6 5.c3",
    "m": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 c3 c5 Be2 Nc6 O-O Bg6",
-   "end": "Strike with ...c5, develop with ...Nc6 and retreat the bishop to g6 before White can trap it. Then ...Nge7."
+   "end": "Bring your queen to b6 to lean on d4 and b2. Then send the g8 knight through h6 to f5."
   },
   {
    "id": "caroadv-nf3-c4",
-   "n": "6.Nf3 e6 7.c4",
+   "n": "4.Nf3 e6 5.c4",
    "m": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 c4 Bb4+ Nbd2 dxc4 Bxc4 Ne7",
    "end": "Check on b4 and take on c4, then finish development with ...Nd7. You gain a healthy structure and a safe king."
   },
   {
    "id": "caroadv-bd3-f4",
-   "n": "6.Bd3 Bxd3 7.Qxd3 e6 8.f4",
+   "n": "4.Bd3 Bxd3 5.Qxd3 e6 6.f4",
    "m": "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 f4 c5 Be3 Qb6 Nc3 Nc6",
-   "end": "Hit the center with ...c5 and develop quickly. White's extra pawn space on f4 is a target after ...Nge7 and ...f6."
+   "end": "If dxc5, take back with ...Bxc5, and don't fear trades. Then bring the g8 knight to e7 and get your king safe."
   },
   {
    "id": "caroadv-bd3-ne2",
-   "n": "6.Bd3 Bxd3 7.Qxd3 e6 8.Ne2",
+   "n": "4.Bd3 Bxd3 5.Qxd3 e6 6.Ne2",
    "m": "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Ne2 c5 c3 Nc6 O-O Nge7",
-   "end": "A slow setup. Pressure d4 with ...c5 and ...Nc6, then challenge White's center with ...Qb6 or ...f6."
+   "end": "Play ...Qb6 to press d4, then trade pawns there and plant a knight on f5."
   },
   {
    "id": "caroadv-c3-bd3",
-   "n": "6.c3 e6 7.Bd3",
+   "n": "4.c3 e6 5.Bd3",
    "m": "e4 c6 d4 d5 e5 Bf5 c3 e6 Bd3 Ne7 Ne2 c5 Na3 Bxd3",
-   "end": "Trade the light-squared bishop before it gets stuck, and hit d4 with ...c5. Develop ...Nbc6 next."
+   "end": "Let White take back on d3. Then play ...Nbc6, bring your other knight to f5, and get the f8 bishop out so you can castle."
   },
   {
    "id": "caroadv-h4-bg5",
-   "n": "6.h4 h5 7.Bg5",
+   "n": "4.h4 h5 5.Bg5",
    "m": "e4 c6 d4 d5 e5 Bf5 h4 h5 Bg5 Qb6 b3 e6 Nf3 c5",
-   "end": "Attack the queenside with ...Qb6 and ...c5. White's bishop is out of play on g5 and the center is soft."
+   "end": "Meet a4 with ...a6, and if Bd3 comes, slip your bishop to g4. Your queen and c5 pawn keep the heat on d4."
   },
   {
    "id": "caroadv-ne2-bronstein",
-   "n": "Rare: 6.Ne2 e6",
+   "n": "Rare: 4.Ne2 e6",
    "m": "e4 c6 d4 d5 e5 Bf5 Ne2 e6 Ng3 Bg6 c4 c5 cxd5 Qxd5",
-   "end": "Rare: 6.Ne2. Black has an easy game: develop, hit d4 with ...c5 and keep the pieces active in the center.",
+   "end": "If Nc3 hits your queen, take the pawn with ...Qxd4. If Qb3 follows, ...Qxe5+ picks up another one.",
    "rare": true
   },
   {
    "id": "caroadv-b4-prins",
-   "n": "Rare: 6.b4 e6",
+   "n": "Rare: 4.b4 e6",
    "m": "e4 c6 d4 d5 e5 Bf5 b4 e6 c3 Nd7 Bd3 Bxd3 Qxd3 f6",
-   "end": "Rare: 6.b4. Challenge e5 with ...f6 and the weakened queenside gives Black the better prospects.",
+   "end": "Trade on e5 with ...fxe5, then poke White's queenside with ...a5. Your queen belongs on c7, where it presses e5.",
    "rare": true
   },
   {
@@ -156,14 +156,14 @@
    "id": "caroadv-d3-nd2",
    "n": "Rare: 2.d3 d5 3.Nd2",
    "m": "e4 c6 d3 d5 Nd2 e5 Ngf3 Bd6 d4 exd4",
-   "end": "Rare: 2.d3. Build the classical center with ...e5 and ...d5. You will have an easy game against the quiet setup.",
+   "end": "You're a pawn up for now. Play ...Ne7 and castle, and don't worry if White spends time winning the d4 pawn back.",
    "rare": true
   },
   {
    "id": "caroadv-c4-gambit",
    "n": "Rare: 2.c4 d5 3.exd5 cxd5",
    "m": "e4 c6 c4 d5 exd5 cxd5 cxd5 Nf6 Bb5+ Bd7 Bc4 b5 Bb3 a5",
-   "end": "Rare: Accelerated Panov. Win the pawn back with development and play ...b5 to harass the bishop.",
+   "end": "You're a pawn down, so push ...a4 to chase the b3 bishop, then ...b4. After that, look to win back the d5 pawn.",
    "rare": true
   }
  ],
@@ -334,7 +334,7 @@
   "e4 c6 d4 d5 e5 Bf5 f4 e6 Nf3 c5 c3 Nc6 Be2 Qb6 O-O cxd4 cxd4 Nh6 Nc3 Be4 Na4 Qd8 Be3 Nf5": "The knight lands on f5 and attacks the e3 bishop and the d4 pawn.",
   "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Nge2 dxc4 Ng3 Bg6 Bg5 Qb6 Bxc4 Qxb2 Nce4 Nf5 Nxf5 Bxf5": "The bishop recaptures and now attacks the e4 knight.",
   "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 Be3 Nc6 dxc5 Nxe5 Nd4 Bxc5 Bb5+ Nd7 Nxe6 fxe6 Bxc5 Nf6 Qe2": "The queen lines up on the e-file and eyes the e6 pawn.",
-  "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Nge2 dxc4 Ng3 Bg6 Bg5 Qb6 Bxc4 Qxb2 Nce4 Nf5 Nxf5 Bxf5 Rb1": "The rook comes to the open b-file, attacking the queen and the b7 pawn behind it.",
+  "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Nge2 dxc4 Ng3 Bg6 Bg5 Qb6 Bxc4 Qxb2 Nce4 Nf5 Nxf5 Bxf5 Rb1": "The rook comes to the half-open b-file, attacking the queen and the b7 pawn behind it.",
   "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 Be3 Nc6 dxc5 Nxe5 Nd4 Bxc5 Bb5+ Nd7 Nxe6 fxe6 Bxc5 Nf6 Qe2 Kf7": "The king steps out of the pin and defends e6. Black's king is safe here behind a wall of pawns.",
   "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Nge2 dxc4 Ng3 Bg6 Bg5 Qb6 Bxc4 Qxb2 Nce4 Nf5 Nxf5 Bxf5 Rb1 Qa3": "The queen steps away and keeps an eye on the a2 pawn. Black is a pawn up, but behind in development.",
   "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Bd3": "White develops the bishop to d3 to challenge your light-squared bishop. Trade it so it cannot be trapped by h4 and g4.",
@@ -428,7 +428,13 @@
   "e4 c6 c4 d5 exd5 cxd5 cxd5 Nf6 Bb5+ Bd7 Bc4": "Bc4 keeps the bishop and the d5 pawn. Black can gain time with ...b5.",
   "e4 c6 c4 d5 exd5 cxd5 cxd5 Nf6 Bb5+ Bd7 Bc4 b5": "b5 attacks the bishop on c4 and gains space on the queenside. White's bishop must move.",
   "e4 c6 c4 d5 exd5 cxd5 cxd5 Nf6 Bb5+ Bd7 Bc4 b5 Bb3": "Bb3 keeps the bishop on the diagonal. Black can play ...a5 and make threats.",
-  "e4 c6 c4 d5 exd5 cxd5 cxd5 Nf6 Bb5+ Bd7 Bc4 b5 Bb3 a5": "a5 attacks b4 and threatens to trap the bishop. Black has good compensation and active pieces."
+  "e4 c6 c4 d5 exd5 cxd5 cxd5 Nf6 Bb5+ Bd7 Bc4 b5 Bb3 a5": "a5 attacks b4 and threatens to trap the bishop. Black has good compensation and active pieces.",
+  "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Nge2 dxc4 Ng3 Bg6 Bg5 Qb6 Bxc4 Qxb2 Bxe7": "Takes the knight, but your queen on b2 is attacking the knight on c3 at the same time.",
+  "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Nge2 dxc4 Ng3 Bg6 Bg5 Qb6 Bxc4 Qxb2 Bxe7 Qxc3+": "Takes the knight with check, so White has no time to save the bishop on e7.",
+  "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Nge2 dxc4 Ng3 Bg6 Bg5 Qb6 Bxc4 Qxb2 Bxe7 Qxc3+ Qd2": "Blocks the check and offers a queen trade. The bishop on e7 is still hanging.",
+  "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Nge2 dxc4 Ng3 Bg6 Bg5 Qb6 Bxc4 Qxb2 Bxe7 Qxc3+ Qd2 Qxd2+": "Trades queens with check. The bishop on e7 falls next move.",
+  "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Nge2 dxc4 Ng3 Bg6 Bg5 Qb6 Bxc4 Qxb2 Bxe7 Qxc3+ Qd2 Qxd2+ Kxd2": "Takes back. White has no checks or threats left.",
+  "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Nge2 dxc4 Ng3 Bg6 Bg5 Qb6 Bxc4 Qxb2 Bxe7 Qxc3+ Qd2 Qxd2+ Kxd2 Bxe7": "Takes the bishop. You are a piece and a pawn up."
  },
  "plans": {
   "summary": "White grabs space with e5. Black first brings the light bishop out to f5 (or trades it), then plays ...e6 and attacks the base of White's chain with ...c5. White hopes to use the extra space for a kingside attack.",
@@ -459,6 +465,12 @@
    "m": "e4 c6 d4 d5 e5 Bf5 h4 e6 g4 Be4 f3",
    "who": "them",
    "lesson": "After 4.h4, play 4...h5 first. Before ...e6, always make sure the f5 bishop has a way home."
+  },
+  {
+   "n": "11.Bxe7? Qxc3+: check first",
+   "m": "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Nge2 dxc4 Ng3 Bg6 Bg5 Qb6 Bxc4 Qxb2 Bxe7 Qxc3+ Qd2 Qxd2+ Kxd2 Bxe7",
+   "who": "you",
+   "lesson": "White hopes you must recapture on e7. Take the knight on c3 with check first. The bishop on e7 can't get away, and you pick it up a few moves later."
   }
  ]
 }

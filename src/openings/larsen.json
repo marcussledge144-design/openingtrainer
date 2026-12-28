@@ -20,7 +20,7 @@
    "id": "larsen-bd6-f4",
    "n": "1...e5 2.Bb2 Nc6 3.e3 d5 4.Bb5 Bd6 5.f4",
    "m": "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3 f6 Nc3 Be6 e4 d4 Nd5 Qd7 O-O",
-   "end": "Use the knight on d5 as a strong outpost, then castle and open the f-file with fxe5. Keep watch on the loose f4 pawn and your king's cover."
+   "end": "Bring a rook to c1 and keep your knight on d5 as long as you can. It and the b5 bishop press on Black's queenside."
   },
   {
    "id": "larsen-bd6-nf3",
@@ -38,7 +38,7 @@
    "id": "larsen-nf6",
    "n": "1...e5 3...Nf6: 4.Bb5 d6",
    "m": "b3 e5 Bb2 Nc6 e3 Nf6 Bb5 d6 Nf3 Bd7 O-O Be7 Be2 O-O d4",
-   "end": "Break with d4 or c4 when ready. Trade on e5 if it opens lines for your bishops, and keep the bishop on b2 active."
+   "end": "Watch for ...e4 chasing your f3 knight. Drop it to d2, then hit back with c4 and bring the b1 knight to c3."
   },
   {
    "id": "larsen-d5-nf6",
@@ -86,13 +86,13 @@
    "id": "larsen-c5-nc6",
    "n": "1...c5 2.Bb2 Nc6: 3.e3 Nf6",
    "m": "b3 c5 Bb2 Nc6 e3 Nf6 Bb5 e6 Nf3 Be7 O-O O-O Bxc6 dxc6 d3 b6 Nbd2",
-   "end": "Black has doubled c-pawns, which are weak; you play d3 and Nbd2, then Ne5 or e4 to use the long diagonal against the c-pawns."
+   "end": "Black's doubled c pawns are your target. Play e4 and e5 to chase the f6 knight, and bring your d2 knight to c4."
   },
   {
    "id": "larsen-d5-e6",
    "n": "1...d5 2.Bb2 e6: 3.e3 Nf6",
    "m": "b3 d5 Bb2 e6 e3 Nf6 Nf3 Bd6 Bd3 O-O O-O Nbd7 c4",
-   "end": "You mirror Black's setup and take space in the center with c4. Watch for the ...c5 break and keep your bishops pointed at the kingside."
+   "end": "If Black pushes ...e5 and ...e4, pull your bishop back to e2 and knight to e1, then chip at that pawn with d3."
   },
   {
    "id": "larsen-d5-d4",
@@ -104,7 +104,7 @@
    "id": "larsen-c6",
    "n": "1...c6 2.Bb2 d5: 3.e3 Bf5",
    "m": "b3 c6 Bb2 d5 e3 Bf5 Nf3 e6 Be2 Nf6 O-O Be7 d3 O-O Nbd2",
-   "end": "A Slav-like setup for Black. You stay flexible, castle, and build up with Nbd2 and c4 or Ne5 at the right moment."
+   "end": "Play c4 to challenge the d5 pawn, then put a rook on c1 and your queen on c2."
   },
   {
    "id": "larsen-nf6-d5",
@@ -116,7 +116,7 @@
    "id": "larsen-nf6-e6",
    "n": "1...Nf6 2.Bb2 e6: 3.e3 b6",
    "m": "b3 Nf6 Bb2 e6 e3 b6 Nf3 Bb7 Be2 Be7 O-O O-O c4",
-   "end": "You reach the same Larsen setup against the Indian: compact pawns, the b2 bishop pointed at the kingside, and a plan with c4 or e4."
+   "end": "Watch for ...d5. Play d4 to hold the center, and take back on c4 with the bishop."
   },
   {
    "id": "larsen-nf6-d6",
@@ -144,7 +144,7 @@
   },
   {
    "id": "larsen-b5",
-   "n": "1...b5 Polish: 2.e4",
+   "n": "1...b5 Polish: 2.Bb2 Bb7",
    "m": "b3 b5 Bb2 Bb7 e3 e6 a3 Nf6 c4",
    "end": "Black's b-pawn is loose, so take it and take the center. This is a rare line; a simple pawn win keeps you ahead.",
    "rare": true
@@ -165,19 +165,19 @@
    "id": "larsen-e6-d5",
    "n": "1...e6 2.Bb2 d5: 3.e3 Nf6",
    "m": "b3 e6 Bb2 d5 e3 Nf6 Nf3 Bd6 Bd3 O-O O-O Nbd7 c4",
-   "end": "You reach a compact setup with c4 to come: fight for the center, keep the b2 bishop open and watch ...c5 and ...e5."
+   "end": "Black may push ...e5 and ...e4. Retreat the bishop to e2, move the knight to e1, then break up the center with d3."
   },
   {
    "id": "larsen-d5-nc6-e5",
    "n": "1...d5 2.Bb2 Nc6 3.e3 e5",
    "m": "b3 d5 Bb2 Nc6 e3 e5 Bb5 Bd7 Bxc6 Bxc6 Bxe5 Nf6 Nf3",
-   "end": "Your bishop took the loose pawn on e5 and keeps the long diagonal. Develop quickly and castle before Black gets compensation."
+   "end": "You're a pawn up, so trades help you. Castle, play d3, and bring your b1 knight to d2."
   },
   {
    "id": "larsen-nf6-nc6",
    "n": "1...Nf6 2.Bb2 Nc6 3.e3 e5",
    "m": "b3 Nf6 Bb2 Nc6 e3 e5 Bb5 d6 Nf3 Bd7 O-O Be7 Be2 O-O d4",
-   "end": "You have the Larsen setup against a symmetrical center. Play d4 to challenge e5 once your pieces are out."
+   "end": "If Black plays ...e4, move your f3 knight to d2. Then strike with c4 and bring the other knight to c3."
   }
  ],
  "notes": {
@@ -493,7 +493,11 @@
   "b3 Nf6 Bb2 Nc6 e3 e5 Bb5 d6 Nf3 Bd7 O-O Be7 Be2 O-O d4": "White hits e5 with a pawn. If Black takes, exd4 opens the e-file and White's pieces are active. d4 is the key break in this structure.",
   "b3 Nf6 Bb2 Nc6": "Black develops the knight and prepares ...e5. Answer with e3 and Bb5 so Black has to think about the center.",
   "b3 Nf6 Bb2 Nc6 e3": "Opens the f1 bishop and prepares Bb5 to pressure the knight on c6.",
-  "b3 Nf6 Bb2 Nc6 e3 e5": "Black takes the center with a pawn. Pin down c6 with Bb5, and you can reply to ...d6 with Nf3 and d4."
+  "b3 Nf6 Bb2 Nc6 e3 e5": "Black takes the center with a pawn. Pin down c6 with Bb5, and you can reply to ...d6 with Nf3 and d4.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3 exf4": "Takes the pawn and opens the long diagonal from b2 to g7.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3 exf4 Bxg7": "Takes the pawn and attacks the rook on h8, which has nowhere to go.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3 exf4 Bxg7 Bg4": "Develops and pins your knight on f3. The rook on h8 is lost either way.",
+  "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3 exf4 Bxg7 Bg4 Bxh8": "Takes the rook. Your bishop can come back along the same diagonal."
  },
  "plans": {
   "summary": "White puts the bishop on b2 to eye e5 and g7 along the long diagonal and builds a flexible center with e3, Nf3 and often Bb5. Black takes the center with ...e5 or ...d5, or plays an Indian setup. White uses pressure on e5, then breaks with f4, c4 or d4 when the time is right.",
@@ -525,6 +529,12 @@
    "m": "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 Bxc6+ bxc6 Bxe5",
    "who": "them",
    "lesson": "After ...Bd6 the pawn on e5 is guarded twice. Trading on c6 does not remove the bishop that still guards it, so Bxe5 simply loses a bishop to ...Bxe5."
+  },
+  {
+   "n": "6...exf4? 7.Bxg7: the long diagonal",
+   "m": "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qe7 Nf3 exf4 Bxg7 Bg4 Bxh8",
+   "who": "you",
+   "lesson": "The pawn on e5 is all that stands between your bishop on b2 and the pawn on g7. When Black takes on f4, your bishop takes g7 and then the rook."
   }
  ]
 }

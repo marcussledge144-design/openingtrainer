@@ -66,7 +66,7 @@
    "id": "attack150-pirc-ng4",
    "n": "Pirc: 5...Ng4 6.Bg5",
    "m": "e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 Ng4 Bg5 h6 Bh4 g5 Bg3 e5 dxe5 Nxe5 O-O-O Be6 h4",
-   "end": "Keep hitting g5 and the dark squares. Trade on e5 if it helps, castle long and open the h-file; Black's pawns near the king are your targets."
+   "end": "Develop the g1 knight to f3 to challenge the e5 knight. Black's king is still in the middle, so keep the h-file and dark squares in mind."
   },
   {
    "id": "attack150-pirc-b5",
@@ -90,7 +90,7 @@
    "id": "attack150-czech",
    "n": "Czech: 3...c6 4.f4",
    "m": "e4 d6 d4 Nf6 Nc3 c6 f4 Qa5 Bd2 e5 Nf3 exd4 Nxd4 Be7 Bd3",
-   "end": "Black's queen pins your knight, so Bd2 unpins it. Develop quickly, castle short, and use the f4 pawn and open center to attack."
+   "end": "Black's queen on a5 lines up with your c3 knight and d2 bishop. Bring your queen to e2, castle long, and use your f4 and e4 pawns."
   },
   {
    "id": "attack150-lion",
@@ -102,7 +102,7 @@
    "id": "attack150-pirc-e5",
    "n": "Pirc: 3...e5",
    "m": "e4 d6 d4 Nf6 Nc3 e5 Nf3 Nbd7 Bc4 Be7 O-O c6 a4",
-   "end": "Treat it like a Philidor: develop, castle, and keep the pawn on d4 supported. The a-pawn takes b5 away from Black."
+   "end": "Your king is safe. Play h3 to stop pins, then watch for a knight hop to g5, and get your c1 bishop out."
   },
   {
    "id": "attack150-inner-doll",
@@ -112,33 +112,33 @@
   },
   {
    "id": "attack150-modern-c5",
-   "n": "Modern: 4...c5 5.d5",
+   "n": "Modern: 3...c5 4.d5",
    "m": "e4 g6 d4 Bg7 Nc3 c5 d5 d6 Be2 Nf6 a4 O-O Nf3",
-   "end": "Closing the center gives you a space edge. Develop calmly, stop ...b5 with a4, and aim for f4 or Bg5 with a bigger center."
+   "end": "Castle now, since Black may try ...e6 to chip at your d5 pawn. If pawns trade there, take back with the e-pawn and keep your space."
   },
   {
    "id": "attack150-modern-e6",
-   "n": "Modern: 4...e6 5.Be3",
+   "n": "Modern: 3...e6 4.Be3",
    "m": "e4 g6 d4 Bg7 Nc3 e6 Be3 d6 Qd2 Ne7 f3 O-O O-O-O",
-   "end": "The 150 Attack setup works against any Black setup: Be3, Qd2, f3 and long castling, then h4 and g4 with a pawn storm."
+   "end": "Kings are on opposite sides, so push your pawns at Black's king. Start with h4, and be ready to close the center with d5."
   },
   {
    "id": "attack150-modern-c6",
-   "n": "Modern: 4...c6 5.Be3",
+   "n": "Modern: 3...c6 4.Be3",
    "m": "e4 g6 d4 Bg7 Nc3 c6 Be3 d6 Qd2 b5 f3 Nd7 O-O-O",
    "end": "Black wants queenside space, so you castle long only after checking it is safe. Your attack on the kingside with h4 and Bh6 comes next."
   },
   {
    "id": "attack150-modern-b6",
-   "n": "Modern: 4...b6 5.Be3",
+   "n": "Modern: 3...b6 4.Be3",
    "m": "e4 g6 d4 Bg7 Nc3 b6 Be3 Bb7 f3 d6 Qd2 Nd7 O-O-O",
-   "end": "Support e4 with f3 so the ...Bb7 bishop bites on a solid pawn. Then castle long and storm with h4 and g4."
+   "end": "Your king is safe on the queen side. Push h4 toward Black's king, and bring the g1 knight to h3 and then g5."
   },
   {
    "id": "attack150-rare-c6",
    "n": "Rare: 2...c6",
    "m": "e4 d6 d4 c6 Nf3 Nd7 Bf4 g6 Nc3 Ngf6 Qd2 Bg7 O-O-O",
-   "end": "Black delays the Pirc. Take a big center, develop, and castle long. Bf4 puts the bishop where it is not blocked by f3.",
+   "end": "Watch for ...b5 and ...b4 hitting your c3 knight. Push e5 to strike first, then trade off the g7 bishop with Bh6.",
    "rare": true
   },
   {
@@ -152,14 +152,14 @@
    "id": "attack150-rare-nd7",
    "n": "Rare: 2...Nd7",
    "m": "e4 d6 d4 Nd7 Nc3 e5 Nf3 Ngf6 Bc4 Be7 O-O c6 a4",
-   "end": "This is a Philidor with White to play. Castle, stop ...b5 with a4, and keep your pieces ready for a strike in the center.",
+   "end": "Your king is safe and your a4 pawn slows ...b5. Play h3, keep your c4 bishop active, and get the c1 bishop out.",
    "rare": true
   },
   {
    "id": "attack150-rare-e6",
    "n": "Rare: 2...e6 3.Nc3",
    "m": "e4 d6 d4 e6 Nc3 Nf6 Be3 Be7 Qd2 O-O f3 Nc6 O-O-O",
-   "end": "Black plays a French-type setup. Your 150 Attack setup is still good: Be3, Qd2, f3 and long castling, then kingside pawns.",
+   "end": "Kings are on opposite sides, so race. Push g4 and h4 at Black's king, and stay alert for ...d5 in the center.",
    "rare": true
   }
  ],

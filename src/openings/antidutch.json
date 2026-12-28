@@ -22,7 +22,7 @@
    "id": "antidutch-stonewall",
    "n": "Stonewall: 5.O-O Bd6 6.c4 c6",
    "m": "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Nc3 O-O Qc2 Qe8 Bg5 Nbd7 e3",
-   "end": "Aim for Ne5 and a break with e4 or cxd5. Your knight on e5 is hard to dislodge and Black's bishop on c8 is bad."
+   "end": "Both sides have castled. If Black takes on c4, trade your g5 bishop for the f6 knight, then aim for the e4 break with a rook on e1."
   },
   {
    "id": "antidutch-classical",
@@ -40,23 +40,23 @@
    "id": "antidutch-leningrad-nc6",
    "n": "Leningrad: ...Nc6 and 8.d5",
    "m": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Ne5 Nxe5 dxe5 e4 f4 b4",
-   "end": "Develop with b4, Bb2 and a rook to the c-file. Your space on the queenside is more useful than Black's kingside play."
+   "end": "Your d5 pawn gives you room. Push c5 to grab queenside space, then bring your queen to b3 and finish developing your c1 bishop."
   },
   {
    "id": "antidutch-leningrad-na5",
    "n": "Leningrad: ...Nc6 and ...Na5",
    "m": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Na5 b3 c5 Bb2",
-   "end": "Play Bb2, e4 and Re1. Black's knight on a5 is far from the kingside, so open the center."
+   "end": "Black's a5 knight is stuck on the edge, so there's no rush. Bring your queen to d2, then aim for e4 to open the center."
   },
   {
    "id": "antidutch-warsaw",
    "n": "Leningrad: 7...c6 (Warsaw)",
    "m": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 b4 e5 dxe5 dxe5 Qb3 Qe7 Ba3",
-   "end": "Use Qb3 and Ba3 to pressure Black's center and queenside. Your bishop on g2 and your space edge give you the easier game."
+   "end": "Black may push ...e4 to chase your f3 knight. Jump it to g5 and pile up on that pawn, and keep your a3 bishop eyeing the queen."
   },
   {
    "id": "antidutch-d6",
-   "n": "3...Nf6 4.Bg2 d6",
+   "n": "2.g3 Nf6 3.Bg2 d6",
    "m": "d4 f5 g3 Nf6 Bg2 d6 Nf3 g6 c4 Bg7 O-O O-O Nc3",
    "end": "Play Qc2, Rd1 and Bg5. Your pieces are set and you have a better center."
   },
@@ -74,13 +74,13 @@
   },
   {
    "id": "antidutch-e6",
-   "n": "2...e6 3.g3",
+   "n": "2.g3 e6",
    "m": "d4 f5 g3 e6 Bg2 Nf6 Nf3 d5 c4 Be7 O-O O-O Qc2",
    "end": "Keep the e5 square and put the knight on e5. White is solid, so build slowly."
   },
   {
    "id": "antidutch-e6-bb4",
-   "n": "2...e6 and ...Bb4+",
+   "n": "3...e6 and ...Bb4+",
    "m": "d4 f5 g3 Nf6 Bg2 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O O-O d6 c4",
    "end": "White has the center and the better bishop, since the light squares around e6 are weak. Play Nc3 and Rad1, then aim for e4 or Ne5."
   },
@@ -94,7 +94,7 @@
    "id": "antidutch-nc6-d5",
    "n": "3...Nc6: 4.d5",
    "m": "d4 f5 g3 Nf6 Bg2 Nc6 d5 Ne5 Nf3 Nxf3+ Bxf3 e6 O-O",
-   "end": "Black gave up the knight on e5 and the center is closed, so there is no hurry. Play Nc3 and e4 to break open the f5 pawn."
+   "end": "Black may trade on d5. Take back with your bishop, then push e4 to open lines while Black's king is still in the middle."
   },
   {
    "id": "antidutch-leningrad-qe8",
@@ -104,7 +104,7 @@
   },
   {
    "id": "antidutch-stonewall-qc2",
-   "n": "Stonewall: 6...Nbd7",
+   "n": "Stonewall: 6...Bd6",
    "m": "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O c6 c4 Bd6 Nc3 O-O Bf4 Bxf4 gxf4 Qe8 e3",
    "end": "White has opened the g-file and kept the e5 square. The pawn on f4 controls e5, and the bishop on g2 keeps pressure on the long diagonal."
   }
@@ -254,7 +254,21 @@
   "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O c6 c4": "Claim the center and challenge d5 with the pawn. This is a standard setup for the fianchetto bishop.",
   "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O c6 c4 Bd6 Nc3 O-O": "Black castles, so the king is safe. Now you can follow with Bf4 to challenge the bishop on d6.",
   "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O c6 c4 Bd6 Nc3 O-O Bf4 Bxf4": "Black trades bishops, and you recapture with the g-pawn to keep control of e5.",
-  "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O c6 c4 Bd6 Nc3 O-O Bf4 Bxf4 gxf4 Qe8": "Black plans ...Qh5 or ...Qg6 to attack your king, so keep your pieces protected and aim at e5."
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O c6 c4 Bd6 Nc3 O-O Bf4 Bxf4 gxf4 Qe8": "Black plans ...Qh5 or ...Qg6 to attack your king, so keep your pieces protected and aim at e5.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 b4 e5 dxe5 dxe5 Qb3 Qb6": "Black drops the queen onto the line of your c-pawn. It attacks b4, but it allows a discovered check that wins the queen.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 b4 e5 dxe5 dxe5 Qb3 Qb6 c5+": "Check, and the queen is hit too. The pawn leaves c4, so your queen on b3 gives check while c5 attacks b6. Black cannot deal with both.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 b4 e5 dxe5 dxe5 Qb3 Qb6 c5+ Nd5": "Black has to deal with the check first. Blocking with the knight leaves the queen on b6, still attacked by your pawn.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 b4 e5 dxe5 dxe5 Qb3 Qb6 c5+ Nd5 cxb6": "Take the queen. The c-pawn captures on b6, and you have won the biggest piece on the board for almost nothing.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 h6 Bh4": "Keeping the pin looks natural, but the bishop has no way back. Black can push ...g5 and trap it, so trading on f6 was right.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 h6 Bh4 g5": "The g-pawn hits your bishop, and there is no square left where it can stay safe.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 h6 Bh4 g5 Kh1": "You wait and let Black take the bishop on h4. Nothing saves it, so the aim is to get a pawn back.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 h6 Bh4 g5 Kh1 gxh4": "Black wins the bishop. All it cost was a pawn on the kingside.",
+  "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 h6 Bh4 g5 Kh1 gxh4 Nxh4": "You get the pawn back with the knight, but you are a bishop for a pawn down. Trade with Bxf6 next time.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 b4 e5 Qd3": "The queen steps onto d3 next to the f3 knight. That allows a pawn fork on e4, so trading on e5 first was needed.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 b4 e5 Qd3 e4": "The pawn hits your queen and your knight at once. Only one of them can move.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 b4 e5 Qd3 e4 Qc2": "You save the queen, as you must. The knight on f3 is left to the pawn.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 b4 e5 Qd3 e4 Qc2 exf3": "Black takes the knight with the pawn and is a piece up for almost nothing.",
+  "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 b4 e5 Qd3 e4 Qc2 exf3 Bxf3": "You collect the pawn with the bishop, but a knight for a pawn is a heavy price. Watch for pawn forks before moving the queen."
  },
  "plans": {
   "summary": "You fianchetto your bishop and castle early, then play in the center with c4 and Nc3. Black wants to attack your king with ...f5, ...e5 and ...Qh5 or ...Nxe4, so keep your pieces safe and your center solid.",
@@ -284,6 +298,24 @@
    "m": "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 Ne4 Bxe7 Nxc3 bxc3",
    "who": "you",
    "lesson": "If Black plays ...Ne4 against Bg5 while the queen sits on h5, answer Bxe7 and win a piece. Check each time that your bishop on g5 is protected."
+  },
+  {
+   "n": "10...Qb6 11.c5+: the queen is caught",
+   "m": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 b4 e5 dxe5 dxe5 Qb3 Qb6 c5+ Nd5 cxb6",
+   "who": "you",
+   "lesson": "10...Qb6 lines the queen up with the c-pawn. 11.c5+ hits the queen and uncovers a check from your own queen on b3. Black must answer the check, so cxb6 wins the queen."
+  },
+  {
+   "n": "10.Bh4 g5: the bishop is boxed in",
+   "m": "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Qh5 Bg5 h6 Bh4 g5 Kh1 gxh4 Nxh4",
+   "who": "them",
+   "lesson": "10.Bh4 keeps the pin but leaves the bishop no retreat once Black plays 10...g5. You lose a bishop for a pawn. Take the knight with Bxf6 instead."
+  },
+  {
+   "n": "9.Qd3 e4: a pawn forks queen and knight",
+   "m": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 b4 e5 Qd3 e4 Qc2 exf3 Bxf3",
+   "who": "them",
+   "lesson": "9.Qd3 walks into 9...e4, a pawn fork on the queen and the f3 knight. The queen has to move, and the knight falls on the next move. Trade on e5 with dxe5 instead."
   }
  ]
 }

@@ -239,7 +239,7 @@ var OPENINGS = [
   {"id":"grunfeld","name":"Grünfeld Defense","side":"black","level":"Advanced","style":"Hypermodern","idea":"Strike the big white center with ...d5, ...c5 and the g7 bishop.",
    "lines":[
     {"n":"Exchange Variation","m":"d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O Be2 cxd4 cxd4 Qa5+"},
-    {"n":"vs 5.Bf4","m":"d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 c5 dxc5 Qa5 Rc1 dxc4 Bxc4 O-O Nf3 Qxc5 Bb3 Nc6 O-O Qa5 h3"},
+    {"n":"vs 4.Bf4","m":"d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 c5 dxc5 Qa5 Rc1 dxc4 Bxc4 O-O Nf3 Qxc5 Bb3 Nc6 O-O Qa5 h3"},
     {"n":"vs Fianchetto","m":"d4 Nf6 c4 g6 g3 d5 Bg2 Bg7 cxd5 Nxd5 Nf3 O-O O-O c5 dxc5 Na6 c6 bxc6"},
     {"n":"vs Russian Qb3","m":"d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 a6 e5 b5 Qb3 Nfd7 e6 fxe6 Be3"},
     {"n":"vs 3.f3","m":"d4 Nf6 c4 g6 f3 d5 cxd5 Nxd5 e4 Nb6 Nc3 Bg7 Be3 O-O f4 Nc6 d5 Na5"}]},

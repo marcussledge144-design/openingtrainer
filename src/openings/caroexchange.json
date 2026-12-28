@@ -53,7 +53,7 @@
    "id": "caroexchange-nc3",
    "n": "Exchange: 4.Nc3",
    "m": "e4 c6 d4 d5 exd5 cxd5 Nc3 Nc6 Nf3 Bg4 h3 Bxf3 Qxf3 e6 Be3 Nf6 Bd3 Be7",
-   "end": "Castle kingside and bring a rook to c8. The c-file is open, and White's c2 pawn can become a target."
+   "end": "Castle kingside and bring a rook to c8. The c-file is half-open, and White's c2 pawn can become a target."
   },
   {
    "id": "caroexchange-panovbg4",
@@ -101,7 +101,7 @@
    "id": "caroexchange-hillbb5",
    "n": "Hillbilly: 2.Bc4 and Bb5+",
    "m": "e4 c6 Bc4 d5 exd5 cxd5 Bb5+ Bd7 Bxd7+ Nxd7 Nf3 Ngf6 d4 e6 O-O Bd6",
-   "end": "Castle next, put a rook on c8, and use the open c-file. The light bishops are gone, the game is calm, and you are comfortable."
+   "end": "Castle next, put a rook on c8, and use the half-open c-file. The light bishops are gone, the game is calm, and you are comfortable."
   },
   {
    "id": "caroexchange-nf3-exd5",
@@ -143,7 +143,7 @@
    "id": "caroexchange-exch-bf4",
    "n": "Exchange: 4.Bf4",
    "m": "e4 c6 d4 d5 exd5 cxd5 Bf4 Nc6 c3 Nf6 Nf3 Bf5 Qb3 Qc8 Nbd2 e6 Be2 Be7 O-O O-O",
-   "end": "Black develops naturally and keeps the light bishop on the good diagonal. The structure is symmetrical, so just finish development and castle."
+   "end": "Play ...h6, then move your e7 bishop to d8 and c7 to trade off White's active bishop on f4."
   },
   {
    "id": "caroexchange-exch-nf3-bd3",
@@ -155,13 +155,13 @@
    "id": "caroexchange-panov-cxd5",
    "n": "Panov: 5.cxd5",
    "m": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 cxd5 Nxd5 Nf3 Nc6 Nc3 e6 Bd3 Be7 O-O O-O",
-   "end": "Black has recaptured with the knight and finishes development with ...e6 and ...Be7. White's isolated d-pawn is the long-term target."
+   "end": "Develop your bishop to d7 and later put the other one on f6, aiming at d4. That pawn has no neighbors to protect it."
   },
   {
    "id": "caroexchange-panov-gunderam",
    "n": "Panov: 5.c5 (Gunderam)",
    "m": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 c5 e6 Nc3 Nc6 Nf3 Be7 Bb5 O-O",
-   "end": "White grabs space on the queenside, but the c5 pawn can become a target. Prepare ...b6 to break it up, and castle first."
+   "end": "If Bxc6, take back with ...bxc6. Then play ...Nd7 and ...a5 to chip away at White's queenside pawns."
   },
   {
    "id": "caroexchange-accpanov",
@@ -185,7 +185,7 @@
    "id": "caroexchange-accpanov-cxd5",
    "n": "Accelerated Panov: 3.cxd5",
    "m": "e4 c6 c4 d5 cxd5 cxd5 exd5 Qxd5 Nc3 Qd8 Nf3 Nf6 d4 e6",
-   "end": "Black recaptures with the queen and retreats it with tempo. White has a development lead, so play solidly with ...e6 and ...Be7."
+   "end": "Put your f8 bishop on e7 and castle. Then ...Nbd7 gets another piece out. White's d4 pawn has no neighbors to protect it."
   }
  ],
  "notes": {
@@ -207,7 +207,7 @@
   "e4 c6 Bc4 d5 exd5 cxd5": "Black takes back, and the pawn attacks the c4 bishop again.",
   "e4 c6 Nc3 d5 Nf3 Bg4": "The bishop pins the f3 knight to White's queen.",
   "e4 c6 Nf3 d5 e5 Bg4": "The bishop comes out before ...e6 and pins the f3 knight.",
-  "e4 c6 d4 d5 exd5 cxd5": "Black takes back with the c-pawn. Now Black has a central pawn on d5 and an open c-file.",
+  "e4 c6 d4 d5 exd5 cxd5": "Black takes back with the c-pawn. Now Black has a central pawn on d5 and a half-open c-file.",
   "e4 c6 d4 d5 f3 dxe4": "Black takes, so White has to take back with the f-pawn.",
   "e4 c6 Bc4 d5 exd5 cxd5 Bb3": "The bishop retreats but keeps pressure on d5.",
   "e4 c6 Bc4 d5 exd5 cxd5 Bb5+": "White checks instead of retreating the bishop to b3.",
@@ -217,7 +217,7 @@
   "e4 c6 d4 d5 exd5 cxd5 Nc3": "White develops and adds pressure on the d5 pawn.",
   "e4 c6 d4 d5 exd5 cxd5 Nf3": "White develops the knight first and keeps the c-pawn flexible.",
   "e4 c6 d4 d5 exd5 cxd5 c4": "The Panov Attack. White hits d5 again and is happy to get an isolated d-pawn for active pieces.",
-  "e4 c6 d4 d5 f3 dxe4 fxe4": "White takes back. The f-file is open now, and White's king is a little loose.",
+  "e4 c6 d4 d5 f3 dxe4 fxe4": "White takes back. The f-file is half-open now, and White's king is a little loose.",
   "e4 c6 Bc4 d5 exd5 cxd5 Bb3 Nf6": "The knight develops and adds a guard to the d5 pawn.",
   "e4 c6 Bc4 d5 exd5 cxd5 Bb5+ Bd7": "Black blocks the check and offers a bishop trade.",
   "e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3": "Black gives up the bishop pair to keep a solid center.",
@@ -526,7 +526,13 @@
   "e4 c6 Nf3 d5 e5 Bg4 h3 Bxf3 Qxf3 e6 d4": "White builds the center and defends e5. Black should attack the d4 pawn right away with ...c5.",
   "e4 c6 Nf3 d5 e5 Bg4 h3 Bxf3 Qxf3 e6 d4 c5": "Black attacks d4 with the c-pawn, the standard way to challenge this center.",
   "e4 c6 Nf3 d5 e5 Bg4 h3 Bxf3 Qxf3 e6 d4 c5 c3": "White supports d4 with the c-pawn, so Black should increase the pressure with pieces.",
-  "e4 c6 Nf3 d5 e5 Bg4 h3 Bxf3 Qxf3 e6 d4 c5 c3 Nc6": "The knight adds a second attacker to d4. Black has a healthy position and can follow up with ...Qb6 and ...f6."
+  "e4 c6 Nf3 d5 e5 Bg4 h3 Bxf3 Qxf3 e6 d4 c5 c3 Nc6": "The knight adds a second attacker to d4. Black has a healthy position and can follow up with ...Qb6 and ...f6.",
+  "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 Bg4 Bc4 Nd7 O-O exd4": "Grabs a pawn and overlooks the rook that just came to f1, right behind White's knight.",
+  "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 Bg4 Bc4 Nd7 O-O exd4 Bxf7+": "Gives up the bishop to drag your king onto the f-file, in line with the rook on f1.",
+  "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 Bg4 Bc4 Nd7 O-O exd4 Bxf7+ Kxf7": "Takes the bishop. The knight on f3 can now jump away with check from the rook behind it.",
+  "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 Bg4 Bc4 Nd7 O-O exd4 Bxf7+ Kxf7 Ng5+": "Checks with the knight and the rook together, and opens the line from the queen on d1 to your bishop on g4.",
+  "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 Bg4 Bc4 Nd7 O-O exd4 Bxf7+ Kxf7 Ng5+ Ke8": "Steps off the f-file. Against a double check, only a king move helps.",
+  "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 Bg4 Bc4 Nd7 O-O exd4 Bxf7+ Kxf7 Ng5+ Ke8 Qxg4": "Takes the bishop back. Material is level, but your king is stuck in the middle with White's pieces all around it."
  },
  "plans": {
   "summary": "White's early tries against the Caro-Kann all open the game or chase your pieces. You answer with quick development, the light bishop outside the pawn chain on g4 or f5, and steady pressure on d4.",
@@ -558,6 +564,12 @@
    "m": "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 exd4 Bc4 Bb4+ c3 dxc3 Bxf7+ Kxf7 Qxd8",
    "who": "them",
    "lesson": "When the queens face each other on an open file, a check that pulls your king away can lose your queen. Against the Fantasy, play ...Bg4 instead of ...exd4."
+  },
+  {
+   "n": "7...exd4? 8.Bxf7+: the double check",
+   "m": "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 Bg4 Bc4 Nd7 O-O exd4 Bxf7+ Kxf7 Ng5+ Ke8 Qxg4",
+   "who": "them",
+   "lesson": "Once White castles, the rook on f1 looks down the f-file at f7. Finish developing with 7...Ngf6 before you take any pawns."
   }
  ]
 }

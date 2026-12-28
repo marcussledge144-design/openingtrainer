@@ -89,7 +89,7 @@
   },
   {
    "id": "qg-qgd-nc3-dxc4",
-   "n": "4...dxc4 5.e4: Queen's Knight Variation",
+   "n": "3...dxc4 4.e4: Queen's Knight Variation",
    "m": "d4 d5 c4 e6 Nc3 dxc4 e4 Nf6 e5 Nd5 Bxc4 Nxc3 bxc3 c5 Nf3 Nc6 O-O",
    "end": "You have a big center and open lines for your bishop. Play Qe2, Rd1 or Be3 and break with d5 when it helps."
   },
@@ -97,7 +97,7 @@
    "id": "qg-slav-bf5",
    "n": "3.Nf3 Bf5 Slav: Modern Line",
    "m": "d4 d5 c4 c6 Nf3 Bf5 Nc3 Nf6 cxd5 cxd5 Qb3",
-   "end": "Your bishop pair and the pressure on b7 are real assets. Play Qb3, Bd2 and Rd1 and use e4 to open the center."
+   "end": "If ...Qb6 comes, you can win the d5 pawn with Nxd5. When ...e6 then hits your queen, drop it back to b3."
   },
   {
    "id": "qg-slav-bg4",
@@ -115,7 +115,7 @@
    "id": "qg-qga-nc6",
    "n": "3.e3 Nc6 Queen's Gambit Accepted",
    "m": "d4 d5 c4 dxc4 e3 Nc6 Bxc4 e5 Nf3 e4 Qb3",
-   "end": "Your queen and bishop pair give you good pressure. Play Rad1 and Rfe1 and use the half-open e-file."
+   "end": "If Black takes your knight, play Bxf7+ and Bxg8: you get the piece back and Black's king is stuck in the middle. If not, move the knight to d2."
   },
   {
    "id": "qg-qga-rosenthal",
@@ -133,7 +133,7 @@
    "id": "qg-qgd-marshall-qxd5",
    "n": "3.cxd5 Qxd5: Marshall",
    "m": "d4 d5 c4 Nf6 cxd5 Qxd5 Nc3 Qd8 Nf3 c5 e4 cxd4 Qxd4 Qxd4 Nxd4",
-   "end": "You are ahead in development and in the center. Castle queenside and use the open g-file."
+   "end": "You're ahead in development, with a strong pawn on e4. Bring out your bishops, then castle long so a rook lands on the open d-file."
   },
   {
    "id": "qg-qgd-marshall-nf6",
@@ -144,39 +144,39 @@
   },
   {
    "id": "qg-qgd-exch-be7",
-   "n": "4...Nf6 5.cxd5 exd5 6.Bg5 Be7: Normal Defense",
+   "n": "3...Nf6 4.cxd5 exd5 5.Bg5 Be7: Normal Defense",
    "m": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Qc2 c6 Nge2 Re8 O-O",
    "end": "Prepare the minority attack with b4 and b5 and look for Nf5 after Nc1. Black's setup is solid but passive."
   },
   {
    "id": "qg-qgd-exch-nxd5",
-   "n": "4...Nf6 5.cxd5 Nxd5: Normal Defense",
+   "n": "3...Nf6 4.cxd5 Nxd5: Normal Defense",
    "m": "d4 d5 c4 e6 Nc3 Nf6 cxd5 Nxd5 e4 Nxc3 bxc3 c5 Nf3 cxd4 cxd4 Bb4+ Bd2 Bxd2+ Qxd2 O-O Bc4",
    "end": "You have a strong pawn center and active pieces. Play Rac1, Rfd1 and Bf4 or Qe3 and keep the d-pawn defended."
   },
   {
    "id": "qg-qgd-bg5-nbd7",
-   "n": "5.Bg5 Nbd7: Knight Defense",
+   "n": "4.Bg5 Nbd7: Knight Defense",
    "m": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 Be7 Nf3 O-O Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O",
    "end": "The position is calm. Play Qe2 and e4 for the center, or Ne4 and Nc5 to pressure Black's setup."
   },
   {
    "id": "qg-qgd-bg5-c6",
-   "n": "5.Bg5 c6: Modern Variation",
+   "n": "4.Bg5 c6: Modern Variation",
    "m": "d4 d5 c4 e6 Nc3 Nf6 Bg5 c6 e3 Nbd7 Nf3 Qa5 Nd2 Bb4 Qc2 O-O Be2 e5 O-O",
    "end": "Keep the structure and meet ...e5 with Nb3 or Bxf6. Black has no extra pawn so play with patience."
   },
   {
    "id": "qg-qgd-tan-gambit",
-   "n": "3...Nf6 cxd5 c6: Tan Gambit",
+   "n": "2...Nf6 3.cxd5 c6: Tan Gambit",
    "m": "d4 d5 c4 Nf6 cxd5 c6 Nc3 cxd5 Bf4 Nc6 e3 e6 Nf3",
-   "end": "The position has an isolated d5 pawn. Black's pieces are fine so play Rc1 and Qd2 and keep your solid structure."
+   "end": "The position is even and solid. Play Bd3 and castle, then put a rook on the open c-file."
   },
   {
    "id": "qg-qgd-baltic",
    "n": "2...Bf5 Baltic",
    "m": "d4 d5 c4 Bf5 cxd5 Nf6 Nc3 Nxd5 Nf3",
-   "end": "You are a piece up. Develop with Nf3 and Be2, castle, and trade queens when Black's initiative slows."
+   "end": "Put your queen on b3 to eye b7 and d5. If ...Bb4 pins your c3 knight, a3 asks the bishop to decide."
   },
   {
    "id": "qg-qgd-baltic-qxd5",
@@ -198,7 +198,7 @@
   },
   {
    "id": "qg-qgd-bg5-bb4",
-   "n": "5.Bg5 Bb4: Modern Variation",
+   "n": "4.Bg5 Bb4: Modern Variation",
    "m": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Bb4 cxd5 exd5 e3 h6 Bh4 c5 Bd3 Nc6 Ne2",
    "end": "Black has an isolated pawn if d5 falls. Play O-O and a3 to win the bishop pair and aim at d5."
   }
@@ -325,7 +325,7 @@
   "d4 d5 c4 Nc6 Nf3 Bg4": "Black pins your knight and plans ...Bxf3 to remove a defender of d4 and e5.",
   "d4 d5 c4 Nc6 Nf3 Bg4 cxd5": "Take on d5 first: the pawn now attacks the c6 knight.",
   "d4 d5 c4 Nc6 Nf3 Bg4 cxd5 Bxf3": "Black trades the bishop to damage your pawns before taking back on d5.",
-  "d4 d5 c4 Nc6 Nf3 Bg4 cxd5 Bxf3 gxf3": "Recapture with the g-pawn. Your pawns are doubled, but you get the two bishops and an open g-file.",
+  "d4 d5 c4 Nc6 Nf3 Bg4 cxd5 Bxf3 gxf3": "Recapture with the g-pawn. Your pawns are doubled, but you get the two bishops and a half-open g-file.",
   "d4 d5 c4 Nc6 Nf3 Bg4 cxd5 Bxf3 gxf3 Qxd5": "Black wins back the pawn with the queen, which now hits a2, f3 and d4.",
   "d4 d5 c4 Nc6 Nf3 Bg4 cxd5 Bxf3 gxf3 Qxd5 e3": "Protect d4 and open your f1 bishop so you can develop it.",
   "d4 d5 c4 Nc6 Nf3 Bg4 cxd5 Bxf3 gxf3 Qxd5 e3 e5": "Black attacks your center again, hitting the d4 pawn.",

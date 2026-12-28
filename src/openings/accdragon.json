@@ -89,9 +89,9 @@
   },
   {
    "id": "accdragon-bowdler",
-   "n": "vs 2.Bc4 and 3.Bc4",
+   "n": "vs an early Bc4",
    "m": "e4 c5 Bc4 Nc6 Nf3 e6 O-O d5 exd5 exd5 Bb5 Bd6 d4 Nf6 dxc5 Bxc5 Nbd2 O-O Nb3 Bb6",
-   "end": "Play ...Bg4 and ...Re8, and keep the d4 pawn protected. Your pieces are freer than White's, so look for active moves."
+   "end": "Your d5 pawn has no neighbors to protect it, so stay active around it. A knight jump to e4 is your best next idea, and watch for White landing on d4."
   },
   {
    "id": "accdragon-closed",
@@ -115,7 +115,7 @@
    "id": "accdragon-mcdonnell",
    "n": "vs 2.f4: McDonnell Attack",
    "m": "e4 c5 f4 Nc6 Nf3 g6 Bc4 Bg7 O-O d6 c3 Nf6 d3 O-O",
-   "end": "Castle, play ...Nd7 and ...e6 or ...a6 and ...b5, and meet the f4 pawn with ...e6 and ...d5 when White slows down. Your king is safe and your pieces are active."
+   "end": "Your king is safe and your pieces are ready. Slide the rook to b8 and aim for ...a6 and ...b5, keeping ...d5 ready to hit the center."
   },
   {
    "id": "accdragon-old-bc4",
@@ -127,19 +127,19 @@
    "id": "accdragon-closed-bb5",
    "n": "vs Closed: 3.Bb5",
    "m": "e4 c5 Nc3 Nc6 Bb5 g6 Bxc6 bxc6 d3 Bg7 f4 d5 Qe2 Nh6",
-   "end": "White gave up the bishop pair. Your pawns look doubled but they control the center, so play ...d5 and ...Nf5."
+   "end": "White can't easily use your doubled c-pawns, and your two bishops are an asset. Castle next, then put a rook on b8 and think about ...c4."
   },
   {
    "id": "accdragon-closed-bc4",
    "n": "vs Closed: 3.Bc4",
    "m": "e4 c5 Nc3 Nc6 Bc4 e6 Nf3 Nf6 d3 d5 exd5 exd5 Bb3 Be7",
-   "end": "Take the center with ...d5. White's bishop is aimed at f7 so castle quickly."
+   "end": "Get your king safe by castling, then put a rook on e8 to use the open e-file. A quiet ...h6 keeps White's pieces off g5."
   },
   {
    "id": "accdragon-closed-d3",
    "n": "vs Closed: 3.d3",
    "m": "e4 c5 Nc3 Nc6 d3 g6 Be3 d6 Qd2 Bg7 Nge2 Nf6 g3 O-O",
-   "end": "Set up with ...Bg7, ...d6 and ...Nf6, then ...Rb8 and ...b5 for a queenside pawn storm."
+   "end": "You're castled and White's king is still in the middle. Break with ...d5 to open the center, and be ready to bring your queen out to a5."
   },
   {
    "id": "accdragon-closed-nge2",
@@ -150,20 +150,20 @@
   {
    "id": "accdragon-closed-g4",
    "n": "vs Closed: 3.g4 (Grob Attack)",
-   "m": "e4 c5 Nc3 Nc6 g4 g6 Bg2 Bg7 d3 d6 h3 Nf6 Nge2 O-O",
-   "end": "Do not panic about g4. Keep pieces behind your pawns, castle, and strike with ...d5 or ...e5 when White's king stays in the middle."
+   "m": "e4 c5 Nc3 Nc6 g4 g6 Bg2 Bg7 d3 d6 h3 h5 gxh5 Rxh5",
+   "end": "Drop the rook back to h8 if it gets attacked. Then play ...Nf6 and ...Rb8 and push ...b5. White's broken kingside is a long-term target."
   },
   {
    "id": "accdragon-morra-qxd4",
    "n": "vs 3.Qxd4 (Smith-Morra with queen)",
    "m": "e4 c5 d4 cxd4 Qxd4 Nc6 Qd1 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Nf3 d6",
-   "end": "White lost time with the queen. You are a tempo up, so finish development and castle."
+   "end": "You're castled and White isn't yet. Play ...a6 and ...b5 to gain queenside space, then put the c8 bishop on b7 to aim at the e4 pawn."
   },
   {
    "id": "accdragon-hyper-bc4",
    "n": "Hyperaccelerated: 3.Bc4",
    "m": "e4 c5 Nf3 g6 Bc4 Bg7 O-O Nc6 c3 e6 d4 cxd4 cxd4 d5 exd5 exd5 Bb5 Ne7",
-   "end": "Break in the center with ...d5 and develop with ...Nge7. Your bishop on g7 is strong."
+   "end": "Castle next. After that ...Qb6 hits the b5 bishop and leans on White's d4 pawn, which has no neighbors to protect it."
   },
   {
    "id": "accdragon-hyper-c3",
@@ -173,7 +173,7 @@
   },
   {
    "id": "accdragon-accel-nxc6-modern",
-   "n": "vs 6.Nc3 Bg7 7.Nxc6 bxc6",
+   "n": "vs 5.Nc3 Bg7 6.Nxc6 bxc6",
    "m": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Nxc6 bxc6 Bc4 Qc7 Qe2 e6 O-O Ne7",
    "end": "Your pawn center and long diagonal give you pressure. Play ...d5 and ...Rb8."
   },
@@ -201,14 +201,14 @@
    "id": "accdragon-g3-rare",
    "n": "Rare: 2.g3",
    "m": "e4 c5 g3 Nc6 Bg2 g6 Ne2 Bg7 O-O d6 d3 Nf6",
-   "end": "Set up the Dragon structure with ...Bg7, ...d6 and ...Nf6, then castle and ...Rb8 with ...b5 to attack on the queenside.",
+   "end": "Castle first, then play ...e6 to prepare ...d5 in the center. Your g7 bishop already aims down the long diagonal.",
    "rare": true
   },
   {
    "id": "accdragon-b4-rare",
    "n": "Rare: 2.b4",
    "m": "e4 c5 b4 cxb4 a3 d5 exd5 Qxd5 Nf3 e5 axb4 Bxb4",
-   "end": "Take the pawn, hold it with ...e5 and ...Bxb4, then finish development. White has little to show for it.",
+   "end": "You're a pawn up for now. If White takes on b4, push ...e4 to hit the f3 knight, and trading queens keeps the game simple.",
    "rare": true
   }
  ],
@@ -499,9 +499,6 @@
   "e4 c5 Nc3 Nc6 g4 g6 Bg2 Bg7 d3": "White firms up e4. Think about ...d6, ...Nf6 and ...h5 to attack the g4 pawn.",
   "e4 c5 Nc3 Nc6 g4 g6 Bg2 Bg7 d3 d6": "This covers e5 and opens the bishop. The g4 pawn stays a target for ...Nf6 and ...h5 later.",
   "e4 c5 Nc3 Nc6 g4 g6 Bg2 Bg7 d3 d6 h3": "White protects g4 with the pawn, but the kingside is now looser. Your knight can hit both e4 and g4.",
-  "e4 c5 Nc3 Nc6 g4 g6 Bg2 Bg7 d3 d6 h3 Nf6": "The knight attacks both e4 and g4. White must keep both pawns defended.",
-  "e4 c5 Nc3 Nc6 g4 g6 Bg2 Bg7 d3 d6 h3 Nf6 Nge2": "White develops the knight and keeps everything protected. You can now castle.",
-  "e4 c5 Nc3 Nc6 g4 g6 Bg2 Bg7 d3 d6 h3 Nf6 Nge2 O-O": "Castle into a safe king while White's own king side has pawns advanced. Then ...Rb8 and ...b5 are available.",
   "e4 c5 d4 cxd4 Qxd4": "White takes back with the queen, which gets hit by your knight. This is a simpler path than the Smith-Morra Gambit.",
   "e4 c5 d4 cxd4 Qxd4 Nc6": "The knight attacks the queen and develops in one move.",
   "e4 c5 d4 cxd4 Qxd4 Nc6 Qd1": "The queen retreats and White has spent three moves with it. You are ahead in development.",
@@ -617,7 +614,10 @@
   "e4 c5 Nf3 Nc6 Bc4 e6 d3 Nf6 O-O d5 exd5": "White takes the pawn. You recapture and your pieces get open lines.",
   "e4 c5 Nf3 Nc6 Bc4 e6 d3 Nf6 O-O d5 exd5 exd5": "Recapture with the pawn so the bishop on c4 is attacked and has to move.",
   "e4 c5 Nf3 Nc6 Bc4 e6 d3 Nf6 O-O d5 exd5 exd5 Bb3": "The bishop retreats but keeps pressure on d5. Make sure that pawn stays defended.",
-  "e4 c5 Nf3 Nc6 Bc4 e6 d3 Nf6 O-O d5 exd5 exd5 Bb3 Be7": "Finish development and castle next. You have a solid center and no weak points."
+  "e4 c5 Nf3 Nc6 Bc4 e6 d3 Nf6 O-O d5 exd5 exd5 Bb3 Be7": "Finish development and castle next. You have a solid center and no weak points.",
+  "e4 c5 Nc3 Nc6 g4 g6 Bg2 Bg7 d3 d6 h3 h5": "Hit the g4 pawn right away. White has pushed a lot of pawns, and this opens the h-file for your rook.",
+  "e4 c5 Nc3 Nc6 g4 g6 Bg2 Bg7 d3 d6 h3 h5 gxh5": "White takes, which breaks up the kingside pawns.",
+  "e4 c5 Nc3 Nc6 g4 g6 Bg2 Bg7 d3 d6 h3 h5 gxh5 Rxh5": "Take back with the rook. It attacks the h3 pawn, and White has no safe place to castle on that side."
  },
  "plans": {
   "summary": "You fianchetto the bishop on g7 before ...d6. The point is that after White plays Nc3 and Be3, you can often break with ...d5 in one move. White's best try is the Maroczy Bind with c4, where you trade pieces and play for the c5 and d4 squares.",

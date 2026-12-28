@@ -65,7 +65,7 @@
    "id": "najdorf-h3",
    "n": "vs 6.h3",
    "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 h3 e5 Nde2 h5 g3 Be6 Bg2 Nbd7 a4 Be7 b3 Nc5 O-O O-O Be3 Rc8",
-   "end": "Keep up the speed: ...exf4 and ...Be7 come next, then ...O-O or ...Qc7 and ...a5. Use the open lines on the queenside before White's g-pawn arrives."
+   "end": "Push ...a5 to hold your knight on c5, then ...Bd7 and ...Qc7 to finish developing and support your c8 rook."
   },
   {
    "id": "najdorf-moscow",
@@ -148,14 +148,14 @@
   },
   {
    "id": "najdorf-chekhover",
-   "n": "5.Qxd4: Chekhover Variation",
+   "n": "4.Qxd4: Chekhover Variation",
    "m": "e4 c5 Nf3 d6 d4 cxd4 Qxd4 Nc6 Bb5 Bd7 Bxc6 Bxc6 Nc3 Nf6 Bg5 e6 O-O-O Be7",
-   "end": "White's queen came out early and the bishop pair is gone. Finish development with ...O-O and use your solid structure to meet the attack on the queenside.",
+   "end": "Play ...Qa5 to eye the a2 pawn near White's king, then push ...d5 to strike in the center.",
    "rare": true
   },
   {
    "id": "najdorf-bd3-5",
-   "n": "5.Bd3 Nf6 Sicilian",
+   "n": "5.Bd3 Nc6",
    "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Bd3 Nc6 Nxc6 bxc6 O-O e5 Nd2 d5 exd5 cxd5",
    "end": "The center is yours now and your pawns on d5 and e5 are healthy. Develop with ...Bd6 and ...O-O and keep the center together."
   },
@@ -176,7 +176,7 @@
    "id": "najdorf-bowdler-nc3",
    "n": "vs Bowdler: 3.Nc3",
    "m": "e4 c5 Bc4 e6 Nc3 a6 Nf3 b5 Be2 Bb7 d3 Nf6 O-O Nc6 Bf4 d6",
-   "end": "You have a flexible setup with ...b5 gaining queenside space. Castle and prepare ...Nbd7 and ...O-O."
+   "end": "Ask the f4 bishop what it wants with ...h6 and ...g5, then bring your knight to h5 to trade it off."
   },
   {
    "id": "najdorf-closed-nf3",
@@ -188,7 +188,7 @@
    "id": "najdorf-closed-bc4",
    "n": "vs Closed: 3.Bc4",
    "m": "e4 c5 Nc3 d6 Bc4 e6 Nf3 a6 a4 Nc6 d3 Nf6 O-O Be7",
-   "end": "You stop White from playing a4 only on your terms. Meet any plan with ...Nc6 and ...Be7 and keep d6 solid."
+   "end": "Castle, then strike with ...d5 to take the center. ...h6 is handy if you want to keep pieces off g5."
   },
   {
    "id": "najdorf-alapin-cxd4",
@@ -198,7 +198,7 @@
   },
   {
    "id": "najdorf-morra-bc4",
-   "n": "Smith-Morra: 5.Nxc3 Nc6 6.Bc4",
+   "n": "Smith-Morra: 4.Nxc3 Nc6 5.Bc4",
    "m": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Bc4 d6 Nf3 e6",
    "end": "This is the Smith-Morra position you know with a different move order. Continue with ...Nf6 and ...Be7."
   },
@@ -206,7 +206,7 @@
    "id": "najdorf-bc4-nc3",
    "n": "vs 3.Bc4: 4.Nc3",
    "m": "e4 c5 Nf3 d6 Bc4 Nf6 Nc3 e6 d3 a6 O-O b5 Bb3 Be7",
-   "end": "Your queenside space starts with ...a6 and ...b5. Develop with ...Nbd7 and ...O-O and your position is solid."
+   "end": "Play ...Qc7, then push ...c4 to use your queenside space. Trading on d3 frees your c file."
   },
   {
    "id": "najdorf-bowdler-d3",
@@ -662,7 +662,11 @@
   "e4 c5 d4 cxd4 Qxd4 Nc6 Qe3 Nf6 Nc3": "White defends the pawn. You can play ...e6 and ...d5 to take the center.",
   "e4 c5 d4 cxd4 Qxd4 Nc6 Qe3 Nf6 Nc3 e6": "A solid move that prepares ...d5. Your position is comfortable.",
   "e4 c5 d4 cxd4 Qxd4 Nc6 Qe3 Nf6 Nc3 e6 Nf3": "White develops. Strike with ...d5 to open the game.",
-  "e4 c5 d4 cxd4 Qxd4 Nc6 Qe3 Nf6 Nc3 e6 Nf3 d5": "You hit e4 and open lines. If White takes, you recapture and your pieces are active."
+  "e4 c5 d4 cxd4 Qxd4 Nc6 Qe3 Nf6 Nc3 e6 Nf3 d5": "You hit e4 and open lines. If White takes, you recapture and your pieces are active.",
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4 cxd4 cxd4 d5 e5 Ne4 Nbd2 Nxd2 Qxd2": "Takes back with the queen and puts it on the same diagonal as the rook on e1.",
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4 cxd4 cxd4 d5 e5 Ne4 Nbd2 Nxd2 Qxd2 Bb4": "Attacks the queen. When it moves, the rook on e1 behind it falls. That is called a skewer.",
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4 cxd4 cxd4 d5 e5 Ne4 Nbd2 Nxd2 Qxd2 Bb4 Qd3": "Saves the queen and leaves the rook.",
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4 cxd4 cxd4 d5 e5 Ne4 Nbd2 Nxd2 Qxd2 Bb4 Qd3 Bxe1": "Takes the rook. White takes back on e1, and you have a rook for a bishop."
  },
  "plans": {
   "summary": "White takes the center early, and you hit back from the side. After ...a6 you pick a setup: ...e5 against quiet moves, ...e6 against Bg5 and Bc4. White usually attacks your king; you play on the queenside and in the center.",
@@ -698,6 +702,12 @@
    "m": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 Nf6 e5 Nxe5 Nxe5 dxe5 Bxf7+ Kxf7 Qxd8",
    "who": "them",
    "lesson": "With White's bishop on c4 and queens facing each other on the d-file, don't play ...Nf6 too early. Put ...e6 in first, and if e5 comes, move the knight instead of grabbing the pawn."
+  },
+  {
+   "n": "12.Qxd2? Bb4: the skewer",
+   "m": "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4 cxd4 cxd4 d5 e5 Ne4 Nbd2 Nxd2 Qxd2 Bb4 Qd3 Bxe1",
+   "who": "you",
+   "lesson": "After ...Nxd2 White should take back with the bishop. If the queen takes, 12...Bb4 lines up the queen and the rook on e1, and you win a rook for a bishop."
   }
  ]
 }

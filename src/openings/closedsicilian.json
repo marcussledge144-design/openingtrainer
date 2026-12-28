@@ -59,7 +59,7 @@
    "id": "closedsicilian-d6-nf6",
    "n": "3...d6 and ...Nf6",
    "m": "e4 c5 Nc3 Nc6 g3 d6 Bg2 Nf6 d3 g6 f4 Bg7 Nf3 O-O O-O Rb8 h3",
-   "end": "Build your fortress with f4 and Nf3. Later push g4 or Qe1 to attack on the kingside."
+   "end": "Push g4 and f5 to attack on the kingside. If ...b5 comes first, a3 slows down Black's queenside pawns."
   },
   {
    "id": "closedsicilian-e6-d5",
@@ -101,7 +101,7 @@
    "id": "closedsicilian-e6-g6",
    "n": "3...e6 and ...g6",
    "m": "e4 c5 Nc3 Nc6 g3 e6 Bg2 g6 d3 Bg7 Be3 d6 Nf3 Nf6 O-O",
-   "end": "Castle and finish development; your plan is Qd2 and f4 or Bh6."
+   "end": "Play h3 to keep pieces out of g4, then Nd2 so your f-pawn can advance. Watch for ...e5 grabbing space."
   },
   {
    "id": "closedsicilian-g6-f4-nf6",
@@ -253,7 +253,11 @@
   "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 Nf6 Nf3 O-O": "Black castles into the fianchetto. White should castle too and then think about Be3 and Qd2 or a quick e5 push.",
   "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 Nf6 Nf3 O-O O-O": "Black plans ...Rb8 and ...b5 on the queenside, so White should castle and build with a4 and Be3 before opening the king side.",
   "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 Nf6 Nf3 O-O O-O Rb8": "Prepare ...b5 to start a queenside expansion.",
-  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 Nf6 Nf3 O-O O-O Rb8 h3": "Prevent ...Ng4 and give the bishop a retreat."
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 Nf6 Nf3 O-O O-O Rb8 h3": "Prevent ...Ng4 and give the bishop a retreat.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7 O-O O-O Be3 Nd4 Nxd4": "Takes the knight, but the pawn that recaptures lands between your bishop on e3 and your knight on c3.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7 O-O O-O Be3 Nd4 Nxd4 cxd4": "Forks two pieces with a pawn. The bishop on e3 and the knight on c3 are both attacked, and only one can move away.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7 O-O O-O Be3 Nd4 Nxd4 cxd4 Bf2": "Saves the bishop, so the knight on c3 has to go. Moving the knight instead would lose the bishop.",
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7 O-O O-O Be3 Nd4 Nxd4 cxd4 Bf2 dxc3": "Takes the knight. You get a pawn with bxc3, and Black stays a piece up for it."
  },
  "plans": {
   "summary": "You build a solid setup with Nc3, g3, Bg2 and d3, then use f4, Nf3 and Be3 for a slow kingside attack. Black wants to break with ...d5 and ...b5 and use the long diagonal.",
@@ -284,6 +288,12 @@
    "m": "e4 c5 Nc3 Nc6 g3 Nf6 Bg2 Nxe4 Nxe4",
    "who": "you",
    "lesson": "Black's knight can take e4 but your knight on c3 protects it. After Nxe4, Black cannot recapture and is down a knight for a pawn."
+  },
+  {
+   "n": "10.Nxd4? cxd4: the pawn fork",
+   "m": "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7 O-O O-O Be3 Nd4 Nxd4 cxd4 Bf2 dxc3",
+   "who": "them",
+   "lesson": "Black's knight on d4 invites a trade, but 10...cxd4 forks the bishop on e3 and the knight on c3. Step back with 10.Bf2 first, so that ...cxd4 only ever hits one piece."
   }
  ]
 }

@@ -94,7 +94,7 @@ Session-only (`sessionStorage`, cleared when the tab closes): `ot_visit` (this s
 Puzzle and game data come from the Lichess open database (CC0). Generators are in `src/tools/` but need the raw Lichess files, which are not in the repo.
 
 ### Opening courses (Prompt 19)
-- Source: `src/openings/<id>.json`, one per course (100 courses: the 37 originals extended plus 63 new). Format and quality bar: `docs/OPENINGS-AUTHORING.md`. The list and how it was picked: `docs/OPENINGS-LIST.md`.
+- Source: `src/openings/<id>.json`, one per course (the 37 originals extended, 63 from Prompt 19, and the batches added since; see `docs/OPENINGS-LIST.md`). Format and quality bar: `docs/OPENINGS-AUTHORING.md`. The list and how it was picked: `docs/OPENINGS-LIST.md`.
 - `py src/tools/optools.py check --all [--engine 16]` validates them (legal moves, a note on every move, Lichess names, engine soundness of the learner's moves). `py src/tools/optools.py build` writes `openings/catalog.json` and `openings/<id>.json`; `src/build.py` stamps a hash of them into the page (`OPV`) so browsers fetch new versions.
-- Line ids (`<course>-<name>`) are permanent. Never rename or reorder lines of an original course; Prompt 18 (repertoire) and future progress use the ids.
+- Line ids (`<course>-<name>`) are permanent and lines are never reordered: learned lines are saved as `<course>:<line index>` in `ot_prog`, and the repertoire uses the ids. The shown name (`n`) can be corrected; for the original courses change it in `src/openings.js` too.
 - `src/tools/optree_low.json` / `optree_high.json`: move counts from the first 645k games of the Lichess November 2026 database (600 to 2000 and 1800 to 2400, blitz and slower), and `opcounts.json`: opening-name counts. Used by the tools only, not by the app.

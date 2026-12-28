@@ -64,7 +64,7 @@
    "id": "alapin-d6",
    "n": "vs ...d6",
    "m": "e4 c5 c3 d6 d4 cxd4 cxd4 Nf6 Nc3 g6 Nf3 Bg7 h3 O-O Be3 d5 e5 Ne4 Bd3",
-   "end": "Castle next and decide later whether to trade the e4 knight with Bxe4. Your e5 pawn blocks Black's g7 bishop, so keep it well supported with Nf3, Be3 and a rook on e1."
+   "end": "Castle soon to get your king safe. Your e5 pawn blocks Black's g7 bishop, so keep it supported, and watch for ...Bf5 offering a bishop trade."
   },
   {
    "id": "alapin-g6",
@@ -74,7 +74,7 @@
   },
   {
    "id": "alapin-e5",
-   "n": "Rare: 2...e5 (3...e5)",
+   "n": "Rare: 2...e5",
    "m": "e4 c5 c3 e5 Nf3 Nc6 d4 cxd4 cxd4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3",
    "end": "Take the center with d4, then castle and use your lead in development. Your pieces are active while the black king is still in the middle.",
    "rare": true
@@ -83,25 +83,25 @@
    "id": "alapin-nc6-e6",
    "n": "vs ...Nc6, ...cxd4 and ...e6",
    "m": "e4 c5 c3 Nc6 d4 cxd4 cxd4 e6 Nf3 d5 e5 Nge7 Nc3 Nf5 Be2 Be7 O-O O-O Be3 b6 Rc1",
-   "end": "Keep the pawn chain e5 and d4 strong and put pieces on good squares. The knight on f4 helps you fight for control of d5 and e6 without hurrying a pawn break."
+   "end": "Both kings are safe. If Black trades a knight for your e3 bishop, take back with the f-pawn. That opens the f-file for your rook."
   },
   {
    "id": "alapin-nc6-d6",
    "n": "vs ...Nc6, ...cxd4 and ...d6",
    "m": "e4 c5 c3 Nc6 d4 cxd4 cxd4 d6 Nf3 Nf6 Nc3 Bg4 d5",
-   "end": "Push d5 to hit the knight on c6 and gain space. Black pieces get tangled up, and you keep an edge with a spatial advantage."
+   "end": "Your d5 pawn is kicking the c6 knight. If it jumps to e5, trade it, then bring your queen to b3 and finish developing with Be3."
   },
   {
    "id": "alapin-nc6-g6",
    "n": "vs ...Nc6, ...cxd4 and ...g6",
    "m": "e4 c5 c3 Nc6 d4 cxd4 cxd4 g6 d5",
-   "end": "Push d5 right away to hit the knight on c6. The knight has to retreat and you win space in the center with a nice edge."
+   "end": "Your d5 pawn chases the c6 knight and grabs space. Bring your queen or knights out to good central squares, and get the c1 bishop to f4."
   },
   {
    "id": "alapin-g6-bg7",
    "n": "vs ...g6 and ...Bg7",
    "m": "e4 c5 c3 g6 d4 cxd4 cxd4 Bg7 Nc3 Nc6 d5",
-   "end": "Hit the knight on c6 with d5 and gain space. The knight has to move, and your pieces are ready to follow with Nf3 and Be2."
+   "end": "Your d5 pawn is hitting the c6 knight. If it hops to d4, meet it with Be3, and keep developing so your space counts."
   },
   {
    "id": "alapin-d5-nc6",
@@ -113,25 +113,25 @@
    "id": "alapin-d5-cxd4",
    "n": "vs ...d5 and ...cxd4",
    "m": "e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Nf6 Nc3 Qd6 d5",
-   "end": "Black has moved the queen twice, so strike with d5 to hit the knight on c6. You gain space and develop with a lead."
+   "end": "The d5 pawn is hitting the c6 knight. If it moves to e5, a check from b5 develops your bishop, and then you can castle."
   },
   {
    "id": "alapin-d5-nf6",
-   "n": "Anti-Alapin Gambit: 3...d5 4.exd5 Nf6",
+   "n": "Anti-Alapin Gambit: 2...d5 3.exd5 Nf6",
    "m": "e4 c5 c3 d5 exd5 Nf6 Bb5+ Bd7 Bxd7+ Qxd7 c4",
-   "end": "Trade the bishops, then hit with c4 to win back the pawn and keep a healthy center. Black’s extra pawn will not last."
+   "end": "You're a pawn up. Black will try ...e6 to break up your center, so bring out your knights and get your king castled."
   },
   {
    "id": "alapin-d6-e6",
    "n": "vs ...d6 and ...e6",
    "m": "e4 c5 c3 d6 d4 cxd4 cxd4 e6 Nc3 Nf6 Nf3 Be7 Bd3 O-O O-O Nc6 Be3",
-   "end": "Black keeps a solid shape, so develop all your pieces. You get a classic Sicilian setup with an extra center pawn and a comfortable game."
+   "end": "You have more room in the center with pawns on d4 and e4. If a knight hits your e3 bishop, step back, and push d5 when Black strikes with ...e5."
   },
   {
    "id": "alapin-d5-e6",
    "n": "vs ...d5 and ...e6",
    "m": "e4 c5 c3 d5 exd5 Qxd5 d4 e6 Nf3 Nf6 Bd3 Nc6 O-O cxd4 cxd4",
-   "end": "Build up with natural moves and castle. After cxd4 you have a healthy center, open lines, and the lead in development."
+   "end": "Your d4 pawn has no neighbors, so support it with pieces. Develop the b1 knight to c3, hitting the queen, and put a rook on e1."
   }
  ],
  "notes": {
@@ -377,7 +377,11 @@
   "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 d6 cxd4 Bg4": "Black pins the f3 knight, but the bishop has left b7 without a guard.",
   "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 d6 cxd4 Bg4 Qb3": "A double attack: the queen hits the d5 knight and the b7 pawn, and both are undefended.",
   "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 d6 cxd4 Bg4 Qb3 Nc6": "Black develops and forgets the double attack. The knight on d5 has no defender, and Black cannot save both it and the b7 pawn.",
-  "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 d6 cxd4 Bg4 Qb3 Nc6 Qxd5": "The queen takes a loose knight for free. You are a full piece ahead, and Black's bishop on g4 has nothing to show for it."
+  "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 d6 cxd4 Bg4 Qb3 Nc6 Qxd5": "The queen takes a loose knight for free. You are a full piece ahead, and Black's bishop on g4 has nothing to show for it.",
+  "e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 e5 Bf5 Bd3 Nxd4": "Grabs the pawn that 6.Bd3 left on d4. From there the knight also guards the bishop on f5, and that will matter.",
+  "e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 e5 Bf5 Bd3 Nxd4 Qa4+": "Checks the king along the diagonal from a4. The best Black can do is bring the knight back to c6, and then nothing guards f5.",
+  "e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 e5 Bf5 Bd3 Nxd4 Qa4+ Nc6": "Blocks the check, but the knight no longer protects the bishop on f5.",
+  "e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 e5 Bf5 Bd3 Nxd4 Qa4+ Nc6 Bxf5": "Takes the bishop. You are a piece up for one pawn."
  },
  "plans": {
   "summary": "With 2.c3 you prepare d4 so that after ...cxd4 you recapture with a pawn and keep a big center. Black usually hits back at once with ...Nf6 or ...d5; you meet ...Nf6 with e5 and ...d5 with exd5 and d4.",
@@ -413,6 +417,12 @@
    "m": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 d6 cxd4 Bg4 Qb3 Nc6 Qxd5",
    "who": "you",
    "lesson": "After ...Bg4, Qb3 attacks the knight on d5 and the pawn on b7 at once. If Black just develops with ...Nc6, you win the knight with Qxd5."
+  },
+  {
+   "n": "6...Nxd4? 7.Qa4+ wins a bishop",
+   "m": "e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 e5 Bf5 Bd3 Nxd4 Qa4+ Nc6 Bxf5",
+   "who": "you",
+   "lesson": "The d4 pawn looks free after 6.Bd3, but the check on a4 pulls the knight back to c6 and leaves the bishop on f5 without a guard."
   }
  ]
 }

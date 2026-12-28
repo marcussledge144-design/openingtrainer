@@ -22,19 +22,19 @@
    "id": "centergame-nf6",
    "n": "4...Nf6 5.Nc3 Bb4",
    "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4 Bd2 O-O O-O-O Re8 Bc4 d6 Nf3 Be6 Bd3",
-   "end": "Keep e4 defended and keep the king safe on c1. Use Nf3 and Bd3 to build a solid position, then put the rooks on the d-file and e-file."
+   "end": "If ...Bc5 hits your queen, step to e2. Then get your rooks working on the middle files while the king rests on c1."
   },
   {
    "id": "centergame-d6",
    "n": "4...d6 5.Nc3",
    "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 d6 Nc3 Nf6 Bd2 g6 O-O-O Bg7 f4 O-O Be1 Re8 Bh4",
-   "end": "Push f4 and e5 to gain space and chase the black knight on f6. Your king on c1 and rook on d1 aim at the open d-file."
+   "end": "Bring your g1 knight to f3, then think about trading on f6 and putting your bishop on c4, aimed at f7."
   },
   {
    "id": "centergame-b6",
    "n": "4...b6 5.Nc3",
    "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 b6 Nc3 Bb7 Bd2 Qh4 Nf3 Qh5 Nb5 O-O-O Qf4",
-   "end": "Develop quickly, chase the queen with Nf3, and use Nb5 against c7. Black is behind in development, so open the center."
+   "end": "Develop with Be2 and castle long. Black's king sits on the queenside, so your b5 knight and queen can go after it."
   },
   {
    "id": "centergame-bb4",
@@ -46,7 +46,7 @@
    "id": "centergame-qe7",
    "n": "4...Qe7 5.Nc3",
    "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Nxd5 exd5+ Qxe3+ Bxe3 Ne7 O-O-O",
-   "end": "After the trades, castle long and use the rooks. Black's king is stuck in the center and your pawn on d5 gives you space."
+   "end": "Your d5 pawn gives you space. Bring the knight to f3, back up the pawn with c4, and put a rook on the open e-file."
   },
   {
    "id": "centergame-charousek",
@@ -58,7 +58,7 @@
    "id": "centergame-lhermet",
    "n": "4...f5: l'Hermet",
    "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 f5 exf5+ Be7 Nf3 Nf6 Bd3 O-O O-O",
-   "end": "Castle and put the queen to a good square. You are a pawn up, so just develop safely and stop ...d5."
+   "end": "You're a pawn up. If ...d5, slide your queen to e2, and if ...Ne4 follows, hold the f5 pawn with g4."
   },
   {
    "id": "centergame-nf6-be7",
@@ -118,7 +118,7 @@
   "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 d6 Nc3 Nf6": "Black attacks the e4 pawn.",
   "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 d6 Nc3 Nf6 Bd2": "The bishop comes out, clears the way to castle long and adds support to the center.",
   "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 d6 Nc3 Nf6 Bd2 g6": "Black plays a fianchetto: the bishop will go to g7 behind the pawn, where it looks down the long diagonal.",
-  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 d6 Nc3 Nf6 Bd2 g6 O-O-O": "You castle long, and the rook lands on the open d-file, right behind Black's d6 pawn.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 d6 Nc3 Nf6 Bd2 g6 O-O-O": "You castle long, and the rook lands on the half-open d-file, right behind Black's d6 pawn.",
   "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 d6 Nc3 Nf6 Bd2 g6 O-O-O Bg7": "Black's bishop is on the long diagonal aiming at your queenside.",
   "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 d6 Nc3 Nf6 Bd2 g6 O-O-O Bg7 f4": "The pawn gains space and prepares e5 to chase away the knight on f6.",
   "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 d6 Nc3 Nf6 Bd2 g6 O-O-O Bg7 f4 O-O": "Black castles and brings the king to safety.",
@@ -198,7 +198,15 @@
   "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 g6 Nc3 Bg7": "The bishop attacks your knight on c3. Defend it with b3 or Bd2.",
   "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 g6 Nc3 Bg7 b3": "You defend the knight and open the diagonal for the bishop on b2. A calm, solid way to develop.",
   "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 g6 Nc3 Bg7 b3 d6": "Black supports the center and opens the bishop on c8. White continues with Bb2.",
-  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 g6 Nc3 Bg7 b3 d6 Bb2": "The bishop enters the long diagonal and defends the knight on c3. White is ready to castle and has a stable game."
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 g6 Nc3 Bg7 b3 d6 Bb2": "The bishop enters the long diagonal and defends the knight on c3. White is ready to castle and has a stable game.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Qxc2": "Goes after pawns with the queen, while your knight on d5 is already looking at c7.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Qxc2 Bd3": "Develops and attacks the queen. Black has to spend another move on it.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Qxc2 Bd3 Qxb2": "Takes a second pawn and attacks the rook on a1.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Qxc2 Bd3 Qxb2 Nxc7+": "Forks the king on e8 and the rook on a8.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Qxc2 Bd3 Qxb2 Nxc7+ Kd8": "Steps next to the knight and attacks it. Your rook on a1 is hanging too, so you need a move that does two jobs.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Qxc2 Bd3 Qxb2 Nxc7+ Kd8 Rb1": "Saves the rook and attacks the queen, so Black has no time to take the knight on c7.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Qxc2 Bd3 Qxb2 Nxc7+ Kd8 Rb1 Qxa2": "Saves the queen with a third pawn. Now your knight is free to take the rook.",
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Qxc2 Bd3 Qxb2 Nxc7+ Kd8 Rb1 Qxa2 Nxa8": "Takes the rook. You are a rook up for two pawns, though your knight still has to find a way out of the corner."
  },
  "plans": {
   "summary": "White opens the center on move 2 and takes the pawn back with the queen. Black gains a tempo with the knight, so White retreats to e3 and builds a calm position with Nc3 and long castling. Black wants to use the lead in development and the extra tempo.",
@@ -228,6 +236,12 @@
    "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4 Bd2 Bxc3 Bxc3 Nxe4 Qxe4+ Qe7 Qxe7+ Nxe7",
    "who": "you",
    "lesson": "If Black takes your knight with ...Bxc3 and then grabs e4, the knight on e4 has no defender. Recapture with the bishop, and after Nxe4 take the knight with check: Qxe4+."
+  },
+  {
+   "n": "7...Qxc2? 8.Bd3 and 9.Nxc7+",
+   "m": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Qe7 Nc3 Nf6 Bd2 Qc5 Nd5 Qxc2 Bd3 Qxb2 Nxc7+ Kd8 Rb1 Qxa2 Nxa8",
+   "who": "you",
+   "lesson": "Black's queen can take on c2 and b2, but every capture costs a move. You attack the queen with Bd3, fork king and rook with Nxc7+, and use Rb1 to win the time to take on a8."
   }
  ]
 }
