@@ -7,21 +7,20 @@ subscriptions have the review screenshot (`review-paywall.png`), and Pro Monthly
 **Entered Dec 27:** App Privacy (published), content rights (yes, with the rights), the review notes with "Sign-in required"
 off, and the subscription group's display name, now "ChessSplits Pro" (back in the draft submission). Age rating was done Dec 24.
 Also Dec 27: review contact saved, download price $0.00, 174 countries (all but China mainland, Marcus's choice: China needs a
-Security Assessment and an AI-content declaration), and build 4 attached to version 1.0. **Not submitted.**
+Security Assessment and an AI-content declaration), and build 4 attached to version 1.0.
 
-The free week shows on yearly too (Marcus checked on build 4). Version 1.0, Pro Monthly, Pro Yearly and the group are all in the
-draft submission and Apple's Submit for Review button is active. To change the app or a subscription now, it may have to come out
-of the draft first.
+**Submitted for review Dec 27, 2026** (late evening Pacific): version 1.0 with build 4, the subscription group, Pro Monthly and Pro
+Yearly. Marcus set the EU status to trader (contact details shown in the EU once verified) and confirmed the free week shows on
+yearly too. It's set to release automatically once approved. Apple emails the result, usually within 48 hours.
 
 Apple's server notifications are on since Dec 27: Marcus pasted RevenueCat's address (it holds a private token, so don't print it)
 into App Information > App Store Server Notifications, both Production and Sandbox.
 
-**Still open before submitting:**
-- The `app-store` branch must be live on chesssplits.com (terms, refunds and privacy pages).
-- EU Digital Services Act (App Compliance page): the account says "non-trader". Selling subscriptions usually makes you a trader;
-  Marcus decides, or leaves the EU out at launch.
-- Version 1.0 is set to release automatically once approved.
-- Optional: a Vietnam game license can be added on App Compliance (the app is listed under Games).
+**If Apple rejects it:** the reason is on the App Review page in App Store Connect. Fix it, make a new build if the app itself
+changes, and reply or resubmit there.
+
+**Optional later:** a Vietnam game license on App Compliance (the app is listed under Games). China mainland is left out, so its two
+"Missing Info" rows there can be ignored.
 
 Everything to paste into App Store Connect for the first submission. Character counts were checked by script.
 Apple searches the name, the subtitle, the keyword field and (since 2025) the screenshot captions. It doesn't search the
