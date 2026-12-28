@@ -3,5 +3,10 @@ Allow: /
 Disallow: /test.html
 Disallow: /supabase/
 Disallow: /tests/
+Disallow: /docs/
+Disallow: /src/
+Disallow: /CLAUDE.md
+Disallow: /DESIGN.md
+Disallow: /PRODUCT.md
 
 Sitemap: https://chesssplits.com/sitemap.xml

@@ -189,4 +189,13 @@ Full: .impeccable/design-full.md (read a section when you need its detail)
 
 Light by default (dark is a Settings option). Rubik for everything, numbers in tabular figures. Surfaces: background `#eef1ee`, cards `#fff` with a `#dde3df` hairline and a soft green-tinted shadow, radius 16–22. Main actions are ink (`#101418`) buttons; green `#1f9d63` means progress only (the climb rail, done rungs, "+" deltas). Default board: Sage (`#f0ede4` / `#86a38f`).
 
-Home is the climb: your rating on a vertical ladder from where you started to your goal, level milestones as rungs, then one ink "Continue" button and the activity cards. Review keeps the board full width with the coach in a raised sheet below it.
+Home is the climb: your rating on a vertical ladder from where you started to your goal, level milestones as rungs, then one ink "Continue" button and the activity list. Review keeps the board full width with the coach in a raised sheet below it.
+
+Rules added in the design pass (Dec 28, 2026):
+
+- **Show chess.** A card about a position shows that position, drawn by `mbHTML`. Icons are for actions and rows with nothing to picture.
+- **One list, not a stack of cards.** Rows of the same kind share one panel with hairlines between them (Home, All features).
+- **Bars are ink, green is progress.** A bar that shows a share or a plan is ink; only a bar that fills as you train is green.
+- **Labels are sentence case.** No capital-letter labels above headings, no typed arrows; the back chevron is drawn in CSS.
+- **Plans are two rows** with the price on the right, and the chosen one has the ink border.
+- **Words:** real numbers instead of claims. Avoid "honest", "actually", "everything in one place", and speedrun terms.

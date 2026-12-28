@@ -49,10 +49,13 @@ Marcus writes feature work as numbered prompts and feeds them one at a time.
 - **Skills (Dec 18):** added `grill-me` / `grilling` (Matt Pocock, MIT) to stress-test plans. Marcus wants to start with `/grill-me` on filling gaps before launch.
 - **Visit log (Dec 18; table applied to Supabase and deployed the same day):** Marcus chose a free Supabase visit log with Claude as the dashboard (no analytics service). Anonymous `visits` table (utm tags, creator code, first visit; no IP/cookies), insert-only from the app. See BACKEND.md.
 
+- Dec 28, design pass (`?v=47`): Marcus asked for the app to look "as least ai slop like as possible". Two independent reviews of every screen, then fixes. The climb world, Rubik, ink buttons and progress-only green stay. What changed: real chess positions replace icons and piece badges, repeated card grids became lists, capital-letter labels and typed arrows are gone, copy lost its filler. On the trial screen, "less than a coffee a month" and "Full access to everything" (approved Dec 20) were replaced by five lines with real numbers.
+- Starting level bug found on the way: onboarding answers were still mapped to the old 5-level scale, so a 1500-rated player with no saved level started at Trailhead III. "Some" now starts at Base Camp and "lots" at The Ridge. Nobody with a saved level moves, and finished lessons are kept.
+
 ## Still to do
 - Prompt 14 Phases 5–7 (CI + ship checklist, marketing, videos).
 - Creator codes enforced server-side before any payouts. Load-time layout shift (CLS ~0.9 on slow phones).
-- Stripe is live (Dec 27, ?v=44). A real sign-up and cancel were tested on Dec 28 and both worked. Old test subscribers were cleared the same day. Still to do: a trial-ending reminder email of our own.
+- Stripe is live (Dec 27, ?v=44). A real sign-up and cancel were tested on Dec 28 and both worked. Old test subscribers were cleared the same day. Our own trial reminder email went live the same day (Stripe sends the event 3 days before a 7-day web trial ends; Resend delivers it).
 - iPhone app: code ready on branch `app-store`; Marcus's account setup in `docs/IOS-BUILD.md`, then a TestFlight build and review.
 - Spanish and other languages (an earlier "Prompt 8" plan).
 - Dedicated site email address (not made as of Dec 15). Creator outreach emails (drafts need Marcus's approval).

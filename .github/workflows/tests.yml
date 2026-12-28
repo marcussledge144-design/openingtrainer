@@ -81,6 +81,12 @@ jobs:
         run: python tests/native.py 8765
       - name: Accessibility spot-check
         run: python tests/a11y.py 8765
+      - name: Node for the payment handler tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Payment handlers (fake Stripe, fake database)
+        run: node tests/webhooks.mjs
       - name: Keep the report
         if: failure()
         uses: actions/upload-artifact@v4

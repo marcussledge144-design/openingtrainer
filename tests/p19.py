@@ -64,7 +64,7 @@ with sync_playwright() as p:
     check("saved progress untouched after the merge", all(k in prog for k in PROG), len(prog))
     counts = pg.evaluate("""()=>{__t.showTab('openings');document.querySelector('#allOpen').open=true;
       return [...document.querySelectorAll('#openGrid .card')].map(c=>[c.dataset.id,(c.querySelector('.done')||{}).textContent||''])}""")
-    cm = dict(counts); badc = [o["id"] for o in INL if not cm.get(o["id"], "").startswith("✓ %d/" % len(o["lines"]))]
+    cm = dict(counts); badc = [o["id"] for o in INL if not cm.get(o["id"], "").startswith("%d of " % len(o["lines"]))]
     check("every existing course still shows its learned lines", not badc, badc)
     heads = pg.evaluate("()=>[...document.querySelectorAll('#openGrid .op-side')].map(h=>h.textContent)")
     check("list grouped into White and Black", len(heads) == 2 and heads[0].startswith("Openings as White"), heads)

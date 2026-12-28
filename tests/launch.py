@@ -88,7 +88,7 @@ with sync_playwright() as pw:
         lp.click("[data-tp=%s]" % plan); lp.wait_for_timeout(200)
         if plan == "month":
             b = lp.evaluate("document.getElementById('setup').innerText")
-            check("an old demo code changes nothing: 7 days, no 20% off", "Start 7-day free trial" in b and "14" not in b and "20%" not in b, b[:400])
+            check("an old demo code changes nothing: 7 days, no 20% off", "Start 7-day free trial" in b and "14-day" not in b and "14 days" not in b and "20%" not in b, b[:400])
             check("the test-card note is hidden", lp.evaluate("document.getElementById('demoNote').parentNode.hidden"))
             bill = lp.evaluate("document.getElementById('billNote').textContent")
             check("no promise of an email before the trial ends", "email you before your trial" not in bill and "Cancel before the trial ends" in bill, bill)

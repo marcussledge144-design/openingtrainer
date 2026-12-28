@@ -22,6 +22,8 @@
 ## Stars, unlocks, camp checks
 - Stars (`ot_stars`): 3 = no misses or hints, 2 = up to 2, 1 = done. Saved on lesson finish in the `bGotOne` wrapper.
 - A tier is unlocked if it's the first, the previous camp check is passed, your rating ≥ its min, your current level is in or above it, or you've finished any lesson in it.
+- Camp pictures: `peakSVG(t)` draws the same mountain for every camp with the flag at that camp's height. At 1000px and wider, `mtSide()` puts a large mountain with six camp buttons beside the list.
+- Starting level: `obLevel()` turns the onboarding answer into a level through `lvFromR` (none 1, some 800, lots 1200). With no saved `ot_lv`, the level follows the rating.
 - Camp check (`openCamp(t)`): 12 positions mixed from the tier's puzzle lessons, pass = 10/12 first try. Runs through the old level-check module, which calls `window.__campDone`. Passing sets `ot_camp[t]`, moves you to the next tier's first level, shows the badge and "Share my badge".
 - Test out: locked tiers offer the previous tier's camp check.
 - `shareTier(t)` draws a 1080×1920 PNG (canvas) and uses the share sheet, or downloads it.

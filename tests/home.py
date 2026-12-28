@@ -52,5 +52,26 @@ with sync_playwright() as pw:
     prim = pg.evaluate("[...document.querySelectorAll('#tab-home .homeL .btn.primary')].filter(b=>b.offsetParent).map(b=>b.textContent)")
     check("knows the rules: Find your strengths is the one ink button", prim == ["Find your strengths"], prim)
     check("knows the rules: the lesson button reads as a quiet link", pg.evaluate("document.querySelector('#goBtn').classList.contains('cl-link') && /^Or /.test(document.querySelector('#goBtn').textContent)"))
+    # Dec 28: the starting level follows the 20-level scale, and cards show real positions
+    for hr, tier in ((250, "Trailhead"), (891, "Base Camp"), (1500, "High Camp")):
+        pg.evaluate(setup("beginner") + ";localStorage.setItem('ot_hr','%d')" % hr); pg.reload(); pg.wait_for_timeout(1500)
+        nm = pg.evaluate("(document.querySelector('.tier-nm')||{}).textContent||''")
+        check("rated %d with no saved level starts in %s" % (hr, tier), tier in nm, nm)
+    for ans, tier in (("new", "Trailhead"), ("some", "Base Camp"), ("lots", "The Ridge")):
+        pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(1200)
+        pg.click("[data-ob=next]"); pg.click("[data-ob='site:none']"); pg.wait_for_timeout(300); pg.click("[data-ob='lv:%s']" % ans); pg.wait_for_timeout(300)
+        pg.click("[data-ob='diag:no']"); pg.wait_for_timeout(200); pg.click("[data-ob='goal:win']"); pg.wait_for_timeout(300); pg.click("[data-ob='time:10']"); pg.wait_for_timeout(300)
+        pg.click("[data-ob=next]"); pg.wait_for_timeout(200); pg.click("[data-ob=next]"); pg.wait_for_timeout(300)
+        start = pg.inner_text(".ob-plan .ob-row b")
+        pg.click("[data-ob=finish]"); pg.wait_for_timeout(600)
+        lv = pg.evaluate("__p.levels()[__p.curLv()-1].name")
+        check("answer '%s' starts in %s, and the plan says so" % (ans, tier), tier in start and lv == start, (start, lv))
+    box = pg.inner_text("#setup")
+    check("trial screen shows today's puzzle as a board and promises the reminder email", pg.evaluate("document.querySelectorAll('#setup .ti-show .mb i').length") >= 5 and "email you 3 days before your trial ends" in box, box[:200])
+    pg.evaluate(setup("beginner")); pg.reload(); pg.wait_for_timeout(1200); pg.click('#tbar [data-nav="openings"]'); pg.wait_for_timeout(900)
+    # the first White and first Black card: 10 half-moves in, the reader's own king on the bottom rank
+    sides = pg.evaluate("""[...document.querySelectorAll('#starter .op-card')].slice(0,4).map(c=>{const me=c.querySelector('.op-you').classList.contains('w')?'w':'k',
+      k=[...c.querySelectorAll('.mb i')].filter(i=>i.querySelector('.tk.'+me))[0];return [c.dataset.id,c.querySelectorAll('.mb i').length,k?parseFloat(k.style.top):-1]})""")
+    check("opening cards draw the position from your side", len(sides) == 4 and all(n > 20 and top == 87.5 for _, n, top in sides), sides)
     br.close()
 print("FAILS:", fails); sys.exit(1 if fails else 0)

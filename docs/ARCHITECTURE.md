@@ -62,6 +62,7 @@ Other flows:
 - **Coach voice** (`speak`, `voToggle`): browser speech for coach lines.
 - **Splits / personal bests** (`splitResult`, `pbGet`): timing per lesson shown like speedrun splits.
 - **Board input shared by every board:** boards are drawn with `boardHTML` into `innerHTML`, and each screen has its own click handler. Two document-level modules sit on top: drag-and-drop (replays a drag as two taps) and Prompt 20D marks/arrows/premoves (`bdOpt`, overlay `svg.bd-ov` redrawn by a MutationObserver after each render; premoves are saved while the other side is to move and replayed as taps; per-board side-to-move comes from its `adapt()` table). A new interactive board only needs its id added to their board lists.
+- **Small still boards** (`mbHTML(fen,opts)`, `mbLine`, `mbOpening(id)`): non-interactive positions for cards. Put `data-mb` on a placeholder and `mbFill()` draws it when it scrolls into view. `opCardHTML(o,meta,foot)` is the one opening card used by the starter list, the opening list and My repertoire. Keep them out of tap handlers: they aren't `.board`.
 
 ## Engine
 
