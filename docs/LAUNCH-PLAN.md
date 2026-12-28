@@ -26,7 +26,7 @@ These are Marcus's decisions. Don't reverse them without asking.
 9. **Done (?v=33): on the trial screen, the Pro card and the account box.** Support address marcus@chesssplits.com shown in the app and on the paywall. Claude drafts replies in Gmail; Marcus sends; reply within 2 days.
 10. Stripe: live mode (Marcus activates: business and bank details), Stripe managed payments stays on, sell as a sole proprietor (consider an LLC once revenue is steady; check with an accountant), live Payment Links redirect to chesssplits.com, trial-ending reminder email 3 days before the first charge, customer portal link switched to live. **Done Dec 27 (?v=44), except the reminder email: Stripe doesn't send one for 7-day trials, so the promise came off the site until we build our own.**
 11. At the switch: delete test subscription data (show Marcus the list first), keep Marcus's account with free Pro.
-12. Full test pass and one real $4 purchase Marcus refunds to himself.
+12. Full test pass and one real $4 purchase Marcus refunds to himself. **Dec 28: live trial sign-up turned Pro on in seconds, and canceling in the Stripe portal kept Pro until the trial's end (Jan 4). A real $4 charge has not been seen yet.**
 13. **Done (Dec 19).** TikTok Business account made now with marcus@chesssplits.com (code arrives in the easychessapplication Gmail via Cloudflare forwarding) and warmed up 3–7 days.
 
 ## iPhone app (starts after the web launch)
