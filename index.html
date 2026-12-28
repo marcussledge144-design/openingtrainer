@@ -1026,7 +1026,7 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
         <h2>Your rating plan</h2><p style="color:var(--mute);font-size:15px;margin:2px 0 6px">Included in your ChessSplits membership.</p>
         <div class="plans" id="plans">
           <button class="plan on" data-plan="month"><b>Monthly</b><span class="amt">$4<span class="per">/month</span></span><small>billed every month</small><small class="tiny">&nbsp;</small></button>
-          <button class="plan" data-plan="year"><span class="save">Save $13</span><b>Yearly</b><span class="amt">$35<span class="per">/year</span></span><small>billed once a year</small><small class="tiny">works out to about $2.92 a month</small></button>
+          <button class="plan" data-plan="year"><b>Yearly <span class="save">Save $13</span></b><span class="amt">$35<span class="per">/year</span></span><small>billed once a year</small><small class="tiny">works out to about $2.92 a month</small></button>
         </div>
         <div class="notricks"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>No tricks. Monthly means monthly.</b> You see the real charge before you pay, and you can cancel any time in under a minute.</span></div>
         <ul><li>Rating goal with a week-by-week plan</li><li>Milestones and a realistic-timeline check</li><li>Opening picks matched to your level</li></ul>
@@ -5483,10 +5483,9 @@ function openTrialIntro(){
     var fp=firstPay(plan),full=plan==="year"?35:4;
     box.innerHTML='<div class="box sbox"><h2 id="trialH">Start your '+trialDays()+'-day free trial</h2>'
     +'<p class="ti-lead">Every lesson, puzzle and game review, set to your level.</p>'+tiShow()
-    +'<ul class="ti-list"><li><b>A plan for your rating</b>, and what to do next every day</li><li><b>140 lessons</b>, from your first moves up</li><li><b>2.6 million puzzles</b>, aimed at the ideas players at your rating miss most</li><li><b>100 openings</b>, with a reason for every move</li><li><b>Your Lichess or Chess.com games</b> reviewed, and drills on your own blunders</li></ul>'
+    +'<ul class="ti-list"><li><b>A plan for your rating</b>, one step a day</li><li><b>140 lessons</b>, from your first moves up</li><li><b>2.6 million puzzles</b>, picked for your level</li><li><b>100 openings</b>, with a reason for every move</li><li><b>Your Lichess or Chess.com games</b> reviewed</li></ul>'
     +'<div class="plans"><button class="plan'+(plan==="month"?" on":"")+'" data-tp="month" aria-pressed="'+(plan==="month")+'"><b>Monthly</b><span class="amt">$4<span class="per">/month</span></span><small>billed every month</small><small class="tiny">&nbsp;</small></button>'
-    +'<button class="plan'+(plan==="year"?" on":"")+'" data-tp="year" aria-pressed="'+(plan==="year")+'"><span class="save">Save $13</span><b>Yearly</b><span class="amt">$35<span class="per">/year</span></span><small>billed once a year</small><small class="tiny">about $2.92 a month</small></button></div>'
-    +'<p class="ti-cmp">Other apps charge about $80 or more a year for unlimited game review.</p>'
+    +'<button class="plan'+(plan==="year"?" on":"")+'" data-tp="year" aria-pressed="'+(plan==="year")+'"><b>Yearly <span class="save">Save $13</span></b><span class="amt">$35<span class="per">/year</span></span><small>billed once a year</small><small class="tiny">about $2.92 a month</small></button></div>'
     +'<div class="notricks">'+ic("check")+'<span><b>No charge for '+trialDays()+' days.</b> '+(plan==="month"?"Cancel anytime, before or after the trial ends.":"Then one charge a year. Turn off renewal anytime.")+(trialDays()===7&&!NATIVE?" We'll email you 3 days before your trial ends.":"")+'</span></div>'
     +'<p class="billnote">'+trialDays()+' days free, then '+(codeOK()?'<b>'+money(fp)+'</b> for your first '+(plan==="year"?"year":"month")+' (20% off), then ':'')+'<b>'+(plan==="month"?'$4 every month':'$35 a year')+'</b> plus sales tax where it applies.</p>'
     +(codeOK()?'<p style="color:var(--accent);font-size:13px;margin:-4px 0 10px;display:flex;gap:6px;align-items:center">'+ic("check")+'Code '+esc(state.code)+': '+esc(CREATOR_CODES[state.code].text)+'</p>'
@@ -5494,6 +5493,7 @@ function openTrialIntro(){
         :'<button class="linkbtn" id="tiCodeOpen" style="text-align:left;margin:0 0 4px;padding:8px 0">Have a creator code?</button>'))
     +'<button class="btn primary" id="tiStart" style="width:100%">Start '+trialDays()+'-day free trial</button>'
     +'<p class="ti-foot" style="margin:8px 0 0">By starting your trial you agree to the <a class="lg" href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a class="lg" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>'
+    +'<p class="ti-cmp">Other apps charge about $80 or more a year for unlimited game review.</p>'
     +(diagLast()?'<button class="linkbtn" id="tiFree">See your skills test results</button>':'<button class="linkbtn" id="tiFree">Not sure yet? Take the free skills test first. It takes about 8 minutes and needs no card.</button>')
     +'<button class="linkbtn" id="tiSignin">Already subscribed? Sign in</button>'
     +'<p class="ti-foot">Full refund if you ask within 7 days of any charge. Questions? <a href="mailto:marcus@chesssplits.com">marcus@chesssplits.com</a> · <a class="lg" href="terms.html" target="_blank" rel="noopener">Terms</a> · <a class="lg" href="privacy.html" target="_blank" rel="noopener">Privacy</a></p></div>';
@@ -9038,19 +9038,20 @@ body,.moves,.pill,.srow .v{font-variant-numeric:tabular-nums}
   .mm-camp:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 }
 /* trial screen */
-.ti-lead{margin:4px 0 14px;font-size:16px}
-.ti-show{display:flex;gap:14px;align-items:center;margin:0 0 6px}.ti-show .mb{width:136px}
+.ti-lead{margin:4px 0 10px;font-size:16px}
+.ti-show{display:flex;gap:14px;align-items:center;margin:0 0 6px}.ti-show .mb{width:112px}
 .ti-show b{display:block;font:600 16px/1.3 "Rubik";margin-bottom:4px}.ti-show span:not(.mb):not(.pc){display:block;font-size:15px;line-height:1.4;color:var(--mute)}
-.ti-list{list-style:none;margin:0 0 14px;padding:0;font-size:15px;line-height:1.4}
-.ti-list li{padding:7px 0;border-bottom:1px solid var(--line)}.ti-list b{font-weight:600}
+.ti-list{list-style:none;margin:0 0 10px;padding:0;font-size:15px;line-height:1.4}
+.ti-list li{padding:5px 0;border-bottom:1px solid var(--line)}.ti-list b{font-weight:600}
 #tiFree{display:block;width:100%;margin:14px 0 4px;padding:12px 16px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);text-decoration:none;font-size:15px;line-height:1.4;text-align:center}
 .plans{grid-template-columns:1fr;gap:8px}
-.plan{display:grid;grid-template-columns:20px 1fr auto;column-gap:12px;row-gap:2px;align-items:baseline;text-align:left;padding:12px 14px}
+.plan{display:grid;grid-template-columns:20px 1fr auto;column-gap:12px;row-gap:2px;align-items:baseline;text-align:left;padding:8px 14px}
 .plan::before{content:"";grid-column:1;grid-row:1/span 2;align-self:center;width:20px;height:20px;border-radius:50%;border:2px solid var(--mute);box-sizing:border-box}
 .plan.on::before{border:6px solid var(--text)}
 .plan>b{grid-column:2;grid-row:1;font:600 16px/1.3 "Rubik"}.plan .amt{grid-column:3;grid-row:1;font-size:28px;text-align:right}
 .plan>small{grid-column:2;grid-row:2;font-size:13px;color:var(--mute)}.plan>small.tiny{grid-column:3;text-align:right}
-.plan .save{position:static;grid-column:2;grid-row:3;background:none;color:var(--accent);padding:0;font:500 13px/1.4 "Rubik"}
+.plan .save{position:static;background:none;color:var(--accent);padding:0;margin-left:4px;font:500 13px/1.4 "Rubik"}
+.ti-cmp{margin:10px 0 0}
 .notricks{background:none;padding:4px 0;align-items:flex-start;font-size:15px;line-height:1.45}.notricks .ic{margin-top:2px}
 /* labels in sentence case */
 .ob-row small,.ob-chip small,.run .k,.timerline .k,.prow2 .k,.gr-stats small,.shead,.split .k{text-transform:none;letter-spacing:0;font-size:13px;font-weight:400}
