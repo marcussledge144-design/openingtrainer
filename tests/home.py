@@ -73,6 +73,17 @@ with sync_playwright() as pw:
     sides = pg.evaluate("""[...document.querySelectorAll('#starter .op-card')].slice(0,4).map(c=>{const me=c.querySelector('.op-you').classList.contains('w')?'w':'k',
       k=[...c.querySelectorAll('.mb i')].filter(i=>i.querySelector('.tk.'+me))[0];return [c.dataset.id,c.querySelectorAll('.mb i').length,k?parseFloat(k.style.top):-1]})""")
     check("opening cards draw the position from your side", len(sides) == 4 and all(n > 20 and top == 87.5 for _, n, top in sides), sides)
+    # Dec 28: the "White to move" label kept the last lesson's side in the mini-games. Open each one after a lesson with the other side to move.
+    lb = br.new_page(viewport={"width": 390, "height": 844}); lb.route("https://yjrdzbxigktpqspdiqzm.supabase.co/**", lambda r: r.abort()); lerr = []; lb.on("pageerror", lambda e: lerr.append(str(e)))
+    lb.goto(URL); lb.evaluate(setup("beginner") + ";localStorage.setItem('ot_hr','891')"); lb.reload(); lb.wait_for_timeout(500)
+    wrong = lb.evaluate("""async()=>{var out=[],n=0,L=[];__p.levels().forEach(l=>l.ch[0].lessons.forEach((s,i)=>L.push([l.lv,i,s.kind,s.id])));
+      var el=()=>document.getElementById('bboard-tm'),txt=()=>{var e=el();return !e||e.hidden?'':e.textContent};
+      for(const [lv,i,k,id] of L.filter(x=>['hunt','checks','drill','quiz','squares'].includes(x[2]))){for(const other of ['White to move','Black to move']){
+        __p.openNode(lv,i);await new Promise(r=>setTimeout(r,40));if(el()){el().hidden=false;el().dataset.t=other;el().textContent=other}
+        __p.openNode(lv,i);await new Promise(r=>setTimeout(r,40));var B=__t.BZ(),g=B.game,want=g&&g.turn?(g.turn()==='w'?'White':'Black')+' to move':'';n++;if(B.l.id===id&&txt()!==want)out.push([id,k,txt(),want])}}
+      return {n:n,out:out}}""")
+    check("every mini-game says the right side to move", wrong["n"] >= 20 and not wrong["out"] and not lerr, [wrong, lerr[:2]])
+    lb.close()
     # Dec 28: on a slow phone the page waits behind a plain splash instead of showing half-styled and jumping
     sp = br.new_page(viewport={"width": 390, "height": 844}); sp.route("https://yjrdzbxigktpqspdiqzm.supabase.co/**", lambda r: r.abort())
     sp.add_init_script("""window.__cls=0;window.__early=[];new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__cls+=e.value}).observe({type:'layout-shift',buffered:true});

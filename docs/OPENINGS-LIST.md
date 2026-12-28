@@ -24,3 +24,23 @@ The 37 original courses are kept and deepened. 63 new courses are added. Batch l
 | M | dutch, benoni, budapest (existing, Black) · stonewalldutch: Stonewall Dutch · englund: Englund Gambit (Black) · antidutch: Against the Dutch · antibenoni: Against the Benoni · antienglund: Against the Englund Gambit (White) |
 | N | english, reti, catalan, trompowsky (existing, White) · kia: King's Indian Attack · bird: Bird Opening · larsen: Nimzo-Larsen Attack 1.b3 (White) |
 | O | antilondon: Black against the London and Jobava · antiqp: Black against the Colle, Stonewall, Veresov and other d4 systems · antienglishb: Black against the English · antireti: Black against 1.Nf3 and the King's Indian Attack · antiflank: Black against 1.e3, 1.g3, 1.b3 and the Bird (all Black) |
+
+## Next: every opening that isn't refuted (Marcus, Dec 28, 2026)
+113 named openings were checked with Stockfish at depth 20 (score from the side that chose the opening, in pawns). A course is worth making when the opening keeps at least -1.2 there. Gambits below -0.7 are marked `"gambit": true` and the notes say what is given up.
+
+**Refuted or close to it, no course:** Grob 1.g4 (-1.3), Halloween (-1.6), Fajarowicz (-1.2), Old Benoni ...e5 (-1.3), Latvian (-1.6), Damiano (-1.9), Borg 1...g5 (-2.0). The answer to them can still be a trap or common mistake in another course.
+
+**Batches**, most-played first. Two courses per agent, `check --engine 16` must say OK, then `py src/tools/slips.py <ids>` for common mistakes and `optools.py build`.
+
+| Batch | White | Black |
+|---|---|---|
+| 1 | Caro-Kann Advance · Caro-Kann Classical and Two Knights · French Exchange · against the Alekhine (Four Pawns) | |
+| 2 | Caro-Kann Fantasy · Max Lange · against the Budapest · Austrian Attack against the Pirc | QGD Tartakower and Cambridge Springs · Symmetrical English |
+| 3 | against the Grunfeld (Exchange) · Milner-Barry Gambit · Bowdler Attack 2.Bc4 · Barry Attack | Sicilian Four Knights · Caro-Kann ...Nd7 · Hungarian Defense · French Burn and McCutcheon |
+| 4 | Goring Gambit · Veresov · Botvinnik English · Samisch against the Nimzo | Sicilian Classical · Kalashnikov · Scheveningen · Open Ruy Lopez · Bird's Defense |
+| 5 | Rosentreter · Urusov · Belgrade · French Wing · Sicilian Wing | Classical Ruy · Schliemann · Modern Steinitz · Arkhangelsk · Smyslov ...g6 |
+| 6 | Polish 1.b4 · 1.g3 · Van Geet 1.Nc3 · Saragossa 1.c3 · 1.d3 | Vienna QGD · Noteboom · Chebanenko · Schlechter · Austrian 2...c5 · Hennig-Schara |
+| 7 | Bishop's Gambit · Cochrane | Keres 1...e6 2...Bb4+ · Tango · Classical Dutch · Blumenfeld · English Defense · Owen · O'Kelly · Nimzowitsch Sicilian · Pin |
+| 8 | | Hippopotamus · Botvinnik Semi-Slav · Averbakh ...Nc6 · Pterodactyl · Baltic · Marshall 2...Nf6 · Bronstein-Larsen · Gurgenidze · Lion · Czech Pirc · Wade · Elephant · Snake Benoni · Czech Benoni · Polish 1...b5 · St. George |
+
+Already covered inside another course: Exchange Ruy, Vienna Gambit, From's Gambit, Moscow, KIA against the French, Colle-Zukertort, Carlsbad, Samisch King's Indian, Hyperaccelerated Dragon, Icelandic, Portuguese, Meran, Leningrad, Semi-Tarrasch, Ragozin, Lasker, Neo-Grunfeld, Hanham.

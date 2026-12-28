@@ -36,7 +36,8 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_pthm` | puzzle results by theme (finds weak themes) |
 | `ot_pchunk` | position within each rated-puzzle shard per band |
 | `ot_puz` | daily/famous puzzle results |
-| `ot_prog`, `ot_course` | opening lines learned; course progress |
+| `ot_prog`, `ot_course` | opening lines learned, `{"italian:0":{best,b,d}}` (`best` = fewest mistakes; `b` = review box and `d` = day it's due, added Dec 2026, older entries have only `best`); lesson progress per opening, `{i,at,x}` (`i` = old step number, never lowered; `at` = when it was last used; `x` = finished traps, mistakes and plans) |
+| `ot_dgave` | the day you looked at the daily puzzle's answer first, so it doesn't count for the streak |
 | `ot_rep` | Prompt 18 repertoire `{w:{lines:[{id,n,m,src,at}]},b:{...}}`: id = stable 6-char id (never an index), n = name, m = SAN moves, src = user/course/explorer/game/pgn, at = day number added. Max 200 lines per color |
 | `ot_repp` | repertoire progress `{lineId:{s,b,d,miss}}`: Leitner box b (0 new, 1 to 5), s = clean runs in a row while new (3 learns it), d = due day number, miss = total misses. Reviews after 1, 3, 7, 14, 30 days; a miss sends the line to box 1 |
 | `ot_conv` | "convert it" list (won positions you let slip, replayed vs full strength) |
@@ -85,7 +86,7 @@ Session-only (`sessionStorage`, cleared when the tab closes): `ot_visit` (this s
 | `puzzles/typical-shape.json` | typical skill shape per 100-point band, built from Lichess game data (used by the skills radar) |
 | `openings-db.json` | 3,865 named openings from the Lichess chess-openings list (CC0): `[ECO, name, SAN, score]`. Feeds the Explorer, `BOOK` and the course aliases |
 | `openings/catalog.json` | Prompt 19: every opening course's lines. `{v, courses:[{id,name,side,level,style,idea,family,eco,lichess,pop,lines:[{id,n,m,gambit?}]}], ext:{<id of an original course>:{family,eco,lichess,pop,lines}}}`. Fetched once and merged into `OPENINGS`: original lines keep their index (progress is keyed by it) and may only grow at the end; new lines are appended. `pop` = percent of 600 to 2000 games that reach the opening. |
-| `openings/<id>.json` | Prompt 19: one course's teaching content, fetched when the course opens: `{notes:{"<SAN moves so far>":"note"}, plans:{summary,bullets,structures:[{name,m,text}]}, traps:[{n,m,who:"you"|"them",lesson}], ends:{<lineId>:"plan from here"}}` |
+| `openings/<id>.json` | Prompt 19: one course's teaching content, fetched when the course opens: `{notes:{"<SAN moves so far>":"note"}, plans:{summary,bullets,structures:[{name,m,text}]}, traps:[{n,m,who:"you"|"them",lesson}], ends:{<lineId>:"plan from here"}, slips:[{m,x,p,n,who,a,b,l,e}]}`. `slips` = common mistakes: moves before it, the mistake, percent who play it, games counted, whose mistake, the engine's best line after it, the better move, cost and the result in centipawns. From `src/openings-slips.json`, made by `py src/tools/slips.py` |
 | `engine/` | Stockfish (GPLv3) |
 | `fonts/` | Rubik |
 | `brand/` | Split Pawn logo files |

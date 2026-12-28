@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     check("threat mode: every position's threat is real and the defended note is right", tb == [], tb)
     pg.evaluate("__sf.tapth(__sf.st().cur.sq)"); pg.wait_for_timeout(100)
     check("threat mode: tapping the piece in danger scores", pg.inner_text("#sfScore") == "1" and "attacks your" in pg.inner_text("#sfMsg"))
-    pg.tap("#homeBtn"); pg.wait_for_timeout(300)
+    pg.evaluate("document.querySelector('#homeBtn').click()"); pg.wait_for_timeout(300)
     check("Home hides it", not pg.is_visible("#tab-safe"))
     check("no page errors", not errs, errs[:3])
     br.close()

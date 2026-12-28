@@ -384,9 +384,21 @@ def popularity(aliases):
         else: tot += full.get(a, 0)
     return round(100.0 * tot / cnt['kept'], 2)
 
+def common_mistakes():
+    """{course id: [mistakes]} from src/openings-slips.json (made by slips.py), only those inside the course's own opening."""
+    f = os.path.join(ROOT, 'src', 'openings-slips.json')
+    if not os.path.exists(f): return {}
+    out = {}
+    for cid, L in json.load(open(f, encoding='utf-8')).items():
+        seqs = [l['m'].split() for l in load_src(cid)['lines']]; n = 0
+        while all(len(x) > n and x[n] == seqs[0][n] for x in seqs): n += 1
+        out[cid] = [{k: s[k] for k in ('m', 'x', 'p', 'who', 'a', 'b', 'l', 'e')} for s in L if s['m'].split()[:n] == seqs[0][:n]]
+    return out
+
 def cmd_build(args):
     inline = {o['id']: o for o in inline_openings()}
     os.makedirs(OUT, exist_ok=True)
+    slips = common_mistakes()
     cat = {'v': 1, 'courses': [], 'ext': {}}
     for cid in all_ids():
         c = load_src(cid)
@@ -399,6 +411,7 @@ def cmd_build(args):
             cat['courses'].append(dict({k: c[k] for k in ('id', 'name', 'side', 'level', 'style', 'idea')}, **meta, lines=lines))
         content = {'notes': c['notes'], 'plans': c['plans'], 'traps': c['traps'],
                    'ends': {l['id']: l['end'] for l in c['lines']}}
+        if slips.get(cid): content['slips'] = slips[cid]
         json.dump(content, open(os.path.join(OUT, cid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     order = {'Beginner': 0, 'Intermediate': 1, 'Advanced': 2}
     s = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))

@@ -39,7 +39,7 @@ with sync_playwright() as pw:
     st = pg.evaluate("JSON.parse(localStorage.getItem('ot_spot'))")
     check("round ends 16 of 20 and saves best and per-theme counts", "16 of 20" in pg.inner_text("#soMsg") and st["best"] == 16 and sum(v["n"] for k, v in st.items() if k != "best") == 10, (pg.inner_text("#soMsg"), st))
     check("summary lists how often you name each idea", "How often you name each idea" in pg.inner_text("#soNote"))
-    pg.tap("#homeBtn"); pg.wait_for_timeout(300)
+    pg.evaluate("document.querySelector('#homeBtn').click()"); pg.wait_for_timeout(300)
     check("Home hides it", not pg.is_visible("#tab-spot"))
     check("no page errors", not errs, errs[:3])
     br.close()

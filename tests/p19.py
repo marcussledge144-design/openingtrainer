@@ -1,11 +1,13 @@
 """Prompt 19 test: the opening catalog, notes on every move, plans, traps, play-it-out, and old progress.
 Needs openings/ built (py src/tools/optools.py build), test.html (py tests/mktest2.py) and a server on PORT serving the repo root.
   py tests/p19.py [port]            every course: open it, step every line, check a note on every move
-  py tests/p19.py [port] --quick    a sample of courses"""
+  py tests/p19.py [port] --quick    a sample of courses
+  py tests/p19.py [port] --part=2/8  one eighth of the courses, so all of them can run side by side"""
 import json, os, sys, subprocess
 from playwright.sync_api import sync_playwright
 PORT = next((a for a in sys.argv[1:] if a.isdigit()), "8765")
 QUICK = "--quick" in sys.argv
+PART = next((a[7:].split("/") for a in sys.argv if a.startswith("--part=")), None)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cat = json.load(open(os.path.join(ROOT, "openings", "catalog.json"), encoding="utf-8"))
 js = open(os.path.join(ROOT, "src", "openings.js"), encoding="utf-8").read()
@@ -26,18 +28,25 @@ STEP_JS = r"""async (id)=>{
   const card=document.querySelector('#openGrid .card[data-id="'+id+'"]');if(!card)return {err:'no card'};
   card.click();for(let k=0;k<60&&!(__p.opState().open===id&&__p.opState().loaded.includes(id));k++)await sleep(50);
   const st=__p.opState();if(st.open!==id)return {err:'not opened',st};
-  const ex=__p.opExtras(),T=__ot.T,res={lines:T.o.lines.length,ex,missing:[],noplay:[],plies:0};
-  const sel=document.querySelector('#trLineSel');
-  for(let li=0;li<T.o.lines.length;li++){
-    sel.value=String(li);sel.dispatchEvent(new Event('change',{bubbles:true}));await sleep(0);
-    const n=T.toks.length;
-    for(let p=0;p<n;p++){document.querySelector('#bNext').click();res.plies++;
-      const w=document.querySelector('#trMsg .why');const t=w?w.textContent:'';
-      if(!w||/A standard move in this line/.test(t))res.missing.push(T.o.lines[li].n+' @'+(p+1))}
-    if(!__p.opPlayable())res.noplay.push(T.o.lines[li].n)}
-  const c=ex||{};
-  for(let i=0;i<(c.traps||0);i++){__p.opShow('t'+i);await sleep(0);if(!/Trap/.test(document.querySelector('#trCourse').textContent))res.missing.push('trap view '+i);document.querySelector('#bCourse').click();await sleep(0)}
-  for(let i=0;i<(c.structures||0);i++){__p.opShow('s'+i);await sleep(0);if(__ot.T.ply!==__ot.T.toks.length)res.missing.push('structure '+i);document.querySelector('#bCourse').click();await sleep(0)}
+  const T=__ot.T,res={lines:T.o.lines.length,missing:[],noplay:[],plies:0,kinds:{}},me=T.o.side==='white'?'w':'b';
+  __ol.speed(0);const wait=async f=>{for(let k=0;k<400;k++){if(f(__ol.st()))return true;await sleep(5)}return false};
+  const ls=__ol.ls(),bad=(l,w)=>res.missing.push(l.n+': '+w);
+  // every lesson: legal moves, a note on every move, and it's your turn whenever you're asked for a move
+  for(const l of ls){res.kinds[l.k]=(res.kinds[l.k]||0)+1;const g=new Chess(),m=(l.m||'').split(' ');
+    for(let i=0;i<m.length;i++){res.plies++;if(!g.move(m[i])){bad(l,'illegal '+m[i]);break}
+      if(l.k==='line'||l.k==='trap'){T.toks=m;T.li=l.li||0;if(!__ol.note(i+1))bad(l,'no note @'+(i+1))}}
+    if(l.k==='slip'){if(l.who==='them'&&!g.move(l.s.x))bad(l,'illegal mistake');if(g.turn()!==me)bad(l,'wrong side to move');
+      if(l.who==='you'&&!new Chess(g.fen()).move(l.s.x))bad(l,'illegal mistake');if(!g.move(l.who==='them'?l.s.a[0]:l.s.b))bad(l,'illegal answer')}
+    if(l.k==='plan')for(const pg of __ol.pages(l)){const h=new Chess();if(!pg.m.split(' ').every(x=>h.move(x)))bad(l,'illegal page');if(!pg.h||/undefined/.test(pg.t+pg.h))bad(l,'empty page')}}
+  // play one lesson of each kind through the buttons and the board
+  const seen={};for(let i=0;i<ls.length;i++){const key=ls[i].k+(ls[i].who||'');if(seen[key])continue;seen[key]=1;__ol.go(i);let ok=false;
+    for(let k=0;k<200;k++){await wait(s=>!s.busy||/ask|end|page/.test(s.ph));const s=__ol.st();
+      if(s.ph==='end'||(s.ph==='page'&&!document.querySelector('#trBtns [data-ol="next"]'))){ok=true;break}
+      const b=document.querySelector('#trBtns [data-ol="next"],#trBtns .primary[data-ol="mem"]');if(b)b.click();else{if(!s.mine){bad(ls[i],'asked to move on the wrong turn');break}__ol.play()}}
+    if(!ok)bad(ls[i],'did not finish');else if(!__ol.list()[i].done)bad(ls[i],'not marked done');
+    if(ls[i].k==='line'&&!__p.opPlayable())res.noplay.push(ls[i].n);
+    if(/undefined|NaN|null/.test(document.querySelector('#trMsg').textContent))bad(ls[i],'message: '+document.querySelector('#trMsg').textContent.slice(0,80))}
+  __ol.speed(1);
   res.back=__ot.T.o.id;return res}"""
 
 with sync_playwright() as p:
@@ -74,26 +83,26 @@ with sync_playwright() as p:
     ids = [o["id"] for o in INL] + [c["id"] for c in cat["courses"]]
     has = set(cat["ext"].keys()) | set(c["id"] for c in cat["courses"])
     if QUICK: ids = [i for i in ids if i in ("kid", "italian", "london")] + [c["id"] for c in cat["courses"][:3]]
+    if PART: ids = ids[int(PART[0]) - 1::int(PART[1])]
     for cid in ids:
         r = pg.evaluate(STEP_JS, cid)
         if r.get("err"): check("open " + cid, False, r); continue
         full = cid in has
         if full:
-            check("%s: %d lines, %d moves stepped, a note on every move" % (cid, r["lines"], r["plies"]), not r["missing"], r["missing"][:8])
-            check("%s: plans and traps" % cid, r["ex"] and r["ex"]["plans"] and r["ex"]["traps"] >= 1, r["ex"])
-            check("%s: play it out offered at the end of every line" % cid, not r["noplay"], r["noplay"][:5])
+            check("%s: %d lines, %d moves checked, a note on every move, every kind of lesson plays" % (cid, r["lines"], r["plies"]), not r["missing"], r["missing"][:8])
+            check("%s: plans and traps" % cid, r["kinds"].get("plan") and r["kinds"].get("trap", 0) >= 1 and r["kinds"].get("line") == r["lines"], r["kinds"])
+            check("%s: play it out offered at the end of a line" % cid, not r["noplay"], r["noplay"][:5])
         else:
             print("skip  %s (no course file yet)" % cid)
     # drill one King's Indian line to the end
     d = pg.evaluate(r"""async()=>{const sleep=t=>new Promise(r=>setTimeout(r,t));
       __t.showTab('openings');document.querySelector('#allOpen').open=true;document.querySelector('#openGrid .card[data-id="kid"]').click();
       for(let k=0;k<60&&__p.opState().open!=='kid';k++)await sleep(50);
-      await sleep(800);const sel=document.querySelector('#trLineSel');sel.value='0';sel.dispatchEvent(new Event('change',{bubbles:true}));
-      await sleep(300);document.querySelector('#trMode [data-m="drill"]').click();await sleep(50);const T=__ot.T;
+      await sleep(800);const T=__ot.T;__ol.go(__ol.ls().findIndex(l=>l.li===0),'mem');await sleep(300);
       for(let k=0;k<800&&T.ply<T.toks.length;k++){if(T.game.turn()===T.userColor&&!T.busy){const san=T.toks[T.ply];
-          const m=T.game.moves({verbose:true}).filter(x=>x.san===san)[0];__ot.tryMove(m)}await sleep(150)}
-      await sleep(400);return {id:T.o.id,side:T.o.side,uc:T.userColor,ply:T.ply,n:T.toks.length,mode:T.mode,free:T.free,done:T.ply===T.toks.length,msg:document.querySelector('#trMsg').textContent.slice(0,200),play:__p.opPlayable()}}""")
-    check("drill a King's Indian line to the end", d["done"] and "Perfect" in d["msg"] and d["play"], d)
+          __ol.play(san)}await sleep(150)}
+      await sleep(900);return {id:T.o.id,side:T.o.side,uc:T.userColor,ply:T.ply,n:T.toks.length,mode:T.mode,free:T.free,done:T.ply===T.toks.length,msg:document.querySelector('#trMsg').textContent.slice(0,200),play:__p.opPlayable()}}""")
+    check("drill a King's Indian line to the end", d["done"] and ("Line learned" in d["msg"] or "Clean run" in d["msg"]) and d["play"], d)
     # play it out and come back
     back = pg.evaluate(r"""async()=>{const sleep=t=>new Promise(r=>setTimeout(r,t));document.querySelector('#bOpPlay').click();await sleep(400);
       const onPlay=!document.querySelector('#tab-play').hidden,lbl=document.querySelector('#yBack').textContent;

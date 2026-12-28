@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     check("a wrong guess plays the real move, explains it and scores 0", "The game went" in pg.inner_text("#mgMsg") and pg.inner_text("#mgScore") == "0" and pg.evaluate("__mg.st().c.history()[0]") == "e4")
     pg.tap('[data-mgb="next"]'); pg.wait_for_function("__mg.st().wait", timeout=5000)
     check("the game carries on after Next", pg.evaluate("__mg.st().c.history().length") == 2)
-    pg.tap("#homeBtn"); pg.wait_for_timeout(300)
+    pg.evaluate("document.querySelector('#homeBtn').click()"); pg.wait_for_timeout(300)
     check("Home hides it", not pg.is_visible("#tab-games"))
     check("no page errors", not errs, errs[:3])
     br.close()

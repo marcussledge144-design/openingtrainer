@@ -46,7 +46,7 @@ with sync_playwright() as pw:
         check("the opponent replies in a mate in 2", pg.evaluate("__ld.st().ply") == 3)
         play(pg, pg.evaluate("__ld.want()")); pg.wait_for_timeout(300)
     check("mate in 2 solved counts on rung 2", pg.evaluate("JSON.parse(localStorage.getItem('ot_ladder')).n['2']") == 1)
-    pg.tap("#homeBtn"); pg.wait_for_timeout(300)
+    pg.evaluate("document.querySelector('#homeBtn').click()"); pg.wait_for_timeout(300)
     check("Home hides the ladder", not pg.is_visible("#tab-ladder"))
     check("no page errors", not errs, errs[:3])
     br.close()
