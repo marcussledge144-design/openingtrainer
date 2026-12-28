@@ -44,7 +44,7 @@ Read `PRODUCT.md` (product and audience) and `DESIGN.md` (visual system, "The cl
 - `src/vendor/chess.js`: chess.js (BSD, Jeff Hlywa), inlined.
 - Fetched at runtime, not inlined: `puzzles/*.json` (lesson puzzle sets, rated-puzzle shards, `diag.json`, `typical-shape.json`, `r2/missed-by-band.json`), `openings-db.json`, `engine/` (Stockfish, GPLv3), `fonts/` (Rubik).
 - `src/tools/`: generators used to make the data (e.g. `build_learn2.py` made `curriculum.js` and the lesson puzzle files from the Lichess puzzle database, `build_diag.py`, `build_typical.py`, `shapes.py`). They need the big Lichess source files, which are not in the repo.
-- Backend: Supabase (accounts, sync, Stripe webhook edge functions) and Stripe (test mode). Edge function source is copied in `supabase/functions/`; the deployed copies live in the Supabase project.
+- Backend: Supabase (accounts, sync, Stripe webhook edge functions) and Stripe (live since Dec 27, 2026). Edge function source is copied in `supabase/functions/`; the deployed copies live in the Supabase project.
 
 ## Build, test, deploy
 ```
@@ -55,7 +55,7 @@ python3 tests/smoke.py          # full app check: 4 configs (390/1280 x light/da
 python3 tests/p13u.py           # plays every Learn mini-game, a camp check and the badge
 ```
 Smoke must report 0 blockers / 0 majors / 0 minors before deploying (`--strict` exits non-zero otherwise). GitHub Actions runs smoke, `tests/migrate.py`, `tests/launch.py` and `tests/p19.py --quick` on every push: wait for a green run on the branch before pushing to `main`. Smoke's paywall step uses `__p.onbAfter()` / `__t.unlockApp()` because the trial intro is a hard paywall.
-Deploy = commit and push to `main`; add `?v=N` to the site URL to dodge the cache (last given: ?v=43).
+Deploy = commit and push to `main`; add `?v=N` to the site URL to dodge the cache (last given: ?v=44).
 
 ## Learn data model (Prompt 13)
 - `curriculum.js`: `TIERS` (Trailhead 0–400, Foothills 400–700, Base Camp 700–1000, The Ridge 1000–1300, High Camp 1300–1700, Summit 1700+), `LEVELS2` (20 levels, 140 lessons; each `{lv, tier, name, topic, lessons}`), `GAMES` (positions for mini-games).
@@ -64,4 +64,4 @@ Deploy = commit and push to `main`; add `?v=N` to the site URL to dodge the cach
 - Camp checks: 12 mixed positions per tier, pass = ceil(80%). They run through the old level-check module, which hands off to `window.__campDone`.
 
 ## Still to do
-- Prompt 14 Phases 6–7 (marketing, videos). Stripe live mode (swap all four checkout links at once; the test-mode note then hides itself). Sign in with Apple. App Store build (Marcus has an Apple developer account but no Mac). Spanish and other languages. Then marketing.
+- Prompt 14 Phases 6–7 (marketing, videos). Sign in with Apple. App Store build (Marcus has an Apple developer account but no Mac). Spanish and other languages. Then marketing.
