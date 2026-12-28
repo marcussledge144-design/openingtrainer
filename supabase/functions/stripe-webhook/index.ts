@@ -22,6 +22,19 @@ function subFields(sub: Stripe.Subscription) {
   };
 }
 
+// Free Pro that Marcus gives away (plan "comp") never ends. If such an account ever pays too, keep only the
+// Stripe ids (so deleting the account still cancels the paid plan) and leave pro, plan and pro_until alone.
+async function save(col: "id" | "stripe_customer", val: string, f: ReturnType<typeof subFields>) {
+  const { data, error: e1 } = await db.from("profiles").select("plan").eq(col, val).maybeSingle();
+  if (e1) throw e1;
+  if (!data) return;
+  const fields = data.plan === "comp"
+    ? { stripe_subscription: f.stripe_subscription, stripe_customer: f.stripe_customer, updated_at: f.updated_at }
+    : f;
+  const { error } = await db.from("profiles").update(fields).eq(col, val);
+  if (error) throw error;
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("method not allowed", { status: 405 });
   if (!whsec || !Deno.env.get("STRIPE_SECRET_KEY")) return new Response("not configured", { status: 500 });
@@ -40,8 +53,7 @@ Deno.serve(async (req) => {
       const uid = s.client_reference_id;
       if (uid && /^[0-9a-f-]{36}$/i.test(uid) && s.subscription) {
         const sub = await stripe.subscriptions.retrieve(typeof s.subscription === "string" ? s.subscription : s.subscription.id);
-        const { error } = await db.from("profiles").update(subFields(sub)).eq("id", uid);
-        if (error) throw error;
+        await save("id", uid, subFields(sub));
       }
     } else if (event.type.startsWith("customer.subscription.")) {
       // Stripe doesn't promise event order, so read the subscription's current state instead of
@@ -55,8 +67,7 @@ Deno.serve(async (req) => {
       }
       const f = subFields(sub);
       if (event.type === "customer.subscription.deleted" || sub.status === "canceled") f.pro = false;
-      const { error } = await db.from("profiles").update(f).eq("stripe_customer", f.stripe_customer);
-      if (error) throw error;
+      await save("stripe_customer", f.stripe_customer, f);
     }
   } catch (e) {
     console.error("webhook handling failed", event.type, String(e));

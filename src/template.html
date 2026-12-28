@@ -2714,7 +2714,7 @@ function subInfo(){var s=store.get("ot_sub",null);if(!s)return null;if(s.server)
 function drawMyPlan(){
   var el=$("#myPlan"),I=state.pro?subInfo():null;if(!I){el.hidden=true;return}
   if(I.server){var sv=I.s;el.hidden=false;if(sv.plan==="comp"){el.innerHTML='<b>Your plan: Pro · complimentary</b><div style="color:var(--mute);margin-top:4px">Full access at no charge. Signed in as '+esc((sess()||{}).email||"")+'.</div>';return}
-    el.innerHTML='<b>Your subscription: Pro · '+(sv.plan==="year"?"$35/year":"$4/month")+'</b><div style="color:var(--mute);margin-top:4px">'+(sv.until?'Paid through <b>'+fmtD(new Date(sv.until))+'</b>. ':'')+'Signed in as '+esc((sess()||{}).email||"")+'.</div><div class="row"><span style="color:var(--mute);font-size:13px">Cancel, turn off renewal, change card or get receipts in the secure Stripe portal.</span><a class="btn primary" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a></div>';return}
+    el.innerHTML='<b>Your subscription: Pro · '+(sv.plan==="year"?"$35/year":"$4/month")+'</b><div style="color:var(--mute);margin-top:4px">'+(sv.until?'Paid through <b>'+fmtD(new Date(sv.until))+'</b>. ':'')+'Signed in as '+esc((sess()||{}).email||"")+'.</div><div class="row"><span style="color:var(--mute);font-size:13px">Cancel, turn off renewal, change card or get receipts in the secure Stripe portal. Stripe asks for the email you paid with, which may not be the one you sign in with here.</span><a class="btn primary" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a></div>';return}
   var s=I.s,yr=s.plan==="year",price=yr?"$35/year":"$4/month";el.hidden=false;
   var status;
   if(s.cancelled)status=(new Date()<I.trialEnd?'Cancelled during your free trial. You will not be charged. Pro ends on <b>'+fmtD(I.trialEnd)+'</b>.':'Cancelled. You keep Pro until <b>'+fmtD(I.next)+'</b> and will not be charged again.');
@@ -2725,7 +2725,7 @@ function drawMyPlan(){
   el.setAttribute("aria-live","polite");el.innerHTML='<b>Your subscription: Pro · '+price+'</b><div style="color:var(--mute);margin-top:4px">'+status+'</div>'
    +(yr&&!s.cancelled&&!s.stripe?'<div class="row"><span>Auto-renew yearly</span><button class="switch'+(s.renew?" on":"")+'" id="renewSw" role="switch" aria-checked="'+(!!s.renew)+'" aria-label="Auto-renew yearly"></button></div>':'')
    +(s.stripe?'':s.cancelled?'<div class="row"><span style="color:var(--mute);font-size:13px">Changed your mind?</span><button class="btn primary" id="undoCancel">Keep my plan</button></div>':'<div class="row"><span style="color:var(--mute);font-size:13px">'+(yr?'Turning off renewal keeps Pro until the date above.':'Cancel and you stop paying from next month.')+'</span><button class="btn" id="cancelPlan">Cancel plan</button></div>')
-   +(STRIPE.portal&&s.stripe?'<div class="row"><span style="color:var(--mute);font-size:13px">Cancel, turn off renewal, change card or get receipts in the secure Stripe portal.</span><a class="btn primary" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a></div>':(STRIPE_TEST?'<div style="color:var(--mute);font-size:11px;margin-top:8px">Demo: changes are saved on this device only. No real charges.</div>':''));
+   +(STRIPE.portal&&s.stripe?'<div class="row"><span style="color:var(--mute);font-size:13px">Cancel, turn off renewal, change card or get receipts in the secure Stripe portal. Stripe asks for the email you paid with, which may not be the one you sign in with here.</span><a class="btn primary" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a></div>':(STRIPE_TEST?'<div style="color:var(--mute);font-size:11px;margin-top:8px">Demo: changes are saved on this device only. No real charges.</div>':''));
 }
 document.addEventListener("click",function(e){var s=store.get("ot_sub",null);if(!s)return;
   if(eid(e)==="renewSw"){s.renew=!s.renew;store.set("ot_sub",s);drawMyPlan()}
@@ -3455,13 +3455,15 @@ function agoTxt(ts){var m=Math.round((Date.now()-ts)/60000);return m<1?"just now
 function acctOpen(why,after,sub){if(!SB_SET)sbSettings().then(function(){var d=$("#acct");if(d&&!d.hidden&&!signedIn()&&ACCT.step==="email"){var v=($("#acEmail")||{}).value;acctDraw();if(v)$("#acEmail").value=v}});ACCT.note=null;ACCT.why=why||"";ACCT.sub=sub||"";ACCT.after=after||null;ACCT.msg="";ACCT.err=false;ACCT.del=false;if(!(ACCT.step==="code"&&ACCT.email))ACCT.step="email";acctDraw();modalOpen($("#acct"),"Account")}
 /* acctOpen shows its message only to someone signed out; signed in, it opens their account panel. acctNote always shows the message. */
 function acctNote(why,sub){if(!signedIn()){acctOpen(why,null,sub);return}ACCT.note={why:why||"",sub:sub||""};ACCT.del=false;acctDraw();modalOpen($("#acct"),"Account")}
+// free Pro given by Marcus: nothing to pay or cancel, so no Stripe page to send them to
+function isComp(){return !!state.pro&&(store.get("ot_sub",{})||{}).plan==="comp"}
 function acctDraw(){var b=$("#acct"),s=sess(),h,msg='<p id="acMsg" class="amsg'+(ACCT.err?' err':'')+'" role="status" aria-live="polite">'+esc(ACCT.msg)+'</p>';
   if(signedIn()&&ACCT.note){ /* a message for someone already signed in (acctNote); the panel below would hide it */
     h='<h2>'+esc(ACCT.note.why)+'</h2><p style="margin:0;color:var(--mute)">'+esc(ACCT.note.sub)+'</p><button class="btn primary" data-acct="x" style="width:100%;margin-top:14px">OK</button>';
-  }else if(signedIn()){var last=+localStorage.getItem("ot_synced")||0;
+  }else if(signedIn()){var last=+localStorage.getItem("ot_synced")||0,comp=isComp();
     h='<h2>Your account</h2><p style="margin:0 0 6px;color:var(--mute)">Signed in as <b style="color:var(--text)">'+esc(s.email||"")+'</b></p>'
-     +'<div class="scroller"><div><small>Plan</small><b>'+(state.pro?"Subscribed":"No subscription")+'</b></div>'+(state.pro?(STRIPE.portal?'<a class="btn" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a>':''):'<button class="btn" data-acct="pro">Start free trial</button>')+'</div>'
-     +(state.pro?'<p style="color:var(--mute);font-size:13px;margin:-2px 0 8px">Cancel, change plan, update your card or get receipts on Stripe\'s secure page. <a href="refunds.html" target="_blank" rel="noopener">Refunds and cancellation</a></p>':'')
+     +'<div class="scroller"><div><small>Plan</small><b>'+(comp?"Free Pro, no end date":state.pro?"Subscribed":"No subscription")+'</b></div>'+(comp?'':state.pro?(STRIPE.portal?'<a class="btn" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a>':''):'<button class="btn" data-acct="pro">Start free trial</button>')+'</div>'
+     +(state.pro&&!comp?'<p style="color:var(--mute);font-size:13px;margin:-2px 0 8px">Cancel, change plan, update your card or get receipts on Stripe\'s secure page. Stripe asks for the email you paid with, which may not be the one you sign in with here. <a href="refunds.html" target="_blank" rel="noopener">Refunds and cancellation</a></p>':'')
      +'<div class="scroller"><div><small>Progress</small><b>'+(last?'Saved '+agoTxt(last):'Not saved yet')+'</b></div><button class="btn" data-acct="sync">Save now</button></div>'
      +msg+'<button class="btn" data-acct="out" style="width:100%;margin-top:12px">Sign out</button>'
      +'<button class="btn" data-acct="del" style="width:100%;margin-top:8px;color:var(--accent2)">'+(ACCT.del?'Tap again to delete everything':'Delete my account')+'</button>'
@@ -4756,7 +4758,7 @@ function navVis(){var n=$("#tbar");if(!n)return;
 var NAV_Q=0;function navSoon(){if(NAV_Q)return;NAV_Q=requestAnimationFrame(function(){NAV_Q=0;navVis()})}
 
 function moreRow(id,t,d){return '<button type="button" class="mrow" data-more="'+id+'"><span class="mrow-t"><b>'+t+'</b><small>'+d+'</small></span>'+ic("chev")+'</button>'}
-function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,portal=pro&&STRIPE.portal;
+function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,portal=pro&&!isComp()&&STRIPE.portal;
   el.innerHTML='<h2 class="more-h">Train</h2><div class="more-list">'
    +moreRow("basics","Learn","20 levels from your first moves to strong club play")
    +moreRow("daily","Today's 10","Ten positions a day for your level, with your past mistakes mixed in")
@@ -4783,7 +4785,7 @@ function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,port
    +moreRow("stats","Your stats","Ratings, results and how your games are going")
    +'</div><h2 class="more-h">Account and help</h2><div class="more-list">'
    +moreRow("acct",signedIn()?"Account":"Sign in",signedIn()?"Your email, saved progress, sign out":"Save your progress on any phone or computer")
-   +(portal?'<a class="mrow" href="'+STRIPE.portal+'" target="_blank" rel="noopener"><span class="mrow-t"><b>Manage plan</b><small>Cancel, change plan, update your card or get receipts</small></span>'+ic("chev")+'</a>'
+   +(portal?'<a class="mrow" href="'+STRIPE.portal+'" target="_blank" rel="noopener"><span class="mrow-t"><b>Manage plan</b><small>Cancel, change plan, update your card or get receipts. Use the email you paid with.</small></span>'+ic("chev")+'</a>'
      :(pro?'':moreRow("pro","Start free trial","7 days free, then $4 a month. Cancel anytime.")))
    +moreRow("settings","Settings","Board, pieces, sound, coach voice, theme")
    +moreRow("tour","Show me around","The 30-second tour of where everything is")

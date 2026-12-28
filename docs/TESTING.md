@@ -52,3 +52,6 @@ Can't be checked from a cloud sandbox (the site is often blocked there). After p
 
 ## CI (GitHub Actions, `.github/workflows/tests.yml`)
 Every push and pull request: build, check the committed `index.html` matches the build, then `smoke.py --strict` (fails on any blocker, major or minor), `migrate.py`, `launch.py`, `p19.py --quick`. About 7 minutes. On failure the report and screenshots are attached to the run as `test-report`. Cloudflare deploys `main` on its own, so CI does not block a deploy: wait for a green run on the branch before pushing to `main`.
+
+## Payment handlers
+`node tests/webhooks.mjs` runs `stripe-webhook` and `revenuecat-webhook` against a fake Stripe and a fake database (Node 23.2 or newer). Run it before deploying either function. Not in CI yet.

@@ -33,9 +33,11 @@ Deno.serve(async (req) => {
   const until = typeof ev.expiration_at_ms === "number" ? new Date(ev.expiration_at_ms) : null;
   const active = ev.type !== "EXPIRATION" && !!until && until.getTime() > Date.now();
   const plan = /year|annual/i.test(ev.product_id ?? "") ? "year" : "month";
-  const { data: prof, error: e1 } = await db.from("profiles").select("id,stripe_subscription,pro").eq("id", uid).maybeSingle();
+  const { data: prof, error: e1 } = await db.from("profiles").select("id,stripe_subscription,pro,plan").eq("id", uid).maybeSingle();
   if (e1) return new Response("db read failed", { status: 500 });
   if (!prof) return new Response("ignored: unknown account");
+  // free Pro that Marcus gives away (plan "comp") never ends, whatever happens in the App Store
+  if (prof.plan === "comp") return new Response("kept: complimentary");
   // someone who also pays through Stripe keeps Pro when the Apple one ends; Stripe's webhook owns that
   if (!active && prof.stripe_subscription && prof.pro) return new Response("kept: stripe subscription");
   const fields = active

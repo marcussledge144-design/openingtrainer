@@ -6,6 +6,7 @@ Run: python3 tests/launch.py [port]   (needs test.html and a server on the port,
      Leaving the results brings the paywall back. The trial screen links to the free test.
   7/9. The trial screen shows the 7-day refund rule and marcus@chesssplits.com; yearly is selected by default.
 """
+import json
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -99,7 +100,21 @@ with sync_playwright() as pw:
         lp.evaluate("__t.showTab('goal')"); lp.wait_for_timeout(300)
         m = lp.evaluate("""(()=>{const e=document.getElementById('myPlan');return {shown:!e.hidden,text:e.textContent,links:[...e.querySelectorAll('a')].map(a=>a.href),
           fake:e.querySelectorAll('#cancelPlan,#renewSw,#undoCancel').length,days:Math.round((JSON.parse(localStorage.getItem('ot_sub')).trial))}})()""")
-        check("just paid (%s): only Stripe can cancel, 7-day trial" % plan, m["shown"] and m["links"] == [PORTAL] and m["fake"] == 0 and m["days"] == 7 and "email you before your trial" not in m["text"], m)
+        check("just paid (%s): only Stripe can cancel, 7-day trial" % plan, m["shown"] and m["links"] == [PORTAL] and m["fake"] == 0 and m["days"] == 7 and "email you before your trial" not in m["text"] and "the email you paid with" in m["text"], m)
+
+    # every Manage plan button says which email Stripe wants; free Pro given by Marcus has no Stripe page to manage
+    ME = """(()=>{__t.showTab('goal');__t.acctOpen('');const t=i=>{const e=document.getElementById(i);return {text:e.innerText,portal:e.querySelectorAll('a[href*="billing.stripe.com"]').length}};
+      const r={acct:t('acct')};document.querySelector('#acct [data-acct=x]')&&document.querySelector('#acct [data-acct=x]').click();r.plan=t('myPlan');__t.showTab('more');r.more=t('moreBody');return r})()"""
+    for kind in ("month", "comp"):
+        row = [{"pro": True, "plan": kind, "pro_until": None if kind == "comp" else "2027-02-01T00:00:00Z"}]
+        ctx.unroute("**://*.supabase.co/**")
+        ctx.route("**://*.supabase.co/**", lambda r, _q=None, row=row: r.fulfill(status=200, content_type="application/json", body=json.dumps(row if "/profiles" in r.request.url else [])))
+        lp.goto(URL); lp.evaluate(SEED); lp.reload(); lp.wait_for_timeout(2500)
+        w = lp.evaluate(ME)
+        if kind == "month":
+            check("a paying member sees which email to use, in all three places", all(w[k]["portal"] == 1 and "email you paid with" in w[k]["text"] for k in w), w)
+        else:
+            check("free Pro: no end date, no Stripe link anywhere", all(w[k]["portal"] == 0 for k in w) and "no end date" in w["acct"]["text"] and "complimentary" in w["plan"]["text"], w)
     ctx.close()
     check("no page errors", not errs, errs)
     br.close()
