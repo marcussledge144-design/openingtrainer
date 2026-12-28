@@ -84,7 +84,19 @@ description, so the description is written to persuade, not to rank.
 Check before submitting: the price lines must match the prices you set in App Store Connect. If Apple's list doesn't have
 $4.00 and $35.00 and you pick other prices, change the "PRICE" paragraph to match.
 
+## What's New in 1.0.1 (4,000; Apple asks for it from the second version on)
+
+> Openings are much simpler to learn. The coach shows you one move at a time and says why, then you play the line from memory.
+>
+> There are 27 more openings, 127 in all, each with its traps and what to do next.
+>
+> The app has a cleaner look, with real boards and pieces that are easier to see. We also fixed a lot of small bugs, including one that sometimes named the wrong side to move.
+
 ## Screenshots (6.9" iPhone, 1320 × 2868)
+
+**Remade Dec 28 with the new look.** The ones in App Store Connect for 1.0 still show the old design, so upload these with 1.0.1
+(Apple's slot takes 1206 × 2622; scale them down first).
+
 
 In `brand/appstore/shot-1.png` to `shot-6.png`, made from the real app by `src/tools/app_shots.py` (rerun it after design
 changes). Apple scales them down for smaller iPhones. The first three show in search results, so they carry the pitch.
