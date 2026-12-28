@@ -84,7 +84,26 @@ with sync_playwright() as p:
     lv = pg.evaluate("__p.curLv()"); pg.click("#gearBtn"); pg.click("#thT"); pg.click("#setupX"); pg.wait_for_timeout(200)
     t = pg.evaluate("[document.documentElement.dataset.theme,JSON.parse(localStorage.ot_setup).theme]"); check("the theme on screen is the one that's saved", t[0] == t[1], t)
     pg.click("#gearBtn"); pg.click('#setup [data-lv="advanced"]'); pg.click("#setupDone"); pg.wait_for_timeout(300); n = pg.evaluate("__p.curLv()")
-    check("choosing Advanced moves your level up", n > lv, (lv, n)); pg.context.close()
+    check("choosing Advanced moves your level up", n > lv, (lv, n))
+    pg.context.close(); pg = page(390, 844)
+    plan = lambda: pg.evaluate("()=>[localStorage.ot_mins||null,(document.querySelector('.wp-th')||{}).innerText||'']")
+    pg.click("#gearBtn"); pg.click('#setup [data-sd="1"]'); pg.click('#setup [data-sd="1"]'); s30 = txt(pg, "#setup"); pg.click("#setupDone"); pg.wait_for_timeout(300); big = plan()
+    pg.click("#gearBtn"); [pg.click('#setup [data-sd="-1"]') for _ in range(4)]; pg.click("#setupDone"); pg.wait_for_timeout(300); small = plan()
+    check("time a day can be changed in Settings and changes the plan", "30+ min" in s30 and big[0] == "30" and small[0] == "5" and big[1] and big[1] != small[1], (big, small)); pg.context.close()
+    # signing in to another account without Pro: the last person's numbers are gone and the message explains why
+    far = int(time.time() * 1000) + 10 ** 8; C = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*"}
+    def fake(r):
+        u = r.request.url; out = {}
+        if "/profiles" in u: out = [{"pro": False, "plan": None, "pro_until": None}]
+        elif "/progress" in u: out = [{"data": {"ot_setup": SEED["ot_setup"], "ot_hr": "600"}, "updated_at": "2026-12-28T00:00:00Z"}] if r.request.method == "GET" else []
+        elif "/verify" in u: out = {"access_token": "x", "refresh_token": "y", "expires_in": 99999, "user": {"id": "userB", "email": "b@example.test"}}
+        r.fulfill(status=200, content_type="application/json", body=json.dumps(out), headers=C)
+    c = b.new_context(viewport={"width": 390, "height": 844}, service_workers="block"); pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); pg.route("https://*.supabase.co/**", fake); pg.goto(URL)
+    pg.evaluate("d=>{localStorage.clear();for(const k in d)localStorage.setItem(k,d[k])}", {"ot_setup": SEED["ot_setup"], "ot_tour": "1", "ot_trialseen": "1", "ot_owner": "userA", "ot_prog": json.dumps({"italian:0": {"best": 0}}), "ot_hr": "1500"}); pg.reload(); pg.wait_for_timeout(1200)
+    pg.click("#tiSignin"); pg.fill("#acEmail", "b@example.test"); pg.click('#acct [data-acct="send"]'); pg.wait_for_selector("#acCode"); pg.fill("#acCode", "123456"); pg.click('#acct [data-acct="verify"]')
+    pg.wait_for_function("()=>/No subscription/.test((document.querySelector('#acct')||{}).innerText||'')", timeout=15000); pg.wait_for_timeout(500)
+    got = pg.evaluate("()=>[localStorage.ot_owner,localStorage.ot_prog||null,document.querySelector('#runPanel').innerText.includes('1500')]")
+    check("another account on the same device sees none of the last person's progress", got == ["userB", None, False], got); c.close()
     check("no page errors", not errs, errs[:4])
     b.close()
 print("FAILS:", fails); sys.exit(1 if fails else 0)

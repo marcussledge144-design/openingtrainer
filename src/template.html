@@ -3229,13 +3229,14 @@ document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
 function firstPay(plan){var full=plan==="year"?35:4;return codeOK()?full*0.8:full}
 function money(n){return "$"+(n%1?n.toFixed(2):n)}
 function openSetup(first){
-  var sel={style:pieceStyle(),board:boardTheme(),level:lvKey(),sound:!(SETUP&&SETUP.sound===false),retry:!(SETUP&&SETUP.retry===false),evbar:!(SETUP&&SETUP.evbar===false),theme:(SETUP&&SETUP.theme)||'light',voice:!!(SETUP&&SETUP.voice),vname:(SETUP&&SETUP.vname)||'',vrate:(SETUP&&SETUP.vrate)||1,marks:bdOpt().marks,premove:bdOpt().premove,warn:bdOpt().warn},box=$("#setup");
+  var sel={mins:dayMins(),style:pieceStyle(),board:boardTheme(),level:lvKey(),sound:!(SETUP&&SETUP.sound===false),retry:!(SETUP&&SETUP.retry===false),evbar:!(SETUP&&SETUP.evbar===false),theme:(SETUP&&SETUP.theme)||'light',voice:!!(SETUP&&SETUP.voice),vname:(SETUP&&SETUP.vname)||'',vrate:(SETUP&&SETUP.vrate)||1,marks:bdOpt().marks,premove:bdOpt().premove,warn:bdOpt().warn},box=$("#setup");
   function idx(list,v){for(var i=0;i<list.length;i++)if(list[i][0]===v)return i;return 0}
   function draw(){
     var pi=idx(PSTYLES,sel.style),bi=idx(BTHEMES,sel.board);
     box.innerHTML='<div class="box sbox">'+(first?'':'<button class="closex" id="setupX" aria-label="Close settings">✕</button>')+''+'<h2 id="setupH">'+(first?"Set up your board":"Settings")+'</h2>'
     +'<h3 style="margin-top:10px">Your chess level</h3><div class="opts">'+Object.keys(LEVELS).map(function(k){return '<button class="opt'+(sel.level===k?" on":"")+'" data-lv="'+k+'" aria-pressed="'+(sel.level===k)+'">'+LEVELS[k].n+'<small>'+LEVELS[k].d+'</small></button>'}).join("")+'</div>'
     +'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">Ratings mean your Lichess or Chess.com rating, if you have one.</p>'
+    +(first?'':'<div class="scroller"><button class="arw" data-sd="-1" aria-label="Less time">'+ic("back")+'</button><div><small>Time a day</small><b>'+OB_TIME[tIdx()][1].replace(" a day","")+'</b><span class="cnt">Sets how much your daily plan holds</span></div><button class="arw" data-sd="1" aria-label="More time">'+ic("chev")+'</button></div>')
     +(first?'<label style="display:flex;gap:10px;align-items:center;margin-top:8px;font-size:15px;min-height:40px"><input type="checkbox" id="placeChk" style="width:20px;height:20px"'+(sel.place?" checked":"")+'> Not sure? Take a 2-minute skill check after setup</label>':'')
     +'<h3>Pieces and board</h3><div class="bigprev">'+prevHTML(sel.style,sel.board)+'</div>'
     +'<div class="scroller"><button class="arw" data-sp="-1" aria-label="Previous pieces">'+ic("back")+'</button><div><small>Pieces</small><b>'+PSTYLES[pi][1]+'</b><span class="cnt">'+(pi+1)+' / '+PSTYLES.length+'</span></div><button class="arw" data-sp="1" aria-label="Next pieces">'+ic("chev")+'</button></div>'
@@ -3253,6 +3254,7 @@ function openSetup(first){
     +'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">Right-click a square to mark it, or right-drag to draw an arrow. On a phone, press and hold a square, then slide for an arrow. Premoves let you move while the other side is thinking.</p>'
     +'<button class="btn primary" id="setupDone" style="width:100%;margin-top:14px">'+(first?"Start":"Save")+'</button></div>';
   }
+  function tIdx(){for(var i=OB_TIME.length-1;i>0;i--)if(sel.mins>=OB_TIME[i][0])return i;return 0}
   function step(list,key,d){var i=idx(list,sel[key]);i=(i+d+list.length)%list.length;sel[key]=list[i][0];draw()}
   draw();modalOpen(box,first?"Set up your board":"Settings");
   box.oninput=function(e){if(e.target.id==="vRate"){sel.vrate=+e.target.value;var l=$("#vRateL");if(l)l.textContent=sel.vrate+"×"}};
@@ -3264,6 +3266,7 @@ function openSetup(first){
     var p=e.target.closest("[data-sp]"),q=e.target.closest("[data-sb]"),b=e.target.closest("[data-lv]");
     if(p)step(PSTYLES,"style",+p.dataset.sp);
     else if(q)step(BTHEMES,"board",+q.dataset.sb);
+    else if(e.target.closest("[data-sd]")){var td=+e.target.closest("[data-sd]").dataset.sd;sel.mins=OB_TIME[Math.max(0,Math.min(OB_TIME.length-1,tIdx()+td))][0];draw();var tb=box.querySelector('[data-sd="'+td+'"]');if(tb)tb.focus()}
     else if(eid(e)==="placeChk"){sel.place=e.target.checked;return}
     else if(b){sel.level=b.dataset.lv;draw()}
     else if(eid(e)==="rtT"){sel.retry=!sel.retry;draw()}
@@ -3276,7 +3279,7 @@ function openSetup(first){
     else if(eid(e)==="setupX"){applyTheme(SETUP&&SETUP.theme);modalClose(box)}
     else if(eid(e)==="setupDone"){
       if(!SETUP||SETUP.level!==sel.level)LVSEL=null;
-      SETUP={style:sel.style,board:sel.board,level:sel.level,sound:sel.sound,retry:sel.retry,evbar:sel.evbar,theme:sel.theme,voice:sel.voice,vname:sel.vname,vrate:sel.vrate};if(!sel.voice)voStop();try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}store.set("ot_board",{marks:sel.marks,premove:sel.premove,warn:sel.warn});
+      SETUP={style:sel.style,board:sel.board,level:sel.level,sound:sel.sound,retry:sel.retry,evbar:sel.evbar,theme:sel.theme,voice:sel.voice,vname:sel.vname,vrate:sel.vrate};if(!sel.voice)voStop();try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}store.set("ot_board",{marks:sel.marks,premove:sel.premove,warn:sel.warn});if(!first&&sel.mins!==dayMins())store.set("ot_mins",sel.mins);
       modalClose(box);if(!$("#tab-home").hidden)showTab("home");applySetup();renderStarter();renderList();
       try{if(T.game)renderBoard();if(X.game)xRender();if(P.game)pDraw()}catch(x){}
       if(first&&sel.place){showTab("basics");setTimeout(openPlacement,50)}
@@ -3315,10 +3318,11 @@ function openTrialIntro(){
     if(eid(e)==="tiApply"){var v=($("#tiCode").value||"").trim().toUpperCase();if(CREATOR_CODES[v]){state.code=v;store.set("ot_code",v);codeErr="";if(typeof drawPlan==="function")drawPlan()}else if(v){codeErr="We don't recognize “"+v+"”. Check the spelling, or continue without a code."}draw();if(codeErr){var i2=$("#tiCode");if(i2){i2.value=v;i2.focus()}}return}
     if(eid(e)==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}goCheckout(plan,function(){var t=document.getElementById("tiStart");if(t)t.click()})}
     else if(eid(e)==="tiFree"){freeTest()}
-    else if(eid(e)==="tiSignin"){acctOpen("Welcome back",async function(){await proPull();if(state.pro){location.reload()}else{acctOpen("No subscription on this account",null,"Start your free trial below, or sign in with the email you subscribed with.")}},"Sign in with the email you subscribed with.")}
+    else if(eid(e)==="tiSignin"){acctOpen("Welcome back",async function(ch){await proPull();if(ch&&!state.pro)try{sessionStorage.setItem("ot_nosub","1")}catch(x){}if(state.pro||ch)location.reload();else noSubNote()},"Sign in with the email you subscribed with.")}
   };
   box.onkeydown=function(e){if(e.key==="Enter"&&e.target.id==="tiCode"){e.preventDefault();var a=$("#tiApply");if(a)a.click()}};
 }
+function noSubNote(){acctOpen("No subscription on this account",null,"Start your free trial below, or sign in with the email you subscribed with.")}
 function lockApp(){var st=$("#setup");if(!st.hidden&&st.querySelector("#tiStart"))return;st.classList.add("ob-full");openTrialIntro()}
 function unlockApp(){var st=$("#setup");if(!st.hidden&&st.querySelector("#tiStart")){st.classList.remove("ob-full");modalClose(st)}}
 function applySetup(){
@@ -3327,7 +3331,9 @@ function applySetup(){
 }
 $("#gearBtn").addEventListener("click",function(){openSetup(false)});
 applySetup();
-if(!location.search.match(/paid=1/)){if(!SETUP)setTimeout(openOnboard,0);else if(!state.pro)setTimeout(lockApp,0)}
+if(!location.search.match(/paid=1/)){if(!SETUP)setTimeout(openOnboard,0);else if(!state.pro)setTimeout(function(){lockApp();
+  // another account just signed in here: the page was reloaded so nothing of the last person's stays on screen
+  try{if(sessionStorage.getItem("ot_nosub")){sessionStorage.removeItem("ot_nosub");if(signedIn())noSubNote()}}catch(x){}},0)}
 
 renderList();renderStarter();renderGoalGate();showTab("home");
 (function(){try{var q=new URLSearchParams(location.search);if(q.get("paid")==="1"&&!signedIn()){history.replaceState(null,"",location.pathname);setTimeout(function(){acctOpen("Sign in to finish setting up Pro",null,"Use the email you paid with. Your subscription is tied to that account.")},50)}
@@ -3459,7 +3465,7 @@ document.addEventListener("click",async function(e){
       var changed=false;try{changed=await syncOnSignIn()}catch(se){}
       await proPull();acctPaint();
       var after=ACCT.after;ACCT.after=null;
-      if(after){modalClose(box);after();return}
+      if(after){modalClose(box);after(changed);return}
       if(changed){location.reload();return}
       ACCT.msg="You're signed in. Your progress is saved to your account.";ACCT.err=false;acctDraw()}
     catch(er){a.disabled=false;acctMsg(er.status===400||er.status===403||er.status===401?"That code didn't work or has expired. Check it, or tap New code.":"Couldn't sign in. Check your connection and try again.",true)}
@@ -6287,7 +6293,7 @@ function olEnd(){var L=olCur(),h;T.busy=true;
     var back=n<=1?"tomorrow":"in "+n+" days";
     h=OL.rev?(clean?'<p><b>You still know it.</b> This line comes back '+back+'.</p>':'<p><b>That one slipped.</b> It comes back tomorrow.</p>')
       :clean?'<p><b>'+(L.k==="trap"?"Trap learned.":was?"Clean run.":"Line learned.")+'</b>'+(e?' '+esc(e):'')+'</p>'
-      :'<p><b>Good work, you finished it.</b> You needed help '+(T.mist===1?"once":T.mist+" times")+'. Play it once more and it will stick.</p>';
+      :'<p><b>Good work, you finished it.</b> You needed help '+(T.mist===1?"once":T.mist+" times")+'. Play it once more to make it stick.</p>';
     OL.clean=clean}
   setMsg(h,OL.ph==="end"&&OL.clean!==false?"ok":"");olPaint();olHead();olList()}
 function olMark(L){olSave(function(d){d.x=d.x||{};d.x[L.id]=1;d.i=d.i||1;d.at=Date.now()})}
@@ -6660,6 +6666,9 @@ body:has(#tab-basics:not([hidden]) #bLesson:not([hidden])) #homeBtn{display:none
 /* desktop review: board left (sticky), coach right with sticky controls, moves under it */
 @media (min-width:1024px){
   #gReview .tr-wrap{grid-template-columns:minmax(0,min(560px,calc(100vh - 230px))) minmax(340px,1fr);gap:24px;align-items:start}
+  /* the whole board fits on a laptop screen here too */
+  #tab-rep .tr-wrap,#tab-play .tr-wrap{clear:both;grid-template-columns:minmax(0,min(560px,max(380px,calc(100vh - 262px)))) minmax(300px,1fr)}
+  #rpCol{float:left;margin:1px 18px 0 0}#tab-rep .rp-sum{border:0;padding:0;margin:12px 0 16px}
   #gReview .tr-wrap>div:first-child{position:sticky;top:84px}
   #gReview.guide #grNow{position:sticky;top:84px;z-index:3;box-shadow:var(--shadow)}
   #gReview.guide .side{margin-top:0}
