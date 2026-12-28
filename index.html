@@ -909,6 +909,9 @@ a{color:var(--text);text-decoration:underline}
 .ob-msg{color:var(--bad);font-size:15px;min-height:20px;margin:8px 0 0}
 .ob-cta{display:flex;flex-direction:column;gap:6px;padding-top:8px}
 .ob-go{width:100%;min-height:54px;justify-content:center;font-size:18px;text-align:center}
+.ob-alt{width:100%;min-height:48px;justify-content:center;font-size:16px;text-align:center}
+.ob-price{margin:2px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+.oauth-note{margin:0 0 12px;font-size:14px;color:var(--mute)}
 .ob-link{background:transparent;border:0;color:var(--mute);font:inherit;font-size:15px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .ob-link:hover{color:var(--text)}
 .ob-chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
@@ -1240,7 +1243,7 @@ window.addEventListener("unhandledrejection",function(e){var r=e.reason;report("
    No IP, browser info, account or cookies. Once per browser session; skipped with Do Not Track / Global Privacy Control,
    in tests and off the live https site. Never blocks the page; failures are ignored. */
 (function(){
-function off(){return !!window.__OT_TEST||navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl===true||!/^https:/.test(location.protocol)}
+function off(){try{if(/[?&]notrack=1\b/.test(location.search))localStorage.setItem("ot_notrack","1");if(localStorage.getItem("ot_notrack"))return true}catch(e){}return !!window.__OT_TEST||navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl===true||!/^https:/.test(location.protocol)}
 function clip(v,n){v=v==null?"":String(v).trim();return v?v.slice(0,n):null}
 function landing(){var q;try{q=new URLSearchParams(location.search)}catch(e){return {}}
   var code=String(q.get("code")||q.get("ref")||"").toUpperCase().replace(/[^A-Z0-9_-]/g,"").slice(0,32);
@@ -1255,7 +1258,7 @@ function send(r){fetch("https://yjrdzbxigktpqspdiqzm.supabase.co/rest/v1/visits"
 function visit(){try{if(off()||sessionStorage.getItem("ot_visit"))return;var a=landing();sessionStorage.setItem("ot_visit",JSON.stringify(a));
   send(row("visit"));localStorage.setItem("ot_visited","1")}catch(e){}}
 // called by the app when a trial checkout starts; once per session
-window.__otVisit=function(ev){try{if(off()||ev!=="trial_start"&&ev!=="signup")return;var k="ot_visit_"+ev;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");send(row(ev))}catch(e){}};
+window.__otVisit=function(ev){try{if(off()||["trial_start","signup","test_start","test_done","paywall_view"].indexOf(ev)<0)return;var k="ot_visit_"+ev;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");send(row(ev))}catch(e){}};
 window.__otVisitRow=row; // read-only helper for tests: builds the row without sending
 window.addEventListener("load",function(){setTimeout(visit,1500)});
 })();
@@ -3440,7 +3443,7 @@ function codeOK(){return !!(state.code&&CREATOR_CODES[state.code])}
 function trialDays(){return codeOK()?14:7}
 // Stripe checkout needs an account, so the payment is tied to it. Returns true if it took over.
 function goCheckout(plan,retry){var link=payLink(plan);if(!link){acctOpen("Checkout isn't available right now",null,"Please try again in a few minutes.");return true}
-  if(!signedIn()){acctOpen("Create your account first",retry,"Pro is tied to your account, so it works on every device and you can manage it anytime.");return true}
+  if(!signedIn()){acctOpen("Step 1 of 2: save your plan",function(){try{if(window.__otVisit)window.__otVisit("signup")}catch(e){}if(retry)retry()},"Next, add a card on Stripe. No charge for "+trialDays()+" days. Cancel anytime. No password needed.");return true}
   var qs=[],ss=sess();if(codeOK())qs.push("prefilled_promo_code="+encodeURIComponent(state.code));qs.push("client_reference_id="+encodeURIComponent(ss.uid));if(ss.email)qs.push("prefilled_email="+encodeURIComponent(ss.email));
   try{if(window.__otVisit)window.__otVisit("trial_start")}catch(e){}
   location.href=link+(link.indexOf("?")<0?"?":"&")+qs.join("&");return true}
@@ -5487,7 +5490,7 @@ function openSetup(first){
 }
 /* first run: free trial offer comes before setup */
 function openTrialIntro(){
-  var box=$("#setup"),plan="year",codeOpen=false,codeErr="";TRIAL_SHOWN=true;
+  var box=$("#setup"),plan="year",codeOpen=false,codeErr="";TRIAL_SHOWN=true;try{if(window.__otVisit)window.__otVisit("paywall_view")}catch(e){}
   function draw(){
     var fp=firstPay(plan),full=plan==="year"?35:4;
     box.innerHTML='<div class="box sbox"><h2 id="trialH">Start your '+trialDays()+'-day free trial</h2>'
@@ -5594,13 +5597,16 @@ var SB_SET=null;
 function sbSettings(){if(SB_SET)return Promise.resolve(SB_SET);return fetch(SB.url+"/auth/v1/settings",{headers:{apikey:SB.key}}).then(function(r){return r.ok?r.json():{}}).then(function(j){SB_SET=j||{};return SB_SET}).catch(function(){return {}})}
 var IC_APPLE='<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.25 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>';
 var IC_GOOGLE='<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.63h6.45a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.57-5.17 3.57-8.8z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.9l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.72-4.95H1.27v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.27a12 12 0 0 0 0 10.8l4.01-3.1z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.6 4.59 1.8l3.44-3.44A11.96 11.96 0 0 0 12 0 12 12 0 0 0 1.27 6.6l4.01 3.1C6.22 6.88 8.87 4.77 12 4.77z"/></svg>';
+// TikTok, Instagram and Facebook open links in their own browser, where Google blocks sign-in
+function inAppBrowser(){return /TikTok|musical_ly|Bytedance|trill_|Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent||"")}
 function oauthGo(provider){location.href=SB.url+"/auth/v1/authorize?provider="+provider+"&redirect_to="+encodeURIComponent(location.origin+location.pathname)}
 /* Apple on the website also needs a Services ID and key set up in Supabase; the iPhone app only needs the bundle id.
    So the website shows "Continue with Apple" only once APPLE_WEB is switched on. */
 var APPLE_WEB=false;
 function oauthButtons(){var ex=(SB_SET&&SB_SET.external)||{},h="",nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
   if(ex.apple&&(nat||APPLE_WEB))h+='<button class="btn oauth apple" data-oauth="apple">'+IC_APPLE+'<span>Continue with Apple</span></button>';
-  if(ex.google)h+='<button class="btn oauth google" data-oauth="google">'+IC_GOOGLE+'<span>Continue with Google</span></button>';
+  if(ex.google&&!inAppBrowser())h+='<button class="btn oauth google" data-oauth="google">'+IC_GOOGLE+'<span>Continue with Google</span></button>';
+  if(ex.google&&inAppBrowser()&&!h)return '<p class="oauth-note">Google sign-in doesn\'t work inside this app\'s browser. Use your email below, and we\'ll send you a code.</p>';
   return h?'<div class="oauth-row">'+h+'</div><div class="or"><span>or use your email</span></div>':""}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-oauth]");if(b){b.disabled=true;oauthGo(b.dataset.oauth)}});
 
@@ -5694,7 +5700,7 @@ var OB,ONB_AFTER;
 var OB_GOALS={win:["Win more games","Train the mistakes that cost you games"],blunders:["Stop blundering","Find and fix the big mistakes in your own games"],openings:["Learn openings","Know what to play from move one"],zero:["Learn chess from zero","Start with how the pieces move"]};
 var OB_TIME=[[5,"5 min a day","Casual"],[10,"10 min a day","Regular"],[20,"20 min a day","Serious"],[30,"30+ min a day","Intense"]];
 var OB_STYLES=["classic","modern","wood","neon"];
-function obSteps(){var s=["hi","site"];if(OB.site&&OB.site!=="none")s.push("user");if(!OB.r)s.push("level");s.push("goal","time","score","pieces","plan");return s}
+function obSteps(){var s=["hi","site"];if(OB.site&&OB.site!=="none")s.push("user");if(!OB.r)s.push("level");s.push("goal","plan");return s}
 function openOnboard(){OB={i:0,site:null,user:"",R:null,r:null,lv:null,goal:null,mins:null,style:pieceStyle()||"classic",msg:"",busy:false};
   var box=$("#onb");box.hidden=false;var m=document.querySelector("main"),h=document.querySelector("header.top");if(m)m.inert=true;if(h)h.inert=true;
   box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Get started");obDraw()}
@@ -5707,8 +5713,8 @@ function obDraw(){
   var bar='<div class="ob-top">'+(OB.i>0?'<button class="ob-back" data-ob="back" aria-label="Back">'+ic("back")+'</button>':'<span class="ob-back"></span>')
     +'<div class="ob-bar" role="progressbar" aria-valuemin="1" aria-valuemax="'+n+'" aria-valuenow="'+(OB.i+1)+'" aria-label="Step '+(OB.i+1)+' of '+n+'">'+steps.map(function(_,j){return '<i class="'+(j<OB.i?'done':j===OB.i?'now':'')+'"></i>'}).join("")+'</div></div>';
   if(k==="hi"){
-    body='<div class="ob-hero"><div class="logo">'+((document.querySelector(".logo-mark")||{}).outerHTML||"")+'<span class="lw">Chess<span>Splits</span></span></div><h1>Anyone can learn chess.</h1><p>The moves, the tricks and the plans, one short lesson at a time.</p><div class="ob-demo" id="obDemo" aria-hidden="true"></div><p class="ob-demo-cap" id="obDemoCap">A knight can attack two pieces at once.</p><p>Answer a few questions and get your plan. About a minute.</p></div>';
-    cta='<button class="btn primary ob-go" data-ob="next">Get started</button><button class="ob-link" data-ob="signin">I already have an account</button><p class="ob-legal">No ads, no tracking cookies. <span style="white-space:nowrap"><a href="cookies.html" target="_blank" rel="noopener">Storage</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></span></p>';
+    body='<div class="ob-hero"><div class="logo">'+((document.querySelector(".logo-mark")||{}).outerHTML||"")+'<span class="lw">Chess<span>Splits</span></span></div><h1>Anyone can learn chess.</h1><p>The moves, the tricks and the plans, one short lesson at a time.</p><div class="ob-demo" id="obDemo" aria-hidden="true"></div><p class="ob-demo-cap" id="obDemoCap">A knight can attack two pieces at once.</p><p>Find out what\'s costing you games. Free, with no card and no account.</p></div>';
+    cta='<button class="btn primary ob-go" data-ob="freetest">Take the free skills test</button><button class="btn ob-alt" data-ob="next">Start my free week</button><p class="ob-price">No charge for '+trialDays()+' days, then $4 a month. Cancel anytime.</p><button class="ob-link" data-ob="signin">I already have an account</button><p class="ob-legal">No ads, no tracking cookies. <span style="white-space:nowrap"><a href="cookies.html" target="_blank" rel="noopener">Storage</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></span></p>';
   }else if(k==="site"){
     body='<h1>Do you play online?</h1><p>Connect your account and we\'ll read your real rating. Just your username, no password.</p>'
       +obOpt("site:lichess","Lichess","",OB.site==="lichess")+obOpt("site:chesscom","Chess.com","",OB.site==="chesscom")+obOpt("site:none","Not yet","I'll pick my level instead",OB.site==="none");
@@ -5780,6 +5786,8 @@ document.addEventListener("click",async function(e){
   var b=e.target.closest("#onb [data-ob]");if(!b)return;var v=b.dataset.ob;
   if(v==="back"){OB.i=Math.max(0,OB.i-1);if(obSteps()[OB.i]==="user")OB.R=OB.R;obDraw();return}
   if(v==="next"){obNext();return}
+  if(v==="freetest"){if(!SETUP){SETUP={style:"classic",board:boardTheme(),level:"beginner",sound:true};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}}
+    obClose();applySetup();renderStarter();renderList();freeTest();return}
   if(v==="signin"){obClose();acctOpen("Welcome back",function(){if(!SETUP){SETUP={style:"classic",board:boardTheme(),level:lvKey(),sound:true};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}}location.reload()},"Sign in and your progress, level and Pro come with you.");
     var x=$("#acct .closex");if(x)x.addEventListener("click",function(){if(!signedIn())openOnboard()},{once:true});return}
   if(v.indexOf("site:")===0){OB.site=v.slice(5);OB.R=null;OB.r=null;if(OB.site==="none")OB.user="";b.classList.add("on");setTimeout(obNext,140);return}
@@ -6459,7 +6467,8 @@ obSteps=(function(o){return function(){var s=o();var i=s.indexOf("level");if(i<0
 obDraw=(function(o){return function(){var k=obSteps()[OB.i];if(k!=="diag"){o();return}
   OB.diag=OB.diag===undefined?null:OB.diag;var box=$("#onb");o();
   var body=box.querySelector(".ob-body"),cta=box.querySelector(".ob-cta");if(!body)return;
-  body.innerHTML='<h1>Want to find your strengths?</h1><p>24 quick positions across 8 skills, about 8 minutes. You\'ll see exactly where you\'re strong and what to work on first. You can always do it later from Home.</p>'+obOpt("diag:yes","Yes, after setup","Takes about 8 minutes",OB.diag===true)+obOpt("diag:no","Skip for now","Start training right away",OB.diag===false);
+  body.innerHTML='<h1>Want to find your strengths?</h1><p>24 quick positions across 8 skills, about 8 minutes. You\'ll see exactly where you\'re strong and what to work on first. You can always do it later from Home.</p>'+(state.pro?obOpt("diag:yes","Yes, after setup","Takes about 8 minutes",OB.diag===true)+obOpt("diag:no","Skip for now","Start training right away",OB.diag===false)
+    :obOpt("diag:yes","Take the free skills test","Recommended. No card needed, about 8 minutes",OB.diag===true)+obOpt("diag:no","Skip to the free week",(NATIVE?"":"Card needed. ")+"No charge for "+trialDays()+" days",OB.diag===false));
   body.dataset.k="diag";if(cta)cta.innerHTML="";
   var h=body.querySelector("h1");if(h){h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(e){}}}})(obDraw);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('#onb [data-ob^="diag:"]');if(!b)return;e.stopImmediatePropagation();OB.diag=b.dataset.ob==="diag:yes";obNext()},true);
@@ -6745,15 +6754,15 @@ function openSkills(from){openSkillsBase(from);var d=diagLast(),el=$("#skillsBod
    FREE_TEST: false | "test" (taking it) | "done" (looking at results). Leaving those screens brings the paywall back. */
 var FREE_TEST=false;
 function freeTest(){var st=$("#setup");st.classList.remove("ob-full");if(!st.hidden)modalClose(st);
-  if(diagLast()){FREE_TEST="done";openSkills("home")}else{FREE_TEST="test";openDiag("home")}}
+  if(diagLast()){FREE_TEST="done";openSkills("home")}else{FREE_TEST="test";try{if(window.__otVisit)window.__otVisit("test_start")}catch(e){}openDiag("home")}}
 function freeCTA(){if(!FREE_TEST||state.pro)return;var el=$("#skillsBody");if(!el||el.querySelector(".ft-cta"))return;
   var wk=trialDays()===7?"week":"two weeks",btn='<button class="btn primary" type="button" data-ftgo>Start your free '+wk+'</button>';
-  el.insertAdjacentHTML("afterbegin",'<div class="ft-cta"><h2>Your plan is ready</h2><p>Start your free '+wk+' to follow it: lessons from your starting level, puzzles aimed at your weakest skills, and reviews of your own games.</p>'+btn+'<p class="ti-foot">No charge for '+trialDays()+' days. Cancel anytime.</p></div>');
+  el.insertAdjacentHTML("afterbegin",'<div class="ft-cta"><h2>Your plan is ready</h2><p>Start your free '+wk+' to follow it: lessons from your starting level, puzzles aimed at your weakest skills, and reviews of your own games.</p>'+btn+'<p class="ti-foot">No charge for '+trialDays()+' days, then $4 a month. Cancel anytime.</p></div>');
   var plan="";try{plan=planCardHTML()}catch(e){}
   el.insertAdjacentHTML("beforeend",plan+'<div class="ft-cta ft-end">'+btn+'</div>');
   el.querySelectorAll(".sk-start button,[data-plango],#weekPlan input").forEach(function(b){b.disabled=true})}
 showTab=(function(o){return function(t){if(FREE_TEST&&!state.pro){var ok=t==="skills"||(t==="basics"&&FREE_TEST==="test");if(!ok){FREE_TEST=false;o(t);lockApp();return}}return o(t)}})(showTab);
-diagFinish=(function(o){return function(){if(FREE_TEST)FREE_TEST="done";return o()}})(diagFinish);
+diagFinish=(function(o){return function(){if(FREE_TEST){FREE_TEST="done";try{if(window.__otVisit)window.__otVisit("test_done")}catch(e){}}return o()}})(diagFinish);
 openSkills=(function(o){return function(from){o(from);freeCTA()}})(openSkills);
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-ftgo]")){FREE_TEST=false;lockApp()}});
 if(window.__OT_TEST)window.__ft=function(){return FREE_TEST};
