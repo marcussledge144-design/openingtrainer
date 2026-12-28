@@ -1,0 +1,279 @@
+{
+ "id": "averbakh",
+ "name": "Modern vs c4: ...Nc6",
+ "side": "black",
+ "level": "Intermediate",
+ "style": "Counterattack",
+ "idea": "Against a c4 and e4 center, put your bishop on g7, play ...d6 and ...Nc6, and hit d4 at once. White gets more space, you get dark squares and clear targets.",
+ "family": "Modern Defense",
+ "eco": [
+  "A42"
+ ],
+ "lichess": [
+  "Modern Defense: Averbakh System"
+ ],
+ "lines": [
+  {
+   "id": "averbakh-qd2",
+   "n": "5.Be3: 7.Qd2, hit back with ...f5",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 Qd2 f5 f3 Nf6 O-O-O O-O h3 a6",
+   "end": "Play ...Bd7 and then ...b5 to open lines against the White king on the queenside."
+  },
+  {
+   "id": "averbakh-nf3-4",
+   "n": "4.Nf3: pin with ...Bg4",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 Nf3 Bg4 e3 Nc6 Be2 e5 d5 Nce7 O-O Nf6 e4 O-O",
+   "end": "Move the f6 knight to d7. If White then plays b4, answer with ...a5 to slow the queenside push."
+  },
+  {
+   "id": "averbakh-d5",
+   "n": "5.d5: the knight jumps to d4",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Be3 c5 Nge2 Qb6 Qd2 Bd7 f3 f5",
+   "end": "Answer long castling with ...Nxe2+ and then ...Qa5, keeping White's king and c3 knight busy."
+  },
+  {
+   "id": "averbakh-nf3-be3",
+   "n": "5.Nf3: pin and hold d4",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3 e5 d5 Nd4 Be2 Bxf3 Bxf3 c5 O-O Nf6",
+   "end": "Castle next. Your knight on d4 is strong, so keep it there and meet b4 with ...b6."
+  },
+  {
+   "id": "averbakh-queens",
+   "n": "6.dxe5: the queen trade",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 dxe5 dxe5 Qxd8+ Nxd8 Nf3 c6 c5 f6 b4 Ne6",
+   "end": "Play ...Bh6 to trade off White's dark bishop. After that, d4 becomes a great square for your knight."
+  },
+  {
+   "id": "averbakh-c5",
+   "n": "5.Be3: 7.c5, the queenside push",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 c5 Nf6 Nf3 O-O h3 Ne8 Be2 f5",
+   "end": "Watch the d6 pawn. If White takes it, recapture with the knight from e8 and then play ...fxe4."
+  },
+  {
+   "id": "averbakh-g4",
+   "n": "5.Be3: 7.g4, meet it with ...f5",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 g4 f5 f3 Nf6 Be2 Qd7 h3 O-O",
+   "end": "Play ...c6 to hit d5 and open a second front while White's king is still in the center."
+  },
+  {
+   "id": "averbakh-nge2-6",
+   "n": "6.Nge2: trade on d4",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 Nge2 exd4 Nxd4 Nge7 Be2 O-O O-O f5",
+   "end": "When White plays Qd2, trade knights on d4, then bring your other knight to c6 to attack the queen."
+  },
+  {
+   "id": "averbakh-nge2-5",
+   "n": "5.Nge2: close the center",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nge2 e5 d5 Nce7 Ng3 h5 Be2 Nf6 Be3 a6",
+   "end": "Play ...b6 and castle. Later ...c5 or ...f5 will give your pieces room."
+  },
+  {
+   "id": "averbakh-d5-nge2",
+   "n": "5.d5 Nd4 6.Nge2",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Nge2 c5 Nxd4 cxd4 Nb5 Qb6 Qd2 a6 Na3 Nf6",
+   "end": "Castle next, then bring the knight from f6 to g4 and e5 to pressure White's c4 pawn."
+  },
+  {
+   "id": "averbakh-nf3-d5",
+   "n": "5.Nf3 Bg4 6.d5: trade a bishop",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 d5 Nd4 Be2 Nxe2 Qxe2 Nf6 O-O O-O",
+   "end": "Take on f3 if White plays h3, then ...Nd7 and ...a5 to claim the c5 square."
+  },
+  {
+   "id": "averbakh-g3",
+   "n": "4.g3: the same setup",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 g3 Nc6 Nf3 e5 d5 Nce7 e4 f5 Bg2 Nf6 O-O O-O",
+   "end": "Play ...h6 to keep pieces off g5, then watch for exf5 and take back with the knight from e7."
+  }
+ ],
+ "notes": {
+  "d4": "White takes the center with the queen pawn. You can let it, then hit it from the side.",
+  "d4 g6": "Get the bishop ready for g7, the long diagonal. From there it will press on d4.",
+  "d4 g6 c4": "White grabs more space on the queenside. The same course works after 1.c4 g6 once White plays d4.",
+  "d4 g6 c4 Bg7": "Put the bishop on g7, behind the pawn. It looks down the long diagonal at d4.",
+  "d4 g6 c4 Bg7 Nc3": "White adds support to e4 and d5, getting ready for a big pawn center.",
+  "d4 g6 c4 Bg7 Nc3 d6": "Open the path for your light bishop and prepare ...e5. The d6 pawn also guards c5.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4": "White builds the full center. Via 1.e4 g6 2.d4 Bg7 3.c4 you land in the same place.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6": "Hit d4 at once. Your knight and your g7 bishop both aim at it, so White must decide.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3": "White guards d4 with the bishop. This is the most common reply.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5": "Strike the center. Now your pawn and your knight both press on d4.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5": "White closes the center and kicks your knight, gaining space.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7": "Step back to e7. From here the knight helps a later ...f5 and can reach the kingside.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 Qd2": "White lines up the queen and bishop and gets ready to castle long.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 Qd2 f5": "Hit the base of White's chain. This is your main plan when the center is closed.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 Qd2 f5 f3": "White props up e4 so the pawn chain stays strong.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 Qd2 f5 f3 Nf6": "Bring out the last knight. It adds pressure on e4 and d5.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 Qd2 f5 f3 Nf6 O-O-O": "White castles long. That king is now on the side where your pawns can run.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 Qd2 f5 f3 Nf6 O-O-O O-O": "Castle. Your king is safe and the rook supports the f5 pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 Qd2 f5 f3 Nf6 O-O-O O-O h3": "White wants g4 to push forward on your king's side.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 Qd2 f5 f3 Nf6 O-O-O O-O h3 a6": "Get ready for ...b5, opening lines toward White's king.",
+  "d4 g6 c4 Bg7 Nc3 d6 Nf3": "White holds back the e pawn and develops the knight first.",
+  "d4 g6 c4 Bg7 Nc3 d6 Nf3 Bg4": "Aim at the f3 knight, a guard of d4. Once White's e pawn moves, that knight is pinned to the queen.",
+  "d4 g6 c4 Bg7 Nc3 d6 Nf3 Bg4 e3": "White plays quietly, blocking the dark bishop behind the pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 Nf3 Bg4 e3 Nc6": "Add your knight to the pressure on the d4 pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 Nf3 Bg4 e3 Nc6 Be2": "White gets ready to break the pin.",
+  "d4 g6 c4 Bg7 Nc3 d6 Nf3 Bg4 e3 Nc6 Be2 e5": "Hit d4 again. White must push or trade.",
+  "d4 g6 c4 Bg7 Nc3 d6 Nf3 Bg4 e3 Nc6 Be2 e5 d5": "White gains space and attacks your knight.",
+  "d4 g6 c4 Bg7 Nc3 d6 Nf3 Bg4 e3 Nc6 Be2 e5 d5 Nce7": "Step back to e7, where the knight can help ...f5 later.",
+  "d4 g6 c4 Bg7 Nc3 d6 Nf3 Bg4 e3 Nc6 Be2 e5 d5 Nce7 O-O": "White castles and gets the king safe.",
+  "d4 g6 c4 Bg7 Nc3 d6 Nf3 Bg4 e3 Nc6 Be2 e5 d5 Nce7 O-O Nf6": "Develop your knight and attack d5.",
+  "d4 g6 c4 Bg7 Nc3 d6 Nf3 Bg4 e3 Nc6 Be2 e5 d5 Nce7 O-O Nf6 e4": "White now moves the e pawn a second time, losing a little time.",
+  "d4 g6 c4 Bg7 Nc3 d6 Nf3 Bg4 e3 Nc6 Be2 e5 d5 Nce7 O-O Nf6 e4 O-O": "Castle. Your pieces are ready for ...f5 after you move the knight.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5": "White pushes past and chases your knight away from the center.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4": "Jump forward, not back. On d4 the knight is backed by your g7 bishop.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Be3": "White attacks the knight with the bishop and wants to trade it off.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Be3 c5": "Hold the knight with a pawn, so ...cxd4 can answer a capture there.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Be3 c5 Nge2": "White brings a second attacker to d4.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Be3 c5 Nge2 Qb6": "Put the queen on b6. It attacks b2 and adds to the dark square pressure.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Be3 c5 Nge2 Qb6 Qd2": "White defends b2 and keeps pressing on d4.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Be3 c5 Nge2 Qb6 Qd2 Bd7": "Develop the bishop. Your queen stays active on b6.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Be3 c5 Nge2 Qb6 Qd2 Bd7 f3": "White shores up e4 before castling.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Be3 c5 Nge2 Qb6 Qd2 Bd7 f3 f5": "Hit the center from the other side while White's king is still there.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3": "White develops and defends d4 with the knight.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4": "Pin the knight to the queen, so it guards d4 less well.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3": "White adds a second guard to d4.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3 e5": "Strike while the knight is pinned. d4 is under heavy pressure.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3 e5 d5": "White pushes past instead of trading.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3 e5 d5 Nd4": "Plant the knight on d4. It also hits the pinned knight on f3.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3 e5 d5 Nd4 Be2": "White breaks the pin so the knight is free.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3 e5 d5 Nd4 Be2 Bxf3": "Trade on f3. Your knight on d4 keeps a great post and White loses a helper.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3 e5 d5 Nd4 Be2 Bxf3 Bxf3": "White takes back with the bishop.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3 e5 d5 Nd4 Be2 Bxf3 Bxf3 c5": "Support the d4 knight with a pawn so it can stay.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3 e5 d5 Nd4 Be2 Bxf3 Bxf3 c5 O-O": "White castles and gets ready for the queenside push.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3 e5 d5 Nd4 Be2 Bxf3 Bxf3 c5 O-O Nf6": "Develop with pressure on e4 and d5.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 dxe5": "White trades in the center and offers a queen swap.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 dxe5 dxe5": "Take back with the pawn. Your e5 pawn now takes d4 away from White.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 dxe5 dxe5 Qxd8+": "White swaps queens, hoping you will lose time with your king.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 dxe5 dxe5 Qxd8+ Nxd8": "Take with the knight. Your king stays put and nothing is hanging.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 dxe5 dxe5 Qxd8+ Nxd8 Nf3": "White develops and attacks your e5 pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 dxe5 dxe5 Qxd8+ Nxd8 Nf3 c6": "Keep White's knight out of b5 and d5.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 dxe5 dxe5 Qxd8+ Nxd8 Nf3 c6 c5": "White grabs queenside space and takes d6 from your pieces.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 dxe5 dxe5 Qxd8+ Nxd8 Nf3 c6 c5 f6": "Hold e5 firmly with a pawn so your pieces are free.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 dxe5 dxe5 Qxd8+ Nxd8 Nf3 c6 c5 f6 b4": "White supports c5 with another pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 dxe5 dxe5 Qxd8+ Nxd8 Nf3 c6 c5 f6 b4 Ne6": "Bring the knight back to a great square: it hits c5 and eyes d4.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 c5": "White pushes on the queenside, leaning on your d6 pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 c5 Nf6": "Develop the knight so it puts pressure on the e4 pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 c5 Nf6 Nf3": "White brings out the knight and watches your e5 pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 c5 Nf6 Nf3 O-O": "Castle before the queenside opens up.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 c5 Nf6 Nf3 O-O h3": "White stops ...Bg4 and ...Ng4, taking squares from your pieces.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 c5 Nf6 Nf3 O-O h3 Ne8": "Back up to support d6 and clear the way for your f pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 c5 Nf6 Nf3 O-O h3 Ne8 Be2": "White finishes developing before castling.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 c5 Nf6 Nf3 O-O h3 Ne8 Be2 f5": "Strike at e4. With the knight gone from f6, your f pawn is free to fight the center.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 g4": "White tries to stop ...f5 before you play it.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 g4 f5": "Play it anyway. The pawn hits both e4 and g4.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 g4 f5 f3": "White holds e4 with another pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 g4 f5 f3 Nf6": "Add a third attacker to the kingside: your knight hits g4, e4 and d5.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 g4 f5 f3 Nf6 Be2": "White develops the bishop and gets ready to castle.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 g4 f5 f3 Nf6 Be2 Qd7": "Line the queen up behind your f5 pawn, pointing at g4.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 g4 f5 f3 Nf6 Be2 Qd7 h3": "White adds another guard to the g4 pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7 g4 f5 f3 Nf6 Be2 Qd7 h3 O-O": "Castle. Your rook moves to f8, behind your f5 pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 Nge2": "White protects c3 and d4 while keeping the f pawn free.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 Nge2 exd4": "Trade in the center. Your g7 bishop now sees much further.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 Nge2 exd4 Nxd4": "White takes back and puts a strong knight in the middle.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 Nge2 exd4 Nxd4 Nge7": "Develop toward the trade: the g8 knight comes to e7, ready to support ...f5.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 Nge2 exd4 Nxd4 Nge7 Be2": "White gets the bishop out to castle.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 Nge2 exd4 Nxd4 Nge7 Be2 O-O": "Castle and tuck the king away.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 Nge2 exd4 Nxd4 Nge7 Be2 O-O O-O": "White castles too. Both sides are ready for the middlegame.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 Nge2 exd4 Nxd4 Nge7 Be2 O-O O-O f5": "Hit e4. Your rook on f8 stands right behind this pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nge2": "White defends d4 with the other knight and keeps the f pawn free.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nge2 e5": "Claim your share of the center and add pressure on d4.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nge2 e5 d5": "White closes the center and attacks your knight.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nge2 e5 d5 Nce7": "Retreat to e7. The knight supports ...f5 and ...Nf5 ideas later.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nge2 e5 d5 Nce7 Ng3": "White heads toward the kingside.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nge2 e5 d5 Nce7 Ng3 h5": "Push the h pawn to chase the knight on g3.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nge2 e5 d5 Nce7 Ng3 h5 Be2": "White aims the bishop at your h5 pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nge2 e5 d5 Nce7 Ng3 h5 Be2 Nf6": "Develop and defend h5. The knight also hits e4.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nge2 e5 d5 Nce7 Ng3 h5 Be2 Nf6 Be3": "White brings out the bishop.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nge2 e5 d5 Nce7 Ng3 h5 Be2 Nf6 Be3 a6": "Keep White's pieces off b5 and prepare ...b5 ideas of your own.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Nge2": "White offers a knight trade on d4.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Nge2 c5": "Defend the knight with a pawn and keep your foothold.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Nge2 c5 Nxd4": "White trades the knights.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Nge2 c5 Nxd4 cxd4": "Take with the c pawn. It becomes a strong pawn that hits the c3 knight.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Nge2 c5 Nxd4 cxd4 Nb5": "White moves the knight and eyes your d4 pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Nge2 c5 Nxd4 cxd4 Nb5 Qb6": "Guard d4 and attack the knight on b5.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Nge2 c5 Nxd4 cxd4 Nb5 Qb6 Qd2": "White brings the queen out and looks at your d4 pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Nge2 c5 Nxd4 cxd4 Nb5 Qb6 Qd2 a6": "Chase the knight. It has few good squares.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Nge2 c5 Nxd4 cxd4 Nb5 Qb6 Qd2 a6 Na3": "The knight retreats to the edge, where it does little.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Nd4 Nge2 c5 Nxd4 cxd4 Nb5 Qb6 Qd2 a6 Na3 Nf6": "Develop your last knight and attack e4.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 d5": "White gains space and attacks your knight.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 d5 Nd4": "Jump into d4, hitting the pinned knight on f3.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 d5 Nd4 Be2": "White breaks the pin and offers a trade.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 d5 Nd4 Be2 Nxe2": "Take the bishop. White has one less attacking piece.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 d5 Nd4 Be2 Nxe2 Qxe2": "White recaptures with the queen.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 d5 Nd4 Be2 Nxe2 Qxe2 Nf6": "Develop and attack the e4 pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 d5 Nd4 Be2 Nxe2 Qxe2 Nf6 O-O": "White castles and gets the king safe.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 d5 Nd4 Be2 Nxe2 Qxe2 Nf6 O-O O-O": "Castle. Your king is safe and both sides have their pieces out.",
+  "d4 g6 c4 Bg7 Nc3 d6 g3": "White plans to put the bishop on g2.",
+  "d4 g6 c4 Bg7 Nc3 d6 g3 Nc6": "Press on d4 right away, as in the main lines.",
+  "d4 g6 c4 Bg7 Nc3 d6 g3 Nc6 Nf3": "White defends d4 with the knight.",
+  "d4 g6 c4 Bg7 Nc3 d6 g3 Nc6 Nf3 e5": "Strike the center. d4 is under fire.",
+  "d4 g6 c4 Bg7 Nc3 d6 g3 Nc6 Nf3 e5 d5": "White closes the center and hits your knight.",
+  "d4 g6 c4 Bg7 Nc3 d6 g3 Nc6 Nf3 e5 d5 Nce7": "Retreat to e7 so your f pawn can move.",
+  "d4 g6 c4 Bg7 Nc3 d6 g3 Nc6 Nf3 e5 d5 Nce7 e4": "White takes a full center.",
+  "d4 g6 c4 Bg7 Nc3 d6 g3 Nc6 Nf3 e5 d5 Nce7 e4 f5": "Attack e4, the base of White's d5 pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 g3 Nc6 Nf3 e5 d5 Nce7 e4 f5 Bg2": "White finishes putting the bishop on g2.",
+  "d4 g6 c4 Bg7 Nc3 d6 g3 Nc6 Nf3 e5 d5 Nce7 e4 f5 Bg2 Nf6": "Develop with pressure on e4 and d5.",
+  "d4 g6 c4 Bg7 Nc3 d6 g3 Nc6 Nf3 e5 d5 Nce7 e4 f5 Bg2 Nf6 O-O": "White castles and gets the king safe.",
+  "d4 g6 c4 Bg7 Nc3 d6 g3 Nc6 Nf3 e5 d5 Nce7 e4 f5 Bg2 Nf6 O-O O-O": "Castle. Your king is safe behind the g7 bishop.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 f4": "White grabs more space, but forgets to guard d4.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 f4 Nxd4": "Take the pawn. If the queen takes back, your g7 bishop captures it.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 d5 Nd4 Nxd4": "White takes, forgetting the queen was behind the knight.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 d5 Nd4 Nxd4 Bxd1": "Take the queen. A queen for a knight wins the game.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3 Nxd4": "This looks like a free pawn, but d4 is guarded well enough.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3 Nxd4 Bxd4": "The bishop takes your knight.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3 Nxd4 Bxd4 Bxd4": "You take back with the bishop.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3 Nxd4 Bxd4 Bxd4 Qxd4": "The queen takes the bishop and you are a piece down.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Ne5": "Moving to e5 looks active, but watch White's f pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Ne5 f4": "White chases the knight with a pawn.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Ne5 f4 Nxc4": "Grabbing c4 is a mistake: the f1 bishop is watching.",
+  "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Ne5 f4 Nxc4 Bxc4": "The bishop takes and you are a knight down for a pawn."
+ },
+ "plans": {
+  "summary": "White has more space and a small edge. You press on d4, push ...e5, and when the center closes you attack it with ...f5 or ...c5.",
+  "bullets": [
+   "Play ...Bg7, ...d6 and ...Nc6 first, then ...e5 to hit d4.",
+   "When White pushes d5, jump the knight to d4, or step back to e7 if you have already played ...e5.",
+   "With the center closed, ...f5 is your main break.",
+   "Use ...Bg4 to pin a knight on f3 that guards d4.",
+   "Watch the dark squares d4 and c5: they are where your pieces shine."
+  ],
+  "structures": [
+   {
+    "name": "Closed center",
+    "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7",
+    "text": "White has a chain up to d5. Attack its base with ...f5, or later ...c6."
+   },
+   {
+    "name": "Queenless center",
+    "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 dxe5 dxe5 Qxd8+ Nxd8",
+    "text": "Queens come off early. Your e5 pawn controls d4 and f4, and a knight can head there."
+   }
+  ]
+ },
+ "traps": [
+  {
+   "n": "5.f4: the d4 pawn is free",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 f4 Nxd4",
+   "who": "you",
+   "lesson": "When White pushes f4 too early, d4 is loose. Take it, and remember the g7 bishop protects your knight."
+  },
+  {
+   "n": "The pin that wins the queen",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 d5 Nd4 Nxd4 Bxd1",
+   "who": "you",
+   "lesson": "If White takes on d4 with the pinned knight, the g4 bishop takes the queen. Always check what stands behind."
+  },
+  {
+   "n": "Don't grab d4 against 6.Be3",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 Be3 Nxd4 Bxd4 Bxd4 Qxd4",
+   "who": "them",
+   "lesson": "Count the guards first. With a bishop on e3 and the queen behind it, d4 is defended and you lose a piece."
+  },
+  {
+   "n": "5...Ne5 6.f4: don't take c4",
+   "m": "d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 d5 Ne5 f4 Nxc4 Bxc4",
+   "who": "them",
+   "lesson": "The c4 pawn is guarded by the f1 bishop. When a pawn chases your knight, move it to d7."
+  }
+ ]
+}
