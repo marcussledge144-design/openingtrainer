@@ -6,10 +6,10 @@ globalThis.Deno={env:{get:()=>"x"},serve:h=>{handler=h}};
 globalThis.__Stripe=class{static createFetchHttpClient(){} static createSubtleCryptoProvider(){} webhooks={constructEventAsync:async b=>JSON.parse(b)};
   subscriptions={retrieve:async id=>{if(!subs[id])throw Object.assign(new Error("x"),{code:"resource_missing"});return subs[id]},update:async(id,x)=>{if(noRecord)throw new Error("down");Object.assign(subs[id].metadata,x.metadata)}};
   customers={retrieve:async()=>cust}};
-globalThis.__mail={default:{createTransport:o=>({sendMail:async m=>{if(mailDown)throw new Error("mail down");sent.push({...m,o})}})}}; let sent=[],cust={email:"m@example.com",address:{country:"US",state:"WA"}},mailDown=false,noRecord=false;
+const realFetch=globalThis.fetch;globalThis.fetch=async(u,o)=>{if(String(u)!=="https://api.resend.com/emails")return realFetch(u,o);if(mailDown)return new Response("mail down",{status:mailDown});const b=JSON.parse(o.body);sent.push({...b,to:b.to[0],once:o.headers["Idempotency-Key"],auth:o.headers.Authorization});return new Response('{"id":"x"}')}; let sent=[],cust={email:"m@example.com",address:{country:"US",state:"WA"}},mailDown=0,noRecord=false;
 globalThis.__db=()=>({from:()=>{let up=null,f=[];const q={select:()=>q,update:x=>{up=x;return q},eq:(c,v)=>{f.push([c,v]);return q},maybeSingle:async()=>({data:rows.find(r=>f.every(([c,v])=>r[c]===v))||null}),
   then:(ok)=>{rows.filter(r=>f.every(([c,v])=>r[c]===v)).forEach(r=>Object.assign(r,up));ok({error:null})}};return q}});
-async function load(n){let s=fs.readFileSync(path.join(root,"supabase/functions",n,"index.ts"),"utf8").replace(/^import Stripe.*$/m,"const Stripe=globalThis.__Stripe;").replace(/^import \{ createClient \}.*$/m,"const createClient=globalThis.__db;").replace(/await import\("npm:nodemailer@[\d.]+"\)/,"globalThis.__mail");
+async function load(n){let s=fs.readFileSync(path.join(root,"supabase/functions",n,"index.ts"),"utf8").replace(/^import Stripe.*$/m,"const Stripe=globalThis.__Stripe;").replace(/^import \{ createClient \}.*$/m,"const createClient=globalThis.__db;");
   const p=path.join(dir,n+".gen.mjs");fs.writeFileSync(p,stripTypeScriptTypes(s,{mode:"transform"}));await import(pathToFileURL(p));return handler}
 const post=(h,b)=>h(new Request("http://x",{method:"POST",headers:{authorization:"x","stripe-signature":"s"},body:JSON.stringify(b)}));
 let bad=0;const ck=(n,ok,i)=>{console.log((ok?"PASS ":"FAIL ")+n,ok?"":JSON.stringify(i));if(!ok)bad++};
@@ -28,7 +28,7 @@ const realNow=Date.now,T0=Date.parse("2027-01-01T08:16:00Z"),E=Date.parse("2027-
 const tr=(x={},cents=400,iv="month")=>({...sub("trialing",iv),trial_start:E-7*86400,trial_end:E,cancel_at_period_end:false,cancel_at:null,canceled_at:null,discounts:[],metadata:{},items:{data:[{price:{unit_amount:cents,recurring:{interval:iv}}}]},...x});
 const fire=async s=>{rows=[{id:U,pro:true,plan:"month",stripe_customer:"cus_1"}];subs={sub_1:s};sent=[];const r=await post(st,{type:"customer.subscription.trial_will_end",data:{object:s}});return {status:r.status,body:await r.text(),n:sent.length,m:sent[0]||{}}};
 let q=await fire(tr());
-ck("Reminder: monthly wording is exactly what Marcus approved",q.n===1&&q.m.to==="m@example.com"&&q.m.from.address==="marcus@chesssplits.com"&&q.m.subject==="Your ChessSplits trial ends on Monday, January 4"&&q.m.text===
+ck("Reminder: monthly wording is exactly what Marcus approved",q.n===1&&q.m.to==="m@example.com"&&q.m.from==='"Marcus, ChessSplits" <marcus@chesssplits.com>'&&q.m.once==="trial-reminder-sub_1"&&/^Bearer ./.test(q.m.auth)&&q.m.subject==="Your ChessSplits trial ends on Monday, January 4"&&q.m.text===
 `Hi,
 
 Your free trial ends on Monday, January 4. Your card will then be charged $4, plus sales tax where it applies, and the same every month until you cancel.
@@ -56,7 +56,9 @@ q=await fire(tr({trial_end:T0/1000+3600}));ck("Reminder: not sent when it's too 
 q=await fire(tr({discounts:["di_1"]}));ck("Reminder: with a discount it doesn't claim the full price",q.m.text?.includes("$4 minus your discount"),q);
 cust={email:"m@example.com",address:{country:"US",postal_code:"96815"}};q=await fire(tr());ck("Reminder: Hawaii gets its own, earlier dates",q.m.text?.includes("ends on Sunday, January 3")&&q.m.text.includes("Cancel by Saturday, January 2"),q);
 cust={email:null};q=await fire(tr());ck("Reminder: no email address, no crash",q.n===0&&q.status===200,q);cust={email:"m@example.com"};
-mailDown=true;q=await fire(tr());ck("Reminder: if mail is down, Stripe is told to try again and Pro stays on",q.status===500&&rows[0].pro===true&&!subs.sub_1.metadata.trial_reminder,q);mailDown=false;
+mailDown=503;q=await fire(tr());ck("Reminder: if mail is down, Stripe is told to try again and Pro stays on",q.status===500&&rows[0].pro===true&&!subs.sub_1.metadata.trial_reminder,q);
+mailDown=403;q=await fire(tr());ck("Reminder: a rejected key shows up as an error, not as sent",q.status===500&&!subs.sub_1.metadata.trial_reminder,q);
+mailDown=409;q=await fire(tr());ck("Reminder: Resend saying it already sent this one counts as done",q.status===200&&!!subs.sub_1.metadata.trial_reminder,q);mailDown=0;
 noRecord=true;q=await fire(tr());ck("Reminder: sent but not recorded still counts as done, so it isn't sent twice",q.status===200&&q.n===1,q);noRecord=false;
 Date.now=realNow;
 const rc=await load("revenuecat-webhook"),ev=(type,ms)=>({event:{type,app_user_id:U,expiration_at_ms:Date.now()+ms,product_id:"pro_yearly",entitlement_ids:["chesssplits_pro"]}});

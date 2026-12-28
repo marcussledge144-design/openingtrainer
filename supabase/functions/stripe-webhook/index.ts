@@ -72,13 +72,19 @@ function reminderEmail(end: number, interval: string, cents: number, discounted:
   return { subject: `Your ChessSplits trial ends on ${ends}`, text, html };
 }
 
-async function sendMail(to: string, m: { subject: string; text: string; html: string }) {
-  const user = Deno.env.get("SMTP_USER"), pass = Deno.env.get("SMTP_PASS");
-  if (!user || !pass) throw new Error("mail not configured");
-  // loaded only when there is an email to send, so a mail problem can't stop Pro from switching on
-  const mailer = (await import("npm:nodemailer@6.10.1")).default;
-  const t = mailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user, pass }, connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 20000 });
-  await t.sendMail({ from: { name: "Marcus, ChessSplits", address: "marcus@chesssplits.com" }, to, ...m });
+// Resend sends it (the domain is already verified there). The key can only send, and only from chesssplits.com.
+// The same `once` value within 24 hours never sends a second email, even if Stripe repeats its message.
+async function sendMail(to: string, m: { subject: string; text: string; html: string }, once: string) {
+  const key = Deno.env.get("RESEND_API_KEY");
+  if (!key) throw new Error("mail not configured");
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "Idempotency-Key": once },
+    body: JSON.stringify({ from: '"Marcus, ChessSplits" <marcus@chesssplits.com>', to: [to], ...m }),
+    signal: AbortSignal.timeout(15000),
+  });
+  if (r.status === 409) return; // already sent, or being sent by a repeat of this message right now
+  if (!r.ok) throw new Error(`mail ${r.status} ${(await r.text()).slice(0, 200)}`);
 }
 
 async function remindTrial(sub: Stripe.Subscription) {
@@ -91,7 +97,7 @@ async function remindTrial(sub: Stripe.Subscription) {
   const c = await stripe.customers.retrieve(typeof sub.customer === "string" ? sub.customer : sub.customer.id);
   if (c.deleted || !c.email) return "no email address";
   const m = reminderEmail(end, item.price.recurring?.interval ?? "month", item.price.unit_amount ?? 0, !!(sub.discounts?.length), zone(c.address));
-  await sendMail(c.email, m);
+  await sendMail(c.email, m, `trial-reminder-${sub.id}`);
   // remember it on the subscription; if only this step fails, don't report an error, or Stripe would retry and send twice
   try {
     await stripe.subscriptions.update(sub.id, { metadata: { trial_reminder: new Date().toISOString() } });

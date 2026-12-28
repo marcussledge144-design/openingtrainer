@@ -2,7 +2,7 @@
 
 Sent once, 3 days before the first charge, to the email used at checkout. Only for 7-day trials: Stripe already
 sends its own reminder for longer ones (creator codes, 14 days). Not sent if the member has already canceled.
-Trigger: Stripe's `customer.subscription.trial_will_end` event. Built into `stripe-webhook`; needs the Supabase secrets `SMTP_USER` and `SMTP_PASS`, and that event switched on in Stripe.
+Trigger: Stripe's `customer.subscription.trial_will_end` event. Built into `stripe-webhook`; sent through Resend (domain already verified there). Needs the Supabase secret `RESEND_API_KEY`, and that event switched on in Stripe.
 
 From: Marcus, ChessSplits <marcus@chesssplits.com>
 Subject: Your ChessSplits trial ends on Monday, January 4
