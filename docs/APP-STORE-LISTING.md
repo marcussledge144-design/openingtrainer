@@ -4,9 +4,23 @@
 marketing URLs, copyright, screenshots 1–5, and (App Information) subtitle and category Games > Board, second Education. Apple's iPhone slot is now "iPhone with Dynamic Island (medium display)",
 which takes 1206 × 2622, so `shot-1.png` to `shot-5.png` were scaled to that size for the upload (same picture). Both
 subscriptions have the review screenshot (`review-paywall.png`), and Pro Monthly got its display name and description.
-Still open: content rights, App Privacy answers, age rating, review notes and contact, the build,
-and the subscription group's display name, which reads "Monthly" and should be "ChessSplits Pro" (locked while the group
-sits in the draft submission; remove it from the draft, edit, add it back).
+**Entered Dec 27:** App Privacy (published), content rights (yes, with the rights), the review notes with "Sign-in required"
+off, and the subscription group's display name, now "ChessSplits Pro" (back in the draft submission). Age rating was done Dec 24.
+Also Dec 27: review contact saved, download price $0.00, 174 countries (all but China mainland, Marcus's choice: China needs a
+Security Assessment and an AI-content declaration), and build 4 attached to version 1.0. **Not submitted.**
+
+**Still open before submitting:**
+- The `app-store` branch must be live on chesssplits.com (terms, refunds and privacy pages).
+- EU Digital Services Act (App Compliance page): the account says "non-trader". Selling subscriptions usually makes you a trader;
+  Marcus decides, or leaves the EU out at launch.
+- Yearly free week: set up the same way as monthly in App Store Connect, but on Dec 25 Apple told the app there was no offer on
+  yearly. Check the yearly plan on the paywall in build 4; if it's still missing, end the yearly offer and make it again.
+- Last step: add version 1.0, Pro Monthly and Pro Yearly to the draft submission (each has its own "Add for Review"; the group is
+  already in it), then Submit for Review. Do this after the yearly offer is settled.
+- Recommended: Apple's server notifications are off, so RevenueCat (and our webhook) hears about subscription changes late.
+  RevenueCat > Apps > the iOS app > "Apple Server to Server notification settings" > "Apply in App Store Connect".
+- Version 1.0 is set to release automatically once approved.
+- Optional: a Vietnam game license can be added on App Compliance (the app is listed under Games).
 
 Everything to paste into App Store Connect for the first submission. Character counts were checked by script.
 Apple searches the name, the subtitle, the keyword field and (since 2025) the screenshot captions. It doesn't search the
