@@ -216,7 +216,7 @@
   "e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 Ng4 Bg5 h6 Bh4 g5 Bg3 e5 dxe5 Nxe5 O-O-O Be6": "Black develops the bishop and eyes the a2 pawn and your queenside, but White's attack is quicker.",
   "e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 Ng4 Bg5 h6 Bh4 g5 Bg3 e5 dxe5 Nxe5 O-O-O Be6 h4": "The h-pawn hits g5. If Black's pawn is traded, the h-file opens and Black's king has nowhere to hide.",
   "e4 d6 d4 Nf6 Nc3 g6 Be3 c6": "Black prepares ...b5 and ...Qa5, trying to claim queenside space and counterattack before you castle.",
-  "e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2": "Same plan: the queen heads for h6 support, and she also watches over the d-file and the c3 knight.",
+  "e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2": "Same plan: the queen heads for h6 support, and also watches over the d-file and the c3 knight.",
   "e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2 b5": "Black gains space on the queenside and prepares ...Bb7 and ...Nbd7. The pawn also looks at a4 and b4.",
   "e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2 b5 f3": "The pawn guards e4 and prepares long castling. It also stops Black's knight from landing on g4.",
   "e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2 b5 f3 Bg7": "Black gets the bishop to the long diagonal. Now Bh6 can trade it off.",

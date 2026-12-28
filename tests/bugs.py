@@ -104,6 +104,17 @@ with sync_playwright() as p:
     pg.wait_for_function("()=>/No subscription/.test((document.querySelector('#acct')||{}).innerText||'')", timeout=15000); pg.wait_for_timeout(500)
     got = pg.evaluate("()=>[localStorage.ot_owner,localStorage.ot_prog||null,document.querySelector('#runPanel').innerText.includes('1500')]")
     check("another account on the same device sees none of the last person's progress", got == ["userB", None, False], got); c.close()
+    # a slow server reply must not redraw the sign-in window while someone types or taps in it
+    for typed in (True, False):
+        held = []; c = b.new_context(viewport={"width": 390, "height": 844}, service_workers="block"); pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.route("https://*.supabase.co/**", lambda r: held.append(r) if "/settings" in r.request.url else fake(r)); pg.goto(URL)
+        pg.evaluate("d=>{localStorage.clear();for(const k in d)localStorage.setItem(k,d[k])}", {"ot_setup": SEED["ot_setup"], "ot_tour": "1", "ot_trialseen": "1"}); pg.reload(); pg.wait_for_timeout(1200)
+        pg.click("#tiSignin"); pg.click("#acEmail")
+        if typed: pg.keyboard.type("b@example")
+        pg.evaluate("()=>{window.__box=document.querySelector('#acEmail')}")
+        for r in held: r.fulfill(status=200, content_type="application/json", body='{"external":{"google":true}}', headers=C)
+        pg.wait_for_timeout(500); got = pg.evaluate("()=>{const i=document.querySelector('#acEmail');return [i===window.__box,document.activeElement===i,i.value,!!document.querySelector('#acct [data-oauth=google]')]}")
+        check("a late reply leaves the email box alone" + (" while typing" if typed else " and still adds the Google button"), len(held) > 0 and got == ([True, True, "b@example", False] if typed else [True, True, "", True]), (len(held), got)); c.close()
     check("no page errors", not errs, errs[:4])
     b.close()
 print("FAILS:", fails); sys.exit(1 if fails else 0)

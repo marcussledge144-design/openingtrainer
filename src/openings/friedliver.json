@@ -379,7 +379,7 @@
   "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 Bxd5 Qe7 Bxc6+ bxc6 Qxc6+": "The queen takes the pawn with check and forks the king with the rook on a8.",
   "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 Bxd5 Qe7 Bxc6+ bxc6 Qxc6+ Qd7": "Black blocks with the queen. Taking on a8 still wins the rook, because the rook is unprotected.",
   "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 Bxd5 Qe7 Bxc6+ bxc6 Qxc6+ Qd7 Qxa8": "You win the rook and stay a whole rook up with Black's king stuck in the center.",
-  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Qe7": "Natural, since the queen eyes f7, but with the knight and bishop both aiming at f7 she is overworked.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Qe7": "Natural, since the queen eyes f7, but with the knight and bishop both aiming at f7 it has too much to do.",
   "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Qe7 Bxf7+": "The bishop takes f7 with check. If Black takes with the queen, the knight takes back and wins her.",
   "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Qe7 Bxf7+ Kd8": "The king has to go to d8, losing castling. White is a pawn up and Black's king is in the open.",
   "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Qe7 Bxf7+ Kd8 Bb3": "The bishop retreats safely to keep the pawn. Black's king cannot castle and White has an easy lead.",

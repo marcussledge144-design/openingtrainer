@@ -161,7 +161,7 @@
   "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2": "The king tucks away on g2. It is safe there, and White hopes to keep the extra pawn without worry.",
   "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2 O-O": "Black castles and brings the king to safety. The rook on f8 can later join the b-file on b8.",
   "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2 O-O Nf3": "White develops the last knight. It protects d4 and the e5 square, but the pieces are tied to defending the pawns.",
-  "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2 O-O Nf3 Qd7": "The queen connects the rooks and heads for b7, where she will use the b-file.",
+  "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2 O-O Nf3 Qd7": "The queen connects the rooks and heads for b7, where it will use the b-file.",
   "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2 O-O Nf3 Qd7 Re1": "The rook defends e4 and the king. White must keep an eye on both the e4 pawn and the king.",
   "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2 O-O Nf3 Qd7 Re1 Qb7": "The queen lands on the b-file, ready to hit b2 and increase the pressure on White's queenside.",
   "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2 O-O Nf3 Qd7 Re1 Qb7 a4": "White stops ...Qb4 and prepares Ra3 to cover the b-file. It also keeps the a-pawn out of Black's hands.",
