@@ -35,6 +35,72 @@ async function save(col: "id" | "stripe_customer", val: string, f: ReturnType<ty
   if (error) throw error;
 }
 
+// ---- trial reminder: one email, 3 days before the first charge (wording approved by Marcus, Dec 28, 2026) ----
+// Stripe sends its own reminder for trials longer than 7 days, so this covers only the 7-day ones.
+const PORTAL = "https://billing.stripe.com/p/login/6oU3cxezGgvx3N58Ai5ZC00";
+const DAY = 86400;
+
+// Dates are worked out in US Pacific time: everyone east of it reaches the end of the "cancel by" day sooner,
+// so that date is never too late. Hawaii and Alaska are further west and get their own.
+function zone(a: { country?: string | null; state?: string | null; postal_code?: string | null } | null | undefined) {
+  if (a?.country === "US" && (a.state === "HI" || /^96[78]/.test(a.postal_code ?? ""))) return "Pacific/Honolulu";
+  if (a?.country === "US" && (a.state === "AK" || /^99[5-9]/.test(a.postal_code ?? ""))) return "America/Anchorage";
+  return "America/Los_Angeles";
+}
+
+function reminderEmail(end: number, interval: string, cents: number, discounted: boolean, tz: string) {
+  const day = (t: number) => new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: tz }).format(new Date(t * 1000));
+  const ends = day(end), by = day(end - DAY), price = "$" + (cents % 100 ? (cents / 100).toFixed(2) : String(cents / 100));
+  const again = interval === "year" ? "the same once a year until you turn off renewal" : "the same every month until you cancel";
+  const charge = discounted
+    ? `Your card will then be charged ${price} minus your discount, plus sales tax where it applies. After any discount ends, you pay ${price} ${interval === "year" ? "once a year until you turn off renewal" : "every month until you cancel"}.`
+    : `Your card will then be charged ${price}, plus sales tax where it applies, and ${again}.`;
+  const p = [
+    "Hi,",
+    `Your free trial ends on ${ends}. ${charge}`,
+    "Want to keep going? You don't need to do anything.",
+    `Not for you? Cancel by ${by} and you won't be charged:`,
+    "You keep full access until the trial ends either way.",
+    "Any questions, just reply to this email.",
+    "Marcus, ChessSplits",
+  ];
+  const steps = ["Sign in with this email address.", "Choose Cancel plan."];
+  const text = [...p.slice(0, 4), `1. Open Manage plan: ${PORTAL}\n2. ${steps[0]}\n3. ${steps[1]}`, ...p.slice(4)].join("\n\n");
+  const tag = (x: string) => `<p style="margin:0 0 16px">${x}</p>`;
+  const html = `<div style="font:16px/1.55 Arial,Helvetica,sans-serif;color:#1c2320;max-width:560px">${p.slice(0, 4).map(tag).join("")}` +
+    `<ol style="margin:0 0 16px;padding-left:22px"><li>Open <a href="${PORTAL}" style="color:#0b7a4b">Manage plan</a></li><li>${steps[0]}</li><li>${steps[1]}</li></ol>${p.slice(4).map(tag).join("")}</div>`;
+  return { subject: `Your ChessSplits trial ends on ${ends}`, text, html };
+}
+
+async function sendMail(to: string, m: { subject: string; text: string; html: string }) {
+  const user = Deno.env.get("SMTP_USER"), pass = Deno.env.get("SMTP_PASS");
+  if (!user || !pass) throw new Error("mail not configured");
+  // loaded only when there is an email to send, so a mail problem can't stop Pro from switching on
+  const mailer = (await import("npm:nodemailer@6.10.1")).default;
+  const t = mailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user, pass }, connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 20000 });
+  await t.sendMail({ from: { name: "Marcus, ChessSplits", address: "marcus@chesssplits.com" }, to, ...m });
+}
+
+async function remindTrial(sub: Stripe.Subscription) {
+  const end = sub.trial_end, start = sub.trial_start, item = sub.items?.data?.[0];
+  if (sub.status !== "trialing" || !end || !start || !item) return "not on a trial";
+  if (sub.cancel_at_period_end || sub.cancel_at || sub.canceled_at) return "already canceled";
+  if (sub.metadata?.trial_reminder) return "already sent";
+  if (end - start > 7.5 * DAY) return "Stripe reminds longer trials";
+  if (end - Date.now() / 1000 < 1.5 * DAY) return "too late to be useful";
+  const c = await stripe.customers.retrieve(typeof sub.customer === "string" ? sub.customer : sub.customer.id);
+  if (c.deleted || !c.email) return "no email address";
+  const m = reminderEmail(end, item.price.recurring?.interval ?? "month", item.price.unit_amount ?? 0, !!(sub.discounts?.length), zone(c.address));
+  await sendMail(c.email, m);
+  // remember it on the subscription; if only this step fails, don't report an error, or Stripe would retry and send twice
+  try {
+    await stripe.subscriptions.update(sub.id, { metadata: { trial_reminder: new Date().toISOString() } });
+  } catch (e) {
+    console.error("reminder sent but not recorded", sub.id, String(e));
+  }
+  return "sent";
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("method not allowed", { status: 405 });
   if (!whsec || !Deno.env.get("STRIPE_SECRET_KEY")) return new Response("not configured", { status: 500 });
@@ -68,6 +134,11 @@ Deno.serve(async (req) => {
       const f = subFields(sub);
       if (event.type === "customer.subscription.deleted" || sub.status === "canceled") f.pro = false;
       await save("stripe_customer", f.stripe_customer, f);
+      if (event.type === "customer.subscription.trial_will_end") {
+        const reminder = await remindTrial(sub);
+        console.log("trial reminder", sub.id, reminder);
+        return new Response(JSON.stringify({ received: true, reminder }), { headers: { "Content-Type": "application/json" } });
+      }
     }
   } catch (e) {
     console.error("webhook handling failed", event.type, String(e));

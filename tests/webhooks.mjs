@@ -4,10 +4,12 @@ import fs from "node:fs"; import {stripTypeScriptTypes} from "node:module"; impo
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),"cs-hooks-")),root=path.resolve(import.meta.dirname,".."); let handler,rows,subs; const U="11111111-1111-1111-1111-111111111111";
 globalThis.Deno={env:{get:()=>"x"},serve:h=>{handler=h}};
 globalThis.__Stripe=class{static createFetchHttpClient(){} static createSubtleCryptoProvider(){} webhooks={constructEventAsync:async b=>JSON.parse(b)};
-  subscriptions={retrieve:async id=>{if(!subs[id])throw Object.assign(new Error("x"),{code:"resource_missing"});return subs[id]}}};
+  subscriptions={retrieve:async id=>{if(!subs[id])throw Object.assign(new Error("x"),{code:"resource_missing"});return subs[id]},update:async(id,x)=>{if(noRecord)throw new Error("down");Object.assign(subs[id].metadata,x.metadata)}};
+  customers={retrieve:async()=>cust}};
+globalThis.__mail={default:{createTransport:o=>({sendMail:async m=>{if(mailDown)throw new Error("mail down");sent.push({...m,o})}})}}; let sent=[],cust={email:"m@example.com",address:{country:"US",state:"WA"}},mailDown=false,noRecord=false;
 globalThis.__db=()=>({from:()=>{let up=null,f=[];const q={select:()=>q,update:x=>{up=x;return q},eq:(c,v)=>{f.push([c,v]);return q},maybeSingle:async()=>({data:rows.find(r=>f.every(([c,v])=>r[c]===v))||null}),
   then:(ok)=>{rows.filter(r=>f.every(([c,v])=>r[c]===v)).forEach(r=>Object.assign(r,up));ok({error:null})}};return q}});
-async function load(n){let s=fs.readFileSync(path.join(root,"supabase/functions",n,"index.ts"),"utf8").replace(/^import Stripe.*$/m,"const Stripe=globalThis.__Stripe;").replace(/^import \{ createClient \}.*$/m,"const createClient=globalThis.__db;");
+async function load(n){let s=fs.readFileSync(path.join(root,"supabase/functions",n,"index.ts"),"utf8").replace(/^import Stripe.*$/m,"const Stripe=globalThis.__Stripe;").replace(/^import \{ createClient \}.*$/m,"const createClient=globalThis.__db;").replace(/await import\("npm:nodemailer@[\d.]+"\)/,"globalThis.__mail");
   const p=path.join(dir,n+".gen.mjs");fs.writeFileSync(p,stripTypeScriptTypes(s,{mode:"transform"}));await import(pathToFileURL(p));return handler}
 const post=(h,b)=>h(new Request("http://x",{method:"POST",headers:{authorization:"x","stripe-signature":"s"},body:JSON.stringify(b)}));
 let bad=0;const ck=(n,ok,i)=>{console.log((ok?"PASS ":"FAIL ")+n,ok?"":JSON.stringify(i));if(!ok)bad++};
@@ -21,6 +23,42 @@ subs={sub_1:sub("trialing")};await post(st,co);ck("Stripe: coming back turns Pro
 r=await post(st,{type:"customer.subscription.updated",data:{object:{...sub("active"),id:"sub_9",customer:"cus_other"}}});ck("Stripe: an unknown customer changes nobody",r.status===200&&rows[0].stripe_customer==="cus_1",rows);
 rows=[{id:U,pro:true,plan:"comp",pro_until:null,stripe_customer:null}];subs={sub_1:sub("trialing")};await post(st,co);subs={sub_1:sub("canceled")};await post(st,{type:"customer.subscription.deleted",data:{object:sub("canceled")}});
 ck("Stripe: free Pro survives paying and canceling",rows[0].pro&&rows[0].plan==="comp"&&rows[0].pro_until===null&&rows[0].stripe_subscription==="sub_1",rows);
+// trial reminder. The trial ends 3 days from now; "today" is pinned so the dates in the email can be checked word for word.
+const realNow=Date.now,T0=Date.parse("2027-01-01T08:16:00Z"),E=Date.parse("2027-01-04T08:15:57Z")/1000;Date.now=()=>T0;
+const tr=(x={},cents=400,iv="month")=>({...sub("trialing",iv),trial_start:E-7*86400,trial_end:E,cancel_at_period_end:false,cancel_at:null,canceled_at:null,discounts:[],metadata:{},items:{data:[{price:{unit_amount:cents,recurring:{interval:iv}}}]},...x});
+const fire=async s=>{rows=[{id:U,pro:true,plan:"month",stripe_customer:"cus_1"}];subs={sub_1:s};sent=[];const r=await post(st,{type:"customer.subscription.trial_will_end",data:{object:s}});return {status:r.status,body:await r.text(),n:sent.length,m:sent[0]||{}}};
+let q=await fire(tr());
+ck("Reminder: monthly wording is exactly what Marcus approved",q.n===1&&q.m.to==="m@example.com"&&q.m.from.address==="marcus@chesssplits.com"&&q.m.subject==="Your ChessSplits trial ends on Monday, January 4"&&q.m.text===
+`Hi,
+
+Your free trial ends on Monday, January 4. Your card will then be charged $4, plus sales tax where it applies, and the same every month until you cancel.
+
+Want to keep going? You don't need to do anything.
+
+Not for you? Cancel by Sunday, January 3 and you won't be charged:
+
+1. Open Manage plan: https://billing.stripe.com/p/login/6oU3cxezGgvx3N58Ai5ZC00
+2. Sign in with this email address.
+3. Choose Cancel plan.
+
+You keep full access until the trial ends either way.
+
+Any questions, just reply to this email.
+
+Marcus, ChessSplits`,q);
+q=await fire(subs.sub_1);ck("Reminder: a repeat of the same message sends nothing",q.n===0&&q.body.includes("already sent"),q);
+q=await fire(tr({},3500,"year"));ck("Reminder: yearly wording",q.m.text?.includes("charged $35, plus sales tax where it applies, and the same once a year until you turn off renewal."),q);
+q=await fire(tr({cancel_at_period_end:true}));ck("Reminder: not sent after canceling",q.n===0&&q.status===200,q);
+q=await fire(tr({cancel_at:E,canceled_at:1}));ck("Reminder: not sent when an end date is set",q.n===0,q);
+q=await fire(tr({trial_start:E-14*86400}));ck("Reminder: not sent for 14-day trials",q.n===0,q);
+q=await fire(tr({status:"active"}));ck("Reminder: not sent once the trial is over",q.n===0,q);
+q=await fire(tr({trial_end:T0/1000+3600}));ck("Reminder: not sent when it's too late to cancel by the day before",q.n===0,q);
+q=await fire(tr({discounts:["di_1"]}));ck("Reminder: with a discount it doesn't claim the full price",q.m.text?.includes("$4 minus your discount"),q);
+cust={email:"m@example.com",address:{country:"US",postal_code:"96815"}};q=await fire(tr());ck("Reminder: Hawaii gets its own, earlier dates",q.m.text?.includes("ends on Sunday, January 3")&&q.m.text.includes("Cancel by Saturday, January 2"),q);
+cust={email:null};q=await fire(tr());ck("Reminder: no email address, no crash",q.n===0&&q.status===200,q);cust={email:"m@example.com"};
+mailDown=true;q=await fire(tr());ck("Reminder: if mail is down, Stripe is told to try again and Pro stays on",q.status===500&&rows[0].pro===true&&!subs.sub_1.metadata.trial_reminder,q);mailDown=false;
+noRecord=true;q=await fire(tr());ck("Reminder: sent but not recorded still counts as done, so it isn't sent twice",q.status===200&&q.n===1,q);noRecord=false;
+Date.now=realNow;
 const rc=await load("revenuecat-webhook"),ev=(type,ms)=>({event:{type,app_user_id:U,expiration_at_ms:Date.now()+ms,product_id:"pro_yearly",entitlement_ids:["chesssplits_pro"]}});
 rows=[{id:U,pro:false,plan:null,pro_until:null,stripe_subscription:null}];await post(rc,ev("INITIAL_PURCHASE",1e9));ck("iPhone: buying turns Pro on",rows[0].pro&&rows[0].plan==="year",rows);
 await post(rc,ev("EXPIRATION",-1000));ck("iPhone: Pro turns off when it expires",rows[0].pro===false,rows);
