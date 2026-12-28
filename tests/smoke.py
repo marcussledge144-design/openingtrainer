@@ -477,6 +477,7 @@ if __name__ == "__main__":
     cnt = {k: sum(1 for b in bugs if b["sev"] == k) for k in order}
     for x in res: print(x["config"], {k: v["ok"] for k, v in x["flows"].items()})
     print("BUGS", cnt)
-    for b in bugs:
-        if b["sev"] != "minor": print(b["sev"].upper(), b["config"], b["flow"], "-", b["msg"])
+    for b in bugs: print(b["sev"].upper(), b["config"], b["flow"], "-", b["msg"])
+    if os.environ.get("GITHUB_ACTIONS"):   # show the first few on the run page, readable without opening the log
+        for b in bugs[:9]: print("::error title=%s %s %s::%s" % (b["sev"], b["config"], b["flow"], str(b["msg"]).replace("%", "%25").replace("\r", " ").replace("\n", "%0A")[:900]))
     sys.exit(1 if cnt["blocker"] or cnt["major"] or ("--strict" in sys.argv and cnt["minor"]) else 0)  # --strict: deploy rule is 0/0/0
