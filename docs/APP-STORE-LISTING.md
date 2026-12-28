@@ -13,14 +13,13 @@ The free week shows on yearly too (Marcus checked on build 4). Version 1.0, Pro 
 draft submission and Apple's Submit for Review button is active. To change the app or a subscription now, it may have to come out
 of the draft first.
 
+Apple's server notifications are on since Dec 27: Marcus pasted RevenueCat's address (it holds a private token, so don't print it)
+into App Information > App Store Server Notifications, both Production and Sandbox.
+
 **Still open before submitting:**
 - The `app-store` branch must be live on chesssplits.com (terms, refunds and privacy pages).
 - EU Digital Services Act (App Compliance page): the account says "non-trader". Selling subscriptions usually makes you a trader;
   Marcus decides, or leaves the EU out at launch.
-- Recommended: Apple's server notifications are off, so RevenueCat (and our webhook) hears about subscription changes late.
-  Marcus copies the "Apple Server Notification URL" (RevenueCat > Apps > ChessSplits (App Store); press Reveal; it holds a private
-  token, so don't print it) into App Information > App Store Server Notifications, both Production and Sandbox. RevenueCat's
-  one-click "Apply in App Store Connect" button isn't on our page (no App Store Connect API key is uploaded there).
 - Version 1.0 is set to release automatically once approved.
 - Optional: a Vietnam game license can be added on App Compliance (the app is listed under Games).
 
