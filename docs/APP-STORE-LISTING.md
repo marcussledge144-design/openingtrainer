@@ -9,14 +9,14 @@ off, and the subscription group's display name, now "ChessSplits Pro" (back in t
 Also Dec 27: review contact saved, download price $0.00, 174 countries (all but China mainland, Marcus's choice: China needs a
 Security Assessment and an AI-content declaration), and build 4 attached to version 1.0. **Not submitted.**
 
+The free week shows on yearly too (Marcus checked on build 4). Version 1.0, Pro Monthly, Pro Yearly and the group are all in the
+draft submission and Apple's Submit for Review button is active. To change the app or a subscription now, it may have to come out
+of the draft first.
+
 **Still open before submitting:**
 - The `app-store` branch must be live on chesssplits.com (terms, refunds and privacy pages).
 - EU Digital Services Act (App Compliance page): the account says "non-trader". Selling subscriptions usually makes you a trader;
   Marcus decides, or leaves the EU out at launch.
-- Yearly free week: set up the same way as monthly in App Store Connect, but on Dec 25 Apple told the app there was no offer on
-  yearly. Check the yearly plan on the paywall in build 4; if it's still missing, end the yearly offer and make it again.
-- Last step: add version 1.0, Pro Monthly and Pro Yearly to the draft submission (each has its own "Add for Review"; the group is
-  already in it), then Submit for Review. Do this after the yearly offer is settled.
 - Recommended: Apple's server notifications are off, so RevenueCat (and our webhook) hears about subscription changes late.
   Marcus copies the "Apple Server Notification URL" (RevenueCat > Apps > ChessSplits (App Store); press Reveal; it holds a private
   token, so don't print it) into App Information > App Store Server Notifications, both Production and Sandbox. RevenueCat's
