@@ -14,7 +14,7 @@ payment and engine-licence decisions, are in `docs/APP-STORE.md`.
 | `src/build_app.py` | Copies the built site into `www/` (16.8 MB). Leaves out `puzzles/r2` (269 MB); the app loads those from chesssplits.com. |
 | `ios/` | The Xcode project (Swift Package Manager, no CocoaPods). Icon, launch screen, Info.plist, Sign in with Apple entitlement, privacy manifest (`PrivacyInfo.xcprivacy`, matches the App Privacy answers). |
 | `codemagic.yaml` | Cloud build on Codemagic's Macs, uploads to TestFlight. Marcus doesn't need a Mac. |
-| `supabase/functions/revenuecat-webhook/` | Turns `profiles.pro` on and off for App Store subscriptions (Stripe's webhook does it for the web). Deployed Dec 24 (verify_jwt off; it checks the `REVENUECAT_WEBHOOK_AUTH` header itself). |
+| `supabase/functions/revenuecat-webhook/` | Turns `profiles.pro` on and off for App Store subscriptions (Stripe's webhook does it for the web). Deployed Dec 24, account moves added Dec 30 (version 5; verify_jwt off; it checks the `REVENUECAT_WEBHOOK_AUTH` header itself). |
 | `tests/native.py` | Runs the app-only code in a normal browser with fake iPhone plugins. Runs in CI. |
 
 ## What the app does differently from the website
@@ -112,8 +112,9 @@ None of these can be done for you: they need your Apple ID, your card or bank de
 
 | Build | Version | Commit | What's in it |
 |---|---|---|---|
-| 4 | 1.0 | c1715be | Submitted for review Dec 27, 2026. The old look |
+| 4 | 1.0 | c1715be | Submitted for review Dec 27, 2026; sent back Dec 28 for more information (`docs/APP-REVIEW-REPLY.md`). The old look |
 | 5 | 1.0.1 | 774882e (tag `ios-v1.0.1`) | The new look, simple opening lessons, 127 openings, bug fixes |
+| 6 | 1.0.1 | ee3abfe (tag `ios-v1.0.1-6`) | 175 openings, the ?v=49 sign-up screens with Apple's own price, Manage plan goes to Apple instead of Stripe. The one to resubmit |
 
 ### 5. Before you submit for review
 - Test on your iPhone through TestFlight: buy (sandbox, free), Restore purchases, Apple sign-in, Google sign-in, the reminder.

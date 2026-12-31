@@ -91,7 +91,7 @@ $4.00 and $35.00 and you pick other prices, change the "PRICE" paragraph to matc
 
 > Openings are much simpler to learn. The coach shows you one move at a time and says why, then you play the line from memory.
 >
-> There are 27 more openings, 127 in all, each with its traps and what to do next.
+> There are 75 more openings, 175 in all, each with its traps and what to do next.
 >
 > The app has a cleaner look, with real boards and pieces that are easier to see. We also fixed a lot of small bugs, including one that sometimes named the wrong side to move.
 
