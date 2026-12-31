@@ -1009,7 +1009,8 @@ details.bch>summary:focus-visible,details.paste>summary:focus-visible{outline:2p
 /* one-tap sign-in */
 .oauth-row{display:flex;flex-direction:column;gap:8px;margin:4px 0 0}
 .btn.oauth{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;font-weight:700}
-.btn.oauth.apple{background:#fff;color:#000;border-color:#fff}
+.btn.oauth.apple{background:#000;color:#fff;border-color:#000} /* Apple's two allowed looks: black on light screens, white on dark ones */
+html[data-theme="dark"] .btn.oauth.apple{background:#fff;color:#000;border-color:#fff}
 .btn.oauth.google{background:#fff;color:#1f1f1f;border-color:#dadce0}
 .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:14px 0 0}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -1895,11 +1896,39 @@ function habitNote(g,j){var hs=g.an.habits||[],x=hs.filter(function(y){return y.
 /* ---------- book moves: positions from the opening database (3,865 named lines) ---------- */
 var BOOK=null,BOOKP=null;
 function bkKey(fen){return fen.split(" ").slice(0,3).join(" ")}
+/* Replays opening lines without the full chess engine. chess.js works out every legal move to read one move, which froze the
+   page for 10-20 seconds over all our opening lines. at(key, san) runs before each move with the position's key (the first 3
+   FEN fields, like fkey/bkKey); returns the key after the last move, or null if a move can't be read. tests/book.mjs checks
+   that it matches chess.js on every opening line we ship. */
+function bookPlay(sans,at){
+  var B="rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR".split(""),w=true,ca="KQkq",F="abcdefgh";
+  var ST={n:[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],b:[[1,1],[1,-1],[-1,1],[-1,-1]],r:[[1,0],[-1,0],[0,1],[0,-1]]};ST.q=ST.k=ST.b.concat(ST.r);
+  function key(){var s="",e=0;for(var i=0;i<64;i++){if(B[i]===".")e++;else{if(e){s+=e;e=0}s+=B[i]}if(i%8===7){if(e){s+=e;e=0}if(i<63)s+="/"}}return s+(w?" w ":" b ")+(ca||"-")}
+  // squares holding a piece p (letter with its color) that reaches square t in a straight line, or by a knight or king step
+  function from(p,t){var k=p.toLowerCase(),one=k==="n"||k==="k",out=[];ST[k].forEach(function(d){var x=t%8+d[0],y=(t>>3)+d[1];
+    while(x>=0&&x<8&&y>=0&&y<8){var q=B[y*8+x];if(q!=="."){if(q===p)out.push(y*8+x);break}if(one)break;x+=d[0];y+=d[1]}});return out}
+  function my(k){return w?k.toUpperCase():k} function opp(k){return w?k:k.toUpperCase()}
+  function safe(f,t){var a=B[f],b=B[t],K=B.indexOf(my("k")),r;B[f]=".";B[t]=a;if(K===f)K=t;
+    r=!["q","r","b","n"].some(function(k){return from(opp(k),K).length});B[f]=a;B[t]=b;return r}
+  for(var i=0;i<sans.length;i++){
+    var s=sans[i].replace(/[+#!?]/g,""),m,f=-1,t,r0=w?56:0;at(key(),sans[i]);
+    if(/^O-O/.test(s)){var L=s==="O-O-O",kf=r0+4;if(B[kf]!==my("k"))return null;
+      B[kf]=".";B[r0+(L?0:7)]=".";B[r0+(L?2:6)]=my("k");B[r0+(L?3:5)]=my("r");ca=ca.replace(w?/[KQ]/g:/[kq]/g,"")}
+    else{if(!(m=/^([KQRBN]?)([a-h]?)([1-8]?)x?([a-h])([1-8])(?:=([QRBN]))?$/.exec(s)))return null;
+      t=(8-m[5])*8+F.indexOf(m[4]);
+      if(m[1]){var c=from(my(m[1].toLowerCase()),t).filter(function(q){return(!m[2]||q%8===F.indexOf(m[2]))&&(!m[3]||8-(q>>3)===+m[3])});
+        if(c.length>1)c=c.filter(function(q){return safe(q,t)});if(c.length!==1)return null;f=c[0]}
+      else{var d=w?8:-8;if(m[2]){f=((t+d)>>3)*8+F.indexOf(m[2]);if(B[t]===".")B[t+d]="."}else f=B[t+d]===my("p")?t+d:t+2*d;
+        if(B[f]!==my("p"))return null}
+      var P=B[f];B[f]=".";B[t]=m[6]?my(m[6].toLowerCase()):P;
+      if(m[1]==="K")ca=ca.replace(w?/[KQ]/g:/[kq]/g,"");
+      [[56,"Q"],[63,"K"],[0,"q"],[7,"k"]].forEach(function(z){if(f===z[0]||t===z[0])ca=ca.replace(z[1],"")})}
+    w=!w}
+  return key()}
 function bookLoad(){if(BOOK)return Promise.resolve(BOOK);if(BOOKP)return BOOKP;
   BOOKP=getJSON("openings-db.json").then(function(d){var pos={},nm={};
-    d.forEach(function(x){var c=new Chess(),ms=x[2].split(" ");for(var i=0;i<ms.length;i++){var k0=bkKey(c.fen()),m=c.move(ms[i]);if(!m)break;var k=bkKey(c.fen());
-      var p0=pos[k0]=pos[k0]||{};p0[m.san]=(p0[m.san]||0)+1;if(!pos[k])pos[k]={};
-      if(i===ms.length-1){if(!nm[k]||x[1].length<nm[k].length)nm[k]=x[1]}}});
+    d.forEach(function(x){var k=bookPlay(x[2].split(" "),function(k0,san){var p0=pos[k0]=pos[k0]||{};p0[san]=(p0[san]||0)+1});
+      if(!k)return;if(!pos[k])pos[k]={};if(!nm[k]||x[1].length<nm[k].length)nm[k]=x[1]});
     BOOK={pos:pos,name:nm};return BOOK}).catch(function(e){BOOKP=null;throw e});return BOOKP}
 function bookMark(g){var an=g.an;if(an.bookDone||!BOOK)return;an.bookEnd=0;an.names=[];var name=null;
   for(var j=0;j<g.hist.length;j++){var k=bkKey(g.fens[j+1]);if(!BOOK.pos[k])break;an.cls[j]="book";an.loss[j]=0;if(BOOK.name[k])name=BOOK.name[k];an.names[j]=name;an.bookEnd=j+1}
@@ -2398,8 +2427,7 @@ var TREE=null;
 function buildTree(){
   TREE={};
   OPENINGS.forEach(function(o){o.lines.forEach(function(l){
-    var c=new Chess();
-    l.m.split(/\s+/).forEach(function(t){var k=fkey(c.fen());(TREE[k]=TREE[k]||{})[ms(t)]=1;c.move(t)});
+    bookPlay(l.m.split(/\s+/),function(k,t){(TREE[k]=TREE[k]||{})[ms(t)]=1});
   })});
 }
 function splitGames(txt){
@@ -6739,6 +6767,7 @@ body:has(#tab-basics:not([hidden]) #bLesson:not([hidden])) #homeBtn{display:none
 #goalOut .lines button{min-height:44px}
 #acct .x,#acct [aria-label="Close"],#setup .x{min-width:44px;min-height:44px}
 .closex{min-width:44px;min-height:44px}
+.closex+h2{padding-right:52px} /* long titles wrap before the close button */
 #acct a[href*="privacy"],#tab-basics p a{display:inline-block;padding:13px 4px;margin:-13px -4px}
 /* ===== Prompt 13: the Learn mountain ===== */
 .mtn{list-style:none;margin:8px 0 0;padding:0}

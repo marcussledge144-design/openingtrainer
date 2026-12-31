@@ -3,19 +3,22 @@
 Apple rejected 1.0 (build 4) under Guideline 2.1, "Information Needed". It found no fault in the app. It wants seven answers and a
 screen recording from a real iPhone, sent as a reply in App Store Connect and also pasted into the App Review notes.
 
-**Order:** new build 1.0.1 (6) on TestFlight, then the recording, then the reply. Don't resubmit build 4: after a purchase it told
-people to manage their plan on Stripe's page, which App Store rule 3.1.1 doesn't allow. Build 6 fixes that.
+**Order:** a new build 1.0.1 (7) on TestFlight, then the recording, then the reply. Don't record or resubmit build 6: importing games
+in it freezes the app for 20 seconds or more (found Dec 31 while making the practice video; fixed after build 6 was made). Build 4 sent
+people to Stripe's page to manage their plan, which App Store rule 3.1.1 doesn't allow.
 
 ## The recording (about 4 minutes, Marcus)
 
+**Watch the practice video first:** `marketing/private/app-review/practice-walkthrough.mp4` (3 minutes, on Marcus's computer only). It shows
+every tap below. It was made on a computer, so never send it to Apple.
+
 **Before you start**
 1. Settings > General > Software Update: install any update. Apple asks for the latest iOS. Note the version number for the reply.
-2. In TestFlight, install ChessSplits **1.0.1 (6)**.
-3. Delete ChessSplits from the phone, then install it again from TestFlight, so it opens like it does for a new person. Your
-   progress is saved in your account.
-4. Turn on Do Not Disturb, so no messages show up in the video.
-5. Pick an email address that has **never** been used on ChessSplits and that you can open on the phone. With Gmail, you can add
-   `+review` before the `@` in your own address.
+2. Delete ChessSplits from the phone, then install the newest build, **1.0.1 (7)**, from TestFlight, so it opens like it does for a new
+   person. Your progress is saved in your account.
+3. Turn on Do Not Disturb, so no messages show up in the video.
+4. Pick an email address that has **never** been used on ChessSplits. With Gmail, you can add `+review` before the `@` in your own
+   address. Open that inbox on your computer, so you can read the code there and your inbox stays out of the video.
 
 **Important: use only that new email in the recording.** Don't tap Continue with Apple or Continue with Google. Those open your
 real account, and the last step deletes the account you're signed in to.
@@ -27,13 +30,15 @@ real account, and the last step deletes the account you're signed in to.
 3. On the trial screen, leave Yearly picked and tap the big button. It says "Subscribe for $35.00 a year", because your Apple
    Account already had its free week.
 4. Type the new email, tap Email me a code, type the code, and tap Sign in.
-5. Tap the big button again if Apple's sheet doesn't open by itself. Confirm on Apple's sheet. TestFlight purchases are free.
-6. Play a few moves of the first lesson.
-7. Puzzles tab: solve one puzzle.
-8. Practice tab: open any opening and play a few moves.
-9. More > Review my games: pick Lichess, type `maia1`, tap Import my games, and open one game.
-10. More > Manage plan: it should open Apple's page, not Stripe's. Close it.
-11. Account icon (top right) > Delete my account > Tap again to delete everything. Wait for "Your account is deleted."
+5. Apple's window opens. If it doesn't, tap the big button again. Confirm it. TestFlight purchases are free.
+6. Tap Start: The rook > Start. Tap the rook, then a star. Do that twice, then tap All lessons at the top.
+7. Puzzles > Start rated puzzles. Solve one, scroll to the top and tap Puzzles.
+8. Practice > London System. Tap Next three times, then the back arrow at the top.
+9. More > scroll down > Review my games. Leave Lichess picked, type `maia1`, tap Import my games and open one game. Step through a
+   few moves with the arrow under the board, then tap Home at the top.
+10. More > scroll down > Manage plan. It should open Apple's page, not Stripe's. Close it.
+11. Person icon (top right) > check that it shows the new email > Delete my account > Tap again to delete everything. Wait for "Your
+    account is deleted."
 12. Stop the recording.
 
 If anything looks wrong on the way, stop and tell Claude. Don't send that recording.
@@ -43,7 +48,7 @@ If anything looks wrong on the way, stop and tell Claude. Don't send that record
 Change `[iOS version]` first.
 
 ```text
-Hello, and thank you for reviewing ChessSplits. Our answers are below and in the App Review notes. We've also uploaded a new build, 1.0.1 (6), and the recording shows that build.
+Hello, and thank you for reviewing ChessSplits. Our answers are below and in the App Review notes. We've also uploaded a new build, 1.0.1 (7), and the recording shows that build.
 
 1. SCREEN RECORDING
 Attached, recorded on an iPhone running iOS [iOS version]. It starts with opening the app and shows first-time setup, creating an account, buying a subscription, a lesson, a puzzle, an opening lesson, game review, managing the plan and deleting the account. The Apple Account in the recording had already used its free trial, so the button shows the price. New subscribers see "Start 7-day free trial". Members can't see or contact each other in the app, so there is no user-generated content to report or block.
@@ -63,13 +68,14 @@ ChessSplits teaches chess to beginners and improving players. Many beginners kee
 - To delete an account, tap the account icon at the top right, then Delete my account, then tap again to confirm.
 
 4. EXTERNAL SERVICES
-- Supabase: accounts, saved progress and sign-in codes
-- Sign in with Apple and Google sign-in
+- Supabase: accounts and saved progress
+- Sign in with Apple
+- Google: Google sign-in, and sending the sign-in code emails
 - Apple In-App Purchase, with RevenueCat to check subscription status
 - Lichess and Chess.com: public games, only when someone enters a username
 - chesssplits.com, hosted by Cloudflare: extra puzzle files, legal pages and help
 - Stockfish, an open-source chess engine that runs on the device
-The app uses no AI services, ads or tracking. People who subscribed on our website can sign in to the app; Stripe handles those payments on the website only.
+The app uses no AI services, ads or tracking. People who subscribed on our website can sign in to the app; Stripe handles those payments, and Resend emails their trial reminders, on the website only.
 
 5. REGIONS
 The app works the same in every region where it's offered. It is in English, and prices appear in the local currency. It isn't offered in China mainland.
@@ -82,6 +88,8 @@ One auto-renewing subscription, ChessSplits Pro, monthly ($4 in the US) or yearl
 ```
 
 ## In App Store Connect, before resubmitting
-- Change the version from 1.0 to 1.0.1 and attach build 6. (Seen Dec 30: the Version box on the rejected version can be edited.)
-- Replace the screenshots with the new ones in `brand/appstore/`, scaled to 1206 × 2622. The ones there show the old design.
-- Paste the reply into the App Review notes, attach the recording, and send the reply. Marcus says when to send it.
+- Done Dec 31 on Apple's version page, saved, nothing sent: version 1.0.1, build 6 attached, the six new screenshots, and these answers in
+  the review notes. Both subscriptions are still in the submission.
+- When build 7 arrives: swap it in for build 6, and change "1.0.1 (6)" to "1.0.1 (7)" in the first line of the review notes.
+- Then attach the recording and send the reply. Marcus says when. Buttons seen on Apple's pages (Dec 31, none pressed): "Update Review" on
+  the version page; "Reply to App Review" and "Resubmit to App Review" (gray until something changes) under App Review > the submission.

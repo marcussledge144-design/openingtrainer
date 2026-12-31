@@ -142,6 +142,16 @@ with sync_playwright() as pw:
         check("delete account warns the App Store plan keeps running", False, "no delete button found")
     # Apple button: in the app when Supabase has Apple on; on the website only once APPLE_WEB is on
     check("Apple sign-in button shows in the app", 'data-oauth="apple"' in pg.evaluate("__nt.oauth({apple:true,google:true})"))
+    # the Apple button stands out from the window behind it in both looks, and the title stays clear of the close button
+    for th in ("light", "dark"):
+        c = br.new_context(viewport={"width": 390, "height": 844}); c.add_init_script(STUB)
+        c.route("**/auth/v1/settings", lambda r: r.fulfill(status=200, content_type="application/json", body='{"external":{"apple":true,"google":true}}'))
+        p = c.new_page(); p.goto(URL); p.wait_for_timeout(400); p.evaluate(SETUP); p.evaluate("t=>{const s=JSON.parse(localStorage.ot_setup);s.theme=t;localStorage.setItem('ot_setup',JSON.stringify(s))}", th)
+        p.reload(); p.wait_for_timeout(1500); p.evaluate("__t.acctOpen('Create your account first')"); p.wait_for_timeout(600)
+        r = p.evaluate("""()=>{const b=document.querySelector('#acct .oauth.apple'),x=document.querySelector('#acct .box'),h=x.querySelector('h2'),c=x.querySelector('.closex').getBoundingClientRect(),g=document.createRange();g.selectNodeContents(h);
+          const lum=e=>{const v=getComputedStyle(e).backgroundColor.match(/[\d.]+/g).slice(0,3).map(n=>{n/=255;return n<=.03928?n/12.92:((n+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]},p=lum(b),q=lum(x);
+          return {theme:document.documentElement.dataset.theme||'light',ratio:(Math.max(p,q)+.05)/(Math.min(p,q)+.05),hit:[...g.getClientRects()].some(t=>t.right>c.left&&t.left<c.right&&t.bottom>c.top&&t.top<c.bottom)}}""")
+        check("Apple button stands out and the title clears the close button (%s)" % th, r["theme"] == th and r["ratio"] >= 3 and not r["hit"], r); c.close()
     # Google sign-in leaves with the app's return address
     pg.evaluate("localStorage.removeItem('ot_sess')"); pg.reload(); pg.wait_for_timeout(1500)
     pg.evaluate("(()=>{const b=document.createElement('button');b.dataset.oauth='google';document.body.appendChild(b);b.click()})()"); pg.wait_for_timeout(300)

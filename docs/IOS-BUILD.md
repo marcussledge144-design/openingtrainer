@@ -114,7 +114,7 @@ None of these can be done for you: they need your Apple ID, your card or bank de
 |---|---|---|---|
 | 4 | 1.0 | c1715be | Submitted for review Dec 27, 2026; sent back Dec 28 for more information (`docs/APP-REVIEW-REPLY.md`). The old look |
 | 5 | 1.0.1 | 774882e (tag `ios-v1.0.1`) | The new look, simple opening lessons, 127 openings, bug fixes |
-| 6 | 1.0.1 | ee3abfe (tag `ios-v1.0.1-6`) | 175 openings, the ?v=49 sign-up screens with Apple's own price, Manage plan goes to Apple instead of Stripe. The one to resubmit |
+| 6 | 1.0.1 | ee3abfe (tag `ios-v1.0.1-6`) | 175 openings, the ?v=49 sign-up screens with Apple's own price, Manage plan goes to Apple instead of Stripe. Don't resubmit: importing games freezes it for 20 seconds or more (fixed after this build), and Continue with Apple has no visible edge on the light theme |
 
 ### 5. Before you submit for review
 - Test on your iPhone through TestFlight: buy (sandbox, free), Restore purchases, Apple sign-in, Google sign-in, the reminder.
