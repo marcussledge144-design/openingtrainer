@@ -59,7 +59,7 @@
    "id": "sveshnikov-main-bxf6",
    "n": "Main Line: 9.Bxf6",
    "m": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Bxf6 gxf6 Nd5 f5 Bd3 Be6 O-O Bxd5 exd5 Ne7 c3 Bg7 Qh5 e4 Bc2 O-O Rae1 Qc8",
-   "end": "Push ...b4 to open the queenside, and keep the e4 pawn guarded by ...f5. Your g7 bishop is strong once the center opens."
+   "end": "Your e4 and f5 pawns cramp White. Bring the knight to g6 and then f4, where it can bother the queen."
   },
   {
    "id": "sveshnikov-6nxc6",
@@ -87,9 +87,9 @@
   },
   {
    "id": "sveshnikov-bowdler",
-   "n": "vs 2.Bc4 and 3.Bc4",
+   "n": "vs an early Bc4",
    "m": "e4 c5 Bc4 Nc6 Nf3 e6 O-O d5 exd5 exd5 Bb5 Bd6 d4 Nf6 dxc5 Bxc5 Nbd2 O-O Nb3 Bb6",
-   "end": "Play ...Bg4 and ...Re8, and keep the d4 pawn protected. Your pieces are freer than White's, so look for active moves."
+   "end": "Your active pieces make up for the lone d5 pawn. Jump to ...Ne4, and get the c8 bishop out to g4."
   },
   {
    "id": "sveshnikov-alapin",
@@ -125,13 +125,13 @@
    "id": "sveshnikov-bc4-old",
    "n": "3.Bc4 vs the Old Sicilian",
    "m": "e4 c5 Nf3 Nc6 Bc4 e6 O-O Nf6 d3 d5 exd5 exd5 Bb3 Be7",
-   "end": "Black takes the center with ...d5 and gets easy development against the bishop on c4."
+   "end": "Bring your bishop to e6 to back up the d5 pawn, then castle. A rook on c8 will later support your c5 pawn."
   },
   {
    "id": "sveshnikov-nc3-old",
    "n": "3.Nc3 vs the Old Sicilian",
    "m": "e4 c5 Nf3 Nc6 Nc3 e5 Bc4 Be7 d3 d6 O-O Nf6 Nd2 O-O",
-   "end": "Black sets up the Sveshnikov-style pawn on e5 with a solid center. Play ...d6 and ...Nf6."
+   "end": "Your center is solid. Offer the c4 bishop a trade with ...Be6, or play ...a6 and ...Rb8 to prepare ...b5."
   },
   {
    "id": "sveshnikov-closed-nf3",
@@ -143,14 +143,14 @@
    "id": "sveshnikov-closed-bc4",
    "n": "vs Closed 3.Bc4",
    "m": "e4 c5 Nc3 Nc6 Bc4 e6 f4 Nge7 Nf3 d5 exd5 exd5 Bb5 a6",
-   "end": "Black counters in the center with ...d5, opening lines for the pieces.",
+   "end": "If Bxc6+ comes, take back with your e7 knight to keep your pawns healthy. Then ...Be7 and castle.",
    "rare": true
   },
   {
    "id": "sveshnikov-smithmorra-qxd4",
    "n": "vs 3.Qxd4",
    "m": "e4 c5 d4 cxd4 Qxd4 Nc6 Qd1 Nf6 Nc3 e5 Bc4 Be7 Nf3 d6 O-O O-O",
-   "end": "White lost time with the queen. Build the e5 and d6 center and castle.",
+   "end": "Play ...h6 to keep White's pieces off g5, then ...Be6 to challenge the c4 bishop. Watch for a knight landing on d5.",
    "rare": true
   },
   {
@@ -176,13 +176,13 @@
    "id": "sveshnikov-oldsic-c3",
    "n": "4.c3 vs the Old Sicilian",
    "m": "e4 c5 Nf3 Nc6 Bc4 e6 c3 Nf6 d3 d5 exd5 exd5 Bb3 Be7",
-   "end": "Black takes the center with ...d5 and develops easily."
+   "end": "Get your king castled, then bring the c8 bishop to f5 to hit the d3 pawn. Your d5 pawn gives you room."
   },
   {
    "id": "sveshnikov-oldsic-nc3",
    "n": "4.Nc3 vs the Old Sicilian",
    "m": "e4 c5 Nf3 Nc6 Bc4 e6 Nc3 Nf6 d3 d5 exd5 exd5 Bb3 Be7",
-   "end": "Black takes the center with ...d5 and develops easily."
+   "end": "Castle first, then ...Re8 puts your rook on the open e-file. A quiet ...h6 keeps White's pieces off g5."
   },
   {
    "id": "sveshnikov-oldsic-d4",
@@ -194,19 +194,19 @@
    "id": "sveshnikov-bowdler-d3",
    "n": "2.Bc4 and 3.d3",
    "m": "e4 c5 Bc4 Nc6 d3 e6 Nf3 Nf6 O-O d5 exd5 exd5 Bb3 Be7",
-   "end": "Black takes the center with ...d5 and develops easily."
+   "end": "Develop with ...Be6 and castle. Your c5 and d5 pawns give you space, so keep them backing each other up."
   },
   {
    "id": "sveshnikov-bowdler-nc3",
    "n": "2.Bc4 and 3.Nc3",
    "m": "e4 c5 Bc4 Nc6 Nc3 e6 Nf3 Nf6 O-O d5 exd5 exd5 Bb3 Be7",
-   "end": "Black takes the center with ...d5 and develops easily."
+   "end": "If White strikes with d4, push past with ...c4 to chase the b3 bishop, then castle. ...Qb6 can later guard c6."
   },
   {
    "id": "sveshnikov-bowdler-qf3",
    "n": "2.Bc4 and 3.Qf3",
    "m": "e4 c5 Bc4 Nc6 Qf3 e6 Ne2 Nf6 d3 d5 exd5 exd5 Bb3 Be7",
-   "end": "Black takes the center with ...d5 and develops easily.",
+   "end": "White's queen is eyeing d5. Castle first, then ...Re8 takes the open e-file. Be ready to guard d5 with ...Be6.",
    "rare": true
   }
  ],
@@ -369,7 +369,7 @@
   "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 Re1 e5 Bxc6 dxc6 d3 Qe7 a3 a5 Be3 b6": "Guard c5 with a pawn. Your queenside is now a solid wall.",
   "e4 c5 Nf3 Nc6 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7": "Break the pin: the bishop guards c6, so the knight is free again.",
   "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Nb3 Bb4 Bd3 d5 exd5 Nxd5 Bd2 Nxc3": "Trade knights. Your knight on c3 attacks White's queen, so White has to take back.",
-  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Bxf6 gxf6": "Take back with the g-pawn. Your pawns are doubled, but you get both bishops and an open g-file.",
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Bxf6 gxf6": "Take back with the g-pawn. Your pawns are doubled, but you get both bishops and a half-open g-file.",
   "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7": "Develop the bishop and get ready to castle. If White takes on f6, your bishop takes back.",
   "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Nd5 Nxd5 exd5 Nb8 c4 Be7": "Develop the bishop and get ready to castle. Your plan is ...f5, pushing on the kingside.",
   "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Nxc6 bxc6 Bc4 Bb4 O-O O-O Bg5 h6": "Ask the bishop a question: retreat, or trade on f6.",

@@ -110,7 +110,7 @@
       "id": "alekhine-3nf3",
       "n": "vs 3.Nf3",
       "m": "e4 Nf6 e5 Nd5 Nf3 d6 exd6 exd6 d4 g6 Bc4 Qe7+ Be2 Bg7 c4 Nf6 Nc3 O-O",
-      "end": "Black plays ...d6 and ...g6 with a fianchettoed bishop, then hits White's center with ...c5 or ...Nc6. Trade pieces, because the space White grabbed is easier to attack than to hold."
+      "end": "White has the bigger center. Put your rook on e8 to lean on the e2 bishop's file, then bring the c8 bishop to f5 and keep your queen safe."
     },
     {
       "id": "alekhine-twopawns-nf3",
@@ -120,27 +120,27 @@
     },
     {
       "id": "alekhine-exd6",
-      "n": "vs 5.exd6",
+      "n": "vs 4.exd6",
       "m": "e4 Nf6 e5 Nd5 d4 d6 exd6 cxd6 Nf3 Nf6 Be2 g6 O-O Bg7 c4 d5 Nc3 Nc6 cxd5 Nxd5",
-      "end": "Black recaptures with the c-pawn and develops with ...Nf6 and ...g6. Once White's e-pawn is gone the center is balanced, so play for ...Nc6 and ...Bg7 pressure on d4."
+      "end": "Watch for Qb3 hitting your d5 knight and b7. Trading on c3 is a good answer, then castle and pressure White's d4 pawn."
     },
     {
       "id": "alekhine-f4",
-      "n": "vs 5.f4",
+      "n": "vs 4.f4",
       "m": "e4 Nf6 e5 Nd5 d4 d6 f4 dxe5 fxe5 Bf5 Bd3 Bxd3 Qxd3 e6 Nf3 c5 Bg5 Be7 Bxe7 Qxe7",
-      "end": "Take on e5 and hit the center with ...Bf5, ...e6 and ...c5. White has advanced many pawns, so each one that Black attacks must be defended by a piece."
+      "end": "White's d4 and e5 pawns are the targets. Bring a knight to c6, trade on d4 when it helps, and get your king castled."
     },
     {
       "id": "alekhine-balogh",
-      "n": "vs Balogh: 5.Bc4",
+      "n": "vs Balogh: 4.Bc4",
       "m": "e4 Nf6 e5 Nd5 d4 d6 Bc4 Nb6 Bb3 Bf5 exd6 exd6 Ne2 d5 Ng3 Qe7+ Be3 Be6 a4 a5",
-      "end": "Chase the bishop with ...Nb6, then challenge e5 and trade into a position with no weaknesses. White has spent time on the bishop, so Black gets easy development."
+      "end": "Develop the b8 knight to c6 and get ready to castle long, on the queen side. Watch for a White knight heading to f4 to trade off your e6 bishop."
     },
     {
       "id": "alekhine-tate",
-      "n": "vs Tate: 5.a4",
+      "n": "vs Tate: 4.a4",
       "m": "e4 Nf6 e5 Nd5 c4 Nb6 a4 d6 a5 N6d7 exd6 cxd6 d4 g6 h4 h5 Be2 Bg7 Nf3 Nc6",
-      "end": "Black answers 5.a4 with ...d6 and ...N6d7, then breaks with ...g6 and ...Bg7. The a-pawn push weakens b4 and White's queenside, so keep pieces flexible."
+      "end": "White's a5 pawn is far from help, so your c6 knight can grab it if White leaves it loose. Then ...b6 helps support your knights."
     },
     {
       "id": "alekhine-scandi-bc4",
@@ -152,20 +152,20 @@
       "id": "alekhine-krejcik",
       "n": "Rare: 2.Bc4",
       "m": "e4 Nf6 Bc4 Nxe4 Qf3 d5 Bb3 e6 d3 Nc5 d4 Nxb3",
-      "end": "Black wins a pawn on e4 and gets a big center with ...d5 and ...e6. White's bishop and queen are misplaced, so just keep the extra material safe.",
+      "end": "You're ahead in material, but your b3 knight will likely be taken back. Develop with ...c5 and ...Nc6 to hit d4, and keep it calm.",
       "rare": true
     },
     {
       "id": "alekhine-twopawns-exd6",
       "n": "vs Two Pawns: 5.exd6",
       "m": "e4 Nf6 e5 Nd5 c4 Nb6 d4 d6 exd6 cxd6 Nf3 g6 Nc3 Bg7 h3 Nc6 Be2 O-O O-O Bf5",
-      "end": "Recapture with the c-pawn, then ...g6 and ...Bg7 to pressure d4. White's space advantage is smaller now that the e-pawn is gone."
+      "end": "Both sides have castled. If White pushes d5, move the knight to a5 and go after the c4 pawn, which is getting hard to defend."
     },
     {
       "id": "alekhine-twopawns-f4",
       "n": "vs Two Pawns: 5.f4",
       "m": "e4 Nf6 e5 Nd5 c4 Nb6 d4 d6 f4 dxe5 fxe5 Nc6 Nf3 Bg4 Be3 e6 Nc3 Qd7 c5 Nd5",
-      "end": "Take on e5 and hit the center with ...Bf5, ...e6 and ...c5. White has pushed many pawns, so Black's piece play can undermine them."
+      "end": "Develop the f8 bishop to e7 and castle. Then look to attack White's d4 pawn, and keep your knight strong on d5."
     },
     {
       "id": "alekhine-twopawns-nf3-early",
@@ -183,7 +183,7 @@
       "id": "alekhine-scandi-nf3",
       "n": "vs 4.Nf3 in the Scandinavian line",
       "m": "e4 Nf6 Nc3 d5 exd5 Nxd5 Nf3 Bf5 Bc4 Nb6 Bb3 c5 Ne5 e6 g4 Bg6 d3 Bd6",
-      "end": "Black trades on c3, then develops with ...Bg4 or ...e6. The position is equal and solid for Black."
+      "end": "Castle next to get your king safe. If White takes your g6 bishop, recapture with the h-pawn, which opens the h-file for your rook."
     }
   ],
   "notes": {
@@ -571,7 +571,13 @@
     "e4 Nf6 e5 Ne4": "The knight goes forward instead of to d5. It looks active but has very few safe squares.",
     "e4 Nf6 e5 Ne4 d3": "White kicks the knight at once, and it has few good squares.",
     "e4 Nf6 e5 Ne4 d3 Nxf2": "Tempting: the knight grabs a pawn and hits the queen and the h1 rook.",
-    "e4 Nf6 e5 Ne4 d3 Nxf2 Kxf2": "The king simply takes the knight. You got one pawn for a whole piece."
+    "e4 Nf6 e5 Ne4 d3 Nxf2 Kxf2": "The king simply takes the knight. You got one pawn for a whole piece.",
+    "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Bxf3": "Swaps the bishop while your knight on d5 is still attacked by the c4 pawn. White can take back and hit it a second time.",
+    "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Bxf3 Bxf3": "Recaptures and opens the long diagonal. The knight on d5 is hit twice, and the pawn on b7 stands behind it.",
+    "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Bxf3 Bxf3 Nb4": "Saves the knight and clears the bishop's path to b7.",
+    "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Bxf3 Bxf3 Nb4 Bxb7": "Takes the pawn and attacks the rook on a8, which is boxed in by its own knight on b8.",
+    "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Bxf3 Bxf3 Nb4 Bxb7 Nd7": "Lets the queen take back on a8, but a rook for a bishop is still a loss.",
+    "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Bxf3 Bxf3 Nb4 Bxb7 Nd7 Bxa8": "Takes the rook. After ...Qxa8 you are down a rook and a pawn for a bishop."
   },
   "plans": {
     "summary": "Your knight on f6 attacks e4 at once and dares White to chase it with pawns. White gains space, but every pawn move leaves holes behind. Once the knight settles, you strike the pawn center with ...d6, ...c5 or ...f6 and show that it is stretched too far.",
@@ -608,6 +614,12 @@
       "m": "e4 Nf6 e5 Ne4 d3 Nxf2 Kxf2",
       "who": "them",
       "lesson": "After 2.e5, go to d5. If you put the knight on e4 and White plays d3, don't grab on f2: the king just takes it and you are a piece down for a pawn."
+    },
+    {
+      "n": "7...Bxf3? 8.Bxf3: the b7 pawn and the rook",
+      "m": "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Bxf3 Bxf3 Nb4 Bxb7 Nd7 Bxa8",
+      "who": "them",
+      "lesson": "After 7.c4 your knight on d5 is attacked, so move it first with 7...Nb6. Taking on f3 brings White's bishop to the long diagonal and costs the b7 pawn, then the rook for a bishop."
     }
   ]
 }

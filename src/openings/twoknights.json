@@ -104,49 +104,49 @@
    "id": "twoknights-castle",
    "n": "vs 4.O-O Nxe4 5.Re1 d5",
    "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 O-O Nxe4 Re1 d5 Bb5 Bc5 d4 exd4 Nbd2 O-O",
-   "end": "Hit back in the center with ...d5 and castle. The knight on e4 is defended and your pieces are developing quickly."
+   "end": "You're ahead on pawns for now. If Bxc6 comes, recapture with the b7 pawn, and answer Nxe4 with ...dxe4."
   },
   {
    "id": "twoknights-dubois",
    "n": "vs 4.d4 exd4 5.Nxd4 Nxe4",
    "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 Nxd4 Nxe4 Nxc6 bxc6 Qe2 Qe7 O-O Nd6 Re1 Qxe2 Rxe2+ Be7",
-   "end": "Trade queens and finish development. Your knight on d6 blocks the pin and the bishop on e7 covers the e-file, so you stay a pawn up."
+   "end": "You're a pawn up with queens off. Step ...Kd8 to free your pinned e7 bishop, then finish developing and trade pieces."
   },
   {
    "id": "twoknights-polerio-bb3",
    "n": "Polerio: 6.Bb3 Nxb3",
    "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb3 Nxb3 axb3 h6 Nf3 e4 Qe2 Be7",
-   "end": "Trade the strong bishop with your knight on a5, then kick the knight on g5 and gain space with ...e4. After the d5 pawn falls you are ahead in development."
+   "end": "You're a pawn down but active. If Ne5 leaves d5 loose, take it with your queen, then ...Bg4 can bother White's queen."
   },
   {
    "id": "twoknights-polerio-qe2",
    "n": "Polerio: 6.Qe2",
    "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Qe2 Nxc4 Qxc4 Qxd5 Qxd5 Nxd5 d3 Be7",
-   "end": "Take the bishop and trade queens so you keep your extra pawn. After the queen trade the knights on d5 and the bishop on e7 give you an easy game."
+   "end": "Develop with ...Bd7, which can later go to a4 to hit c2. Your e5 pawn and active pieces give you an easy game."
   },
   {
    "id": "twoknights-modern-c3",
    "n": "vs 4.d3 Be7 5.c3",
    "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 c3 d5 exd5 Nxd5 a4 Bf5 O-O O-O",
-   "end": "Strike in the center with ...d5 and develop with tempo. The bishop on f5 is well placed and your king is safe."
+   "end": "All your pieces are out. Play ...Bf6 to support e5, and if a5 comes, answer ...a6 to stop it going further."
   },
   {
    "id": "twoknights-modern-nc3",
    "n": "vs 4.d3 Be7 5.Nc3",
    "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 Nc3 d6 a3 O-O h3 Be6",
-   "end": "A flexible setup: ...d6, castle and put the bishop on e6 to challenge the bishop on c4. White cannot easily build an attack."
+   "end": "If Nd5 comes, answer with ...Nd4 to plant your own knight in the center. White's king is still at home."
   },
   {
    "id": "twoknights-qf3",
    "n": "Knight Attack: 6.Qf3",
    "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Qf3 Qxg5 Bxd5 Nd4",
-   "end": "Take the knight and counterattack the queen with ...Nd4. White has to give up material to keep the attack going, and you stay a piece up."
+   "end": "If Qxf7+ comes, step to ...Kd8 calmly. Your knight can then take on c2 and go after the a1 rook."
   },
   {
    "id": "twoknights-d3-na",
    "n": "Knight Attack: 6.d3",
    "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 d3 f6 Nc3 Bb4 Ne4 Be6",
-   "end": "Defend the knight on d5 with ...f6 and swing the pieces into play. White’s attack has fizzled and your position is solid."
+   "end": "If Qh5+ comes, block with ...Bf7. Then ...Nd4 brings your knight forward to hit c2."
   }
  ],
  "notes": {
@@ -344,7 +344,11 @@
   "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 d3 f6 Nc3": "White attacks your knight on d5.",
   "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 d3 f6 Nc3 Bb4": "Pin the knight on c3 and keep the pressure on d5.",
   "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 d3 f6 Nc3 Bb4 Ne4": "The knight lands on e4 and attacks the pawn on f6.",
-  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 d3 f6 Nc3 Bb4 Ne4 Be6": "Develop and defend the knight on d5. Black's position is solid."
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 d3 f6 Nc3 Bb4 Ne4 Be6": "Develop and defend the knight on d5. Black's position is solid.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 O-O Nxe4 Re1 d5 Bb5 Bc5 Nxe5": "Takes a pawn and attacks the knight on c6 again, but leaves f2 too weak.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 O-O Nxe4 Re1 d5 Bb5 Bc5 Nxe5 Bxf2+": "Takes on f2 with check. The knight on e4 guards the bishop, so the king can't take it, and the rook on e1 is attacked too.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 O-O Nxe4 Re1 d5 Bb5 Bc5 Nxe5 Bxf2+ Kh1": "Moves away from the check and leaves the rook.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 O-O Nxe4 Re1 d5 Bb5 Bc5 Nxe5 Bxf2+ Kh1 Bxe1": "Takes the rook. White takes back on e1, and you have a rook and a pawn for a bishop."
  },
  "plans": {
   "summary": "Black develops the knight to f6 at once and attacks e4. Against 4.Ng5 Black gives a pawn with ...d5 and ...Na5 to gain time and chase White's pieces. Against quiet moves Black gets an easy game, and against 4.Nc3 the fork trick ...Nxe4 and ...d5 frees the position.",
@@ -375,6 +379,12 @@
    "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Kg8 Bxd5+ Qxd5 Qxd5+ Be6 Qxe6#",
    "who": "them",
    "lesson": "If you face the Fried Liver, don't run to g8. The d5 knight falls with check, the queens come off, and Qxe6 is mate. Play 7...Ke6 to keep the knight defended."
+  },
+  {
+   "n": "7.Nxe5? Bxf2+",
+   "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 O-O Nxe4 Re1 d5 Bb5 Bc5 Nxe5 Bxf2+ Kh1 Bxe1",
+   "who": "you",
+   "lesson": "With White's rook on e1, only the king guards the pawn on f2. Your bishop on c5 and knight on e4 both attack it, so 7...Bxf2+ wins the rook."
   }
  ]
 }

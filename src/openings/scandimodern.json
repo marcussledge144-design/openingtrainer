@@ -134,7 +134,7 @@
    "id": "scandimodern-nc3-bc4",
    "n": "vs 3.Nc3: 4.Bc4",
    "m": "e4 d5 exd5 Nf6 Nc3 Nxd5 Bc4 Nb6 Bb3 Nc6 Nf3 a5 a4 e5",
-   "end": "Black retreats and develops with ...Nc6 and ...a5, which stops the bishop from becoming a nuisance on the queenside."
+   "end": "Develop with ...Be7 and ...Bf5, then castle. Your e5 pawn holds its share of the center, and b4 is a nice knight square."
   },
   {
    "id": "scandimodern-nc3-nf3",
@@ -146,7 +146,7 @@
    "id": "scandimodern-nc3-d4b",
    "n": "vs 3.Nc3: 4.d4",
    "m": "e4 d5 exd5 Nf6 Nc3 Nxd5 d4 g6 Nf3 Bg7 Be2 O-O O-O Nc6",
-   "end": "Black gets a fianchetto setup against the d4 pawn. Keep pressure on d4 with ...Nc6 and ...Bg4."
+   "end": "If White trades knights on d5, take back with your queen. Then ...e5 strikes at d4 and opens up your pieces."
   },
   {
    "id": "scandimodern-nf3-d4",
@@ -162,19 +162,19 @@
   },
   {
    "id": "scandimodern-ice-nc3",
-   "n": "Icelandic: 4.c4 e6 5.Nc3",
+   "n": "Icelandic: 3.c4 e6 4.Nc3",
    "m": "e4 d5 exd5 Nf6 c4 e6 Nc3 exd5 d4 Nc6 Nf3 Bg4",
    "end": "Black takes the pawn and develops with a pin. Keep the extra pawn safe and finish development."
   },
   {
    "id": "scandimodern-ice-d3",
-   "n": "Icelandic: 6.d3",
+   "n": "Icelandic: 5.d3",
    "m": "e4 d5 exd5 Nf6 c4 e6 dxe6 Bxe6 d3 Nc6 Nf3 Bc5 Be2 Qe7",
    "end": "Black has more activity and a lead in development. Castle long and pressure White's kingside."
   },
   {
    "id": "scandimodern-ice-b3",
-   "n": "Icelandic: 6.b3",
+   "n": "Icelandic: 5.b3",
    "m": "e4 d5 exd5 Nf6 c4 e6 dxe6 Bxe6 b3 Nc6 Nf3 Bc5 Ba3 Bd4",
    "end": "Black has more activity and a lead in development. Trade the dark bishops and castle long."
   },
@@ -182,11 +182,11 @@
    "id": "scandimodern-c6-nc3",
    "n": "vs 3.c4 c6: 4.Nc3",
    "m": "e4 d5 exd5 Nf6 c4 c6 Nc3 cxd5 cxd5 Nxd5 Nf3 Nc6 d4 Bg4",
-   "end": "Black has traded the c-pawn and gets active play. Develop with ...Nc6 and ...Bg4."
+   "end": "If Qb3 comes, take the f3 knight to damage White's pawns, then use ...e6 to support your d5 knight."
   },
   {
    "id": "scandimodern-c6-d3",
-   "n": "vs 3.c4 c6: 5.dxc6 and 6.d3",
+   "n": "vs 3.c4 c6: 4.dxc6 and 5.d3",
    "m": "e4 d5 exd5 Nf6 c4 c6 dxc6 Nxc6 d3 e5 Be2 Bb4+ Bd2 Bxd2+ Nxd2 O-O",
    "end": "Black has the center and a lead in development. Play ...Be6 and ...Rad8 to keep the initiative."
   },
@@ -206,11 +206,11 @@
    "id": "scandimodern-nc3-d3",
    "n": "vs 3.Nc3: 5.d3",
    "m": "e4 d5 exd5 Nf6 Nc3 Nxd5 Nxd5 Qxd5 d3 Nc6 Nf3 Bg4 Be2 O-O-O",
-   "end": "Black has the queen out but a lead in development. Pin the knight on f3 and castle long, then look for ...e5."
+   "end": "Your queen and rook are active. Play ...e5 to take the center, then ...Bc5 gets your last bishop out, aimed at f2."
   },
   {
    "id": "scandimodern-ice-d4b",
-   "n": "Icelandic: 4.c4 e6 5.d4",
+   "n": "Icelandic: 3.c4 e6 4.d4",
    "m": "e4 d5 exd5 Nf6 c4 e6 d4 exd5 cxd5 Bb4+ Bd2 Bxd2+ Qxd2 O-O",
    "end": "Black takes the pawn and trades a bishop with check, then castles. The d5 pawn is weak and Black can win it with ...Nxd5."
   }

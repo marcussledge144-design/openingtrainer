@@ -72,7 +72,7 @@
   },
   {
    "id": "antiqueen-qh5-nf3",
-   "n": "Wayward Queen: 3.Nf3 Qe7",
+   "n": "Wayward Queen: 3.Nf3 Nf6",
    "m": "e4 e5 Qh5 Nc6 Nf3 Nf6 Qh4 Be7 Bb5 Nb4 Ba4 O-O d3 d5",
    "end": "The queen keeps running while you develop. Follow with ...c6, ...d4 or ...Re8 and keep the extra development."
   },
@@ -86,7 +86,7 @@
    "id": "antiqueen-napoleon-c3",
    "n": "Napoleon Attack: 2.Qf3 Nc6 3.c3",
    "m": "e4 e5 Qf3 Nc6 c3 Nf6 Bc4 Na5 Bb5 a6 Ba4 b5 Bc2 d5",
-   "end": "You get a comfortable center and a lead in development. Keep taking space with ...d5 and ...Bd6."
+   "end": "Your center pawns give you space. Push ...c5 to grab more, then bring the f8 bishop to d6 and get castled."
   },
   {
    "id": "antiqueen-bishop-qf3-c3",

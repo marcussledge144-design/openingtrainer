@@ -87,13 +87,13 @@
    "id": "benko-e3-quiet",
    "n": "4.e3 bxc4: quiet White",
    "m": "d4 Nf6 c4 c5 d5 b5 e3 bxc4 Nc3 g6 e4 d6 Nf3 Bg7 Bxc4 O-O O-O Ba6 Bxa6 Nxa6",
-   "end": "Black has won the c-pawn back and has the half-open b-file. Castle, play ...d6, then ...Nbd7 and ...Rb8 to pressure the queenside."
+   "end": "Put a rook on b8, on the half-open b-file, then bring the a6 knight to d7. Your rooks and g7 bishop can lean on White's queenside."
   },
   {
    "id": "benko-nc3-b4",
    "n": "4.Nc3 b4: knight kicked",
    "m": "d4 Nf6 c4 c5 d5 b5 Nc3 b4 Na4 d6 a3 a5 Qc2 g6 e4 Bg7 Nf3 Bg4 Be2 Nbd7",
-   "end": "White knight has gone back and Black keeps the space on the queenside. Develop with ...g6 and ...Bg7, then push ...a5 and ...e6 to open lines."
+   "end": "Get your king safe and put a rook on b8. If h3 asks your g4 bishop a question, you can take the knight on f3."
   },
   {
    "id": "benko-qc2",
@@ -111,7 +111,7 @@
    "id": "benko-bg5",
    "n": "Declined: 4.Bg5 Ne4",
    "m": "d4 Nf6 c4 c5 d5 b5 Bg5 Ne4 Bc1 e6 Nd2 Qa5 Qc2 f5 f3 Nd6",
-   "end": "The knight hit the bishop first. Keep developing and hit the center with ...e6 or ...d6 and a queenside pawn break."
+   "end": "Watch for e4. Bring your f8 bishop to e7 and then f6, where it rakes the long diagonal, and castle when you get the chance."
   },
   {
    "id": "benko-e4",
@@ -129,7 +129,7 @@
    "id": "benko-nd2",
    "n": "Declined: 4.Nd2 bxc4",
    "m": "d4 Nf6 c4 c5 d5 b5 Nd2 bxc4 e4 e6 Bxc4 Be7 Ne2 exd5 exd5 d6 O-O O-O",
-   "end": "Black takes the pawn and plays against the center. Develop the bishop to e7 and castle, then use ...d6 and ...e6."
+   "end": "Bring out the b8 knight to d7, then hop to b6 to hit the c4 bishop and the d5 pawn. Your last bishop can come out too."
   },
   {
    "id": "benko-g4",
@@ -161,7 +161,7 @@
   "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2": "The king tucks away on g2. It is safe there, and White hopes to keep the extra pawn without worry.",
   "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2 O-O": "Black castles and brings the king to safety. The rook on f8 can later join the b-file on b8.",
   "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2 O-O Nf3": "White develops the last knight. It protects d4 and the e5 square, but the pieces are tied to defending the pawns.",
-  "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2 O-O Nf3 Qd7": "The queen connects the rooks and heads for b7, where she will use the b-file.",
+  "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2 O-O Nf3 Qd7": "The queen connects the rooks and heads for b7, where it will use the b-file.",
   "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2 O-O Nf3 Qd7 Re1": "The rook defends e4 and the king. White must keep an eye on both the e4 pawn and the king.",
   "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2 O-O Nf3 Qd7 Re1 Qb7": "The queen lands on the b-file, ready to hit b2 and increase the pressure on White's queenside.",
   "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2 O-O Nf3 Qd7 Re1 Qb7 a4": "White stops ...Qb4 and prepares Ra3 to cover the b-file. It also keeps the a-pawn out of Black's hands.",
@@ -333,7 +333,17 @@
   "d4 Nf6 c4 c5 d5 b5 g4 Nxg4 cxb5 d6 a4": "Defend the pawn on b5. White keeps the extra pawn.",
   "d4 Nf6 c4 c5 d5 b5 g4 Nxg4 cxb5 d6 a4 a6": "Attack the pawn on b5 again. Black opens the a-file.",
   "d4 Nf6 c4 c5 d5 b5 g4 Nxg4 cxb5 d6 a4 a6 e4": "White strengthens the center.",
-  "d4 Nf6 c4 c5 d5 b5 g4 Nxg4 cxb5 d6 a4 a6 e4 g6": "Prepare to put the bishop on the long diagonal. Black has a good position."
+  "d4 Nf6 c4 c5 d5 b5 g4 Nxg4 cxb5 d6 a4 a6 e4 g6": "Prepare to put the bishop on the long diagonal. Black has a good position.",
+  "d4 Nf6 c4 c5 d5 b5 b3 bxc4 bxc4 g6 Nc3 Bg7 Ba3": "The bishop goes to a3 to eye c5, but it leaves the c3 knight loose. A queen check line to e1 is about to matter.",
+  "d4 Nf6 c4 c5 d5 b5 b3 bxc4 bxc4 g6 Nc3 Bg7 Ba3 Qa5": "Hit both pieces. The queen attacks the a3 bishop and also the c3 knight, which is pinned to the king.",
+  "d4 Nf6 c4 c5 d5 b5 b3 bxc4 bxc4 g6 Nc3 Bg7 Ba3 Qa5 Bb2": "White moves the bishop back to hold the c3 knight.",
+  "d4 Nf6 c4 c5 d5 b5 b3 bxc4 bxc4 g6 Nc3 Bg7 Ba3 Qa5 Bb2 Nxd5": "Take the d5 pawn. Your knight also adds a second attacker to c3.",
+  "d4 Nf6 c4 c5 d5 b5 b3 bxc4 bxc4 g6 Nc3 Bg7 Ba3 Qa5 Bb2 Nxd5 Rc1": "White brings the rook over to protect the knight.",
+  "d4 Nf6 c4 c5 d5 b5 b3 bxc4 bxc4 g6 Nc3 Bg7 Ba3 Qa5 Bb2 Nxd5 Rc1 Nxc3": "Take the knight. You have come out well ahead in material, and your pieces are all active.",
+  "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Qb3": "White puts off taking your bishop on f1. That gives the bishop one free move, and there is a pawn and a rook in reach.",
+  "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Qb3 Bxg2": "Take the g2 pawn instead of retreating. Your bishop now attacks the h1 rook.",
+  "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Qb3 Bxg2 Bg5": "White ignores the threat to develop, so the rook stays where it is.",
+  "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Qb3 Bxg2 Bg5 Bxh1": "Take the rook. The bishop that looked trapped on f1 has won a pawn and a rook."
  },
  "traps": [
   {
@@ -347,6 +357,18 @@
    "m": "d4 Nf6 c4 c5 d5 b5 Nf3 bxc4 Nc3 g6 e4 Bg7 Bxc4 Nxe4 Nxe4 Qa5+ Bd2",
    "who": "them",
    "lesson": "After 4.Nf3 bxc4 5.Nc3 g6 6.e4 Bg7 7.Bxc4, don't grab e4. Nxe4 Nxe4 Qa5+ fails because White blocks with Bd2 and Black is just a piece down."
+  },
+  {
+   "n": "7.Ba3 Qa5: two threats at once",
+   "m": "d4 Nf6 c4 c5 d5 b5 b3 bxc4 bxc4 g6 Nc3 Bg7 Ba3 Qa5 Bb2 Nxd5 Rc1 Nxc3",
+   "who": "you",
+   "lesson": "7.Ba3 leaves the c3 knight short of help. 7...Qa5 hits both the bishop and the knight, and your f6 knight can then take on d5."
+  },
+  {
+   "n": "8.Qb3 Bxg2: skip the recapture",
+   "m": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Qb3 Bxg2 Bg5 Bxh1",
+   "who": "you",
+   "lesson": "8.Qb3 puts off taking your bishop on f1, so it gets a free move. 8...Bxg2 grabs a pawn and attacks the h1 rook, which falls next."
   }
  ]
 }

@@ -84,7 +84,7 @@
    "id": "tarraschdef-qgd-e3",
    "n": "vs 3.e3",
    "m": "d4 d5 c4 e6 e3 c5 Nc3 Nf6 Nf3 Nc6 a3 a6 dxc5 Bxc5 b4 Bd6 cxd5 exd5 Bb2 O-O Be2 Be6",
-   "end": "White goes for the quiet setup. Take the center with ...c5, develop, and meet dxc5 with ...Bxc5."
+   "end": "All your minor pieces are out, so bring the rooks to e8 and c8. A knight jump to e5 or e4 can follow."
   },
   {
    "id": "tarraschdef-nc3-nf3",
@@ -94,14 +94,14 @@
   },
   {
    "id": "tarraschdef-marshall",
-   "n": "Rare: vs Marshall Gambit: 6.e4",
+   "n": "Rare: vs Marshall Gambit: 5.e4",
    "m": "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 e4 dxe4 dxc5 Qxd1+ Kxd1 Nf6 Bg5 Be6",
-   "end": "White gives a pawn for active play. Hold the extra pawn, trade queens, and develop with ...Be6 and ...Nbd7.",
+   "end": "If Bb5+ comes, block with ...Nc6. White's king is stuck in the middle, so a rook on d8 can soon check it.",
    "rare": true
   },
   {
    "id": "tarraschdef-pseudo",
-   "n": "Rare: vs Pseudo-Tarrasch: 7.Bg5",
+   "n": "Rare: vs Pseudo-Tarrasch: 5.Bg5",
    "m": "d4 d5 c4 e6 Nf3 c5 cxd5 exd5 Bg5 Be7 Bxe7 Nxe7 dxc5 Nbc6 Nc3 d4",
    "end": "Trade the bishops, take the pawn back, and use your central pawn and active pieces.",
    "rare": true
@@ -110,25 +110,25 @@
    "id": "tarraschdef-dxc5-4",
    "n": "vs 4.dxc5",
    "m": "d4 d5 c4 e6 Nc3 c5 dxc5 d4 Na4 Nc6 e3 e5",
-   "end": "You hold the d4 pawn with ...e5 and your pieces are active, and the c5 pawn will fall soon. Develop with ...Nf6 and ...Bxc5, and keep the center closed."
+   "end": "If White trades on d4, take back with the e5 pawn. ...Bxc5 wins your pawn back, and if the knight takes, ...Qa5+ gets it."
   },
   {
    "id": "tarraschdef-sym-bd3",
    "n": "vs 6.Bd3 (Symmetrical)",
    "m": "d4 d5 c4 e6 Nc3 c5 e3 Nf6 Nf3 Nc6 Bd3 Bd6 O-O O-O b3 b6 Bb2 Bb7",
-   "end": "Develop all pieces naturally and keep the symmetrical structure. Black is solid and has no weak pawns."
+   "end": "If White trades pawns, take back with ...exd5 and ...bxc5. Your c5 and d5 pawns are strong side by side."
   },
   {
    "id": "tarraschdef-nf3-e3",
    "n": "vs 3.Nf3: 4.e3",
    "m": "d4 d5 c4 e6 Nf3 c5 e3 Nf6 Bd3 Nc6 O-O Bd6 b3 O-O Bb2 b6 Nbd2 Bb7",
-   "end": "Complete development and wait for the center to open. Your pieces stand well and the isolated pawn is not a problem yet."
+   "end": "If White takes on c5, recapture with the b6 pawn. Then put rooks on e8 and b8 to back up your center."
   },
   {
    "id": "tarraschdef-dxc5-bg5",
    "n": "Classical: 9.dxc5 Bxc5 10.Bg5",
    "m": "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O dxc5 Bxc5 Bg5 d4 Na4 Be7 Bxf6 Bxf6",
-   "end": "Push ...d4 to gain space and drive the knight away. Meet the bishop trade with the bishop pair compensation."
+   "end": "Your d4 pawn cramps White and you have two bishops. Play ...Qe7 and ...Rd8 to support it, and watch for Nc5."
   },
   {
    "id": "tarraschdef-nc3-bg5",
@@ -140,7 +140,7 @@
    "id": "tarraschdef-dxc5-d4",
    "n": "vs 6.dxc5",
    "m": "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 dxc5 d4 Na4 Bxc5 Nxc5 Qa5+ Bd2 Qxc5 b4 Qd6 g3 Nf6",
-   "end": "After White takes on c5, play ...d4 and win the pawn back. Your knight pressure and piece activity give you good play."
+   "end": "Your queen and knight both eye the b4 pawn. Castle first, then look to take it, while d4 keeps White cramped."
   }
  ],
  "notes": {
@@ -185,7 +185,7 @@
   "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O dxc5 Bxc5 Na4 Be7 Be3 Bg4 Nd4 Qd7 Nxc6 bxc6 Nc5": "The knight lands on c5 and attacks your queen.",
   "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O dxc5 Bxc5 Na4 Be7 Be3 Bg4 Nd4 Qd7 Nxc6 bxc6 Nc5 Bxc5": "Trade off the strong knight before it settles in.",
   "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O dxc5 Bxc5 Na4 Be7 Be3 Bg4 Nd4 Qd7 Nxc6 bxc6 Nc5 Bxc5 Bxc5": "White takes back and the bishop eyes your f8 rook.",
-  "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O dxc5 Bxc5 Na4 Be7 Be3 Bg4 Nd4 Qd7 Nxc6 bxc6 Nc5 Bxc5 Bxc5 Rfe8": "Move the rook out of the bishop's attack and put it on the open e-file, where it hits e2.",
+  "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O dxc5 Bxc5 Na4 Be7 Be3 Bg4 Nd4 Qd7 Nxc6 bxc6 Nc5 Bxc5 Bxc5 Rfe8": "Move the rook out of the bishop's attack and put it on the half-open e-file, where it hits e2.",
   "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 Bg5": "The bishop offers a trade of dark bishops.",
   "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 Bg5 Be7": "Block with the bishop and offer the trade.",
   "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 Bg5 Be7 Bxe7": "White trades off the dark bishops on e7.",

@@ -37,7 +37,7 @@
       "id": "antiphilidor-bg4-opera",
       "n": "3...Bg4: the Opera Game",
       "m": "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O",
-      "end": "Pile up on the pinned d7 knight with Rxd7 and Rd1. Morphy finished this famous game with a queen sacrifice on b8 and Rd8 mate. Even without that, you are winning."
+      "end": "Your pieces swarm the king even though you're behind in material. Take on f6 with the g5 bishop, then use the pinned d7 knight as your target."
     },
     {
       "id": "antiphilidor-bg4-qf6",
@@ -80,37 +80,37 @@
       "id": "antiphilidor-exd4-be7",
       "n": "3...exd4 4.Nxd4 Be7",
       "m": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Be7 Nc3 Nf6 Bf4 Nc6 Qd2 O-O O-O-O Nxd4 Qxd4 a6 e5",
-      "end": "Develop with Nc3 and Bf4, trade knights and castle long. White's space and lead in development give a pleasant edge."
+      "end": "Black's d6 pawn will likely take on e5. Recapture with your queen, and use your lead on the d-file while keeping the f4 bishop defended."
     },
     {
       "id": "antiphilidor-exd4-nc6",
       "n": "3...exd4 4.Nxd4 Nc6",
       "m": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nc6 Nc3 Nxd4 Qxd4 Nf6 Bf4 Be7 O-O-O O-O f3 a6 g4 Be6 h4",
-      "end": "Trade on c6, castle long and push the kingside pawns. Black's structure is solid but passive and White's pieces are more active."
+      "end": "You're castled on opposite sides, so attack. Watch for ...b5, keep your queen safe on d2, and push h5 to open lines at Black's king."
     },
     {
       "id": "antiphilidor-exd4-bd7",
       "n": "3...exd4 4.Nxd4 Bd7",
       "m": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Bd7 Nc3 Nc6 Be3 g6 h4 Nf6 Qd2 Bg7 O-O-O h5 f3",
-      "end": "Develop with Nc3 and Be3, castle long and push on the kingside. Black's bishop on d7 is passive and White enjoys more space."
+      "end": "Your king is safe on the queen side. If Black castles, bring your bishop to g5, then look to push g4 and open lines near Black's king."
     },
     {
       "id": "antiphilidor-bg4-nc6",
       "n": "3...Bg4 4.dxe5 Nc6",
       "m": "e4 e5 Nf3 d6 d4 Bg4 dxe5 Nc6 exd6 Bxd6 Nc3 Nf6 h3 Bh5 Bb5 Qe7 Qe2 Bb4 O-O O-O g4",
-      "end": "Capture on d6 and develop with Nc3 and h3 to chase the bishop. White has an extra center pawn and a comfortable edge."
+      "end": "You're a pawn up. Watch for ...Bg6, then push e5 to hit the f6 knight and use your extra space."
     },
     {
       "id": "antiphilidor-bg4-dxe5",
       "n": "3...Bg4 4.dxe5 dxe5",
       "m": "e4 e5 Nf3 d6 d4 Bg4 dxe5 dxe5 Qxd8+ Kxd8 Nxe5 Be6 Nc3 Nd7 Nxd7 Kxd7 Be3 c6 O-O-O+ Kc7 Bf4+",
-      "end": "Trade queens and win the e5 pawn, because Black's king ends up in the center. Take the pawn and keep developing."
+      "end": "Black's king is in check and stuck on the queen side. After it steps aside, gain space with h4 and f3 and keep your extra pawn safe."
     },
     {
       "id": "antiphilidor-bg4-nd7",
       "n": "3...Bg4 4.dxe5 Nd7: Albin-Blackburne",
       "m": "e4 e5 Nf3 d6 d4 Bg4 dxe5 Nd7 exd6 Bxd6 Nc3 Ngf6 Be2 O-O Nd4 Bxe2 Qxe2 Be5 Be3 c5 Nf5",
-      "end": "Recapture on d6, develop with Nc3 and Be2, and trade the bishop on g4. White has a safe extra pawn and a lead in development."
+      "end": "You're a pawn up, so trades help. Castle next, and watch for ...Qb6 hitting your b2 pawn. A knight jump to d5 can fight back."
     },
     {
       "id": "antiphilidor-hanham-nb6",
@@ -122,7 +122,7 @@
       "id": "antiphilidor-larsen",
       "n": "3...exd4 4.Nxd4 g6: Larsen",
       "m": "e4 e5 Nf3 d6 d4 exd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Qd2 Nc6 O-O-O O-O f3 d5 Nxc6 bxc6 Bh6",
-      "end": "Develop with Nc3 and Be3, castle long and push the kingside pawns. White has more space and a natural attack."
+      "end": "Trade your h6 bishop for the g7 one to weaken Black's king. Then bring your queen to d4 and push g4 to start the attack."
     },
     {
       "id": "antiphilidor-gambit-bd7",

@@ -85,7 +85,7 @@
    "id": "petrov-bc4",
    "n": "vs 3.Bc4",
    "m": "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nxe5 d5 Qf3 Be6 d4 Bd6 Bb3 O-O O-O c5",
-   "end": "Black is a little better. After ...c5 bring the b8 knight to c6 to trade White's strong e5 knight, and keep the e4 knight anchored with ...f5 if needed."
+   "end": "If White plays c4, bring your b8 knight to c6 to trade off the strong e5 knight. Then take back with the b pawn."
   },
   {
    "id": "petrov-three-knights-bc4",
@@ -121,15 +121,15 @@
   },
   {
    "id": "petrov-french-d3",
-   "n": "5.Nf3 Nxe4: French Attack 6.d3",
+   "n": "4.Nf3 Nxe4: French Attack 5.d3",
    "m": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d3 Nf6 d4 d5 Be2 Be7 O-O Nc6 Nc3 O-O",
    "end": "Your pieces are developed and the center is balanced. Trade with ...Bg4 or ...Nb4 if White gets passive."
   },
   {
    "id": "petrov-bc4-main",
-   "n": "5.Nf3 Nxe4: 6.Bc4",
+   "n": "4.Nf3 Nxe4: 5.Bc4",
    "m": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Bc4 d5 Bb3 Be7 O-O Nc6 Re1 Bf5",
-   "end": "Keep the e4 knight supported and finish development. If White plays Nc3 trade it off, then complete castling."
+   "end": "Drop your e4 knight to f6 if White attacks it, castle, and then ...Be6 supports your d5 pawn."
   },
   {
    "id": "petrov-d4-nxe5",
@@ -147,13 +147,13 @@
    "id": "petrov-italian-qe2",
    "n": "Italian: 3.Bc4 Nxe4 4.Qe2",
    "m": "e4 e5 Nf3 Nf6 Bc4 Nxe4 Qe2 d5 Bb3 Bd6 d3 Nf6 Nc3 O-O",
-   "end": "Meet the early queen move with ...d5, then kick the knight and develop. White has no advantage."
+   "end": "You're a pawn up for now. Play ...c6 to support d5, and if White takes on e5, challenge that knight with ...Nbd7."
   },
   {
    "id": "petrov-italian-d3",
    "n": "Italian: 3.Bc4 Nxe4 4.d3",
    "m": "e4 e5 Nf3 Nf6 Bc4 Nxe4 d3 Nf6 Nxe5 d5 Bb3 Bd6 O-O Bxe5",
-   "end": "Retreat the knight, take the e5 pawn trade and use the center. You are a clean pawn up in the center."
+   "end": "You're a piece up, so trades help you. Watch for Re1 pinning your bishop, and defend it with ...Qe7."
   },
   {
    "id": "petrov-cochrane-d4",
@@ -164,7 +164,7 @@
   {
    "id": "petrov-paulsen-nc4",
    "n": "Rare: 4.Nc4",
-   "m": "e4 e5 Nf3 Nf6 Nxe5 d6 Nc4 Nxe4 Ne3 Be7 Qe2 O-O c3 d5",
+   "m": "e4 e5 Nf3 Nf6 Nxe5 d6 Nc4 Nxe4 Ne3 Be7 Qe2 d5 c3 O-O",
    "end": "Your knight on e4 is safe. Keep developing and use the e-file against White.",
    "rare": true
   },
@@ -172,7 +172,7 @@
    "id": "petrov-italian-bxf7",
    "n": "Italian: 4.Bxf7+ Kxf7",
    "m": "e4 e5 Nf3 Nf6 Bc4 Nxe4 Bxf7+ Kxf7 Nxe5+ Kg8 d4 Nf6 Nc3 d6",
-   "end": "Take the extra material, castle or tuck the king, and finish development. White gave a piece for little."
+   "end": "You're well ahead. Put your queen on e8, then trade on e5 and keep swapping pieces to make White's attack fade."
   }
  ],
  "notes": {
@@ -399,7 +399,7 @@
   "e4 e5 Nf3 Nf6 d4 Nxe4 Nxe5 d5": "Fix the knight on e4 and open the c8 bishop. Black has equality.",
   "e4 e5 Nf3 Nf6 d4 Nxe4 Nxe5 d5 Nc3": "White attacks the e4 knight and the d5 pawn together. Trade the knight off.",
   "e4 e5 Nf3 Nf6 d4 Nxe4 Nxe5 d5 Nc3 Nxc3": "Take the knight. Recapturing with the b-pawn will give White doubled pawns.",
-  "e4 e5 Nf3 Nf6 d4 Nxe4 Nxe5 d5 Nc3 Nxc3 bxc3": "White recaptures and has doubled c-pawns, though the b-file is open for the rook.",
+  "e4 e5 Nf3 Nf6 d4 Nxe4 Nxe5 d5 Nc3 Nxc3 bxc3": "White recaptures and has doubled c-pawns, though the b-file is half-open for the rook.",
   "e4 e5 Nf3 Nf6 d4 Nxe4 Nxe5 d5 Nc3 Nxc3 bxc3 Bd6": "The bishop attacks the knight on e5 and eyes the kingside. White must move it.",
   "e4 e5 Nf3 Nf6 d4 Nxe4 Nxe5 d5 Nc3 Nxc3 bxc3 Bd6 Nf3": "The knight retreats and you complete development easily.",
   "e4 e5 Nf3 Nf6 d4 Nxe4 Nxe5 d5 Nc3 Nxc3 bxc3 Bd6 Nf3 O-O": "Castle and bring your pieces to active squares. Your king is safe.",
@@ -442,9 +442,6 @@
   "e4 e5 Nf3 Nf6 Nxe5 d6 Nc4 Nxe4 Ne3": "White pulls the knight back to e3 to avoid trades. Nc3 is the more accurate try.",
   "e4 e5 Nf3 Nf6 Nxe5 d6 Nc4 Nxe4 Ne3 Be7": "Develop the bishop and prepare to castle. You are healthy and equal.",
   "e4 e5 Nf3 Nf6 Nxe5 d6 Nc4 Nxe4 Ne3 Be7 Qe2": "White lines up the queen against your knight on the e-file. Castle and then fight for the center.",
-  "e4 e5 Nf3 Nf6 Nxe5 d6 Nc4 Nxe4 Ne3 Be7 Qe2 O-O": "Castle to safety and connect your rooks.",
-  "e4 e5 Nf3 Nf6 Nxe5 d6 Nc4 Nxe4 Ne3 Be7 Qe2 O-O c3": "White prepares d4 but is a little slow. Take the center now.",
-  "e4 e5 Nf3 Nf6 Nxe5 d6 Nc4 Nxe4 Ne3 Be7 Qe2 O-O c3 d5": "Take central space and give the e4 knight firm support. You have the easier game.",
   "e4 e5 Nf3 Nf6 Bc4 Nxe4 Bxf7+": "White sacrifices a bishop to drag your king out, but it is unsound here. Take it and keep your extra material.",
   "e4 e5 Nf3 Nf6 Bc4 Nxe4 Bxf7+ Kxf7": "Take the bishop. White has given a piece for a pawn and must still win something back.",
   "e4 e5 Nf3 Nf6 Bc4 Nxe4 Bxf7+ Kxf7 Nxe5+": "White grabs the e5 pawn with check, but White is still down material.",
@@ -538,7 +535,10 @@
   "e4 e5 Nf3 Nf6 Bc4 h6 Nxe5 d5": "Black attacks the bishop with the pawn, hoping to win time.",
   "e4 e5 Nf3 Nf6 Bc4 h6 Nxe5 d5 exd5": "White takes the pawn and keeps the extra one.",
   "e4 e5 Nf3 Nf6 Bc4 h6 Nxe5 d5 exd5 Bd6": "The bishop attacks the knight on e5, but White has a good answer.",
-  "e4 e5 Nf3 Nf6 Bc4 h6 Nxe5 d5 exd5 Bd6 d4": "The pawn defends the knight and takes the center, so White stays a pawn up."
+  "e4 e5 Nf3 Nf6 Bc4 h6 Nxe5 d5 exd5 Bd6 d4": "The pawn defends the knight and takes the center, so White stays a pawn up.",
+  "e4 e5 Nf3 Nf6 Nxe5 d6 Nc4 Nxe4 Ne3 Be7 Qe2 d5": "Take central space and give the e4 knight firm support. You have the easier game.",
+  "e4 e5 Nf3 Nf6 Nxe5 d6 Nc4 Nxe4 Ne3 Be7 Qe2 d5 c3": "White prepares d4 but is a little slow.",
+  "e4 e5 Nf3 Nf6 Nxe5 d6 Nc4 Nxe4 Ne3 Be7 Qe2 d5 c3 O-O": "Castle to safety. Your rook can soon use the open e-file."
  },
  "plans": {
   "summary": "Black answers 2.Nf3 by attacking e4 instead of defending e5. After 3.Nxe5 d6 4.Nf3 Nxe4 the material is level and the position is open and balanced. White usually gets a small lead in space; Black gets a very safe king and easy development.",

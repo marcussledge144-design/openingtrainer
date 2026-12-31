@@ -35,7 +35,7 @@ with sync_playwright() as pw:
     pg.evaluate("__t.showTab('openings')"); pg.wait_for_timeout(500)
     pg.evaluate("[...document.querySelectorAll('#openGrid button')].find(x=>/^King.s Indian Defense/.test(x.textContent)).click()")
     pg.wait_for_timeout(800)
-    moves = lambda: pg.evaluate("document.getElementById('trMoves').innerHTML")
+    moves = lambda: (pg.wait_for_function("!__ol.st().busy"), pg.evaluate("__ol.st().ply"))[1]
 
     def tap_all(sel, n):
         ok = 0
@@ -44,12 +44,12 @@ with sync_playwright() as pw:
             ok += moves() != b
         return ok
 
-    k = tap_all("#bNext span", 10)
-    check("King's Indian course: 10 taps on the word Next = 10 moves", k == 10, k)
-    k = tap_all("#bNext svg", 3)
-    check("tap on the arrow icon inside Next moves too", k == 3, k)
-    k = tap_all("#bPrev span", 3)
-    check("tap on the word Back goes back", k == 3, k)
+    k = tap_all('#trBtns [data-ol="next"] span', 7)
+    check("King's Indian course: 7 taps on the word Next = 7 of your moves", k == 7, k)
+    k = tap_all('#trBtns [data-ol="next"] svg', 2)
+    check("tap on the arrow icon inside Next moves too", k == 2, k)
+    k = tap_all('#trBtns [data-ol="back"] svg', 3)
+    check("tap on the back arrow goes back", k == 3, k)
     check("no page errors", not errs, errs)
     br.close()
 

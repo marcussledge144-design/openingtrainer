@@ -1,6 +1,6 @@
 # ChessSplits
 
-**Anyone can learn chess.** A chess trainer for players from their first move to about 2000: a 20-level Learn mountain, Today's 10, rated puzzles, 100 opening courses with a reason for every move, review of your own Lichess and Chess.com games in the browser, endgames played out against the engine, and stats from your games.
+**Anyone can learn chess.** A chess trainer for players from their first move to about 2000: a 20-level Learn mountain, Today's 10, rated puzzles, 100+ opening courses with a reason for every move, review of your own Lichess and Chess.com games in the browser, endgames played out against the engine, and stats from your games.
 
 Live at **https://chesssplits.com/**. $4/month or $35/year with a 7-day trial.
 

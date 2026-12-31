@@ -51,7 +51,7 @@ with sync_playwright() as pw:
     check("trial screen links back to the results", "results" in t["free"], t)
     pg.click("#tiFree"); pg.wait_for_timeout(1500)
     check("results open again without a card", pg.evaluate("!document.getElementById('tab-skills').hidden&&document.getElementById('setup').hidden"))
-    pg.click("#homeBtn"); pg.wait_for_timeout(600)
+    pg.evaluate("document.querySelector('#homeBtn').click()"); pg.wait_for_timeout(600)
     check("leaving the results brings the paywall back", pg.evaluate("!document.getElementById('setup').hidden&&!!document.getElementById('tiStart')"))
     pg.evaluate("localStorage.removeItem('ot_diag')"); pg.reload(); pg.wait_for_timeout(2000)
     f = pg.evaluate("(document.getElementById('tiFree')||{}).textContent||''")

@@ -75,7 +75,7 @@
    "id": "grandprix-c3-e6",
    "n": "2.Nc3 e6 3.f4 d5",
    "m": "e4 c5 Nc3 e6 f4 d5 exd5 exd5 Nf3 Nf6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 Ne5",
-   "end": "Black is fighting for the center, so you keep the game open. Castle, bring the rooks to the center and aim for d4 or Nh4 ideas."
+   "end": "Play d3 to support your center and open a path for the c1 bishop. A push with g4 can follow to attack on the kingside."
   },
   {
    "id": "grandprix-c3-d6",
@@ -93,13 +93,13 @@
    "id": "grandprix-c3-a6",
    "n": "2.Nc3 a6 3.f4",
    "m": "e4 c5 Nc3 a6 f4 d6 Nf3 Nc6 Bc4 e6 O-O Nf6 d3 Be7 Qe1",
-   "end": "Black spent a tempo on ...a6, so you build the usual setup and aim at the kingside with Qe1 and Qh4."
+   "end": "Watch for ...b5 and ...d5. Step your bishop back to b3, push e5 to chase the f6 knight, and aim your queen at the kingside."
   },
   {
    "id": "grandprix-f4-e6",
    "n": "2.f4 e6 3.Nf3",
    "m": "e4 c5 f4 e6 Nf3 d5 exd5 exd5 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 Ne5",
-   "end": "Black wants to meet the Grand Prix with a central strike. Castle, put the rooks in the center and attack on the kingside when it suits you."
+   "end": "Play d3, then bring the b1 knight to c3 and a rook to e1 to support your strong knight on e5."
   },
   {
    "id": "grandprix-f4-d6",
@@ -135,7 +135,7 @@
    "id": "grandprix-c3-nc6-e5",
    "n": "2.Nc3 Nc6 3.f4 e5",
    "m": "e4 c5 Nc3 Nc6 f4 e5 Nf3 d6 Bb5 Bd7 fxe5 dxe5 O-O Nf6 d3",
-   "end": "Black blocks the center. Pin the knight with Bb5, take on e5 to open the f-file, and castle. Your development lead is the main asset."
+   "end": "Tuck your king on h1, then bring the c1 bishop to g5. Your rook on f1 already has a half-open file to use."
   }
  ],
  "notes": {

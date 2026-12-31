@@ -36,7 +36,7 @@
    "id": "benoni-taimanov",
    "n": "vs Taimanov f4 and Bb5+",
    "m": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 f4 Bg7 Bb5+ Nfd7 a4 O-O Nf3 Na6 O-O Nb4 Re1 a6 Bf1 Re8",
-   "end": "Hold e5 with ...Nf6 and ...Re8, then play ...Rb8 and ...b5 when you are ready. Your knight on b4 is a thorn in White's side."
+   "end": "Slide a rook to b8 and get ready for ...b5. Your knight on d7 can also go to f6 to hit the e4 pawn."
   },
   {
    "id": "benoni-fianchetto",
@@ -84,7 +84,7 @@
    "id": "benoni-nc3",
    "n": "vs 3.Nc3",
    "m": "d4 Nf6 c4 c5 Nc3 cxd4 Qxd4 Nc6 Qd1 e6 e3 d5 cxd5 exd5 Nf3 Bd6 Bb5 O-O",
-   "end": "Black gets an even game with active pieces. Pressure the d4 pawn and finish development before choosing a plan."
+   "end": "Ask the b5 bishop with ...a6, then use ...Re8 and ...Bf5. Your d5 pawn has no neighbors to protect it, so keep pieces around it."
   },
   {
    "id": "benoni-mikenas",
@@ -126,7 +126,7 @@
    "id": "benoni-bf4",
    "n": "vs 6.Nf3 and 7.Bf4",
    "m": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 Nf3 g6 Bf4 Bg7 e4 O-O Nd2 Nh5 Be3 Bd4",
-   "end": "Aim for ...a6 and ...b5, and trade the dark-squared bishops with ...Bd4 when possible. Your pieces are well placed against White's center."
+   "end": "If White takes on d4, take back with the c-pawn and play ...Nd7. If the d6 pawn drops, ...Qf6 gives you play against f2."
   },
   {
    "id": "benoni-bg5-early",
@@ -143,7 +143,7 @@
   },
   {
    "id": "benoni-g3-main",
-   "n": "vs Fianchetto 8.O-O Na6",
+   "n": "vs Fianchetto 9.O-O Na6",
    "m": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 Nf3 g6 g3 Bg7 Bg2 O-O O-O Re8 Nd2 a6 a4 Nbd7",
    "end": "Your plan is ...Ne5 hitting c4, and ...b5 later. White's position is slightly better, but you have a pawn break ready."
   }
@@ -166,7 +166,7 @@
   "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2": "The classical setup. The bishop develops quietly so White can castle.",
   "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O": "Castle. Your king is safe, and the f8 rook can head to e8.",
   "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O": "White castles too. White wants e5 or f4, and you want ...b5 and queenside play.",
-  "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8": "The rook goes to the open e-file and attacks e4, which makes e5 much harder for White.",
+  "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8": "The rook goes to the half-open e-file and attacks e4, which makes e5 much harder for White.",
   "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2": "White defends e4 with the knight, which can also jump to c4 to hit your d6 pawn.",
   "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 Na6": "The knight heads for c7, where it supports ...b5 and watches d5.",
   "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 Na6 f3": "White protects e4 with a pawn. The center is solid, but the pieces behind it are a bit passive.",
@@ -375,7 +375,16 @@
   "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 Nf3 g6 g3 Bg7 Bg2 O-O O-O Re8 Nd2": "White heads the knight to c4 or e4 to hit the d6 pawn.",
   "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 Nf3 g6 g3 Bg7 Bg2 O-O O-O Re8 Nd2 a6": "Prepare ...b5 so you can strike at White's knight when it reaches c4.",
   "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 Nf3 g6 g3 Bg7 Bg2 O-O O-O Re8 Nd2 a6 a4": "White stops ...b5 and gains queenside space.",
-  "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 Nf3 g6 g3 Bg7 Bg2 O-O O-O Re8 Nd2 a6 a4 Nbd7": "Develop the last minor piece and prepare ...Ne5."
+  "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 Nf3 g6 g3 Bg7 Bg2 O-O O-O Re8 Nd2 a6 a4 Nbd7": "Develop the last minor piece and prepare ...Ne5.",
+  "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Qc2": "Qc2 guards e4 and watches your queenside. White is waiting for your next break.",
+  "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Qc2 Nxe4": "Nxe4 grabs a pawn but counts defenders wrong. White has enough pieces on e4, and you lose the knight.",
+  "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Qc2 Nxe4 Nxe4": "Nxe4 takes the knight. Your next idea is a bishop move to f5.",
+  "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Qc2 Nxe4 Nxe4 Bf5": "Bf5 pins the knight to the queen. It looks strong, but White can simply add a defender.",
+  "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Qc2 Nxe4 Nxe4 Bf5 Nfd2": "Nfd2 guards e4 again. The pin wins nothing and you are a piece down.",
+  "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O Bf4 b5 e5": "e5 is too early. White should deal with your ...b5 first.",
+  "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O Bf4 b5 e5 dxe5": "dxe5 takes the pawn and hits the f4 bishop.",
+  "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O Bf4 b5 e5 dxe5 Nxe5": "Nxe5 recaptures, but now your b-pawn can chase the c3 knight.",
+  "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O Bf4 b5 e5 dxe5 Nxe5 b4": "b4 kicks the knight, and d5 will fall next. You come out a pawn or more ahead."
  },
  "plans": {
   "summary": "White gets a big center with pawns on d5 and e4. You fight it with the bishop on g7, a rook on the e-file and your queenside majority: ...a6, ...Rb8 and ...b5. White wants e5 or f5 to attack, so keep e5 under control.",
@@ -412,6 +421,18 @@
    "m": "d4 Nf6 c4 c5 d5 e6 dxe6 fxe6 Nc3 d5 cxd5 exd5 Nxd5 Nxd5 Qxd5 Qxd5",
    "who": "you",
    "lesson": "After ...d5 and ...exd5, your d5 pawn is guarded by the f6 knight and the queen. If White grabs it with the knight, take back, and Qxd5 runs into ...Qxd5."
+  },
+  {
+   "n": "10...Nxe4? 11.Nxe4 Bf5 12.Nfd2: a piece lost",
+   "m": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Qc2 Nxe4 Nxe4 Bf5 Nfd2",
+   "who": "them",
+   "lesson": "Grabbing e4 looks tempting because ...Bf5 pins the knight to the queen. 12.Nfd2 defends it a second time, and you are a knight down for one pawn."
+  },
+  {
+   "n": "10.e5? dxe5 11.Nxe5 b4: the knight is chased",
+   "m": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O Bf4 b5 e5 dxe5 Nxe5 b4",
+   "who": "you",
+   "lesson": "White pushes e5 before dealing with ...b5. After 10...dxe5 11.Nxe5 b4 the c3 knight must move and d5 falls, so you come out at least a pawn ahead."
   }
  ]
 }

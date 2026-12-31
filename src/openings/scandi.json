@@ -65,7 +65,7 @@
    "id": "scandi-bc4",
    "n": "vs 4.Bc4",
    "m": "e4 d5 exd5 Qxd5 Nc3 Qa5 Bc4 Nf6 d3 c6 Bd2 Qc7 Nf3 Bg4 h3 Bxf3 Qxf3 e6 O-O-O Nbd7",
-   "end": "Develop with ...Be7 or ...Bd6 and castle. Black has a solid ...c6 and ...e6 structure with no weak squares."
+   "end": "White has more space. Hit the c4 bishop with ...Nb6, then push ...a5, develop with ...Be7 and get your king safe."
   },
   {
    "id": "scandi-3nf3",
@@ -93,31 +93,31 @@
   },
   {
    "id": "scandi-qa5-d3",
-   "n": "4...Qa5 5.d3",
+   "n": "3...Qa5 4.d3",
    "m": "e4 d5 exd5 Qxd5 Nc3 Qa5 d3 Nf6 Nf3 g6 Bd2 Bg7 d4 O-O Be2 Qf5 h3 b6",
    "end": "Black has castled with a kingside fianchetto and the queen eyes c2. Follow with ...c5 or ...Nc6 and ...Rd8 for a comfortable, equal game."
   },
   {
    "id": "scandi-leonhardt",
-   "n": "Leonhardt Gambit: 5.b4",
+   "n": "Leonhardt Gambit: 4.b4",
    "m": "e4 d5 exd5 Qxd5 Nc3 Qa5 b4 Qxb4 Rb1 Qd6 Nf3 Nf6 g3 g6 d4 Bg7",
    "end": "You are a pawn up. Take it, then return the queen and develop without grabbing more. White needs lots of moves to get any attack."
   },
   {
    "id": "scandi-tennison",
-   "n": "3.Nf3 dxe4 4.Ne5",
+   "n": "2.Nf3 dxe4 3.Ne5",
    "m": "e4 d5 Nf3 dxe4 Ne5 Nd7 d4 Nxe5 dxe5 Qxd1+ Kxd1 Bf5 Bb5+ c6 Be2 e6",
    "end": "Hold the extra pawn and develop sensibly. White gambited a pawn for quick development, so trade pieces when you can."
   },
   {
    "id": "scandi-tennison-ng5",
-   "n": "4.Ng5 Nf6 5.Nc3",
+   "n": "3.Ng5 Nf6 4.Nc3",
    "m": "e4 d5 Nf3 dxe4 Ng5 Nf6 Nc3 Bg4 Be2 Bf5 f3 exf3 Bxf3 c6 d4 e6",
-   "end": "Black keeps the pawn and untangles with ...e6 and ...Be7. Trade pieces to cut down the attack."
+   "end": "You're a pawn up. If g4 comes, drop your bishop to g6, and meet h4 with ...h5. Trades will calm the attack down."
   },
   {
    "id": "scandi-tennison-bc4",
-   "n": "4.Ng5 Nf6 5.Bc4",
+   "n": "3.Ng5 Nf6 4.Bc4",
    "m": "e4 d5 Nf3 dxe4 Ng5 Nf6 Bc4 e6 Nc3 a6 Ncxe4 b5 Be2 Bb7 Bf3 Nc6",
    "end": "Black keeps the pawn and defends f7 and the center while developing. Trade pieces to cut down the attack."
   },
@@ -143,14 +143,14 @@
    "id": "scandi-nc3-nb5",
    "n": "Rare: 2.Nc3 d4 3.Nb5",
    "m": "e4 d5 Nc3 d4 Nb5 e5 Nf3 Nc6 Bc4 a6 Na3 Qf6",
-   "end": "The knight on b5 is awkward, and Black gets time to develop with a good game.",
+   "end": "If White plays d3, check with ...Bb4+ to develop and gain time, then ...Bg4 pins the f3 knight.",
    "rare": true
   },
   {
    "id": "scandi-nc3-nce2-d3",
    "n": "3.Nce2 e5 4.d3",
    "m": "e4 d5 Nc3 d4 Nce2 e5 d3 c5 g3 Nc6 f4 h5 Nf3 h4 f5 hxg3 Nxg3 Bd7",
-   "end": "Black has a space edge in the center. Develop and aim for ...f5 or ...c5 when ready."
+   "end": "Watch for Ng5 eyeing f7. A check with ...Qa5+ and then ...Qb6 lets your queen go after the b2 pawn."
   },
   {
    "id": "scandi-nc3-nce2-nf3",
@@ -180,7 +180,7 @@
    "id": "scandi-qa5-nf3",
    "n": "4.Nf3 Nf6 5.d4",
    "m": "e4 d5 exd5 Qxd5 Nc3 Qa5 Nf3 Nf6 d4 Bf5 Ne5 c6 Bc4 e6 g4 Bg6 h4 Nbd7 Nxd7 Nxd7 h5 Be4",
-   "end": "Black has a solid main line setup. Develop with ...c6, ...Bf5 or ...Bg4 and ...e6."
+   "end": "If White castles, bring your bishop to d5 to challenge the c4 bishop. Then ...Bd6 and castling finish your setup."
   },
   {
    "id": "scandi-qa5-nf3-be2",
@@ -204,7 +204,7 @@
    "id": "scandi-e5-bb5",
    "n": "2.e5 c5 3.Bb5+",
    "m": "e4 d5 e5 c5 Bb5+ Bd7 Bxd7+ Nxd7 f4 Nh6 Nf3 e6 d3 Nf5 O-O Nb8",
-   "end": "Black blocks with the bishop, then develops with ...Nc6 and ...e6 for a healthy game."
+   "end": "Your c5 and d5 pawns claim space. If c3 comes, play ...Qb6, and later ...c4+ can uncover a check on the king."
   },
   {
    "id": "scandi-nc3-nce2-f4",
@@ -665,7 +665,9 @@
   "e4 d5 exd5 Qxd5 Nc3 Qa5 Nf3 Nf6 d3 g6 Bd2 Bg7 d4": "White plays d4 to take the center, which is the main idea of the setup.",
   "e4 d5 exd5 Qxd5 Nc3 Qa5 Nf3 Nf6 d3 g6 Bd2 Bg7 d4 O-O": "Black castles to tuck the king away and bring the rook toward the center.",
   "e4 d5 exd5 Qxd5 Nc3 Qa5 Nf3 Nf6 d3 g6 Bd2 Bg7 d4 O-O Be2": "White develops the bishop to e2 and gets ready to castle.",
-  "e4 d5 exd5 Qxd5 Nc3 Qa5 Nf3 Nf6 d3 g6 Bd2 Bg7 d4 O-O Be2 Qf5": "The queen goes to f5, which attacks the pawn on c2 and the knight on f3 and keeps up the pressure."
+  "e4 d5 exd5 Qxd5 Nc3 Qa5 Nf3 Nf6 d3 g6 Bd2 Bg7 d4 O-O Be2 Qf5": "The queen goes to f5, which attacks the pawn on c2 and the knight on f3 and keeps up the pressure.",
+  "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Bd2 c6 Bc4 Bf5 Nd5 Nxd5": "Takes the knight. But when that knight left c3, it opened the line from the bishop on d2 to your queen on a5.",
+  "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Bd2 c6 Bc4 Bf5 Nd5 Nxd5 Bxa5": "Takes the queen. A knight is all you have for it."
  },
  "plans": {
   "summary": "Black hits e4 on move one, takes back with the queen, and puts it on a5 out of the way. Black then develops the light bishop to f5 or g4, builds a solid ...c6 and ...e6 wall, and castles. White gets a lead in development but no weaknesses to attack.",
@@ -696,6 +698,12 @@
    "m": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5 Ne5 c6 g4 Be4 f3 Bg6 h4",
    "who": "them",
    "lesson": "If White's knight reaches e5 and the pawns go g4 and h4, your bishop on g6 gets trapped. With ...Bf5, keep ...e6 or ...Nbd7 ready, or play our main line with ...c6 first."
+  },
+  {
+   "n": "7...Nxd5? 8.Bxa5: the queen was attacked",
+   "m": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Bd2 c6 Bc4 Bf5 Nd5 Nxd5 Bxa5",
+   "who": "them",
+   "lesson": "7.Nd5 looks like a free knight, but it uncovers the bishop on d2 against your queen on a5. Move the queen first: 7...Qd8."
   }
  ]
 }

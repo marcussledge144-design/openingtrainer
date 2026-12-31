@@ -63,20 +63,22 @@ SHOTS = [("fork", "See the trick.", "Then find it yourself."),
          ("ladder", "Checkmates,", "easiest first."),
          ("home", "Watch your rating", "climb.")]
 FRAME = """<!doctype html><html><head><style>
-@font-face{font-family:R;font-weight:500;src:url(http://127.0.0.1:%(port)s/fonts/rubik-latin-500-normal.woff2)}
-@font-face{font-family:R;font-weight:700;src:url(http://127.0.0.1:%(port)s/fonts/rubik-latin-700-normal.woff2)}
+@font-face{font-family:R;font-weight:500;src:url(data:font/woff2;base64,%(f5)s)}
+@font-face{font-family:R;font-weight:700;src:url(data:font/woff2;base64,%(f7)s)}
 html,body{margin:0;width:440px;height:956px;overflow:hidden;background:#dde8e0;font-family:R,sans-serif}
-.cap{position:absolute;left:0;right:0;top:58px;text-align:center;color:#101418;font-weight:700;font-size:34px;line-height:1.12;letter-spacing:-.01em}
+.cap{position:absolute;left:0;right:0;top:58px;text-align:center;color:#101418;font-weight:700;font-size:32px;line-height:1.14;letter-spacing:-.01em}
 .cap span{display:block;color:#1f7a4d}
 .ph{position:absolute;left:30px;top:188px;width:380px;height:741px;border-radius:34px;overflow:hidden;background:#eef1ee;
   box-shadow:0 18px 48px rgba(16,20,24,.16),0 0 0 6px #101418}
 .ph img{width:100%%;display:block}
 </style></head><body><div class="cap">%(a)s<span>%(b)s</span></div><div class="ph"><img src="data:image/png;base64,%(img)s"></div></body></html>"""
+def font(w):  # inlined: a page made with set_content may not load fonts from the test server
+    return base64.b64encode(open(os.path.join(ROOT, "fonts", "rubik-latin-%d-normal.woff2" % w), "rb").read()).decode()
 def frame_all(pw):
     br = pw.chromium.launch(); pg = br.new_page(viewport={"width": 440, "height": 956}, device_scale_factor=3)
     for i, (name, a, b) in enumerate(SHOTS, 1):
         img = base64.b64encode(open(os.path.join(RAW, name + ".png"), "rb").read()).decode()
-        pg.set_content(FRAME % {"port": PORT, "a": a, "b": b, "img": img}); pg.wait_for_timeout(400)
+        pg.set_content(FRAME % {"f5": font(500), "f7": font(700), "a": a, "b": b, "img": img}); pg.wait_for_timeout(400)
         pg.screenshot(path=os.path.join(OUT, "shot-%d.png" % i))
     br.close()
 if __name__ == "__main__":

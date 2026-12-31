@@ -41,7 +41,7 @@
       "id": "oldindian-d5",
       "n": "Closed center: 4.d5",
       "m": "d4 Nf6 c4 d6 Nc3 e5 d5 Be7 e4 O-O Nf3 Nbd7 Be2 a5 O-O Nc5 Qc2 b6 h3 Ne8 Be3 f5",
-      "end": "About equal. Keep the c5 knight strong, bring the e8 knight back via f6, and use the open f-file. If White takes on f5, recapture with the bishop to stay active."
+      "end": "About equal. Keep the c5 knight strong and bring the e8 knight back to f6. If White takes on f5, recapture with the bishop, and your rook gets a half-open f-file."
     },
     {
       "id": "oldindian-e3",
@@ -81,7 +81,7 @@
     },
     {
       "id": "oldindian-c4-e3",
-      "n": "Old Indian vs 4.e3 without ...Nc3",
+      "n": "Old Indian vs 3.e3",
       "m": "d4 Nf6 c4 d6 e3 Nbd7 Nc3 e5 Nf3 g6 Be2 Bg7 O-O O-O e4 Re8",
       "end": "White has set up a solid center. Hit it with ...exd4 and ...c6 and aim for ...Nf8 and ...Ne6."
     },
@@ -107,7 +107,7 @@
       "id": "oldindian-gibbon",
       "n": "Rare: 3.g4 Aged Gibbon Gambit",
       "m": "d4 Nf6 c4 d6 g4 Bxg4 Nc3 e5 Nf3 Nbd7 Be3 Be7 Qb3 O-O",
-      "end": "Black has a pawn and a sturdy center. Castle, play ...c6 and ...Re8, and give the pawn back only if it buys safety.",
+      "end": "You're a pawn up, and White may castle long. Put your queen on c8 and your g4 bishop back on e6 to hit c4.",
       "rare": true
     },
     {
@@ -136,15 +136,15 @@
     },
     {
       "id": "oldindian-4-e4",
-      "n": "4.e4 Nbd7",
+      "n": "3...Nbd7 4.e4",
       "m": "d4 Nf6 c4 d6 Nc3 Nbd7 e4 e5 Nge2 g6 g3 Bg7 Bg2 O-O O-O c6 h3 Nb6",
       "end": "Black is solid and has ...Nb6 to hit c4, with ...exd4 at the right time. The structure is easy to play."
     },
     {
       "id": "oldindian-4-be2",
-      "n": "Main line: 6.Be3",
+      "n": "Main line: 7.Be3",
       "m": "d4 Nf6 c4 d6 Nc3 e5 Nf3 Nbd7 e4 Be7 Be2 O-O Be3 c6 Qd2 Re8",
-      "end": "Black waits and keeps ...exd4 or ...Qc7 available. The bishop on f8 supports the knight moves to b6 and f8."
+      "end": "If White pushes d5, trade on d5 with your c pawn. Then jump ...Ng4 to hit the e3 bishop."
     }
   ],
   "notes": {

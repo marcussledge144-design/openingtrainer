@@ -27,7 +27,7 @@
    "id": "rossolimo-g6-main",
    "n": "3...g6 4.O-O Bg7 5.c3: strike with d4",
    "m": "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 c3 Nf6 Re1 O-O d4 cxd4 cxd4 d5 e5 Ne4 Nc3 Nxc3 bxc3",
-   "end": "Use the open b-file with Rb1 and keep your center pawns on d4 and e5 well supported. Take on c6 at the right moment to hit d5."
+   "end": "Use the half-open b-file with Rb1 and keep your center pawns on d4 and e5 well supported. Take on c6 at the right moment to hit d5."
   },
   {
    "id": "rossolimo-e6",
@@ -63,7 +63,7 @@
    "id": "rossolimo-moscow-nd7",
    "n": "Moscow: 3.Bb5+ Nd7 4.d4",
    "m": "e4 c5 Nf3 d6 Bb5+ Nd7 d4 cxd4 Qxd4 a6 Bxd7+ Bxd7 Nc3 Nf6 Bg5 e6 O-O-O",
-   "end": "Add Rd1 and Rhe1 and use the open d-file. Black's bishop pair doesn't matter if you attack the d6 pawn."
+   "end": "Your queen and rook eye the d6 pawn. If ...h6 hits your g5 bishop, drop it to h4, and watch for ...e5 attacking your queen."
   },
   {
    "id": "rossolimo-nd4",
@@ -93,11 +93,11 @@
    "id": "rossolimo-a6-bxc6",
    "n": "3...a6 4.Bxc6 bxc6",
    "m": "e4 c5 Nf3 Nc6 Bb5 a6 Bxc6 bxc6 d3 Qc7 e5 d5 Nbd2 e6 Nb3",
-   "end": "Black's pawn structure is damaged. Castle, play Nb3 or Nf1 and aim your pieces at the weak c5 and c6 pawns."
+   "end": "Castle and use a rook on e1 to back up your e5 pawn. If ...a5 comes, a4 holds it, and c5 stays a weak spot."
   },
   {
    "id": "rossolimo-moscow-nxd7",
-   "n": "3...d6 4.Bxd7+ Nxd7",
+   "n": "2...d6 3.Bb5+ Bd7 4.Bxd7+ Nxd7",
    "m": "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Nxd7 c4 g6 Nc3 Bg7 d3 e6 O-O Ne7 d4 cxd4 Nxd4",
    "end": "Your knights control d4 and the queenside space. Keep a small edge with Be3 and Qd2, and watch for the b5 push."
   },
@@ -105,7 +105,7 @@
    "id": "rossolimo-g6-bxc6-bxc6",
    "n": "3...g6 4.Bxc6 bxc6",
    "m": "e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 bxc6 d4 Bg7 dxc5 Qa5+ c3 Qxc5 O-O",
-   "end": "Black has the bishop pair but weak pawns. Castle, develop calmly and aim for e5 or Bg5 to cramp the position."
+   "end": "Put a rook on e1, then play Be3 to develop and hit the queen. Black's c6 and a7 pawns can become targets."
   }
  ],
  "notes": {
@@ -203,7 +203,7 @@
   "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 c4 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2": "The queen guards the bishop and prepares long castling or Bh6.",
   "e4 c5 Nf3 d6 Bb5+ Nc6": "Black blocks with the knight, so White can double Black's pawns.",
   "e4 c5 Nf3 d6 Bb5+ Nc6 Bxc6+": "White trades the bishop for the knight and doubles Black's pawns on the c-file.",
-  "e4 c5 Nf3 d6 Bb5+ Nc6 Bxc6+ bxc6": "Black recaptures and gets the bishop pair, with an open b-file.",
+  "e4 c5 Nf3 d6 Bb5+ Nc6 Bxc6+ bxc6": "Black recaptures and gets the bishop pair, with a half-open b-file.",
   "e4 c5 Nf3 d6 Bb5+ Nc6 Bxc6+ bxc6 O-O": "White castles and plans c3 and d4 with a lead in development.",
   "e4 c5 Nf3 d6 Bb5+ Nc6 Bxc6+ bxc6 O-O Nf6": "Black attacks e4 and develops.",
   "e4 c5 Nf3 d6 Bb5+ Nc6 Bxc6+ bxc6 O-O Nf6 Re1": "The rook guards e4 and eyes e5. White prepares c3 and d4.",
@@ -290,7 +290,11 @@
   "e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 bxc6 d4 Bg7 dxc5 Qa5+ c3": "c3 blocks the check and keeps the king in the center for now. Black will take c5 and then you castle.",
   "e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 bxc6 d4 Bg7 dxc5 Qa5+ c3 Qxc5": "Black wins the pawn back. Castle and develop quickly because the position is equal.",
   "e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 bxc6 d4 Bg7 dxc5 Qa5+ c3 Qxc5 O-O": "Castling brings the king to safety and connects the rooks. You can play Nbd2 or e5 next to cramp Black.",
-  "e4 c5 Nf3 Nc6 Bb5 a6 Bxc6 bxc6 d3 Qc7 e5 d5 Nbd2 e6 Nb3": "Nb3 attacks the c5 pawn and heads for the weak queenside squares. Black has to defend or give up the pawn, and you keep a small edge."
+  "e4 c5 Nf3 Nc6 Bb5 a6 Bxc6 bxc6 d3 Qc7 e5 d5 Nbd2 e6 Nb3": "Nb3 attacks the c5 pawn and heads for the weak queenside squares. Black has to defend or give up the pawn, and you keep a small edge.",
+  "e4 c5 Nf3 Nc6 Bb5 Nd4 Nxd4 cxd4 c3 Nf6 e5 dxc3": "Counterattacks with a pawn instead of saving the knight on f6.",
+  "e4 c5 Nf3 Nc6 Bb5 Nd4 Nxd4 cxd4 c3 Nf6 e5 dxc3 exf6": "Takes the knight. Black has only pawns to show for it.",
+  "e4 c5 Nf3 Nc6 Bb5 Nd4 Nxd4 cxd4 c3 Nf6 e5 dxc3 exf6 cxb2": "Takes another pawn and attacks your rook and bishop, but you can simply recapture.",
+  "e4 c5 Nf3 Nc6 Bb5 Nd4 Nxd4 cxd4 c3 Nf6 e5 dxc3 exf6 cxb2 Bxb2": "Takes back and puts the bishop on a long diagonal. You are a piece up for a pawn or two."
  },
  "plans": {
   "summary": "White avoids the heaviest Sicilian theory with Bb5. The plan is to take on c6 at the right moment to double Black's pawns, then play a solid, flexible setup with d3 or c3 and d4. Black gets the bishop pair and counterplay on the b-file.",
@@ -321,6 +325,12 @@
    "m": "e4 c5 Nf3 d6 Bb5+ Nc6 Bxc6+ bxc6 O-O Nf6 Re1 e5 c3 Be7 d4 cxd4 cxd4 exd4 Nxd4 O-O Nxc6",
    "who": "you",
    "lesson": "After ...exd4 Nxd4 the c6 pawn is loose, and castling lets Nxc6 fork the queen and the e7 bishop. Always check your forks."
+  },
+  {
+   "n": "6...dxc3? 7.exf6",
+   "m": "e4 c5 Nf3 Nc6 Bb5 Nd4 Nxd4 cxd4 c3 Nf6 e5 dxc3 exf6 cxb2 Bxb2",
+   "who": "you",
+   "lesson": "When 6.e5 attacks the knight on f6, Black has to move it. Taking on c3 first gives you a knight for a pawn or two."
   }
  ]
 }

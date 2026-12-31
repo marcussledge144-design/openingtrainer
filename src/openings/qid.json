@@ -90,7 +90,7 @@
    "id": "qid-e3",
    "n": "vs 4.e3",
    "m": "d4 Nf6 c4 e6 Nf3 b6 e3 Bb7 Bd3 d5 O-O Bd6 Nc3 O-O b3 Nbd7 Bb2 a6 Qc2 dxc4 bxc4 Bxf3 gxf3 c5",
-   "end": "About equal with a clear plan. Hit d4 with ...cxd4, bring the queen to c7 or h4, and use your knights on e5 and the dark squares. Keep your king safe from the open g-file."
+   "end": "About equal with a clear plan. Hit d4 with ...cxd4, bring the queen to c7 or h4, and use your knights on e5 and the dark squares. Keep your king safe from the half-open g-file."
   },
   {
    "id": "qid-nc3",
@@ -248,7 +248,7 @@
   "d4 Nf6 c4 e6 Nf3 b6 e3 Bb7 Bd3 d5 O-O Bd6 Nc3 O-O b3 Nbd7 Bb2 a6 Qc2 dxc4": "Release the tension first. Your pawn attacks the d3 bishop.",
   "d4 Nf6 c4 e6 Nf3 b6 e3 Bb7 Bd3 d5 O-O Bd6 Nc3 O-O b3 Nbd7 Bb2 a6 Qc2 dxc4 bxc4": "White recaptures with the pawn and keeps the bishop on d3.",
   "d4 Nf6 c4 e6 Nf3 b6 e3 Bb7 Bd3 d5 O-O Bd6 Nc3 O-O b3 Nbd7 Bb2 a6 Qc2 dxc4 bxc4 Bxf3": "Give up the bishop to break up White's kingside pawns. The f3 knight was a key defender.",
-  "d4 Nf6 c4 e6 Nf3 b6 e3 Bb7 Bd3 d5 O-O Bd6 Nc3 O-O b3 Nbd7 Bb2 a6 Qc2 dxc4 bxc4 Bxf3 gxf3": "White's king is more exposed now, though White gets the open g-file.",
+  "d4 Nf6 c4 e6 Nf3 b6 e3 Bb7 Bd3 d5 O-O Bd6 Nc3 O-O b3 Nbd7 Bb2 a6 Qc2 dxc4 bxc4 Bxf3 gxf3": "White's king is more exposed now, though White gets the half-open g-file.",
   "d4 Nf6 c4 e6 Nf3 b6 e3 Bb7 Bd3 d5 O-O Bd6 Nc3 O-O b3 Nbd7 Bb2 a6 Qc2 dxc4 bxc4 Bxf3 gxf3 c5": "Strike the center. Your knights and queen can now target White's split pawns.",
   "d4 Nf6 c4 e6 Nf3 b6 Nc3": "White develops the knight to c3, which allows a Nimzo-Indian style pin.",
   "d4 Nf6 c4 e6 Nf3 b6 Nc3 Bb4": "Pin the knight. This mixes the Queen's Indian with the Nimzo-Indian.",
@@ -375,7 +375,17 @@
   "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O d5 exd5 Nh4 Ne4 cxd5 Nd6 Nf3 Bf6": "We attack b2 and keep a good game. The bishop covers the long diagonal.",
   "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O d5 exd5 Nh4 Ne4 cxd5 Nd6 Nf3 Bf6 Nd4": "White centralizes the knight and blocks our bishop. It also eyes c6 and e6.",
   "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O d5 exd5 Nh4 Ne4 cxd5 Nd6 Nf3 Bf6 Nd4 c5": "We attack the knight on d4. It must move. The pawn on c5 gives our bishop a clear diagonal.",
-  "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O Re1 a5 d5 exd5 Nh4 Bb4": "We attack the rook on e1 and gain a tempo. The bishop on b4 also eyes the e1 to a5 diagonal."
+  "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O Re1 a5 d5 exd5 Nh4 Bb4": "We attack the rook on e1 and gain a tempo. The bishop on b4 also eyes the e1 to a5 diagonal.",
+  "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 Qb3 Nc6 Qc3": "White's queen lands on the same diagonal as the king. A bishop check line becomes a pin, so look to b4.",
+  "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 Qb3 Nc6 Qc3 Bb4": "Pin the queen. It cannot move off the line because the king on e1 is behind it.",
+  "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 Qb3 Nc6 Qc3 Bb4 Bg2": "White develops, but nothing can rescue the queen.",
+  "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 Qb3 Nc6 Qc3 Bb4 Bg2 Bxc3+": "Take the queen with check. White gets only your bishop in return.",
+  "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Ne5": "The knight leaves f3 before the bishop has reached g2. The h1 rook is now open to your b7 bishop.",
+  "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Ne5 Bxh1": "Take the rook. Your bishop had a clear diagonal all the way to the corner.",
+  "d4 Nf6 c4 e6 Nf3 b6 Nc3 Bb4 Bg5 Ne4": "The knight hop is common in this opening, but here it was pinned to your queen by the g5 bishop. Break the pin first.",
+  "d4 Nf6 c4 e6 Nf3 b6 Nc3 Bb4 Bg5 Ne4 Bxd8": "White takes your queen. Moving the pinned knight opened the line from g5 to d8.",
+  "d4 Nf6 c4 e6 Nf3 b6 Nc3 Bb4 Bg5 Ne4 Bxd8 Nxc3": "You grab the c3 knight and attack White's queen, but this only gets part of the material back.",
+  "d4 Nf6 c4 e6 Nf3 b6 Nc3 Bb4 Bg5 Ne4 Bxd8 Nxc3 Qb3": "The queen steps aside and hits your pieces. You are left far behind, so check pins before every knight move."
  },
  "plans": {
   "summary": "You fight for the light squares, especially e4, with ...b6, ...Bb7 and ...Ne4 instead of grabbing the center with pawns. White usually fianchettoes to fight your bishop and tries to push e4 or d5. The games are solid and strategic, with chances for both sides.",
@@ -406,6 +416,24 @@
    "m": "d4 Nf6 c4 e6 Nf3 b6 Nc3 Bb4 Bg5 Bb7 e3 h6 Bh4 g5 Bg3 Ne4 Bd3 Nxc3 bxc3 Bxc3+",
    "who": "you",
    "lesson": "With White's c3 knight pinned and your knight on e4, White must guard c3, usually with Qc2. If White plays 9.Bd3 instead, ...Nxc3 and ...Bxc3+ forks the king and the a1 rook."
+  },
+  {
+   "n": "6.Qc3 Bb4: the queen is pinned",
+   "m": "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 Qb3 Nc6 Qc3 Bb4 Bg2 Bxc3+",
+   "who": "you",
+   "lesson": "6.Qc3 puts the queen on the same diagonal as the king. 6...Bb4 pins it to e1, and it cannot escape. You win the queen for a bishop."
+  },
+  {
+   "n": "5.Ne5 Bxh1: the rook is loose",
+   "m": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Ne5 Bxh1",
+   "who": "you",
+   "lesson": "5.Ne5 takes the knight off f3 before Bg2 is played. Your b7 bishop now sees all the way to h1, and 5...Bxh1 wins the rook."
+  },
+  {
+   "n": "5...Ne4 6.Bxd8: the knight was pinned",
+   "m": "d4 Nf6 c4 e6 Nf3 b6 Nc3 Bb4 Bg5 Ne4 Bxd8 Nxc3 Qb3",
+   "who": "them",
+   "lesson": "5...Ne4 is a normal idea in this opening, but here the g5 bishop is pinning that knight to your queen. 6.Bxd8 takes the queen. Play 5...Bb7 or 5...h6 first."
   }
  ]
 }

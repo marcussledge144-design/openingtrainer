@@ -49,7 +49,7 @@
    "id": "reti-kid",
    "n": "vs King's Indian setup",
    "m": "Nf3 Nf6 c4 g6 g3 Bg7 Bg2 O-O O-O d6 d4 Nbd7 Nc3 e5 e4",
-   "end": "You hold the center with c4, d4 and e4. Now think about Be3, Qd2 or Re1, and watch for Black's ...exd4 and ...Re8 pressure on your e-pawn."
+   "end": "Black will pile up on e4 with ...Re8 and ...Nc5. Play h3, take back on d4 with your knight, and guard e4 with Re1."
   },
   {
    "id": "reti-c5",
@@ -61,19 +61,19 @@
    "id": "reti-g3-c5",
    "n": "vs 2.g3 ...c5",
    "m": "Nf3 d5 g3 c5 Bg2 Nc6 O-O e5 d3 Nf6 Nbd2 Be7 c3",
-   "end": "Prepare c3, Re1 and e4 to hit the center. Your position is flexible, and your bishop on g2 points at the queenside while Black's pawns lead the fight."
+   "end": "Strike with e4 next. If Black answers ...d4, bring the d2 knight to c4, where it eyes the e5 pawn."
   },
   {
    "id": "reti-nc6",
    "n": "vs 1...Nc6",
    "m": "Nf3 Nc6 c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7 d3",
-   "end": "Fianchetto the bishop, castle and play d3 with Bd2 or Be3 next. Aim for a2-a3 and b4 on the queenside while watching ...f5 on the other wing."
+   "end": "Develop your last bishop to e3, then put a rook on c1. Together with your g2 bishop it can press the queenside."
   },
   {
    "id": "reti-e6",
    "n": "vs 1...e6",
    "m": "Nf3 e6 c4 d5 b3 Nf6 g3 Be7 Bg2 O-O O-O b6 Bb2 Bb7 e3",
-   "end": "Complete the Reti with b3, g3 and Bb2. The two bishops pressure the long diagonals; add d4 or Nc3 and Ne5 when you are ready."
+   "end": "Black may push ...c5. Bring your b1 knight to c3, and if ...dxc4 comes, take back with the b3 pawn toward the center."
   },
   {
    "id": "reti-d6",
@@ -85,13 +85,13 @@
    "id": "reti-e5",
    "n": "vs 1...e5",
    "m": "Nf3 e5 Nxe5 d6 Nf3 Nf6 d4 Nc6 c4 Be7 Nc3 O-O e4",
-   "end": "Black copies you, so take the pawn and use the extra center. Develop with c4, Nc3 and Be2, and open lines with cxd5 or d5."
+   "end": "You're a pawn up with a big center. Develop with Bd3 and Be3, then castle. Watch for ...Bg4 pinning your f3 knight."
   },
   {
    "id": "reti-c6",
    "n": "vs 1...c6",
    "m": "Nf3 c6 g3 d5 Bg2 Bg4 O-O Nd7 d3 Ngf6 Nbd2 e6 c4 Be7 b3",
-   "end": "Set up your own solid structure with g3, Bg2 and d3. Add c4 and b3, then meet any ...e5 with e4 or Nh4 as needed."
+   "end": "Finish developing with Bb2, then Qc2 to connect your rooks. Stay alert for Black's ...e5 push in the center."
   },
   {
    "id": "reti-d5-nf6",
@@ -121,7 +121,7 @@
    "id": "reti-nf6-c5",
    "n": "vs 1...Nf6 2.c4 c5",
    "m": "Nf3 Nf6 c4 c5 Nc3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nxc3 bxc3 g6 O-O",
-   "end": "Black has a symmetrical center, so complete your fianchetto and castle. Then play Rb1 and d4 to challenge the pawn on c5."
+   "end": "The c5 pawn is your target. Qa4 pins the c6 knight, and later Qa3 and d4 put more pressure on c5."
   }
  ],
  "notes": {
@@ -352,7 +352,11 @@
   "Nf3 Nf6 c4 c5 Nc3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nxc3": "Black trades knights and doubles your pawns. You can recapture and keep the bishop pair.",
   "Nf3 Nf6 c4 c5 Nc3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nxc3 bxc3": "You recapture with the b-pawn and open the b-file for your rook. The pawn structure is a bit damaged but your pieces are active.",
   "Nf3 Nf6 c4 c5 Nc3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nxc3 bxc3 g6": "Black fianchettos and prepares ...Bg7. It pressures your center from afar.",
-  "Nf3 Nf6 c4 c5 Nc3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nxc3 bxc3 g6 O-O": "You castle and your king is safe. Next Rb1 and d4 challenge Black's center."
+  "Nf3 Nf6 c4 c5 Nc3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nxc3 bxc3 g6 O-O": "You castle and your king is safe. Next Rb1 and d4 challenge Black's center.",
+  "Nf3 d5 c4 c6 b3 Nf6 g3 Bf5 Bg2 e6 Bb2 Nbd7 O-O h6 d3 Be7 Nbd2 O-O cxd5 Nxd5": "Takes back with the knight, where your e-pawn can attack it.",
+  "Nf3 d5 c4 c6 b3 Nf6 g3 Bf5 Bg2 e6 Bb2 Nbd7 O-O h6 d3 Be7 Nbd2 O-O cxd5 Nxd5 e4": "Forks the knight on d5 and the bishop on f5.",
+  "Nf3 d5 c4 c6 b3 Nf6 g3 Bf5 Bg2 e6 Bb2 Nbd7 O-O h6 d3 Be7 Nbd2 O-O cxd5 Nxd5 e4 Bh7": "Saves the bishop, so the knight falls.",
+  "Nf3 d5 c4 c6 b3 Nf6 g3 Bf5 Bg2 e6 Bb2 Nbd7 O-O h6 d3 Be7 Nbd2 O-O cxd5 Nxd5 e4 Bh7 exd5": "Takes the knight. Black takes back on d5, and you are a piece up for a pawn."
  },
  "plans": {
   "summary": "You want a safe king, two fianchettoed bishops and a hit on the center from the wings with c4 and d4 when ready. Black takes the center with pawns, and you try to show those pawns are targets.",
@@ -383,6 +387,12 @@
    "m": "Nf3 d5 c4 d4 e3 Nc6 exd4 Nxd4 Nxd4 Qxd4 Nc3 Qxd2+ Bxd2",
    "who": "you",
    "lesson": "In the ...d4 line, Black's queen sometimes grabs the pawn on d2 with check. Your bishop simply takes her, so Black loses a queen for one pawn."
+  },
+  {
+   "n": "10...Nxd5? 11.e4: the pawn fork",
+   "m": "Nf3 d5 c4 c6 b3 Nf6 g3 Bf5 Bg2 e6 Bb2 Nbd7 O-O h6 d3 Be7 Nbd2 O-O cxd5 Nxd5 e4 Bh7 exd5",
+   "who": "you",
+   "lesson": "Black should take back on d5 with a pawn. With a knight on d5 and a bishop on f5, your e-pawn attacks both when it reaches e4."
   }
  ]
 }

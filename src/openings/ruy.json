@@ -101,7 +101,7 @@
    "id": "ruy-arkhangelsk",
    "n": "5...b5 6.Bb3 Be7: a4 lever",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Be7 a4 Bb7 d4 exd4 e5 Ne4 Bd5 Nc5 Nxd4 Nxd4 Bxb7",
-   "end": "Keep building with a4 and d4. Black has loosened the queenside, so the a-pawn lever is a useful weapon."
+   "end": "If ...Nxb7 takes your bishop, your queen grabs the d4 knight right back. Then bring out Nc3 and think about f4."
   },
   {
    "id": "ruy-modern-steinitz",
@@ -131,7 +131,7 @@
    "id": "ruy-steinitz-deferred",
    "n": "5...d6 Steinitz Deferred: 6.c3",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O d6 c3 Nxe4 Re1 Nc5 Bxc6+ bxc6 d4 Ne6 dxe5 d5 Nbd2",
-   "end": "Play d4 and Re1 to build the full center. Black has a slightly passive setup, so you can choose when to open lines."
+   "end": "Send your d2 knight through f1 to g3, toward the king side. Your e5 pawn gives you space, but watch for ...c5."
   },
   {
    "id": "ruy-steinitz-bd7",
@@ -147,25 +147,25 @@
   },
   {
    "id": "ruy-exchange-bxc6",
-   "n": "Exchange: 5...bxc6 Lutikov",
+   "n": "Exchange: 4...bxc6 Lutikov",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 bxc6 d4 exd4 Qxd4 Qf6 Qe3 Qh6 Nc3 Qxe3+ Bxe3 f6 h4",
    "end": "Black has doubled pawns but two bishops worth of activity. Use d4 to open the center and make the extra pawn island count."
   },
   {
    "id": "ruy-exchange-bg4",
-   "n": "Exchange: 5...dxc6 6.O-O Bg4",
+   "n": "Exchange: 4...dxc6 5.O-O Bg4",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O Bg4 h3 Bh5 g4 Bg6 Nxe5 Qh4 Qf3 Bd6 d4",
-   "end": "Pin the knight with h3 and d3, and aim for the endgame where your healthier pawn majority is the edge."
+   "end": "You're a pawn up. If ...Bxe5 comes, take back with your d4 pawn, then play Nc3 and watch for ...h5 hitting g4."
   },
   {
    "id": "ruy-exchange-bd6",
-   "n": "Exchange: 6...Bd6",
+   "n": "Exchange: 5...Bd6",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O Bd6 d4 exd4 Qxd4 f6 Be3 Ne7 Nbd2 Be6 b3",
    "end": "Keep the center flexible. Your four against three on the kingside is the long-term plan."
   },
   {
    "id": "ruy-exchange-qd6",
-   "n": "Exchange: 6...Qd6",
+   "n": "Exchange: 5...Qd6",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O Qd6 c3 Bg4 h3 Bxf3 Qxf3 O-O-O Na3",
    "end": "Black spends time on the queen. Develop with d3 or d4 and aim for the favorable structure."
   },
@@ -211,7 +211,7 @@
    "id": "ruy-alapin",
    "n": "Rare: 3...Bb4 Alapin",
    "m": "e4 e5 Nf3 Nc6 Bb5 Bb4 c3 Ba5 a4 a6 Bxc6 dxc6 Na3",
-   "end": "Develop with c3 and d4. The bishop on b4 is awkward, and you gain time hitting it.",
+   "end": "If ...Qd3 comes, offer a queen trade with Qe2. Later Nc4 can hit both the a5 bishop and the e5 pawn.",
    "rare": true
   },
   {
@@ -225,7 +225,7 @@
    "id": "ruy-countergambit",
    "n": "Rare: 3...d5 Spanish Countergambit",
    "m": "e4 e5 Nf3 Nc6 Bb5 d5 Nxe5 Ne7 O-O a6 Qf3 Be6 Bxc6+ Nxc6 Nxc6",
-   "end": "Take the pawn and return it at the right time. Develop quickly and castle.",
+   "end": "Once ...bxc6 takes your knight, you're still a pawn up. Play Qc3 to hit c6 and g7, then bring out your other pieces.",
    "rare": true
   },
   {
@@ -246,7 +246,7 @@
    "id": "ruy-neo-arkhangelsk",
    "n": "5...b5 6.Bb3 Bc5 Neo-Arkhangelsk",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bc5 a4 Bb7 c3 Nxe4 Qe2 Ne7 Nxe5 O-O axb5",
-   "end": "Black has put the bishop on c5, so play c3 and d4 to gain time. Keep an eye on the pawn on e4."
+   "end": "If ...axb5 comes, trade rooks on a8. Then d4 hits the c5 bishop, and f3 can push back the e4 knight."
   },
   {
    "id": "ruy-graz",
@@ -258,7 +258,7 @@
    "id": "ruy-caro",
    "n": "4...b5 5.Bb3 d6 Caro",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3 d6 a4 b4 d4 Nf6 c3 Be7 Nbd2 O-O O-O",
-   "end": "Black is solid, so build the center with c3 and d4 and keep the bishop on the long diagonal."
+   "end": "If Black takes on c3, recapture with your b2 pawn to keep a strong center. If ...d5 follows, push e5 to hit the f6 knight."
   },
   {
    "id": "ruy-classical-a6",
@@ -270,17 +270,17 @@
    "id": "ruy-steinitz-bg4",
    "n": "3...d6 4.d4 Bg4",
    "m": "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bg4 d5 a6 Be2 Bxf3 Bxf3 Nd4 Bg4 h5 Bh3",
-   "end": "Take the center and keep the bishop pair in mind. The bishop on g4 pins the knight on f3."
+   "end": "Challenge the d4 knight: bring your queen to d3, then push c3. Watch for ...g5 and ...g4 going after your h3 bishop."
   },
   {
    "id": "ruy-exchange-nf6",
-   "n": "Exchange: 5...dxc6 6.O-O Nf6",
+   "n": "Exchange: 4...dxc6 5.O-O Nf6",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O Nf6 Nxe5 Bc5 d3 Qe7 Nf3 Bg4 Be3 Bxe3 fxe3",
    "end": "Use the healthy pawn majority on the kingside. Trade pieces and aim for the favorable endgame."
   },
   {
    "id": "ruy-berlin-rio",
-   "n": "Berlin: 5...Nxe4 6.d4 Be7 Rio",
+   "n": "Berlin: 4...Nxe4 5.d4 Be7 Rio",
    "m": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Be7 Qe2 Nd6 Bxc6 bxc6 dxe5 Nf5 Qe4 d5 exd6",
    "end": "Keep the center under control and trade when it helps you. Black has lost time with the knight."
   }

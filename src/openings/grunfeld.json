@@ -72,7 +72,7 @@
   },
   {
    "id": "grunfeld-bf4",
-   "n": "vs 5.Bf4",
+   "n": "vs 4.Bf4",
    "m": "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 c5 dxc5 Qa5 Rc1 dxc4 Bxc4 O-O Nf3 Qxc5 Bb3 Nc6 O-O Qa5 h3 Bf5 Qe2 Ne4 Nd5 e5 Bh2 Be6",
    "end": "Equal. Trade off the d5 knight when you can, guard e5 with ...Rfe8 or ...f6, and use your active knight on e4. Your rooks belong on c8 and d8."
   },
@@ -81,13 +81,13 @@
    "n": "vs Fianchetto",
    "rare": true,
    "m": "d4 Nf6 c4 g6 g3 d5 Bg2 Bg7 cxd5 Nxd5 Nf3 O-O O-O c5 dxc5 Na6 c6 bxc6 Nbd2 Nac7 Nc4 Ba6",
-   "end": "Equal, with active pieces. Use the open b-file with ...Rb8, put the queen on c8 or d7, and post your knights on strong squares like b4 or e6."
+   "end": "Equal, with active pieces. Use the half-open b-file with ...Rb8, put the queen on c8 or d7, and post your knights on strong squares like b4 or e6."
   },
   {
    "id": "grunfeld-russian",
    "n": "vs Russian Qb3",
    "m": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 a6 e5 b5 Qb3 Nfd7 e6 fxe6 Be3 Nf6 Be2 Nc6 O-O Qd6",
-   "end": "You are a pawn up, but the e6 pawn and your king need care. Play ...Na5 or ...Nd5, keep the queen near e6, and use the open f-file for your rooks."
+   "end": "You are a pawn up, but the e6 pawn and your king need care. Play ...Na5 or ...Nd5, keep the queen near e6, and use the half-open f-file for your rooks."
   },
   {
    "id": "grunfeld-f3",
@@ -155,13 +155,13 @@
    "id": "grunfeld-nadanian",
    "n": "Exchange: 5.Na4 (Nadanian)",
    "m": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 Na4 Nf6 Nc3 Bg7 e4 O-O Nf3 c5 d5 e6",
-   "end": "White's knight on a4 is offside and your center is under control. Trade with ...exd5 and complete development."
+   "end": "Trade with ...exd5, then push ...b5 to stir things up. Your g7 bishop and rook can press once the center opens."
   },
   {
    "id": "grunfeld-seville",
    "n": "Exchange: Seville 12.Bxf7+",
    "m": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O O-O Bg4 f3 Na5 Bxf7+ Rxf7 fxg4 Rxf1+ Kxf1 Qd7 h3 Qe6",
-   "end": "White has an extra pawn but their king is exposed. Use ...Qe6 and ...Nc4 and ...Bxc3 to hit the weaknesses."
+   "end": "You're down a pawn, so use your activity. ...Qc4 offers a queen trade, and your knight can then land on c4."
   },
   {
    "id": "grunfeld-flohr",
@@ -185,7 +185,7 @@
    "id": "grunfeld-exchange-nf3",
    "n": "Exchange: 7.Nf3 c5 8.Be3 Qa5",
    "m": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Be3 Qa5 Qd2 O-O Rb1 b6 h4 cxd4 cxd4 Qxd2+ Nxd2 Nc6",
-   "end": "Your knight on d4 is strong. Play ...e6 to challenge d5 and develop your bishop."
+   "end": "If White pushes d5, jump your knight to d4. Then ...Bb7 and ...f5 hit White's center pawns."
   }
  ],
  "notes": {
@@ -492,7 +492,21 @@
   "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Be3 Qa5 Qd2 O-O Rb1 b6 h4 cxd4 cxd4": "White recaptures and has a strong center. The pawn on d4 holds the center.",
   "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Be3 Qa5 Qd2 O-O Rb1 b6 h4 cxd4 cxd4 Qxd2+": "We trade queens with check. White recaptures with the knight and gets a quiet endgame.",
   "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Be3 Qa5 Qd2 O-O Rb1 b6 h4 cxd4 cxd4 Qxd2+ Nxd2": "White recaptures with the knight. The knight on d2 is fine and eyes c4.",
-  "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Be3 Qa5 Qd2 O-O Rb1 b6 h4 cxd4 cxd4 Qxd2+ Nxd2 Nc6": "We attack the pawn on d4 and develop. The knight attacks the d4 pawn."
+  "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Be3 Qa5 Qd2 O-O Rb1 b6 h4 cxd4 cxd4 Qxd2+ Nxd2 Nc6": "We attack the pawn on d4 and develop. The knight attacks the d4 pawn.",
+  "d4 Nf6 c4 g6 Nc3 d5 Bg5 Ne4 Nxd5": "Nxd5 grabs a pawn and leaves the g5 bishop hanging. White wanted 5.Bh4 first.",
+  "d4 Nf6 c4 g6 Nc3 d5 Bg5 Ne4 Nxd5 Nxg5": "Nxg5 takes the bishop. The d5 knight is still attacked by your queen.",
+  "d4 Nf6 c4 g6 Nc3 d5 Bg5 Ne4 Nxd5 Nxg5 h4": "h4 hits your knight, but the d5 knight is still loose.",
+  "d4 Nf6 c4 g6 Nc3 d5 Bg5 Ne4 Nxd5 Nxg5 h4 Ne4": "Ne4 keeps the knight safe and active. You are a piece up for a pawn.",
+  "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 O-O": "You castle and keep the center pressure for later.",
+  "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 O-O Qb3": "Qb3 hits b7 and prepares to take on d5.",
+  "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 O-O Qb3 c5": "c5 strikes at d4, the usual Grunfeld idea.",
+  "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 O-O Qb3 c5 cxd5": "cxd5 wins a pawn for the moment and asks you to hit back.",
+  "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 O-O Qb3 c5 cxd5 cxd4": "cxd4 opens the position and attacks the c3 knight.",
+  "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 O-O Qb3 c5 cxd5 cxd4 exd4": "exd4 recaptures and keeps White's extra pawn on d5.",
+  "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 O-O Qb3 c5 cxd5 cxd4 exd4 Nxd5": "Nxd5 looks like it wins the pawn back, but the queen on b3 also guards d5. You lose a knight.",
+  "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 O-O Qb3 c5 cxd5 cxd4 exd4 Nxd5 Qxd5": "Qxd5 takes your knight with the queen.",
+  "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 O-O Qb3 c5 cxd5 cxd4 exd4 Nxd5 Qxd5 Qxd5": "Qxd5 trades queens, but you are still a piece behind.",
+  "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 O-O Qb3 c5 cxd5 cxd4 exd4 Nxd5 Qxd5 Qxd5 Nxd5": "Nxd5 recaptures. White has an extra knight and a much easier game."
  },
  "plans": {
   "summary": "You let White build a big pawn center with d4 and e4, then attack it with pieces and pawns: the g7 bishop, ...c5, ...Nc6, ...Qa5 and ...Bg4. If the center cracks, your pieces become very active. White tries to hold the center together and use the extra space to attack.",
@@ -522,13 +536,25 @@
    "n": "The d5 pawn is poisoned",
    "m": "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 c5 dxc5 Qa5 Nf3 Ne4 Qxd5 Bxc3+ bxc3 Qxc3+",
    "who": "you",
-   "lesson": "In the 5.Bf4 lines your queen on a5 pins the c3 knight. If White grabs the d5 pawn with the queen, ...Bxc3+ and ...Qxc3+ rip open White's king and win heavy material."
+   "lesson": "In the 4.Bf4 lines your queen on a5 pins the c3 knight. If White grabs the d5 pawn with the queen, ...Bxc3+ and ...Qxc3+ rip open White's king and win heavy material."
   },
   {
    "n": "Queen for two pieces",
    "m": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 a6 e5 b5 exf6 bxc4 fxg7 Kxg7",
    "who": "you",
    "lesson": "In the Russian System after 8.e5 b5, White's queen must move first. If White takes your f6 knight instead, ...bxc4 wins the queen for a knight and a bishop."
+  },
+  {
+   "n": "5.Nxd5? Nxg5: White loses a piece",
+   "m": "d4 Nf6 c4 g6 Nc3 d5 Bg5 Ne4 Nxd5 Nxg5 h4 Ne4",
+   "who": "you",
+   "lesson": "White grabs d5 while the g5 bishop is hanging. 5...Nxg5 takes the bishop, and the d5 knight is still attacked by your queen."
+  },
+  {
+   "n": "8...Nxd5? 9.Qxd5: the recapture loses a piece",
+   "m": "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 O-O Qb3 c5 cxd5 cxd4 exd4 Nxd5 Qxd5 Qxd5 Nxd5",
+   "who": "them",
+   "lesson": "The d5 pawn looks free for the f6 knight, but 9.Qxd5 takes the knight. After 9...Qxd5 10.Nxd5 you are a piece down."
   }
  ]
 }

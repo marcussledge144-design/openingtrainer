@@ -152,37 +152,37 @@
    "id": "london-horwitz",
    "n": "Horwitz: 1...e6",
    "m": "d4 e6 Nf3 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3",
-   "end": "Same London setup. Meet ...c5 with c3, trade on g3 if offered, and aim for e4 once your pieces are out."
+   "end": "Jump your f3 knight to e5, then back it up with the d2 knight on f3. Castle soon to get your king safe."
   },
   {
    "id": "london-acc-d5-c5",
-   "n": "Accelerated: 2...d5 3.Bf4 and ...c5",
+   "n": "Accelerated: 2.Bf4 d5 and ...c5",
    "m": "d4 Nf6 Bf4 d5 e3 c5 c3 Nc6 Nd2 Qb6 Qb3",
    "end": "Trade queens, fix the structure with b3 later, and play for e4 or Ne5 with a small, safe edge."
   },
   {
    "id": "london-bf5-nh4",
-   "n": "vs 3...Nf6 and ...Bf5",
+   "n": "vs 2...Nf6 and ...Bf5",
    "m": "d4 d5 Bf4 Nf6 e3 Bf5 Nf3 e6 Nh4 Bg6 Nxg6 hxg6 Nd2 Bd6 Bxd6 cxd6 c3 Nbd7 Bd3",
-   "end": "Take the bishop pair away, build c3 and Bd3, then play e4 or Qf3 to fight for the center."
+   "end": "Black has doubled d pawns, so keep your center solid. Meet ...Qb6 with Qc2 and ...g5 with h3, then castle."
   },
   {
    "id": "london-c6-nf6",
-   "n": "vs 3...c6 and ...Nf6",
+   "n": "vs 2...c6 and ...Nf6",
    "m": "d4 d5 Bf4 c6 e3 Nf6 Nf3 Bf5 Nh4 e6 Nxf5 exf5 Nd2 Bd6 Bxd6 Qxd6 c4",
    "end": "Trade off the active pieces, then use the c-pawn to pressure d5 and the extra space."
   },
   {
    "id": "london-nc6-c3",
-   "n": "vs 3...Nf6 and ...Nc6",
+   "n": "vs 2...Nf6 and ...Nc6",
    "m": "d4 d5 Bf4 Nf6 e3 Nc6 Nf3 e6 c3 Bd6 Bg3 O-O Nbd2 Re8 Bd3",
-   "end": "Keep a solid setup with c3 and Bd3. If Black plays ...e5, the center opens and your pieces are ready."
+   "end": "If Black trades on g3, take back with the h pawn to open your h-file. Then meet ...e5 by taking on e5."
   },
   {
    "id": "london-nc6-bf5",
    "n": "vs 2...Nc6 and ...Bf5",
    "m": "d4 d5 Bf4 Nc6 e3 Bf5 Nf3 e6 Nbd2 Nf6 c3 Bd6 Bg3 O-O Be2",
-   "end": "Develop calmly and keep Bd3 or Be2 flexible. Trade on g3 if needed, then play for e4."
+   "end": "Castle, or meet ...h6 with a3 first, then push c4. If Black trades on g3, recapture with the h pawn."
   },
   {
    "id": "london-englund-d6",
@@ -199,9 +199,9 @@
   },
   {
    "id": "london-qgd-nf6-e3-a6",
-   "n": "vs 3...Nf6 and ...a6",
+   "n": "vs 2...Nf6 and ...a6",
    "m": "d4 d5 Bf4 Nf6 e3 a6 Nf3 Bg4 Be2 e6 Nbd2 Bd6 Bg3 O-O O-O Nbd7 c4",
-   "end": "Black wastes a tempo. Build normally, trade on g3 if you must, and strike with c4 for the center."
+   "end": "If Black takes on g3, recapture with the h pawn. Then bring a rook to c1 and another to e1."
   },
   {
    "id": "london-e6-nf6",
@@ -217,20 +217,20 @@
   },
   {
    "id": "london-qid-d5",
-   "n": "vs 2...Nf6 and ...e6, ...d5",
+   "n": "vs 1...Nf6 and ...e6, ...d5",
    "m": "d4 Nf6 Bf4 e6 e3 d5 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3",
-   "end": "Same setup as against ...d5 lines. Get c3, Bd3 and Nbd2 in, then find e4."
+   "end": "Put your f3 knight on e5 and support it with the other knight. Castle soon, and you'll be ready for ...f6."
   },
   {
    "id": "london-benoni-c3",
    "n": "Rare: vs 1...c5 and ...e6",
    "m": "d4 c5 c3 e6 Nf3 Nf6 Bf4 d5 e3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3",
-   "end": "Keep a London-style setup with c3. Trade bishops on g3 if Black asks and aim for e4.",
+   "end": "Ne5 is a strong next step, with your d2 knight ready to follow to f3. Keep your king in mind and castle soon.",
    "rare": true
   },
   {
    "id": "london-dutch-e6",
-   "n": "vs Dutch with 2...f5 and ...e6",
+   "n": "vs Dutch with 1...f5 and ...e6",
    "m": "d4 f5 Bf4 e6 e3 Nf6 Nf3 b6 Bd3 Bb7 Nbd2 Be7 h3 O-O O-O",
    "end": "The same quiet setup as against ...Nf6 first. Plan Ne5 and, when ready, f3 or c4."
   },
@@ -350,7 +350,7 @@
   "d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 c5 c3 Nc6 O-O Qb6 Qb3": "Meet queen with queen. This guards b2 and offers a trade that takes the sting out of Black's play.",
   "d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 c5 c3 Nc6 O-O Qb6 Qb3 Be6": "Black attacks your queen with the bishop, gaining time.",
   "d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 c5 c3 Nc6 O-O Qb6 Qb3 Be6 Qxb6": "Trade queens. Without them, Black's active setup has much less punch.",
-  "d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 c5 c3 Nc6 O-O Qb6 Qb3 Be6 Qxb6 axb6": "Black recaptures and gets doubled b-pawns, but also an open a-file for the rook.",
+  "d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 c5 c3 Nc6 O-O Qb6 Qb3 Be6 Qxb6 axb6": "Black recaptures and gets doubled b-pawns, but also a half-open a-file for the rook.",
   "d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 c5 c3 Nc6 O-O Qb6 Qb3 Be6 Qxb6 axb6 a3": "Take your pawn off a2, where the e6 bishop and the a8 rook were both aiming. It also stops ...Nb4.",
   "d4 d5 Bf4 Nf6 e3 g6": "Black chooses a kingside fianchetto with the pawn already on d5. Your plan stays the same: develop and castle.",
   "d4 d5 Bf4 Nf6 e3 g6 Nf3": "Develop the knight and guard d4 and e5, getting ready to castle.",
@@ -421,7 +421,7 @@
   "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Nh5 Be5 f6": "Black kicks the bishop. The price: the e6 pawn loses its f-pawn support and the king gets a little more open.",
   "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Nh5 Be5 f6 Bg3": "Now drop back to g3. If Black takes, you get the half-open h-file.",
   "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Nh5 Be5 f6 Bg3 Nxg3": "Black wins the bishop pair (two bishops against bishop and knight), which can be strong in open positions.",
-  "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Nh5 Be5 f6 Bg3 Nxg3 hxg3": "Recapture with the h-pawn. Your h1 rook now looks down the open h-file at h7.",
+  "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Nh5 Be5 f6 Bg3 Nxg3 hxg3": "Recapture with the h-pawn. Your h1 rook now looks down the half-open h-file at h7.",
   "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Nh5 Be5 f6 Bg3 Nxg3 hxg3 Bd6": "Black's bishop develops and eyes your g3 pawn, which the f2 pawn guards.",
   "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Nh5 Be5 f6 Bg3 Nxg3 hxg3 Bd6 Bd3": "Develop with an eye on h7. Your bishop and the h1 rook both aim there now.",
   "d4 d5 Bf4 Nf6 e3 c6": "Black chooses a Slav setup: solid pawns on c6 and d5, with ...Bf5 coming next.",
@@ -616,7 +616,7 @@
   "d4 d5 Bf4 c6 e3 Nf6 Nf3 Bf5 Nh4": "The knight attacks the undefended bishop on f5, so Black must act now.",
   "d4 d5 Bf4 c6 e3 Nf6 Nf3 Bf5 Nh4 e6": "Black guards the bishop with a pawn. Now you can take it.",
   "d4 d5 Bf4 c6 e3 Nf6 Nf3 Bf5 Nh4 e6 Nxf5": "Capture the bishop. After exf5, Black has a weak pawn on f5 and you keep the strong bishop.",
-  "d4 d5 Bf4 c6 e3 Nf6 Nf3 Bf5 Nh4 e6 Nxf5 exf5": "Black recaptured with the e-pawn. The f5 pawn is a target and the e-file is open.",
+  "d4 d5 Bf4 c6 e3 Nf6 Nf3 Bf5 Nh4 e6 Nxf5 exf5": "Black recaptured with the e-pawn. The f5 pawn is a target and the e-file is half-open.",
   "d4 d5 Bf4 c6 e3 Nf6 Nf3 Bf5 Nh4 e6 Nxf5 exf5 Nd2": "Develop and prepare Bd3 or c4. Your pieces are better placed than Black's.",
   "d4 d5 Bf4 c6 e3 Nf6 Nf3 Bf5 Nh4 e6 Nxf5 exf5 Nd2 Bd6": "Black offers to trade bishops. You can take or move it.",
   "d4 d5 Bf4 c6 e3 Nf6 Nf3 Bf5 Nh4 e6 Nxf5 exf5 Nd2 Bd6 Bxd6": "Trade the dark bishops. It simplifies and leaves Black with the weak f5 pawn.",
@@ -774,9 +774,9 @@
   },
   {
    "n": "The loose bishop on f5",
-   "m": "d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Bf5 Qxf5",
+   "m": "d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Bf5 Qxf5 Qxb2 Qxd5 Qxa1 Qb5",
    "who": "you",
-   "lesson": "When Black kicks your queen to c2 with ...c4, the move ...Bf5 looks natural, but nothing defends the bishop. Take it with your queen."
+   "lesson": "When Black kicks your queen to c2 with ...c4, the move ...Bf5 looks natural, but nothing defends the bishop. Take it with your queen. If Black grabs b2 and a1, hit back with Qxd5 and Qb5."
   },
   {
    "n": "Grabbing b2 with ...Qb6",

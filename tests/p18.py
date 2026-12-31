@@ -194,12 +194,11 @@ with sync_playwright() as p:
 
     # 8. an existing course still drills and saves course progress
     r = pg.evaluate("""async()=>{const sleep=t=>new Promise(r=>setTimeout(r,t));__t.showTab('openings');document.querySelector('#allOpen').open=true;await sleep(50);document.querySelector('#openGrid .card[data-id="italian"]').click();await sleep(700);const T=__ot.T;
-      const sel=document.querySelector('#trLineSel');sel.value='0';sel.dispatchEvent(new Event('change',{bubbles:true}));await sleep(50);
-      document.querySelector('#trMode [data-m="drill"]').click();await sleep(400);
+      __ol.go(__ol.ls().findIndex(l=>l.li===0),'mem');await sleep(400);
       const tap=s=>document.querySelector('#board .sq[data-sq="'+s+'"]').click();
       for(let k=0;k<200&&T.ply<T.toks.length;k++){if(!T.busy&&T.game.turn()===T.userColor){const m=T.game.moves({verbose:true}).find(x=>x.san===T.toks[T.ply]);tap(m.from);await sleep(0);tap(m.to);await sleep(50)}else await sleep(120)}
-      await sleep(300);return {o:T.o.id,done:T.ply>=T.toks.length,msg:document.querySelector('#trMsg').textContent,prog:JSON.parse(localStorage.getItem('ot_prog'))}}""")
-    check("existing course still drills to the end", r["o"] == "italian" and r["done"] and "Perfect" in r["msg"], r)
+      await sleep(700);return {o:T.o.id,done:T.ply>=T.toks.length,msg:document.querySelector('#trMsg').textContent,prog:JSON.parse(localStorage.getItem('ot_prog'))}}""")
+    check("existing course still drills to the end", r["o"] == "italian" and r["done"] and ("Line learned" in r["msg"] or "Clean run" in r["msg"]), r)
 
     # 9. cap and synced size: 200 lines per color
     r = pg.evaluate("""()=>{localStorage.setItem('ot_rep',JSON.stringify({w:{lines:[]},b:{lines:[]}}));localStorage.setItem('ot_repp','{}');

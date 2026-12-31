@@ -43,7 +43,7 @@
    "id": "antiscandi-qe6",
    "n": "3...Qe6+ 4.Be2",
    "m": "e4 d5 exd5 Qxd5 Nc3 Qe6+ Be2 Nf6 d4 g6 Nf3 Bg7 Bf4",
-   "end": "Castle, bring a rook to e1 to hit the queen, and use your lead in development. If Black plays ...Nc6, play d4 and watch for d5."
+   "end": "Castle to get your king safe, then look to hit Black's queen with a knight on a4 or a rook on e1. You're ahead in development."
   },
   {
    "id": "antiscandi-qe5",
@@ -61,7 +61,7 @@
    "id": "antiscandi-portuguese",
    "n": "2...Nf6 3.d4 Bg4",
    "m": "e4 d5 exd5 Nf6 d4 Bg4 Be2 Bxe2 Qxe2 Qxd5 Nf3 e6 O-O Nc6 Rd1",
-   "end": "Keep d4 defended, develop with Nc3 and Be3, and play Rd1 to hit the queen. You have more space and the easier game."
+   "end": "If Black's queen goes to h5, push c4 to gain space, then bring your b1 knight to c3 and finish developing the c1 bishop."
   },
   {
    "id": "antiscandi-blackburne",
@@ -85,7 +85,7 @@
    "id": "antiscandi-qe6-nc6",
    "n": "3...Qe6+ 4.Be2 Nc6",
    "m": "e4 d5 exd5 Qxd5 Nc3 Qe6+ Be2 Nc6 d4 Nb4 Nf3 Qf5 O-O Qxc2 Qxc2 Nxc2 Nb5 Kd8 Bf4",
-   "end": "White keeps a space edge and easy development. Castle and trade pieces."
+   "end": "Black's king can't castle. If Black grabs your a1 rook, check with Bxc7+ and bring in your knight. Attack matters more than material."
   },
   {
    "id": "antiscandi-modern-qxd5",
@@ -103,13 +103,13 @@
    "id": "antiscandi-qd8-c6",
    "n": "3...Qd8 4.d4 c6",
    "m": "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 c6 Bc4 g6 Nf3 Bg7 h3 b5 Bd3 Nf6 O-O O-O Re1",
-   "end": "White has a space edge. Develop with Nf3, Bd3 or Be2 and castle."
+   "end": "You have a bit more room. If Black pushes ...a5 and ...b4, keep your c3 knight active on e4, and bring your c1 bishop out."
   },
   {
    "id": "antiscandi-qd8-bf5",
    "n": "3...Qd8 4.d4 Bf5",
    "m": "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Bf5 g4 Bg6 Nf3 Nd7 d5 Ngf6 h4 Ne4 Bd2 Nxc3 Bxc3",
-   "end": "White has a space edge. Develop and look for Nf3 and Bd3 to trade off the active bishop."
+   "end": "Your d5 pawn gives you space. If Black's bishop comes to e4, lift your rook to h3, then bring your queen to e2."
   },
   {
    "id": "antiscandi-modern-c6",
@@ -139,7 +139,7 @@
    "id": "antiscandi-qa5-bf5",
    "n": "3...Qa5 4.d4 Bf5",
    "m": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Bf5 g4 Bg6 Nf3 Nc6 Bd2 e5 Nxe5 Nxe5 Qe2 O-O-O Qxe5",
-   "end": "White has a space edge. Develop and look for Nf3 and Bd2."
+   "end": "You're a pawn up for now. If Black trades queens on e5, take back with your d-pawn, and watch your c2 pawn."
   },
   {
    "id": "antiscandi-anderssen",
@@ -158,7 +158,7 @@
    "id": "antiscandi-qd6-c6",
    "n": "3...Qd6 4.d4 c6",
    "m": "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 c6 Nf3 Nf6 Be2 Bg4 O-O Nbd7 h3 Bh5 g3 e6 Bf4",
-   "end": "White has a space edge and easy development. Castle and bring the pieces out."
+   "end": "Your king is safe. If Black's queen comes to b4, chase it with a3, then use your knight on e5 to make trades on your terms."
   },
   {
    "id": "antiscandi-kloosterboer",
@@ -176,19 +176,19 @@
    "id": "antiscandi-qe6-b6",
    "n": "3...Qe6+ 4.Be2 b6",
    "m": "e4 d5 exd5 Qxd5 Nc3 Qe6+ Be2 b6 d4 Bb7 d5 Qc8 Nf3 g6 O-O Nf6 Re1",
-   "end": "White leads in development. Castle and play for the center."
+   "end": "You lead in development and have a d5 pawn cramping Black. Bring your bishop to c4 and queen to e2, then look at the e7 pawn."
   },
   {
    "id": "antiscandi-modern-e6",
    "n": "2...Nf6 3.d4 e6",
    "m": "e4 d5 exd5 Nf6 d4 e6 dxe6 Bxe6 Nf3 c5 Bb5+ Nc6 Bxc6+ bxc6 O-O Be7 dxc5",
-   "end": "White has the extra pawn and a space edge. Develop and castle."
+   "end": "You're ahead in material for now. If Black takes your c5 pawn, trading queens helps you, then bring the b1 knight to c3."
   },
   {
    "id": "antiscandi-qe5-nc6",
    "n": "3...Qe5+ 4.Be2 Nc6",
    "m": "e4 d5 exd5 Qxd5 Nc3 Qe5+ Be2 Nc6 Nf3 Qa5 O-O Nf6 d4 Bg4 d5 Rd8 Bb5",
-   "end": "White leads in development. Castle and play for the center."
+   "end": "If Black chases your bishop with ...a6, capture on c6 anyway. After ...axb5 your pawn takes on b7 and Black is in real trouble."
   },
   {
    "id": "antiscandi-blackburne-nf6",
@@ -566,7 +566,9 @@
   "e4 d5 exd5 c6 dxc6 Qc7 cxb7 Bxb7 Nf3 Nc6 d4 Nf6 Bb5 a6": "Black plays ...a6 to attack the bishop on b5, which has to decide.",
   "e4 d5 exd5 c6 dxc6 Qc7 cxb7 Bxb7 Nf3 Nc6 d4 Nf6 Bb5 a6 Ba4": "Retreat the bishop to a4, which keeps the pin and attacks the knight on c6.",
   "e4 d5 exd5 c6 dxc6 Qc7 cxb7 Bxb7 Nf3 Nc6 d4 Nf6 Bb5 a6 Ba4 O-O-O": "Black castles queenside, which puts the king in safety and adds pressure.",
-  "e4 d5 exd5 c6 dxc6 Qc7 cxb7 Bxb7 Nf3 Nc6 d4 Nf6 Bb5 a6 Ba4 O-O-O Bxc6": "Capture the knight on c6, which trades pieces and attacks the bishop on b7."
+  "e4 d5 exd5 c6 dxc6 Qc7 cxb7 Bxb7 Nf3 Nc6 d4 Nf6 Bb5 a6 Ba4 O-O-O Bxc6": "Capture the knight on c6, which trades pieces and attacks the bishop on b7.",
+  "e4 d5 exd5 Nf6 d4 Bg4 Be2 Nxd5": "Takes the pawn back, but the knight on f6 was the only guard of the bishop on g4, and your bishop on e2 attacks it.",
+  "e4 d5 exd5 Nf6 d4 Bg4 Be2 Nxd5 Bxg4": "Takes the bishop, which nothing guards any more. You are a clean piece up."
  },
  "plans": {
   "summary": "After 1.e4 d5 you take the pawn and gain time against Black's queen: Nc3 hits the queen, d4 builds the center, and Nf3 and castling finish development. Black's queen has been chased around, so your pieces should be better placed.",
@@ -597,6 +599,12 @@
    "m": "e4 d5 exd5 Qxd5 Nc3 Qe6+ Be2 Nc6 d4 Nf6 d5 Qxe2+ Ngxe2 Nb4 a3",
    "who": "you",
    "lesson": "After ...Qe6+ and ...Nc6, if Black develops the knight with ...Nf6, d5 attacks both the queen and the knight, and you win a piece."
+  },
+  {
+   "n": "4...Nxd5? 5.Bxg4: the guard leaves",
+   "m": "e4 d5 exd5 Nf6 d4 Bg4 Be2 Nxd5 Bxg4",
+   "who": "you",
+   "lesson": "The knight on f6 was guarding the bishop on g4. When it takes on d5, 5.Bxg4 wins the bishop for nothing. Black should trade the bishop or move it first."
   }
  ]
 }

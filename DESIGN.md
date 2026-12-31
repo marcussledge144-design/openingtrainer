@@ -171,6 +171,7 @@ Do:
 - Do separate rows with 1px hairlines (#222938) and keep corners at 6px for surfaces.
 - Do give every wrong move a plain-language explanation.
 - Do keep board themes and piece styles user-selectable and outside the chrome palette.
+- Do let `pcFit()` place the pieces: it measures the chess font on each device so every piece stands on one line near the bottom of its square, centered left to right. Don't nudge pieces by hand in CSS.
 - Do honor prefers-reduced-motion by turning off animation and transitions.
 Components (18): Buttons, Pills, Inputs, Messages and verdicts, Signature: Run panel, Signature: Split list, First-run quiz, Signature: Split result, Primary Button, Go Button, Secondary Button, Segmented Control, Pill, Input, Run Panel, Split List, Split Result, Wrong-move Message
 Full: .impeccable/design-full.md (read a section when you need its detail)

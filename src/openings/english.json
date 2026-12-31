@@ -102,7 +102,7 @@
    "id": "english-e5-d6",
    "n": "1...e5 2.Nc3 d6: Reversed Sicilian",
    "m": "c4 e5 Nc3 d6 g3 Nf6 Bg2 c6 Nf3 Nbd7 O-O Be7 e4",
-   "end": "You own the center with e4 and a space edge. Develop the bishop to e3, the queen to c2 and rooks to d1 and e1."
+   "end": "If ...Nc5 goes after e4, push d4 to fight for the center. You'll win back material with dxe5 and keep the g2 bishop active."
   },
   {
    "id": "english-e5-f5",
@@ -114,23 +114,23 @@
    "id": "english-e5-c6",
    "n": "1...e5 2.Nc3 c6: Reversed Sicilian",
    "m": "c4 e5 Nc3 c6 Nf3 d6 d4 Nd7 e4 Ngf6 Be2",
-   "end": "Your knight on b3 and the open c-file give you the better position. Play Bf4, Qd2 and Rac1 and pressure the isolated Black pawns."
+   "end": "Castle, then bring your queen to c2 and a rook to d1. Your pawns on c4, d4 and e4 give you far more room."
   },
   {
    "id": "english-sym-e6",
-   "n": "2...c5 3.Nc3 e6: Symmetrical",
+   "n": "1...c5 2.Nc3 e6: Symmetrical",
    "m": "c4 c5 Nc3 e6 Nf3 Nf6 g3 b6 Bg2 Bb7 O-O Be7 d4 cxd4 Qxd4 d6 Rd1",
    "end": "Black has an isolated queen pawn after dxc5. Trade pieces, blockade d4 with a knight and pressure d5 with Rc1 and Qb3."
   },
   {
    "id": "english-sym-d6",
-   "n": "2...c5 3.Nc3 d6: Symmetrical",
+   "n": "1...c5 2.Nc3 d6: Symmetrical",
    "m": "c4 c5 Nc3 d6 g3 Nc6 Bg2 g6 Nf3 Bg7 O-O Nf6 d4 cxd4 Nxd4",
    "end": "Black has weak c-pawns. Develop with Bd2 or Be3 and put rooks on the c-file and the d-file."
   },
   {
    "id": "english-anglo-grunfeld",
-   "n": "2...Nf6 3.Nc3 d5: Anglo-Grunfeld",
+   "n": "1...Nf6 2.Nc3 d5: Anglo-Grunfeld",
    "m": "c4 Nf6 Nc3 d5 cxd5 Nxd5 g3 g6 Bg2 Nb6 Nf3 Bg7 O-O O-O d3 Nc6 Be3",
    "end": "Your pieces watch the center and Black has no easy break. Plan Rc1, a3 and b4 or a later d4."
   },
@@ -160,7 +160,7 @@
   },
   {
    "id": "english-e5-c6-e4",
-   "n": "3...c6 4.Nf3 e4: Reversed Sicilian",
+   "n": "2...c6 3.Nf3 e4: Reversed Sicilian",
    "m": "c4 e5 Nc3 c6 Nf3 e4 Nxe4 d5 cxd5 cxd5 Nc3",
    "end": "You are a pawn up with a safe center. Castle quickly, play d4 or e3 and keep your pieces coordinated.",
    "rare": true
@@ -168,8 +168,8 @@
   {
    "id": "english-anglo-scand-qd8",
    "n": "2.cxd5 Qxd5 3.Nc3 Qd8: Anglo-Scandinavian",
-   "m": "c4 d5 cxd5 Qxd5 Nc3 Qd8 e4 Nf6 Nf3 c5 d4 cxd4 Nxd4",
-   "end": "You have a big center and a lead in development. Play Bd3 or Be2, castle, and push d5 or e5 when Black's pieces are not ready."
+   "m": "c4 d5 cxd5 Qxd5 Nc3 Qd8 e4 Nf6 Nf3 c5 d4 cxd4 Qxd4 Qxd4 Nxd4",
+   "end": "The queens are off, but you are ahead in development. Look for Ndb5, which attacks c7, then play Be3 and castle long."
   },
   {
    "id": "english-anglo-scand-malvinas",
@@ -255,7 +255,7 @@
   "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 O-O O-O e4": "Black pushes the pawn to e4, attacking the knight on f3 and cutting the g2 bishop's diagonal.",
   "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 O-O O-O e4 Ng5": "The knight goes to g5 and attacks the pawn on e4. It also eyes f7 and h7.",
   "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 O-O O-O e4 Ng5 Bxc3": "Black trades the bishop for the knight to remove one of the attackers of e4 and double White's pawns.",
-  "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 O-O O-O e4 Ng5 Bxc3 bxc3": "White recaptures. The pawns are doubled on the c-file, but the open b-file helps the rooks and the pawns cover d4.",
+  "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 O-O O-O e4 Ng5 Bxc3 bxc3": "White recaptures. The pawns are doubled on the c-file, but the half-open b-file helps the rooks and the pawns cover d4.",
   "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 O-O O-O e4 Ng5 Bxc3 bxc3 Re8": "Black protects e4 a second time and brings a rook to the center.",
   "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 O-O O-O e4 Ng5 Bxc3 bxc3 Re8 f3": "White attacks the e4 pawn to open the f-file and the diagonal for the g2 bishop.",
   "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 O-O O-O e4 Ng5 Bxc3 bxc3 Re8 f3 exf3": "Black takes the pawn, and it attacks the bishop on g2. But the pawn on f3 is undefended and will be captured.",
@@ -537,7 +537,6 @@
   "c4 d5 cxd5 Qxd5 Nc3 Qd8 e4 Nf6 Nf3 c5": "Black hits d4 with ...c5, trying to open the position.",
   "c4 d5 cxd5 Qxd5 Nc3 Qd8 e4 Nf6 Nf3 c5 d4": "d4 challenges the c5 pawn and keeps your center strong.",
   "c4 d5 cxd5 Qxd5 Nc3 Qd8 e4 Nf6 Nf3 c5 d4 cxd4": "Black takes, and the new pawn on d4 attacks your knight.",
-  "c4 d5 cxd5 Qxd5 Nc3 Qd8 e4 Nf6 Nf3 c5 d4 cxd4 Nxd4": "Nxd4 recaptures in the center and attacks nothing yet. Develop with Be2, Be3 and O-O and keep an eye on the queen.",
   "c4 d5 cxd5 Qxd5 Nc3 Qa5": "Black's queen hits the knight on c3 and a2. It is a bit exposed there.",
   "c4 d5 cxd5 Qxd5 Nc3 Qa5 d4": "d4 builds the center and keeps the knight on c3 protected.",
   "c4 d5 cxd5 Qxd5 Nc3 Qa5 d4 Nf6": "Black develops a knight and attacks nothing yet.",
@@ -545,7 +544,14 @@
   "c4 d5 cxd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Ne4": "Black attacks the knight on c3 with a knight, threatening a trade.",
   "c4 d5 cxd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Ne4 Qc2": "Qc2 attacks the knight on e4 and keeps your structure intact.",
   "c4 d5 cxd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Ne4 Qc2 Nxc3": "Black trades knights and attacks a2.",
-  "c4 d5 cxd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Ne4 Qc2 Nxc3 bxc3": "bxc3 opens the b-file and keeps your center. You have a strong pawn center and a lead in development."
+  "c4 d5 cxd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Ne4 Qc2 Nxc3 bxc3": "bxc3 opens the b-file and keeps your center. You have a strong pawn center and a lead in development.",
+  "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e3 d6 Nge2 Nge7 O-O O-O d3 Be6 Rb1 Qd7 Nd5 Nxd5": "Takes the knight and invites your c-pawn to d5, where it hits two pieces.",
+  "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e3 d6 Nge2 Nge7 O-O O-O d3 Be6 Rb1 Qd7 Nd5 Nxd5 cxd5": "Forks the bishop on e6 and the knight on c6. Black can save only one.",
+  "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e3 d6 Nge2 Nge7 O-O O-O d3 Be6 Rb1 Qd7 Nd5 Nxd5 cxd5 Bg4": "Moves the bishop to safety and pins your knight on e2, but the knight on c6 is lost.",
+  "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e3 d6 Nge2 Nge7 O-O O-O d3 Be6 Rb1 Qd7 Nd5 Nxd5 cxd5 Bg4 dxc6": "Takes the knight. Black gets a pawn back on c6, and you stay a piece up for it.",
+  "c4 d5 cxd5 Qxd5 Nc3 Qd8 e4 Nf6 Nf3 c5 d4 cxd4 Qxd4": "Take back with the queen. If Black swaps queens, your knight lands on d4 with a lead in development.",
+  "c4 d5 cxd5 Qxd5 Nc3 Qd8 e4 Nf6 Nf3 c5 d4 cxd4 Qxd4 Qxd4": "Black trades queens to slow you down.",
+  "c4 d5 cxd5 Qxd5 Nc3 Qd8 e4 Nf6 Nf3 c5 d4 cxd4 Qxd4 Qxd4 Nxd4": "Recapture with the knight. You have more pieces out and a pawn in the center."
  },
  "plans": {
   "summary": "White controls the center from the side with c4 and a knight on c3, then usually fianchettoes the king's bishop. Black has many answers, so the plan is flexible: learn the setups, not just the moves.",
@@ -581,6 +587,12 @@
    "m": "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 Nxe5 Nxe5",
    "who": "them",
    "lesson": "After ...Nb6 the e5 pawn looks loose, but the knight on c6 protects it. Nxe5 Nxe5 wins a pawn for Black and costs White a whole knight, so count attackers and defenders first."
+  },
+  {
+   "n": "10...Nxd5? 11.cxd5: the pawn fork",
+   "m": "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e3 d6 Nge2 Nge7 O-O O-O d3 Be6 Rb1 Qd7 Nd5 Nxd5 cxd5 Bg4 dxc6",
+   "who": "you",
+   "lesson": "Once Black's bishop sits on e6 and a knight on c6, your knight on d5 sets a trap. Trading it lets the c-pawn recapture and fork both pieces."
   }
  ]
 }

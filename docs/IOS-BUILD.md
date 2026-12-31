@@ -100,8 +100,17 @@ None of these can be done for you: they need your Apple ID, your card or bank de
 5. **Code signing identities > iOS provisioning profiles > Fetch profiles**: tick that profile, Download selected.
    The Certificate column should show a green tick.
 6. First build: **Start new build**, branch `app-store` (until it is merged), workflow "iPhone app to TestFlight".
-   Later builds: push a tag, `git tag ios-v1.0.1 && git push origin ios-v1.0.1`. TestFlight shows it about 20 minutes
-   after the build ends, once Apple has processed it.
+   Later builds: set `MARKETING_VERSION` in `ios/App/App.xcodeproj/project.pbxproj` (two places), push the commit and a tag
+   (`git tag ios-v1.0.1 && git push origin ios-v1.0.1`), then **Start new build > Build tag** and pick the tag. Pushing the tag
+   alone doesn't start anything (tried Dec 28, 2026). TestFlight shows the build about 20 minutes after it ends, once Apple
+   has processed it. The build number goes up by itself.
+
+**Version numbers.** Once Apple approves a version, it takes no more builds with that number, so every build after 1.0 gets a new one.
+
+| Build | Version | Commit | What's in it |
+|---|---|---|---|
+| 4 | 1.0 | c1715be | Submitted for review Dec 27, 2026. The old look |
+| 5 | 1.0.1 | 774882e (tag `ios-v1.0.1`) | The new look, simple opening lessons, 127 openings, bug fixes |
 
 ### 5. Before you submit for review
 - Test on your iPhone through TestFlight: buy (sandbox, free), Restore purchases, Apple sign-in, Google sign-in, the reminder.

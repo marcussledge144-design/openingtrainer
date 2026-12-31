@@ -51,53 +51,53 @@
   },
   {
    "id": "caropanov-nc6",
-   "n": "5...Nc6: Panov",
+   "n": "4...Nc6: Panov",
    "m": "e4 c6 d4 d5 exd5 cxd5 c4 Nc6 cxd5 Qxd5 Nf3 e5 Nc3 Bb4 Bd2 Bxc3 Bxc3 e4 Ne5 Nxe5 dxe5",
    "end": "Take on d5 and play Nf3 and Nc3 to pressure the isolated pawn. White's lead in development gives a lasting edge."
   },
   {
    "id": "caropanov-e6",
-   "n": "5...e6: Panov",
+   "n": "4...e6: Panov",
    "m": "e4 c6 d4 d5 exd5 cxd5 c4 e6 Nc3 Nf6 Nf3 Bb4 cxd5 exd5 Bb5+ Bd7 Bd3 O-O O-O h6 Qb3",
-   "end": "Develop with Nc3 and Nf3, then trade on d5 to get an isolated queen pawn with active pieces. Black's e6 move blocks the bishop."
+   "end": "If ...Nc6, take on d5 with your knight. Trade knights there and recapture with the queen to come out a pawn ahead."
   },
   {
    "id": "caropanov-bf5",
-   "n": "5...Nf6 6.Nc3 Bf5",
+   "n": "4...Nf6 5.Nc3 Bf5",
    "m": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Bf5 Qb3 Nbd7 cxd5 g6 h3 h5 Nf3 Bg7 Nh4",
-   "end": "Qb3 attacks both b7 and d5, and White's pieces slide into natural squares. Black struggles to hold the center."
+   "end": "You're a pawn up. Take the f5 bishop with your h4 knight, then bring your own bishop to d3 to hit the pawn that recaptures."
   },
   {
    "id": "caropanov-bf5-early",
    "n": "4...Bf5",
    "m": "e4 c6 d4 d5 exd5 cxd5 c4 Bf5 Nc3 e6 g4 Bg6 cxd5 exd5 Qb3 Qd7 f4 f6 f5 Bf7 Bf4",
-   "end": "Nc3 and Qb3 hit d5 and b7 at once. White develops with tempo while Black's bishop is hit by g4 ideas."
+   "end": "Castle long, then bring out your g1 knight. Your f5 and g4 pawns cramp Black, and the d5 pawn is a good target."
   },
   {
    "id": "caropanov-bg4",
-   "n": "5...Nf6 6.Nc3 Bg4",
+   "n": "4...Nf6 5.Nc3 Bg4",
    "m": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Bg4 Qb3 Qb6 cxd5 Qxb3 axb3 Na6 h3 Bd7 Bxa6 bxa6 Nge2",
    "end": "Qb3 hits b7 and d5 together. Black's bishop is misplaced and White castles into a comfortable edge."
   },
   {
    "id": "caropanov-masi",
-   "n": "Rare: 3...Nf6 Masi",
+   "n": "Rare: 2...Nf6 Masi",
    "m": "e4 c6 d4 Nf6 e5 Nd5 c4 Nc7 Nc3 d5 Be3 g6 h4 Be6 Nh3",
-   "end": "Push e5 to chase the knight, then take space with c4 and Nc3. White's pawn center is more useful than Black's pieces.",
+   "end": "If ...c5, jump from h3 to f4 and take the e6 bishop. Then win back the d4 pawn with your queen.",
    "rare": true
   },
   {
    "id": "caropanov-massachusetts",
-   "n": "Rare: 3...f5",
+   "n": "Rare: 2...f5",
    "m": "e4 c6 d4 f5 exf5 Qa5+ Nd2 d6 Be2 Bxf5 Nf3 Nf6 O-O Nbd7 Nc4",
-   "end": "Capture on f5 and develop with Nd2 and Nf3. Black has weakened the king, so keep pieces active.",
+   "end": "Your king is safe and Black's isn't. Move your c4 knight to e3 to hit the f5 bishop, then push c4 and d5 to open the center.",
    "rare": true
   },
   {
    "id": "caropanov-fianchetto-gambit",
    "n": "Fianchetto Gambit: 5...g6 6.cxd5 Bg7",
    "m": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 g6 cxd5 Bg7 Bc4 O-O Nge2",
-   "end": "Develop with Bc4 and Nge2, then take the extra pawn back at the right time. White can give back the pawn for a safe, comfortable game.",
+   "end": "You're a pawn up. Add your queen behind the c4 bishop with Qb3, develop with Bf4, and watch for ...b5 hitting the bishop.",
    "rare": true
   }
  ],
@@ -120,7 +120,7 @@
   "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6": "Black attacks the d4 pawn. It is guarded by your knight on f3 and your queen, so there is no danger.",
   "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O": "Castle to get your king safe and bring the rook toward the center.",
   "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O": "Black castles too. Both kings are safe, and the fight is about the center now.",
-  "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1": "The rook goes to the open e-file, where it eyes e6 and supports the e5 push later.",
+  "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1": "The rook goes to the half-open e-file, where it eyes e6 and supports the e5 push later.",
   "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1 Bf6": "Black's bishop hits the d4 pawn. Count your defenders: it is guarded by the knight on f3 and the queen, so you are fine.",
   "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1 Bf6 Be4": "The bishop hits the knight on d5 and lines up with the knight behind it. Your d4 pawn gives you extra space, so trades suit you.",
   "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4": "Black pins your knight on c3 to your king along the diagonal, because if the knight moves you would be in check. A pin is annoying but it is easy to handle.",

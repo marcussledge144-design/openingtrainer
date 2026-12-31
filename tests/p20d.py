@@ -24,7 +24,7 @@ SETUP = ("localStorage.clear();localStorage.setItem('ot_setup',JSON.stringify({s
 def open_italian(pg):
     pg.goto(URL); pg.wait_for_timeout(900); pg.evaluate(SETUP); pg.reload(); pg.wait_for_timeout(1300)
     pg.evaluate("__t.openTrainer('italian')"); pg.wait_for_timeout(700)
-    pg.evaluate("(()=>{const b=document.querySelector('[data-m=drill]');if(b&&__t.T().mode!=='drill')b.click()})()"); pg.wait_for_timeout(500)
+    pg.evaluate("__ol.act('mem')"); pg.wait_for_timeout(500)
 
 def center(pg, sq):
     b = pg.locator('#board .sq[data-sq="%s"]' % sq).bounding_box()

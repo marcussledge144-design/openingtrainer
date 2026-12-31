@@ -75,13 +75,13 @@
    "id": "colle-e6-c5",
    "n": "vs ...e6 and ...c5",
    "m": "d4 d5 Nf3 e6 e3 c5 c3 Nc6 Bd3 Nf6 Nbd2 Bd6 O-O O-O e4",
-   "end": "You have the full Colle pawn center in place. Break with e4 and open the bishop on d3."
+   "end": "If ...cxd4, take back with the c-pawn. When ...e5 comes, trade on e5 and your pieces get open lines."
   },
   {
    "id": "colle-zuk-bf5",
    "n": "vs 2...Bf5 early",
    "m": "d4 d5 Nf3 Bf5 c4 e6 Qb3 Nc6 c5",
-   "end": "Keep space on the queenside with c5 and develop calmly with Nc3 and Bd2, while the queen eyes b7."
+   "end": "Play e3 to free your f1 bishop, then support your queenside with b4. The c5 pawn gives you lots of room there."
   },
   {
    "id": "colle-zuk-c6",
@@ -105,7 +105,7 @@
    "id": "colle-nc6-colle",
    "n": "vs ...Nc6 in the Colle",
    "m": "d4 d5 Nf3 Nf6 e3 Nc6 c3 e6 Bd3 Bd6 O-O O-O Nbd2 e5 e4",
-   "end": "Black has played ...Nc6 early. Build the Colle center with c3 and push e4."
+   "end": "The center is opening. Answer ...exd4 with cxd4, retake on e4 with a knight, and if a bishop lands on g4, ask it with h3."
   },
   {
    "id": "colle-g6-colle",
@@ -123,19 +123,19 @@
    "id": "colle-d6-indian",
    "n": "vs 2...d6",
    "m": "d4 Nf6 Nf3 d6 e3 Bg4 Be2 Nbd7 h3 Bh5 c4 e6 Nc3 Be7 O-O",
-   "end": "Develop calmly with e3 and Be2, ask the bishop with h3, then take space with c4 and Nc3 and castle."
+   "end": "Push e4 to take the center. Later g4 and Nh4 can chase the h5 bishop."
   },
   {
    "id": "colle-c5-indian",
    "n": "vs 2...c5",
    "m": "d4 Nf6 Nf3 c5 e3 e6 Bd3 d5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2",
-   "end": "This reaches the Colle-Zukertort setup with b3 and Bb2."
+   "end": "If ...cxd4, take back with exd4 to open the e-file. Then put a rook on e1 and plant a knight on e5."
   },
   {
    "id": "colle-modern",
    "n": "vs 1...g6",
    "m": "d4 g6 Nf3 Bg7 e3 d6 Bd3 Nf6 O-O O-O Nbd2 Nc6 c3 e5 e4",
-   "end": "Same Colle structure against a modern setup. Break with e4 when ready."
+   "end": "If ...exd4, take back with cxd4 so your two center pawns stay side by side. Then a rook on e1 supports e4."
   },
   {
    "id": "colle-nc6-bg4",
@@ -159,7 +159,7 @@
    "id": "colle-g6-indian",
    "n": "vs 2...d6 3...g6",
    "m": "d4 Nf6 Nf3 d6 e3 g6 Bd3 Bg7 O-O O-O Nbd2 Nbd7 e4 e5 c3",
-   "end": "The Colle setup works against the fianchetto too. Support d4 with c3 and meet ...exd4 with cxd4, keeping your space."
+   "end": "Put a rook on e1 to support e4, then play h3 to keep Black's pieces out of g4. Your center is in good shape."
   }
  ],
  "notes": {
@@ -442,7 +442,11 @@
   "d4 Nf6 Nf3 d6 e3 g6 Bd3 Bg7 O-O O-O Nbd2 Nbd7 e4 e5": "Black challenges d4. Support it with c3.",
   "d4 Nf6 Nf3 d6 e3 g6 Bd3 Bg7 O-O O-O Nbd2 Nbd7 e4 e5 c3": "Supports d4. Be ready to answer ...exd4 with cxd4.",
   "d4 d5 Nf3 Bf5 c4 e6 Qb3 Nc6 c5": "The pawn takes space and fixes Black's queenside, keeping the queen's pressure on b7 and the b-file in mind.",
-  "d4 d5 Nf3 Nc6 e3 Bg4 Bb5 e6 h3 Bh5 c4 Nf6 Qa4": "The queen adds to the pin on the knight on c6, which the bishop on b5 pins against the king."
+  "d4 d5 Nf3 Nc6 e3 Bg4 Bb5 e6 h3 Bh5 c4 Nf6 Qa4": "The queen adds to the pin on the knight on c6, which the bishop on b5 pins against the king.",
+  "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2 Qe7 Ne5 Nxe5": "Swaps knights, but it lets your d-pawn recapture with an attack on two pieces.",
+  "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2 Qe7 Ne5 Nxe5 dxe5": "Forks the bishop on d6 and the knight on f6. Black can save only one of them.",
+  "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2 Qe7 Ne5 Nxe5 dxe5 Bxe5": "Grabs the pawn with the bishop, since one of the two pieces is lost anyway.",
+  "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2 Qe7 Ne5 Nxe5 dxe5 Bxe5 Bxe5": "Takes the bishop with yours from b2. You have a bishop for one pawn."
  },
  "plans": {
   "summary": "You build a quiet triangle of pawns on c3, d4 and e3, put the bishop on d3 and a knight on d2, castle, and then break with e3-e4 to open the center toward Black's king. In the Zukertort version you play b3 and Bb2 instead of c3 and use a knight on e5.",
@@ -478,6 +482,12 @@
    "m": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O dxc5 Bxc5 e4 dxe4 Nxe4 Be7 Qe2 b6 Nxf6+ gxf6 Bh6",
    "who": "you",
    "lesson": "In the Colle main line, if Black plays ...b6 with your queen on e2 and knight on e4, Nxf6+ followed by Bh6 (or Qe4 if Black takes with the bishop) wins material."
+  },
+  {
+   "n": "9...Nxe5? 10.dxe5: the pawn fork",
+   "m": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2 Qe7 Ne5 Nxe5 dxe5 Bxe5 Bxe5",
+   "who": "you",
+   "lesson": "With Black's bishop on d6 and knight on f6, a trade on e5 lets your d-pawn recapture and fork them both. That is one reason your knight on e5 is so hard to remove."
   }
  ]
 }

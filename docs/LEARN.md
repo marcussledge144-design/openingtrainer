@@ -29,7 +29,7 @@
 - `shareTier(t)` draws a 1080×1920 PNG (canvas) and uses the share sheet, or downloads it.
 
 ## Map
-`mapHTML()` renders an ordered list from Summit (top) down to Trailhead, lessons bottom-up within each level so you climb upward. The current tier is expanded; others toggle (`ot_mtopen`). The next lesson has `aria-current="step"` and scrolls into view.
+`mapHTML()` renders an ordered list from Summit (top) down to Trailhead, lessons bottom-up within each level so you climb upward. The current tier starts expanded; every tier, that one included, toggles where you tap it and the page stays put (`mtRedraw()`, `ot_mtopen`). The next lesson has `aria-current="step"` and scrolls into view when you open the tab, not when you toggle a tier.
 
 ## Regenerating content
 `src/tools/build_learn2.py` writes `curriculum.js` and the lesson puzzle files from the Lichess puzzle CSV (not in the repo). To add a lesson by hand, add a spec to `LEVELS2` and, for theme lessons, a `puzzles/<id>.json` in the format in DATA.md.

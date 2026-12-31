@@ -32,7 +32,7 @@
   {
    "id": "winawer-poisoned",
    "n": "Poisoned Pawn",
-   "m": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 Bd7 Nxc3 a6 Rb1 Nf5 Ne2 Na5",
+   "m": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 Bd7 Nxc3 a6 Rb1 Na5 h4 Nf5",
    "end": "Plant the knight on c4 and use ...Bb5 or ...Ba4 to fight for the light squares. You are a pawn down on paper, but White's king and the e3 square are weak."
   },
   {
@@ -45,7 +45,7 @@
    "id": "winawer-4a3",
    "n": "vs 4.a3",
    "m": "e4 e6 d4 d5 Nc3 Bb4 a3 Bxc3+ bxc3 dxe4 Qg4 Nf6 Qxg7 Rg8 Qh6 c5 Ne2 cxd4 Bg5 Rg6 Qh4 Nc6 cxd4 Qa5+ Bd2 Qb6",
-   "end": "Keep piling up on d4. Bring the bishop to d7 and think about castling long, since the g-file is open on your kingside."
+   "end": "Keep piling up on d4. Bring the bishop to d7 and think about castling long, since the g-file is half-open on your kingside."
   },
   {
    "id": "winawer-tarrasch",
@@ -216,7 +216,7 @@
   "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2": "The knight attacks your c4 pawn and keeps an eye on b3.",
   "e4 e6 d4 d5 exd5 exd5 Bd3 Nc6 c3 Bd6 Nf3 Nge7 O-O": "White castles and gets the king safe before you can use the e-file.",
   "e4 e6 d4 d5 Nc3 Bb4 Bd3 dxe4 Bxe4 Nf6 Bf3 c5 Ne2 Nc6": "Add another attacker on d4, with development.",
-  "e4 e6 d4 d5 Nc3 Bb4 a3 Bxc3+ bxc3 dxe4 Qg4 Nf6 Qxg7 Rg8": "Kick the queen with the rook, which now uses the open g-file.",
+  "e4 e6 d4 d5 Nc3 Bb4 a3 Bxc3+ bxc3 dxe4 Qg4 Nf6 Qxg7 Rg8": "Kick the queen with the rook, which now uses the half-open g-file.",
   "e4 e6 d4 d5 Nc3 Bb4 e5 c5 Nf3 Nc6 a3 Bxc3+ bxc3 Nge7": "Develop the last knight. From e7 it can go to f5 or g6 to press on White's center.",
   "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Nf3 Qa5": "The queen hits the weak a3 and c3 pawns, and from a5 it also guards c5.",
   "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7": "Hit back instead of defending: the queen attacks e5 and supports ...cxd4. You let White take on g7.",
@@ -314,10 +314,7 @@
   "e4 e6 d4 d5 Nc3 Bb4 a3 Bxc3+ bxc3 dxe4 Qg4 Nf6 Qxg7 Rg8 Qh6 c5 Ne2 cxd4 Bg5 Rg6 Qh4 Nc6 cxd4 Qa5+ Bd2 Qb6": "Move the queen and keep hitting d4. White's center is under real pressure.",
   "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Nf3 Qa5 Bd2 Nbc6 a4 Bd7 Be2 c4 O-O f6 Re1 fxe5 dxe5 O-O": "Castle short. Your rook lands on the half-open f-file and aims at White's knight on f3.",
   "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 Bd7 Nxc3 a6": "Take b5 away from White's knight, which would like to jump there and hit your queen.",
-  "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 Bd7 Nxc3 a6 Rb1": "White's rook goes to the open b-file and eyes your b7 pawn.",
-  "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 Bd7 Nxc3 a6 Rb1 Nf5": "The knight jumps to f5, where it watches e3, d4 and g3 and keeps White's pieces out.",
-  "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 Bd7 Nxc3 a6 Rb1 Nf5 Ne2": "White brings the knight back to cover d4 and g3.",
-  "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 Bd7 Nxc3 a6 Rb1 Nf5 Ne2 Na5": "The knight heads for c4, a great square that no White pawn can ever attack.",
+  "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 Bd7 Nxc3 a6 Rb1": "White's rook goes to the half-open b-file and eyes your b7 pawn.",
   "e4 e6 d4 d5 Nc3 Bb4 Bd2": "4.Bd2 breaks the pin so the c3 knight is safe. You can take the e4 pawn, because White cannot hit your bishop easily.",
   "e4 e6 d4 d5 Nc3 Bb4 Bd2 dxe4": "You take the pawn. Check that your bishop on b4 stays defended and watch for a chance to take on d4.",
   "e4 e6 d4 d5 Nc3 Bb4 Bd2 dxe4 Nxe4": "White recaptures, but the d4 pawn is loose. The queen takes it and also defends the loose bishop on b4.",
@@ -406,7 +403,10 @@
   "e4 e6 d4 d5 e5 c5 Qg4 cxd4 Nf3 Nc6 Bd3": "White develops with pressure on h7. Hit the queen with ...h5.",
   "e4 e6 d4 d5 e5 c5 Qg4 cxd4 Nf3 Nc6 Bd3 h5": "The pawn attacks the queen and keeps it away from g7. Keep your king safe.",
   "e4 e6 d4 d5 e5 c5 Qg4 cxd4 Nf3 Nc6 Bd3 h5 Qf4": "The queen attacks d4 and eyes f7. Break the e5 pawn with ...f6.",
-  "e4 e6 d4 d5 e5 c5 Qg4 cxd4 Nf3 Nc6 Bd3 h5 Qf4 f6": "The pawn attacks e5 and opens lines. White's center is breaking, and Bg6+ is only a check."
+  "e4 e6 d4 d5 e5 c5 Qg4 cxd4 Nf3 Nc6 Bd3 h5 Qf4 f6": "The pawn attacks e5 and opens lines. White's center is breaking, and Bg6+ is only a check.",
+  "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 Bd7 Nxc3 a6 Rb1 Na5": "The knight heads for c4, a great square that no White pawn can ever attack.",
+  "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 Bd7 Nxc3 a6 Rb1 Na5 h4": "White runs the h-pawn, which has no black pawn left to stop it.",
+  "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 Bd7 Nxc3 a6 Rb1 Na5 h4 Nf5": "The knight jumps to f5, where it watches e3, d4 and g3 and attacks the pawn on h4."
  },
  "plans": {
   "summary": "You pin the c3 knight with ...Bb4 and, after e5 and a3, take it to double White's c-pawns. Then you hit White's center with ...c5, press on c3 and a3 with your queen, and fight on the dark squares. White gets the two bishops and chances against your kingside.",

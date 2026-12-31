@@ -81,44 +81,44 @@
    "id": "philidor-steinitz-c3",
    "n": "vs 3.Bc4 Be7 4.c3",
    "m": "e4 e5 Nf3 d6 Bc4 Be7 c3 Nf6 Qe2 Nc6 h3 O-O",
-   "end": "Develop all your pieces and castle. White can only build slowly, and you can play ...d5 or ...Nb8-d7 at the right moment."
+   "end": "Jump ...Na5 to chase the c4 bishop, then push ...c5. Your knight can come back to c6 afterward."
   },
   {
    "id": "philidor-bc4-h3",
    "n": "vs 3.Bc4 Be7 4.h3",
    "m": "e4 e5 Nf3 d6 Bc4 Be7 h3 Nf6 Nc3 Nxe4 Nxe4 d5 Bb3 dxe4 Nxe5 O-O",
-   "end": "h3 only stops a pin, and it lets you win a pawn with ...Nxe4 and ...d5. Castle now while your pieces and pawn are safe."
+   "end": "Bring your b8 knight to c6 to challenge the e5 knight. If White trades, take back with the b pawn, then play ...a5."
   },
   {
    "id": "philidor-morphy",
    "n": "vs 3.d4 exd4 4.Bc4 (Morphy Gambit)",
    "m": "e4 e5 Nf3 d6 d4 exd4 Bc4 Be7 Nxd4 Nf6 Nc3 O-O Bf4 Nc6",
-   "end": "Give the pawn back and build pieces. Develop with ...Nf6, castle, and add ...Nc6 to hit the knight on d4."
+   "end": "If White trades on c6, take back with the b pawn. Then ...Be6 and ...Rb8 use the open lines."
   },
   {
    "id": "philidor-exchange-bc4",
    "n": "vs 3...exd4 4.Nxd4 Nf6 5.Nc3 Be7 6.Bc4",
    "m": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bc4 O-O O-O Nc6",
-   "end": "Castle and challenge the center with ...Nc6. The pin on the knight on d4 will force White to decide what to do."
+   "end": "If White trades on c6, recapture with the b pawn. Then ...Nd7 and ...Bf6 put your pieces on good squares."
   },
   {
    "id": "philidor-exchange-bd3",
    "n": "vs 3...exd4 4.Nxd4 Nf6 5.Bd3",
    "m": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Bd3 Be7 O-O O-O Nc3 Nc6",
-   "end": "Develop with ...Be7, castle and put a knight on c6 to question the center. Your position is solid and your pieces are fine."
+   "end": "If White trades knights on c6, take back with the b pawn. Then push ...a5 and put a rook on e8."
   },
   {
    "id": "philidor-bird",
    "n": "vs 3.d4 exd4 4.c3",
    "m": "e4 e5 Nf3 d6 d4 exd4 c3 Nf6 Qxd4 Qe7 Bd3 Nc6 Qe3 Ng4",
-   "end": "Rare: White offers a pawn for development. Develop with tempo, chase the queen with ...Nc6 and ...Ng4, and keep your extra pawn.",
+   "end": "Bring your g4 knight to e5 and trade on f3 or d3 when you can. Then ...Be6 develops your last queenside bishop.",
    "rare": true
   },
   {
    "id": "philidor-exchange-bg5",
    "n": "vs 3...exd4 4.Nxd4 Nf6 5.Nc3 Be7 6.Bg5",
    "m": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bg5 Nxe4 Bxe7 Qxe7 Nd5 Qe5",
-   "end": "Win a pawn with ...Nxe4 and unpin with ...Qe5. The queen is active and eyes d5 and the center, so you are fine."
+   "end": "You're a pawn up. Watch for a knight fork on c7. If White plays Nf3, your queen can take on b2."
   }
  ],
  "notes": {

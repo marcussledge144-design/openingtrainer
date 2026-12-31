@@ -67,7 +67,7 @@
    "id": "semislav-bf4",
    "n": "5.Bf4",
    "m": "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bf4 dxc4 e3 b5 a4 Bb4 Be2 a6 O-O O-O Qc2 Bb7 Ne5 Nd5",
-   "end": "You are a pawn up with a great knight on d5. Trade it for the f4 bishop or the c3 knight when that helps, keep c4 covered with ...b5, and bring out the last knight to d7."
+   "end": "You're a pawn up. Bring your last knight to d7 to challenge e5, and if Ne4 comes, ...f5 chases it away."
   },
   {
    "id": "semislav-exchslav",
@@ -79,13 +79,13 @@
    "id": "semislav-exchslav-nf3",
    "n": "Exchange Slav: 5.Nf3 Nc6",
    "m": "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4 Bf5 e3 e6 Qb3 Bb4 Bb5 O-O",
-   "end": "Black meets the queen with sound development. Stay active and castle."
+   "end": "If White takes your c6 knight, play ...Bxc3+ first. After the queen takes back, ...Rc8 lets you win the piece back."
   },
   {
    "id": "semislav-nc3-bf4",
    "n": "3.Nc3 Nf6 4.Bf4",
    "m": "d4 d5 c4 c6 Nc3 Nf6 Bf4 dxc4 e3 b5 a4 e6 Nf3 Bb7",
-   "end": "Black takes the pawn and defends it with ...b5. Time the ...a6 or ...b4 break and be careful of a4."
+   "end": "If White takes on b5, recapture with the c6 pawn. Then a check with ...Bb4+ helps you get your king castled."
   },
   {
    "id": "semislav-bg5-bonet",
@@ -101,13 +101,13 @@
   },
   {
    "id": "semislav-stoltz-e4",
-   "n": "Stoltz: 8.e4",
+   "n": "Stoltz: 7.e4",
    "m": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Qc2 Bd6 e4 dxe4 Nxe4 Nxe4 Qxe4 Nf6 Qc2 c5 dxc5 Bxc5",
    "end": "Black hits the center before White consolidates. Keep the position active and use the bishop pair idea against White's queen."
   },
   {
    "id": "semislav-stoltz-g4",
-   "n": "Stoltz: 8.g4",
+   "n": "Stoltz: 7.g4",
    "m": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Qc2 Bd6 g4 dxc4 Bxc4 e5 g5 Nd5",
    "end": "Black meets the wing attack with a central counter. Stay calm and take the tempo with the knight."
   }
@@ -312,7 +312,40 @@
   "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Qc2 Bd6 g4 dxc4 Bxc4 e5": "Black strikes at d4 with the pawn and the pieces.",
   "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Qc2 Bd6 g4 dxc4 Bxc4 e5 g5": "White attacks the knight on f6 with the g-pawn. Black can reply with a central knight move.",
   "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Qc2 Bd6 g4 dxc4 Bxc4 e5 g5 Nd5": "The knight jumps to d5, attacking the knight on c3 and the e3 pawn. The position is balanced.",
-  "d4 d5 c4 c6 Nf3 Nf6 Bf4 e6 e3 Bd6 Bg3 Ne4 Bxd6 Nxd6 Nc3 dxc4": "Black takes the pawn on c4 now that the knight on d6 attacks it. White has to spend time to win it back, and ...b5 can follow."
+  "d4 d5 c4 c6 Nf3 Nf6 Bf4 e6 e3 Bd6 Bg3 Ne4 Bxd6 Nxd6 Nc3 dxc4": "Black takes the pawn on c4 now that the knight on d6 attacks it. White has to spend time to win it back, and ...b5 can follow.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7": "Nbd7 sets up the Cambridge Springs, with ...Qa5 coming next.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3": "e3 develops quietly and opens the light bishop.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5": "Qa5 pins the c3 knight and eyes the fifth rank toward g5.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 Qc2": "Qc2 guards the pinned c3 knight and prepares e4.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 Qc2 Ne4": "Ne4 attacks c3 and the g5 bishop together.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 Qc2 Ne4 Bd3": "Bd3 ignores that g5 is loose. White should take on d5 first.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 Qc2 Ne4 Bd3 Nxg5": "Nxg5 takes the bishop that White left loose.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 Qc2 Ne4 Bd3 Nxg5 Nxg5": "Nxg5 recaptures, but the knight lands on a square your queen wants.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 Qc2 Ne4 Bd3 Nxg5 Nxg5 dxc4": "dxc4 opens the fifth rank. The queen now hits g5 and the pawn hits d3, so you win material.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 cxd5": "cxd5 opens the center and asks how you take back.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 cxd5 Nxd5": "Nxd5 recaptures with the knight and keeps your queen pinning c3.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 cxd5 Nxd5 Rc1": "Rc1 guards c3 and takes the half-open c-file.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 cxd5 Nxd5 Rc1 Nxc3": "Nxc3 trades on c3 to force a decision.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 cxd5 Nxd5 Rc1 Nxc3 Rxc3": "Rxc3 is natural, but the rook is now pinned. White needed bxc3.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 cxd5 Nxd5 Rc1 Nxc3 Rxc3 Bb4": "Bb4 pins the rook against the king. White will lose it for your bishop.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 cxd5 Nxd5 Rc1 Nxc3 Rxc3 Bb4 Qc2": "Qc2 defends the rook again, but it is still pinned.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 cxd5 Nxd5 Rc1 Nxc3 Rxc3 Bb4 Qc2 b6": "b6 prepares ...Ba6, which stops White from castling. There is no rush to take on c3.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 cxd5 Nxd5 Rc1 Nxc3 Rxc3 Bb4 Qc2 b6 Bf4": "Bf4 steps back, but the rook on c3 is still pinned.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 cxd5 Nxd5 Rc1 Nxc3 Rxc3 Bb4 Qc2 b6 Bf4 Bxc3+": "Bxc3+ wins the rook for a bishop, with check.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 cxd5 Nxd5 Rc1 Nxc3 Rxc3 Bb4 Qc2 b6 Bf4 Bxc3+ bxc3": "bxc3 takes back. You have won the exchange, a rook for a bishop.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3": "e3 builds a solid center and opens lines.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7": "Nbd7 develops and supports a later ...c5 or ...e5.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7 Bd3": "Bd3 develops and aims at your kingside.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7 Bd3 dxc4": "dxc4 waits until the bishop has moved once, so it has to move again to take back.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7 Bd3 dxc4 Bxc4": "Bxc4 takes the pawn back with the bishop.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5": "b5 gains space and chases the bishop.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3": "Bd3 retreats and keeps the bishop on the diagonal to h7.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7": "Bb7 develops and prepares ...a6 and ...c5.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7 e4": "e4 takes the center and opens lines.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7 e4 b4": "b4 kicks the c3 knight and loosens its hold on e4.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7 e4 b4 Na4": "Na4 steps aside and watches c5.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7 e4 b4 Na4 Nxe4": "Nxe4 looks free, but nothing wins the piece back. 10...c5 was the move.",
+  "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7 e4 b4 Na4 Nxe4 Bxe4": "Bxe4 wins your knight. You have only one pawn for it."
  },
  "plans": {
   "summary": "Black builds the c6-d5-e6 triangle, then takes on c4 and expands with ...b5, ...Bb7 and ...c5. White wants e4 and a strong center. Many lines become sharp very quickly, so know your setup.",
@@ -342,6 +375,24 @@
    "m": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Qc2 Bd6 Bd3 O-O O-O dxc4 Bxc4 a6 Rd1 b5 Be2 Bb7 e4 e5 dxe5",
    "who": "them",
    "lesson": "With your bishop on d6 and knight on f6, a White pawn on e5 forks them. Put the queen on c7 first to control e5, and only then play ...Bb7."
+  },
+  {
+   "n": "8.Bd3? Nxg5 9.Nxg5 dxc4: the queen wakes up",
+   "m": "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 Qc2 Ne4 Bd3 Nxg5 Nxg5 dxc4",
+   "who": "you",
+   "lesson": "White lets the knight take on g5. After 9...dxc4 the fifth rank opens, so your a5 queen attacks the g5 knight while the pawn attacks the d3 bishop."
+  },
+  {
+   "n": "9.Rxc3? Bb4: the rook is pinned",
+   "m": "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 Bg5 Nbd7 e3 Qa5 cxd5 Nxd5 Rc1 Nxc3 Rxc3 Bb4 Qc2 b6 Bf4 Bxc3+ bxc3",
+   "who": "you",
+   "lesson": "Taking back on c3 with the rook looks active, but 9...Bb4 pins it to the king. Black wins the rook for a bishop."
+  },
+  {
+   "n": "10...Nxe4? 11.Bxe4: a piece for one pawn",
+   "m": "d4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7 e4 b4 Na4 Nxe4 Bxe4",
+   "who": "them",
+   "lesson": "With the c3 knight gone to a4, e4 looks free. It is not, because the d3 bishop takes back and nothing wins the piece back. Play 10...c5 first."
   }
  ]
 }

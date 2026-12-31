@@ -57,15 +57,15 @@
   },
   {
    "id": "ponziani-bc5-bb6",
-   "n": "4...Bc5 5.d4 exd4 6.cxd4 Bb6",
+   "n": "3...Bc5 4.d4 exd4 5.cxd4 Bb6",
    "m": "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Bb6 d5 Nce7 a4 Ba5+ Nc3",
-   "end": "Take space with d5 and kick the bishop. Your pawn center and lead in development give you the better game."
+   "end": "Your d5 and e4 pawns give you room. Develop with Bd3, bring the c1 bishop to g5 if ...Nf6 appears, and castle."
   },
   {
    "id": "ponziani-nf6-d6",
    "n": "3...Nf6 4.d4 d6",
    "m": "e4 e5 Nf3 Nc6 c3 Nf6 d4 d6 Bb5 Bd7 Bd3 g6 d5 Ne7 c4",
-   "end": "Take space with d5 and c4. Your center is firm and Black has a cramped position."
+   "end": "Your pawns on c4, d5 and e4 give you more space. Bring the b1 knight to c3, castle, and watch for ...f5."
   },
   {
    "id": "ponziani-caro-bd7",
@@ -83,7 +83,7 @@
    "id": "ponziani-steinitz",
    "n": "Rare: 3...d5 4.Qa4 f6",
    "m": "e4 e5 Nf3 Nc6 c3 d5 Qa4 f6 exd5 Qxd5 d4 Bd7 Qc4 Qxc4 Bxc4",
-   "end": "Rare: f6 weakens the king. Trade queens and you keep an easy edge in the endgame.",
+   "end": "If Black trades on d4, take back and bring your b1 knight to c3. Guard the d4 pawn, since a rook can come to d8.",
    "rare": true
   },
   {
@@ -226,7 +226,7 @@
   "e4 e5 Nf3 Nc6 c3 d5 Qa4 f6 exd5 Qxd5 d4 Bd7 Qc4 Qxc4 Bxc4": "Bxc4 recaptures and attacks f7. You have the better pawn structure and the endgame.",
   "e4 e5 Nf3 Nc6 c3 Be7": "Be7 is passive and blocks the king's bishop. Take the center with d4.",
   "e4 e5 Nf3 Nc6 c3 Be7 d4": "d4 attacks e5 and builds the center. Black must react to the pressure.",
-  "e4 e5 Nf3 Nc6 c3 Be7 d4 d5": "d5 attacks the e5 knight. Take it with the knight and keep the initiative.",
+  "e4 e5 Nf3 Nc6 c3 Be7 d4 d5": "Black hits your e4 pawn, but the e5 pawn is attacked twice and guarded only once. Take it with the knight.",
   "e4 e5 Nf3 Nc6 c3 Be7 d4 d5 Nxe5": "Nxe5 wins a pawn and attacks c6 and f7. Black can trade knights.",
   "e4 e5 Nf3 Nc6 c3 Be7 d4 d5 Nxe5 Nxe5": "The knight takes on e5 and attacks c4 and f3. Recapture with the pawn.",
   "e4 e5 Nf3 Nc6 c3 Be7 d4 d5 Nxe5 Nxe5 dxe5": "dxe5 recaptures and opens the d-file for the queen. Black will take e4.",

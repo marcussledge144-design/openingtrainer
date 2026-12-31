@@ -48,9 +48,9 @@
   },
   {
    "id": "antienglund-zilb",
-   "n": "Rare: 4...Nge7 Zilbermints",
+   "n": "Rare: 3...Nge7 Zilbermints",
    "m": "d4 e5 dxe5 Nc6 Nf3 Nge7 Nc3 Ng6 e4 h6 Be3 d6 exd6 Bxd6 Qe2",
-   "end": "Develop with Nc3 and e4. Keep the pawn and the center.",
+   "end": "You're a pawn up, so trades help you. Castle long, on the queen side, and put your rook on the open d-file to bother Black's d6 bishop.",
    "rare": true
   },
   {
@@ -64,7 +64,7 @@
    "id": "antienglund-mosquito",
    "n": "Rare: 2...Qh4 Mosquito",
    "m": "d4 e5 dxe5 Qh4 Nf3 Qd8 Nc3 Bb4 Qd3 Ne7 a3 Bxc3+ Qxc3 O-O e4",
-   "end": "Develop with Nf3 to hit the queen, then Nc3. The queen is out too early.",
+   "end": "You're a pawn up and White's center is cramping Black. If ...d5 comes, take it in passing with your e5 pawn, then develop with Be3 and Bd3.",
    "rare": true
   },
   {

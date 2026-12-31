@@ -43,7 +43,7 @@
    "id": "jobava-a6",
    "n": "vs ...a6",
    "m": "d4 d5 Nc3 Nf6 Bf4 a6 e3 e6 Nf3 c5 dxc5 Bxc5 Bd3 Nc6 O-O Bb4 a3 Bxc3 bxc3 O-O c4",
-   "end": "You have the two bishops and an open b-file for your rook. After ...dxc4 Bxc4, aim your pieces at Black's king and use Rb1 to press on b7."
+   "end": "You have the two bishops and a half-open b-file for your rook. After ...dxc4 Bxc4, aim your pieces at Black's king and use Rb1 to press on b7."
   },
   {
    "id": "jobava-kid",
@@ -61,7 +61,7 @@
    "id": "jobava-2e6",
    "n": "vs 2...e6 3.Bf4 Bd6",
    "m": "d4 d5 Nc3 e6 Bf4 Bd6 Bxd6 cxd6 e3 Nf6 Nf3 O-O Be2",
-   "end": "Trading the bishop leaves Black with a pawn on d6 and a passive structure. Develop, castle and play for e4 when it is ready."
+   "end": "Castle, then bring your queen to d2 and a rook to d1. Watch for ...e5, and keep your d4 pawn well supported."
   },
   {
    "id": "jobava-2nc6",
@@ -85,19 +85,19 @@
    "id": "jobava-c5",
    "n": "vs 3...c5 4.e3",
    "m": "d4 d5 Nc3 Nf6 Bf4 c5 e3 a6 dxc5 Nc6 Nf3 Bg4 Be2",
-   "end": "Take the c5 pawn only if it is safe. Develop and castle, and the bishop on f4 keeps Black's queenside under control."
+   "end": "You're a pawn up. Play Na4 and b4 to hold the c5 pawn, then get your king castled."
   },
   {
    "id": "jobava-g6",
    "n": "vs 3...g6 4.Qd2",
    "m": "d4 d5 Nc3 Nf6 Bf4 g6 Qd2 Bg7 Bh6 O-O Bxg7 Kxg7 O-O-O",
-   "end": "Trade the dark bishop to weaken the black king, then castle long. You can storm the kingside with h4."
+   "end": "Watch for ...c5 hitting your d4 pawn. Take on c5, and grab d5 with your knight when the chance comes."
   },
   {
    "id": "jobava-nf6-c5",
    "n": "vs 1...Nf6 2.Nc3 c5",
    "m": "d4 Nf6 Nc3 c5 d5 d6 e4 g6 Bf4 Bg7 Nf3",
-   "end": "Black plays a Benoni setup. Take space with d5 and e4, then finish development with Be2 and castle."
+   "end": "Finish up with Be2 or another bishop move and castle. Watch for ...Bg4, and h3 asks that bishop to decide."
   },
   {
    "id": "jobava-c6-bf5",
@@ -109,7 +109,7 @@
    "id": "jobava-e6-bb4",
    "n": "vs 2...e6 3.Bf4 Bb4",
    "m": "d4 d5 Nc3 e6 Bf4 Bb4 Qd3 Nf6 a3 Bd6 Bxd6 cxd6 e3",
-   "end": "Ask the bishop a question with a3 and trade it off. Then finish development and play for a small edge."
+   "end": "Bring your queen back to d2 if Black starts ...b5, then develop the f1 bishop to d3 and support the center with f3."
   },
   {
    "id": "jobava-e6-c5",
@@ -121,7 +121,7 @@
    "id": "jobava-e6-a6",
    "n": "vs 2...e6 3.Bf4 a6",
    "m": "d4 d5 Nc3 e6 Bf4 a6 e4 Nf6 e5 Nfd7 Nce2 c5 c3",
-   "end": "Take space in the center, then support d4 with c3. The knight on e2 heads to g3 or f4."
+   "end": "Bring the g1 knight to f3 to support d4. If Black plays ...f6, take on f6 and finish developing."
   }
  ],
  "notes": {
@@ -476,10 +476,10 @@
    "lesson": "After 3.e4 dxe4, retaking with the knight looks natural. But nothing protects the e4 knight, so 4.Nxe4 Nxe4 wins a piece for Black."
   },
   {
-   "n": "5...Bxg4? 6.fxg4 Nxg4: the g-pawn is bait",
+   "n": "4...Bxg4? 5.fxg4 Nxg4: the g-pawn is bait",
    "m": "d4 d5 Nc3 Bf5 f3 Nf6 g4 Bxg4 fxg4 Nxg4",
    "who": "you",
-   "lesson": "The g4 pawn attacks the bishop, and taking it looks like a free pawn. But 6.fxg4 simply wins the bishop, and 6...Nxg4 only gets two pawns back for a whole piece."
+   "lesson": "The g4 pawn attacks the bishop, and taking it looks like a free pawn. But 5.fxg4 simply wins the bishop, and 5...Nxg4 only gets two pawns back for a whole piece."
   },
   {
    "n": "6.e3? Bxh6: the pawn blocks your queen",

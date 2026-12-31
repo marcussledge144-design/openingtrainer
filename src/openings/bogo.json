@@ -57,13 +57,13 @@
    "id": "bogo-nfd2",
    "n": "vs 4.Nfd2",
    "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Nfd2 d5 a3 Be7 e3 O-O Nc3 c5 cxd5 Nxd5 Nxd5 exd5 Bd3 Nc6",
-   "end": "White has used a tempo on the retreat. Put pieces on active squares and take space with ...c5 and ...d5."
+   "end": "If dxc5, take back with ...Bxc5, then drop that bishop back to b6 and bring your queen out to f6. Keep the d5 pawn well guarded."
   },
   {
    "id": "bogo-a5",
    "n": "4.Bd2 a5",
    "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 a5 a3 Bxd2+ Qxd2 O-O Nc3 d5 e3 Qe7 cxd5 exd5 Bd3 Nbd7",
-   "end": "Castle, trade or hold the tension in the center with ...d5, and use the e-file with ...Qe7 and ...Rfe8. Your solid setup has no weaknesses, and ...c6 or ...c5 comes next."
+   "end": "Back up d5 with ...c6 and put a rook on e8. Then your f6 knight can jump into e4."
   },
   {
    "id": "bogo-c5",
@@ -75,7 +75,7 @@
    "id": "bogo-qe7-nc3",
    "n": "4.Bd2 Qe7 5.Nc3",
    "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 Nc3 Bxc3 Bxc3 Ne4 Qd3 Nxc3 Qxc3 d6 e4 O-O",
-   "end": "Your structure is sound and you have traded off White's bishop pair. Play ...d6 and ...O-O, then break with ...e5 or ...c5."
+   "end": "Hit the d4 pawn with ...c5, then bring your knight to d7. A later ...b6 makes room for the c8 bishop."
   },
   {
    "id": "bogo-nc3-qc2",
@@ -87,13 +87,13 @@
    "id": "bogo-nc3-bg5",
    "n": "4.Nc3 O-O 5.Bg5",
    "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Nc3 O-O Bg5 c5 e3 cxd4 exd4 h6 Bh4 d5 Rc1 Nc6",
-   "end": "You have traded in the center and White has hanging pawns on c4 and d4. Place your pieces actively and aim at them with ...Nc6, ...Re8 and ...dxc4."
+   "end": "If a3, drop your bishop back to e7. If White pushes c5, jump into e4 with the knight and trade some pieces."
   },
   {
    "id": "bogo-nc3-a3",
    "n": "4.Nc3 O-O 5.a3",
    "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Nc3 O-O a3 Bxc3+ bxc3 Ne4 Nd2 Nxd2 Bxd2 e5 e4 Nc6",
-   "end": "You have the better pawn structure with White's doubled c-pawns weak. Play ...Nc6 and ...f5 or ...d6 to pressure the c3 and c4 pawns."
+   "end": "Play ...d6 to back up e5, then strike with ...f5 to free your pieces. White's doubled c-pawns stay as a long-term target."
   },
   {
    "id": "bogo-nc3-g3",
@@ -111,7 +111,7 @@
    "id": "bogo-nbd2-g3",
    "n": "4.Nbd2 O-O 5.g3",
    "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O g3 b6 a3 Bxd2+ Bxd2 Bb7 Bg2 a5 b3 Be4",
-   "end": "Your bishop on b7 and the queenside pawns give you active play against the fianchetto. Prepare ...d6 and ...Nbd7 and fight for the e4 square."
+   "end": "Challenge the center with ...d5 and then ...c5. Your bishop sits strong on e4 and helps both pushes."
   },
   {
    "id": "bogo-g3",
@@ -315,7 +315,7 @@
   "d4 Nf6 c4 e6 Nf3 Bb4+ Nc3 O-O Bg5 c5 e3 cxd4 exd4 h6": "The pawn asks the bishop to decide, because it is attacked by a cheaper piece.",
   "d4 Nf6 c4 e6 Nf3 Bb4+ Nc3 O-O Bg5 c5 e3 cxd4 exd4 h6 Bh4": "White keeps the pin on the knight instead of giving up the bishop pair.",
   "d4 Nf6 c4 e6 Nf3 Bb4+ Nc3 O-O Bg5 c5 e3 cxd4 exd4 h6 Bh4 d5": "Attack the c4 pawn and create a pawn majority to hit White's center.",
-  "d4 Nf6 c4 e6 Nf3 Bb4+ Nc3 O-O Bg5 c5 e3 cxd4 exd4 h6 Bh4 d5 Rc1": "White places the rook on the open c-file so you must be careful about c-file pressure.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nc3 O-O Bg5 c5 e3 cxd4 exd4 h6 Bh4 d5 Rc1": "White places the rook on the half-open c-file so you must be careful about c-file pressure.",
   "d4 Nf6 c4 e6 Nf3 Bb4+ Nc3 O-O Bg5 c5 e3 cxd4 exd4 h6 Bh4 d5 Rc1 Nc6": "The knight attacks d4 and adds to your pressure on White's isolated pawn.",
   "d4 Nf6 c4 e6 Nf3 Bb4+ Nc3 O-O a3": "White asks the bishop to decide, trying to win the bishop pair in exchange for doubled pawns.",
   "d4 Nf6 c4 e6 Nf3 Bb4+ Nc3 O-O a3 Bxc3+": "Take the knight with check. White will recapture and end up with doubled c-pawns.",
@@ -386,7 +386,22 @@
   "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nfxd2 O-O Nc3 d5 e3": "White supports the center and opens the f1 bishop.",
   "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nfxd2 O-O Nc3 d5 e3 Qe7": "The queen eyes the e-file and prepares ...c5.",
   "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nfxd2 O-O Nc3 d5 e3 Qe7 Rc1": "White places the rook on the c-file to pressure c4.",
-  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nfxd2 O-O Nc3 d5 e3 Qe7 Rc1 Rd8": "The rook goes to the d-file to support the d5 pawn."
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nfxd2 O-O Nc3 d5 e3 Qe7 Rc1 Rd8": "The rook goes to the d-file to support the d5 pawn.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 a3": "White asks the b4 bishop what it wants to do. Trading on d2 is the simple answer.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 a3 Ba5": "Keeping the bishop looks sensible, but b4 and c5 can chase it until it has nowhere to go. Take on d2 instead.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 a3 Ba5 b4": "The b-pawn attacks your bishop and gains space.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 a3 Ba5 b4 Bb6": "The only square left that does not lose at once. The next pawn push still catches the bishop.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 a3 Ba5 b4 Bb6 c5": "The c-pawn attacks the bishop again, and every escape square is covered.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 a3 Ba5 b4 Bb6 c5 d6": "You strike at the pawn, but the bishop is still attacked and cannot be saved.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 a3 Ba5 b4 Bb6 c5 d6 cxb6": "White takes the bishop and is a piece ahead. Trade it on d2 before the pawns close in.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 Nc3 b6": "You shore up the queenside and prepare to put the bishop on b7.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 Nc3 b6 Nd5": "The knight jumps in to hit your queen and bishop, but your bishop can take on d2 with check first.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 Nc3 b6 Nd5 Bxd2+": "Take on d2 with check. White has to answer it before the knight can capture anything.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 Nc3 b6 Nd5 Bxd2+ Nxd2": "White recaptures, and the d5 knight is now left hanging to your e6 pawn.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 Nc3 b6 Nd5 Bxd2+ Nxd2 exd5": "Take the knight. You are a piece up for a pawn.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 Nc3 b6 Nd5 Bxd2+ Nxd2 exd5 cxd5": "White wins back a pawn, but the knight is gone. Keep developing and use the extra piece.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O g3 b6 a3 Bxd2+ Bxd2 Bb7 Ng5": "The knight leaves f3 to attack, forgetting that the h1 rook is on your b7 bishop's diagonal with nothing in between.",
+  "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O g3 b6 a3 Bxd2+ Bxd2 Bb7 Ng5 Bxh1": "Take the rook in the corner. The b7 bishop had a clear path, and you are far ahead."
  },
  "plans": {
   "summary": "The Bogo-Indian is a calm, solid answer to 3.Nf3. You check on b4, usually trade bishops on d2, castle, and then fight for the center with ...d6 and ...e5 or with ...d5. White keeps a little more space but has no easy targets.",
@@ -417,6 +432,24 @@
    "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 b6 g3 Bb7 Bg2 O-O Nc3 Ne4 Qc2 Nxc3 Ng5 Bxg2 Qxh7#",
    "who": "them",
    "lesson": "When White's queen is on c2 and a knight can jump to g5, h7 is in danger. After 10.Ng5, don't grab the g2 bishop: play ...Qxg5 and the game stays close to level."
+  },
+  {
+   "n": "6...Ba5 7.b4: the bishop is trapped",
+   "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 a3 Ba5 b4 Bb6 c5 d6 cxb6",
+   "who": "them",
+   "lesson": "6...Ba5 tries to keep the bishop, but b4 and c5 chase it until it has no square. You lose a piece for a pawn or two. Trade on d2 instead."
+  },
+  {
+   "n": "6.Nd5 Bxd2+: the knight jumps too far",
+   "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 Nc3 b6 Nd5 Bxd2+ Nxd2 exd5 cxd5",
+   "who": "you",
+   "lesson": "6.Nd5 hits your queen and bishop, but 6...Bxd2+ comes with check first. After the recapture you simply take the knight with exd5 and are a piece up for a pawn."
+  },
+  {
+   "n": "8.Ng5 Bxh1: the long diagonal wins a rook",
+   "m": "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O g3 b6 a3 Bxd2+ Bxd2 Bb7 Ng5 Bxh1",
+   "who": "you",
+   "lesson": "8.Ng5 moves the knight off f3 while the h1 rook still sits on your b7 bishop's line. 8...Bxh1 wins a whole rook."
   }
  ]
 }

@@ -57,7 +57,7 @@
    "id": "scotchgambit-bb4",
    "n": "London Defense: 4...Bb4+ 5.c3 dxc3 6.bxc3",
    "m": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bb4+ c3 dxc3 bxc3 Ba5 O-O d6 Qb3 Qf6 e5",
-   "end": "Open the center with e5 and Ba3, use the queen and bishop battery on f7, and aim at the king. Watch c3 and keep your pieces connected.",
+   "end": "You're a pawn down but ahead in development. Bring your b1 knight to d2, then e4, where it can hit the queen.",
    "gambit": true
   },
   {
@@ -70,7 +70,7 @@
    "id": "scotchgambit-d6",
    "n": "4...d6 5.O-O Nf6 6.Nxd4",
    "m": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 d6 O-O Nf6 Nxd4 Nxd4 Qxd4 Be7 Nc3",
-   "end": "Castle with Re1 and Bg5 next, keep the queen central, and aim at the d6 weakness. You have given the pawn back and kept the better pieces."
+   "end": "Black's d6 pawn is the weak spot. Grab queenside space with a4, then put a rook on d1 to lean on it."
   },
   {
    "id": "scotchgambit-be7-c3",
@@ -82,7 +82,7 @@
    "id": "scotchgambit-be7-castle",
    "n": "4...Be7 5.O-O d6 6.Nxd4",
    "m": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Be7 O-O d6 Nxd4 Nxd4 Qxd4 Nf6 Nc3 O-O Bg5",
-   "end": "The pawn is back and you lead in development. Pin the f6 knight with Bg5 and bring rooks to the center."
+   "end": "Bring your f1 rook to d1 to press the d6 pawn. If ...Qb6 offers a queen trade, taking it leaves Black with doubled pawns."
   },
   {
    "id": "scotchgambit-haxo-ke8",
@@ -100,13 +100,13 @@
    "id": "scotchgambit-h6-bc5",
    "n": "4...h6 5.O-O Bc5 6.c3",
    "m": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 h6 O-O Bc5 c3 dxc3 Bxf7+ Kxf7 Qd5+ Ke8 Qxc5 d6 Qh5+ Kf8 Nh4",
-   "end": "The h6 move wasted time, so the same f7 sacrifice works. Material is level but the black king is stuck in the center; keep checking and bring the knight to f5."
+   "end": "You're behind in material, but Black's king is stuck. If ...Nf6 hits your queen, check with Ng6+ before moving it."
   },
   {
    "id": "scotchgambit-lolli",
    "n": "Rare: 3...Nxd4 (Lolli) 4.Nxd4",
    "m": "e4 e5 Nf3 Nc6 d4 Nxd4 Nxd4 exd4 Qxd4 d6 Bc4 Nf6 Nc3 Be7 O-O O-O Bg5",
-   "end": "Black spent a knight and gave you the center, so you are comfortable. Develop quickly, castle, and pin the knight on f6.",
+   "end": "Line up a rook on d1 against the d6 pawn. A queen trade on b6 would be fine, since it doubles Black's pawns.",
    "rare": true
   },
   {
@@ -216,7 +216,7 @@
   "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Be7 c3 dxc3 Nxc3 Nf6 e5 Ng4 Qd5 O-O h3 Nh6": "The knight retreats to h6 and guards f7. Your dark-squared bishop can take it and damage Black's pawns.",
   "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Be7 c3 dxc3 Nxc3 Nf6 e5 Ng4 Qd5 O-O h3 Nh6 Bxh6": "You trade the bishop for the knight. After the recapture Black's king has doubled pawns in front of it.",
   "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Be7 c3 dxc3 Nxc3 Nf6 e5 Ng4 Qd5 O-O h3 Nh6 Bxh6 gxh6": "Black recaptures and gets doubled h-pawns. The king shelter is damaged, which gives you targets.",
-  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Be7 c3 dxc3 Nxc3 Nf6 e5 Ng4 Qd5 O-O h3 Nh6 Bxh6 gxh6 Qe4": "The queen eyes the h7 pawn and the open g-file. It is safe on e4 and joins the attack.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Be7 c3 dxc3 Nxc3 Nf6 e5 Ng4 Qd5 O-O h3 Nh6 Bxh6 gxh6 Qe4": "The queen eyes the h7 pawn and the half-open g-file. It is safe on e4 and joins the attack.",
   "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Be7 c3 dxc3 Nxc3 Nf6 e5 Ng4 Qd5 O-O h3 Nh6 Bxh6 gxh6 Qe4 Kh8": "Black tucks the king to h8 to get off the g-file. The pawn on h6 still blocks the h-pawn.",
   "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Be7 c3 dxc3 Nxc3 Nf6 e5 Ng4 Qd5 O-O h3 Nh6 Bxh6 gxh6 Qe4 Kh8 O-O": "You castle and bring the rook toward the open files. Your lead in development and Black's damaged kingside give you a lasting edge.",
   "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Be7 O-O": "You castle instead of playing c3, keeping the position simple and your pieces ahead of Black's.",
@@ -282,7 +282,9 @@
   "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bb4+ c3 dxc3 O-O cxb2 Bxb2 Nf6": "Black develops and attacks the e4 pawn.",
   "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bb4+ c3 dxc3 O-O cxb2 Bxb2 Nf6 e5": "Instead of defending e4, you push the pawn to attack the knight on f6.",
   "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bb4+ c3 dxc3 O-O cxb2 Bxb2 Nf6 e5 Nxe5": "Greedy: the knight takes the e5 pawn, but it lands there with no defender.",
-  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bb4+ c3 dxc3 O-O cxb2 Bxb2 Nf6 e5 Nxe5 Nxe5": "You win the knight for a pawn, and your knight now eyes d7 and f7 while Black's king is stuck in the middle."
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bb4+ c3 dxc3 O-O cxb2 Bxb2 Nf6 e5 Nxe5 Nxe5": "You win the knight for a pawn, and your knight now eyes d7 and f7 while Black's king is stuck in the middle.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 O-O Nxe4 Re1 d5 Bxd5 Qxd5 Nc3 dxc3": "Takes the knight and opens the d-file. The queen on d5 now faces yours on d1.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 O-O Nxe4 Re1 d5 Bxd5 Qxd5 Nc3 dxc3 Qxd5": "Takes the queen. The pawn on c3 and the pinned knight on e4 are hanging too."
  },
  "traps": [
   {
@@ -290,6 +292,12 @@
    "m": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bb4+ c3 dxc3 O-O cxb2 Bxb2 Nf6 e5 Nxe5 Nxe5",
    "who": "you",
    "lesson": "If Black answers 4.Bc4 with ...Bb4+ and keeps taking pawns, keep developing. After 7...Nf6 8.e5, taking with ...Nxe5 loses a knight to 9.Nxe5."
+  },
+  {
+   "n": "8...dxc3? 9.Qxd5: the open d-file",
+   "m": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 O-O Nxe4 Re1 d5 Bxd5 Qxd5 Nc3 dxc3 Qxd5",
+   "who": "you",
+   "lesson": "The pawn on d4 was the only thing between the two queens. When it takes on c3, 9.Qxd5 wins Black's queen, because nothing guards d5."
   }
  ],
  "plans": {

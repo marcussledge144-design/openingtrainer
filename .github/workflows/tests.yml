@@ -13,6 +13,8 @@
 #   spot.py    spot the idea (name the tactic, then play it)
 #   safe.py    blunder check (which move gives a piece away)
 #   home.py    welcome board, Home's one next step
+#   lesson.py  the simple opening lesson, start to finish
+#   bugs.py    bugs fixed on Dec 28, 2026 that must not come back
 #   a11y.py    alt text, control names, field labels, AA contrast on main screens and static pages
 #   p19.py     opening catalog, sampled (--quick): courses open, notes on every move, plans, traps, old progress kept
 # If it fails, the report and screenshots are attached to the run as "test-report".
@@ -80,6 +82,10 @@ jobs:
         run: python tests/safe.py 8765
       - name: Welcome board and Home next step
         run: python tests/home.py 8765
+      - name: The opening lesson
+        run: python tests/lesson.py 8765
+      - name: Fixed bugs stay fixed
+        run: python tests/bugs.py 8765
       - name: iPhone app paths (fake native plugins)
         run: python tests/native.py 8765
       - name: Accessibility spot-check

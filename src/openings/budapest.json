@@ -82,15 +82,15 @@
     },
     {
       "id": "budapest-adler",
-      "n": "vs 5.e3: Adler Variation",
+      "n": "vs 4.e3: Adler Variation",
       "m": "d4 Nf6 c4 e5 dxe5 Ng4 e3 Nxe5 f4 Nec6 Nf3 Bb4+",
-      "end": "You keep the extra pawn for now. White gets a big center with f4, so hit it with ...Bb4+ and ...d6 and develop fast."
+      "end": "If Bd2 blocks the check, play ...Qe7 and ...d6. Trading your b4 bishop is fine, and castling gets your king safe."
     },
     {
       "id": "budapest-f4",
       "n": "vs 4.f4",
       "m": "d4 Nf6 c4 e5 dxe5 Ng4 f4 Bc5 e3 d6",
-      "end": "The kingside is weakened. Play ...d6 and ...exd6 to open the center.",
+      "end": "You're a pawn down for now. Take on e5 with the d-pawn, and if h3 hits your g4 knight, step back to f6.",
       "rare": true
     },
     {

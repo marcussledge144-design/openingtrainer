@@ -84,7 +84,7 @@
    "id": "qgdblack-colle",
    "n": "vs Colle",
    "m": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O dxc5 Bxc5 e4 Qc7 Qe2 h6 e5 Nd7 Nb3 Bb6",
-   "end": "White's pawn on e5 is the target. Hit it with ...Nd7, ...Nc6 and the ...f6 break, while your b6 bishop eyes f2. Keep h7 covered so White never gets a free kingside attack."
+   "end": "Strike at White's e5 pawn with ...f6. If it trades, take back with the rook and aim for ...e5 to free your c8 bishop."
   },
   {
    "id": "qgdblack-jobava",
@@ -108,7 +108,7 @@
    "id": "qgdblack-e3",
    "n": "vs 3.e3",
    "m": "d4 d5 c4 e6 e3 Nf6 Nc3 Be7 Nf3 O-O Bd3 dxc4 Bxc4 c5 O-O a6",
-   "end": "You hit the center with ...c5 and ...b5 will gain space. Your pieces are active, so fight for equality and the queenside."
+   "end": "If White takes on c5, recapture with your e7 bishop. Then ...Nbd7 and ...e5 will give the c8 bishop room."
   },
   {
    "id": "qgdblack-nc3-e3",
@@ -130,13 +130,13 @@
   },
   {
    "id": "qgdblack-bg5-cxd5",
-   "n": "vs 4.Bg5: 6.cxd5",
+   "n": "vs 4.Bg5: 5.cxd5",
    "m": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 e3 Be6",
    "end": "You traded pieces and have an easy game. Develop with ...Nc6 and ...O-O and use the pawn majority in the center."
   },
   {
    "id": "qgdblack-bg5-bxf6",
-   "n": "vs 4.Bg5: 6.Bxf6",
+   "n": "vs 4.Bg5: 5.Bxf6",
    "m": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 e3 O-O Qb3 c6",
    "end": "You have the bishop pair and solid pawns. Prepare ...Nd7 and ...e5 to open the position for your bishops."
   },
@@ -160,25 +160,25 @@
   },
   {
    "id": "qgdblack-nf3-nc3",
-   "n": "vs 4.Nf3 Nf6 5.Nc3",
+   "n": "vs 3.Nf3 Nf6 4.Nc3",
    "m": "d4 d5 c4 e6 Nf3 Nf6 Nc3 Be7",
    "end": "You are in the Orthodox Defense. Play the same plans as in the main lines."
   },
   {
    "id": "qgdblack-nf3-bg5",
-   "n": "vs 4.Nf3 Nf6 5.Bg5",
+   "n": "vs 3.Nf3 Nf6 4.Bg5",
    "m": "d4 d5 c4 e6 Nf3 Nf6 Bg5 Be7",
    "end": "You are in the Orthodox Defense after Nc3. Continue with ...O-O and ...Nbd7."
   },
   {
    "id": "qgdblack-nf3-e3",
-   "n": "vs 4.Nf3 Nf6 5.e3",
+   "n": "vs 3.Nf3 Nf6 4.e3",
    "m": "d4 d5 c4 e6 Nf3 Nf6 e3 Be7",
    "end": "A solid reply that transposes into the Orthodox Defense. Castle and play ...c5 or ...c6."
   },
   {
    "id": "qgdblack-colle-b3",
-   "n": "vs Colle-Zukertort 5.b3",
+   "n": "vs Colle-Zukertort 4.b3",
    "m": "d4 d5 Nf3 Nf6 e3 e6 b3 c5 Bb2 Nc6 Bd3 Bd6 O-O O-O Nbd2 Qe7",
    "end": "You made your normal Colle setup against White, so you keep equal chances. Prepare ...Rd8 and ...e5."
   },

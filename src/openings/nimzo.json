@@ -121,7 +121,7 @@
    "id": "nimzo-leningrad",
    "n": "vs Leningrad 4.Bg5",
    "m": "d4 Nf6 c4 e6 Nc3 Bb4 Bg5 h6 Bh4 c5 d5 d6 e3 Bxc3+ bxc3 e5 Qc2 g5 Bg3 Qe7 Nf3 e4 Nd2 Bf5",
-   "end": "You are a little better. Castle, bring the b8 knight to d7, and keep the e4 pawn well guarded. White's g3 bishop has little to bite on, and the doubled c4 pawn is a target for ...Nbd7-e5 or ...Qe7-e5 ideas later."
+   "end": "Push ...g4 to stop White's h pawn from breaking through. Then bring the b8 knight to d7 and castle."
   },
   {
    "id": "nimzo-kmoch",
@@ -139,13 +139,13 @@
    "id": "nimzo-catalan",
    "n": "vs 3.g3: Catalan",
    "m": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6 a4 Bd7 Qxc4 Bc6",
-   "end": "The Catalan bishop pressures b7 and the long diagonal. Trade pieces with ...Bc6 and ...Nbd7, and use ...c5 to free your position."
+   "end": "Play ...Bd6 to challenge White's bishop if it comes to f4. Then ...Nbd7 and ...b5 push the queen back."
   },
   {
    "id": "nimzo-spielmann",
    "n": "vs 4.Qb3: Spielmann",
    "m": "d4 Nf6 c4 e6 Nc3 Bb4 Qb3 c5 dxc5 Nc6 Nf3 Ne4 Bd2 Nxd2 Nxd2 O-O",
-   "end": "You win a central pawn. Keep your pieces active and castle before White can use the open d-file."
+   "end": "Take back on c5 with ...Bxc5 to get your pawn back. Then ...b6 and ...Bb7 finish your queenside."
   },
   {
    "id": "nimzo-mikenas",
@@ -173,13 +173,13 @@
   },
   {
    "id": "nimzo-reshevsky",
-   "n": "vs 5.e3 O-O 6.Ne2",
+   "n": "vs 4.e3 O-O 5.Ne2",
    "m": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Ne2 d5 a3 Be7 cxd5 exd5 Ng3 c6",
    "end": "White avoids doubled pawns, so retreat the bishop. Play ...Re8, ...Nbd7 and ...Nf8 to reach a solid, even game."
   },
   {
    "id": "nimzo-e3-nf3",
-   "n": "vs 5.e3 O-O 6.Nf3",
+   "n": "vs 4.e3 O-O 5.Nf3",
    "m": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Nf3 d5 a3 Bxc3+ bxc3 dxc4 Bxc4 Nbd7",
    "end": "You give up the bishop pair but get a target on c3. Play ...b6 and ...Bb7 or ...c5 to challenge the center."
   }
@@ -451,7 +451,30 @@
   "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Nf3 d5 a3 Bxc3+ bxc3": "White retakes. The doubled pawns on c3 and c4 are a target.",
   "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Nf3 d5 a3 Bxc3+ bxc3 dxc4": "Take the pawn and open the d-file. White will take it back with the bishop.",
   "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Nf3 d5 a3 Bxc3+ bxc3 dxc4 Bxc4": "White regains the pawn. Material is level.",
-  "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Nf3 d5 a3 Bxc3+ bxc3 dxc4 Bxc4 Nbd7": "Develop and prepare ...b6 and ...c5. The knight covers e5 and f6."
+  "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Nf3 d5 a3 Bxc3+ bxc3 dxc4 Bxc4 Nbd7": "Develop and prepare ...b6 and ...c5. The knight covers e5 and f6.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 c5": "c5 hits d4, the standard Nimzo break.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 c5 dxc5": "dxc5 takes the pawn. You will want it back.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 c5 dxc5 O-O": "You castle first. The c5 pawn can be picked up later.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 c5 dxc5 O-O a3": "a3 asks the bishop what it wants to do.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 c5 dxc5 O-O a3 Ba5": "Ba5 keeps the bishop, but it lets White hold c5. 6...Bxc5 wins the pawn back cleanly.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 c5 dxc5 O-O a3 Ba5 b4": "b4 defends c5 with tempo and the bishop has to move again.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 c5 dxc5 O-O a3 Ba5 b4 Bc7": "Bc7 saves the bishop, but you stay a pawn down with little to show.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5": "d5 grabs the center, a solid Nimzo setup.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3": "a3 forces you to decide: trade the bishop or retreat.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Bxc3+": "Take the knight. White gets the two bishops, and you get quick development.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Bxc3+ Qxc3": "Qxc3 recaptures and keeps the pawns intact.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Bxc3+ Qxc3 Ne4": "Ne4 jumps in with tempo on the queen.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Bxc3+ Qxc3 Ne4 Qc2": "Qc2 retreats and hits your knight.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Bxc3+ Qxc3 Ne4 Qc2 c5": "c5 attacks d4 and opens lines for your pieces.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Bxc3+ Qxc3 Ne4 Qc2 c5 dxc5": "dxc5 takes the pawn. Your knight and queen will look for it.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Bxc3+ Qxc3 Ne4 Qc2 c5 dxc5 Nc6": "Nc6 develops and keeps every option open.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Bxc3+ Qxc3 Ne4 Qc2 c5 dxc5 Nc6 b4": "b4 guards c5 but loosens the long diagonal to a1. 9.Nf3 was safer.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Bxc3+ Qxc3 Ne4 Qc2 c5 dxc5 Nc6 b4 Qf6": "Qf6 attacks the a1 rook and the f2 pawn at the same time. White can't guard both.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Bxc3+ Qxc3 Ne4 Qc2 c5 dxc5 Nc6 b4 Qf6 f3": "f3 hits your knight instead of moving the rook.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Bxc3+ Qxc3 Ne4 Qc2 c5 dxc5 Nc6 b4 Qf6 f3 Qxa1": "Qxa1 wins the rook for the knight on e4.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Bxc3+ Qxc3 Ne4 Qc2 c5 dxc5 Nc6 b4 Qf6 f3 Qxa1 fxe4": "fxe4 takes the knight. You are still the exchange ahead.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Bxc3+ Qxc3 Ne4 Qc2 c5 dxc5 Nc6 b4 Qf6 f3 Qxa1 fxe4 dxc4": "dxc4 takes a pawn while White sorts out the pieces.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Bxc3+ Qxc3 Ne4 Qc2 c5 dxc5 Nc6 b4 Qf6 f3 Qxa1 fxe4 dxc4 Qxc4": "Qxc4 wins the pawn back, but you are still ahead with a rook for a knight. Bring your queen back from a1 soon."
  },
  "plans": {
   "summary": "You pin the c3 knight with ...Bb4 so White can't easily push e4. Often you trade that bishop for the knight to double White's c-pawns, then fight for the light squares with ...d5, ...c5, ...b6 and ...Bb7 or ...Ba6. White gets the bishop pair and tries to open the position for it.",
@@ -493,6 +516,18 @@
    "m": "d4 Nf6 c4 e6 Nc3 Bb4 Nf3 c5 g3 cxd4 Nxd4 Ne4 Bg2 Nxc3 bxc3 Bxc3+",
    "who": "you",
    "lesson": "After 6.Nxd4, the jump 6...Ne4 hits the pinned c3 knight twice. If White ignores it with 7.Bg2, ...Nxc3 wins material, and 8.bxc3 Bxc3+ forks the king and the a1 rook."
+  },
+  {
+   "n": "6...Ba5? 7.b4: the bishop is pushed back and c5 stays lost",
+   "m": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 c5 dxc5 O-O a3 Ba5 b4 Bc7",
+   "who": "them",
+   "lesson": "Keeping the bishop with 6...Ba5 lets 7.b4 hold the c5 pawn with tempo. Take on c5 with 6...Bxc5 and get the pawn back at once."
+  },
+  {
+   "n": "9.b4? Qf6: the a1 rook falls",
+   "m": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Bxc3+ Qxc3 Ne4 Qc2 c5 dxc5 Nc6 b4 Qf6 f3 Qxa1 fxe4 dxc4 Qxc4",
+   "who": "you",
+   "lesson": "White holds c5 with b4 and leaves the long diagonal open. 9...Qf6 attacks the a1 rook, and Black wins it for the e4 knight."
   }
  ]
 }

@@ -69,7 +69,7 @@
       "id": "berlin-exchange-nxe5",
       "n": "4.Bxc6 dxc6 5.Nxe5",
       "m": "e4 e5 Nf3 Nc6 Bb5 Nf6 Bxc6 dxc6 Nxe5 Qd4 Nf3 Qxe4+ Qe2 Qxe2+ Kxe2 Bf5 d3 c5",
-      "end": "Black wins back the pawn at once with ...Qd4, forking the knight and the e4 pawn. White's extra pawn disappears and Black has the bishop pair."
+      "end": "You have two bishops and White's king can't castle. Play ...Nd5, then castle long to bring a rook to the d-file."
     },
     {
       "id": "berlin-exchange-nc3",
@@ -81,7 +81,7 @@
       "id": "berlin-exchange-oo",
       "n": "4.Bxc6 dxc6 5.O-O",
       "m": "e4 e5 Nf3 Nc6 Bb5 Nf6 Bxc6 dxc6 O-O Nxe4 Re1 Nd6 Nxe5 Be7 d3 O-O h3 f6 Nf3 Qd7 a4 b6",
-      "end": "Black takes the e4 pawn with ...Nxe4 and keeps the knight active. The position is equal, with Black's bishop pair as a long-term asset."
+      "end": "Bring the d6 knight to f5 and push ...c5 to gain space. Your two bishops get stronger as the board opens up."
     },
     {
       "id": "berlin-d3-bxc6",
@@ -94,7 +94,7 @@
       "id": "berlin-d3-be3",
       "n": "4.d3 Bc5 5.Be3",
       "m": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Be3 Bxe3 fxe3 Ne7 Ba4 c6 Qd2 O-O Nxe5 d5 exd5 Nexd5 O-O Qb6",
-      "end": "Black trades bishops on e3, then plays ...Ne7 and ...c6 to kick the bishop. White's structure after fxe3 is slightly worse."
+      "end": "You're a pawn down, so stay active. If Nc4 hits your queen, step to ...Qc7, and meet e4 with ...Ng4 to eye h2."
     },
     {
       "id": "berlin-halloween",
@@ -107,7 +107,7 @@
       "id": "berlin-d3-h3",
       "n": "4.d3 Bc5 5.h3",
       "m": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 h3 d6 c3 Bd7 a4 a6 Bxc6 bxc6 O-O O-O d4 exd4 cxd4 Bb4",
-      "end": "Black plays ...d6 or ...O-O and keeps ...Be6 or ...Ne7 ready. White has spent a tempo on h3, so Black should develop calmly."
+      "end": "Ask with ...h6, then put a rook on b8, on the half-open b-file. If e5 comes, your f6 knight has a fine square on d5."
     },
     {
       "id": "berlin-d3-nc3",
@@ -134,7 +134,7 @@
     "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4": "White hits e5 with a pawn and wants to open the center before Black finishes developing. The bishop on b5 is the piece to watch.",
     "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6": "The knight retreats with tempo: it attacks the bishop on b5, so White has to deal with that right away.",
     "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6": "White trades the bishop for the knight instead of retreating, which doubles Black's c-pawns.",
-    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6": "Black recaptures with the d-pawn. The c-pawns are doubled, but Black gets the bishop pair and an open d-file in return.",
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6": "Black recaptures with the d-pawn. The c-pawns are doubled, but Black gets the bishop pair and a half-open d-file in return.",
     "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5": "White takes on e5, and the pawn now attacks the knight on d6.",
     "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5": "The knight hops out of the pawn's attack to f5, a good central square. The queens now face each other on the open d-file.",
     "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+": "White trades queens with check. This is the famous Berlin endgame, known for being very hard for White to win.",
@@ -346,7 +346,11 @@
     "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 dxe5 Nxb5 a4 Nbd4 Nxd4 d5 exd6 Nxd4 Qxd4": "White takes the knight and centralizes the queen.",
     "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 dxe5 Nxb5 a4 Nbd4 Nxd4 d5 exd6 Nxd4 Qxd4 Qxd6": "Black takes the pawn on d6 and attacks the queen on d4.",
     "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 dxe5 Nxb5 a4 Nbd4 Nxd4 d5 exd6 Nxd4 Qxd4 Qxd6 Qe4+": "White avoids the queen trade with a check on the e-file.",
-    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 dxe5 Nxb5 a4 Nbd4 Nxd4 d5 exd6 Nxd4 Qxd4 Qxd6 Qe4+ Qe6": "Black blocks with the queen and offers a trade."
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 dxe5 Nxb5 a4 Nbd4 Nxd4 d5 exd6 Nxd4 Qxd4 Qxd6 Qe4+ Qe6": "Black blocks with the queen and offers a trade.",
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Nxb5": "Takes the bishop, but the knight on e5 can now move away with check from the rook on e1.",
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Nxb5 Nxc6+": "Moves the knight out of the way, so the rook on e1 gives check. The knight attacks your queen on d8 as well.",
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Nxb5 Nxc6+ Be7": "Blocks the check, but nothing can save the queen now.",
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Nxb5 Nxc6+ Be7 Nxd8": "Takes the queen. After ...Kxd8 you are down a queen for a bishop."
   },
   "plans": {
     "summary": "Black meets 3.Bb5 with ...Nf6 and offers a trade of queens. In the endgame White has a slight edge in space, but Black has no weaknesses and a healthy pawn structure. Against quiet setups, Black just builds in the center and plays ...d5.",
@@ -377,6 +381,12 @@
       "m": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Bxc6 dxc6 Nxe5 Qd4 Nf3 Qxf2#",
       "who": "you",
       "lesson": "If White takes e5 after trading on c6, ...Qd4 attacks the knight and f2 together. With the bishop on c5 backing the queen, ...Qxf2 is checkmate."
+    },
+    {
+      "n": "6...Nxb5? 7.Nxc6+: the discovered check",
+      "m": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Nxb5 Nxc6+ Be7 Nxd8",
+      "who": "them",
+      "lesson": "With White's rook on e1 and knight on e5, any knight move gives check. Play 6...Be7 to block the e-file before you touch the bishop on b5."
     }
   ]
 }

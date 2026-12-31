@@ -28,26 +28,26 @@
    "id": "marshall-d3",
    "n": "12.d3 Bd6 13.Re1 Bf5 14.Qf3",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d3 Bd6 Re1 Bf5 Qf3 Qd7 Bxd5 cxd5 Bf4 Rfe8",
-   "end": "Keep the knight on d5 well supported, bring your rook to the e-file, and keep the bishop pair active. White has a pawn but needs time to untangle.",
+   "end": "You're down a pawn, but you have the bishop pair. Trade on f4, then grab the d3 pawn with your other bishop.",
    "gambit": true
   },
   {
    "id": "marshall-a4",
    "n": "Anti-Marshall: 8.a4",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 Bb7 d3 d6 Nbd2 Na5 Ba2 c5 Nf1 bxa4",
-   "end": "Trade off your queenside pieces, aim for ...c5 and ...Rb8, and keep your pawns flexible. The position is about equal, and Black has an easy plan."
+   "end": "You're a pawn up on the queenside. Put a rook on b8, then ...Bc8 and ...Bd7 help your bishop find a better job."
   },
   {
    "id": "marshall-h3",
    "n": "Anti-Marshall: 8.h3",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7 d3 d6 c3 Na5 Bc2 c5 d4 exd4 cxd4 d5 e5 Ne4",
-   "end": "Break with ...exd4 and ...d5 at the right moment, and keep the knight active on e4 or c4. The pawn center gives Black good activity."
+   "end": "Play ...f5 to support your strong knight on e4. If White takes it in passing, recapture on f6 with the bishop."
   },
   {
    "id": "marshall-d4",
    "n": "Anti-Marshall: 8.d4 d6 9.c3 Bg4",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O d4 d6 c3 Bg4 Be3 exd4 cxd4 Na5 Bc2 Nc4 Bc1 c5",
-   "end": "Keep the knight on a5 and the bishop on g4 active, push ...c5, and trade pieces. Black has an easy game in this classic line."
+   "end": "Watch for b3 chasing your c4 knight back to b6. Then take on d4, which opens the c-file, and bring a rook to c8."
   },
   {
    "id": "marshall-exchange",
@@ -83,7 +83,7 @@
    "id": "marshall-tarrasch",
    "n": "Tarrasch: 5.Nc3",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 Nc3 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5 O-O O-O Nd5 Nxe4",
-   "end": "Your knight took the pawn on e4, attacking f2. Material is balanced for now, so stay careful on the e-file."
+   "end": "You're a pawn up. If White plays Re1, look at ...Bxh2+ followed by ...Qh4+ to attack the king."
   },
   {
    "id": "marshall-wormald",
@@ -95,7 +95,7 @@
    "id": "marshall-center",
    "n": "Center Attack: 6.d4",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 d4 exd4 e5 Ne4 Nxd4 O-O Re1 Nxd4 Rxe4 Ne6 Nc3 Nc5",
-   "end": "Your knight on c5 attacks the rook on e4, so White must move it. Then finish development and castle."
+   "end": "If White moves the rook to d4, play ...f6 to chip at the e5 pawn. Then get your c8 bishop out."
   },
   {
    "id": "marshall-martinez",
@@ -107,7 +107,7 @@
    "id": "marshall-morphy",
    "n": "Morphy Attack: 6.Nc3",
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Nc3 b5 Bb3 d6 a4 b4 Nd5 Na5 Ba2 Nxd5 Bxd5 c6 Ba2 c5",
-   "end": "Your pawn on c6 kicks White's bishop on d5. Then castle and keep your center solid."
+   "end": "Watch for Bd5 attacking your a8 rook. Step it to b8, bring the c8 bishop to e6, then castle."
   },
   {
    "id": "marshall-delayed",
@@ -354,7 +354,11 @@
   "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Qe2 b5 Bb3 O-O c3 d5 d3 Be6 Re1 Re8": "We bring the rook to the e-file and increase pressure on e4. It also protects e5.",
   "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Qe2 b5 Bb3 O-O c3 d5 d3 Be6 Re1 Re8 Bg5": "White pins the knight on f6. The bishop attacks the knight.",
   "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Qe2 b5 Bb3 O-O c3 d5 d3 Be6 Re1 Re8 Bg5 a5": "We gain space and prepare ...a4 to harass the bishop on b3.",
-  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 c3 Nxe4 Qe2 Nc5 Nxe5 Qe7 Bxc6 dxc6 d4 Nd7": "The knight retreats to d7 and also attacks the knight on e5. It avoids losing time and keeps our extra space."
+  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 c3 Nxe4 Qe2 Nc5 Nxe5 Qe7 Bxc6 dxc6 d4 Nd7": "The knight retreats to d7 and also attacks the knight on e5. It avoids losing time and keeps our extra space.",
+  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 d3 Bc5 Bxc6 dxc6 Nxe5": "Takes the pawn that White's trade on c6 left without a guard. Your queen has an answer.",
+  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 d3 Bc5 Bxc6 dxc6 Nxe5 Qd4": "Attacks the knight on e5 and threatens mate on f2, where the bishop on c5 helps.",
+  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 d3 Bc5 Bxc6 dxc6 Nxe5 Qd4 Qe2": "Guards f2 and gives up the knight.",
+  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 d3 Bc5 Bxc6 dxc6 Nxe5 Qd4 Qe2 Qxe5": "Takes the knight. You are a piece up for a pawn."
  },
  "plans": {
   "summary": "Black gives up the e5 pawn for rapid development and an attack against White's king. White must find careful defensive moves, while Black's pieces point straight at the kingside.",
@@ -379,6 +383,12 @@
    "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3 Qh3 Re4 Bg4",
    "who": "them",
    "lesson": "After White plays Re4 in the main line, do not play the natural ...Bg4. The bishop only attacks the queen, and the rook on e4 simply takes it."
+  },
+  {
+   "n": "7.Nxe5? Qd4: two threats at once",
+   "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 d3 Bc5 Bxc6 dxc6 Nxe5 Qd4 Qe2 Qxe5",
+   "who": "you",
+   "lesson": "After 6...dxc6 the d-file is open for your queen. If White takes on e5, 7...Qd4 attacks the knight and threatens mate on f2, and White can't answer both."
   }
  ]
 }
