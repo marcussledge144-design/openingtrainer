@@ -140,6 +140,7 @@ def f_onboarding(r, yes):
             if step < 9: r.audit("onboarding", "step_%s" % k)
             if k == "diag": r.pg.click('[data-ob="diag:%s"]' % ("yes" if yes else "no"))
             elif k == "site": r.pg.click('[data-ob="site:none"]')
+            elif k == "hi": r.pg.click('[data-ob="next"]')   # the welcome's main button now starts the free test; the quiz is the second button
             elif r.ev("!!document.querySelector('#onb .ob-go')"): r.pg.click("#onb .ob-go")
             else: r.pg.click("#onb .ob-opt")
             r.pg.wait_for_timeout(250)

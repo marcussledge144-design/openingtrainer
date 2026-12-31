@@ -151,6 +151,29 @@ with sync_playwright() as pw:
     pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(2500)
     check("progress restored after iOS clears web storage", pg.evaluate("localStorage.getItem('ot_basics')") == json.dumps({"x_test": 1}, separators=(",", ":")), pg.evaluate("localStorage.getItem('ot_basics')"))
     ctx.close()
+    # first run in the app: Apple's own price or none, never Stripe, a card or the US price typed into the page
+    def first(elig, prices=True):
+        c = br.new_context(viewport={"width": 390, "height": 844}); c.add_init_script(STUB); c.add_init_script("window.__rcElig=%d" % elig)
+        if not prices: c.add_init_script("window.Capacitor.Plugins.Purchases.getOfferings=()=>new Promise(()=>{})")
+        p = c.new_page(); p.on("pageerror", lambda e: errs.append(str(e))); p.goto(URL); p.wait_for_timeout(1500)
+        shots = os.environ.get("SHOTS"); seen = []; txt = []
+        for _ in range(12):
+            if p.evaluate("document.getElementById('onb').hidden"): break
+            k = p.evaluate("document.querySelector('#onb .ob-body').dataset.k"); seen.append(k); txt.append(p.inner_text("#onb"))
+            if shots and k in ("hi", "diag"): p.screenshot(path="%s/first_%d%s_%s.png" % (shots, elig, "" if prices else "np", k))
+            p.click({"hi": "[data-ob=next]", "site": "[data-ob='site:none']", "level": "[data-ob='lv:some']", "diag": "[data-ob='diag:no']", "goal": "[data-ob='goal:blunders']"}.get(k, "#onb .ob-go")); p.wait_for_timeout(350)
+        txt.append(p.inner_text("#setup"))
+        if shots: p.screenshot(path="%s/first_%d%s_trial.png" % (shots, elig, "" if prices else "np"))
+        p.click("#tiStart"); p.wait_for_timeout(500); txt.append(p.inner_text("#acct"))
+        if shots: p.screenshot(path="%s/first_%d%s_acct.png" % (shots, elig, "" if prices else "np"))
+        c.close(); return seen, txt
+    bad = lambda t: [w for w in ("Stripe", "Card needed", "add a card", "$4 a month", "$35") if w in t]
+    seen, t = first(2)
+    check("first run: welcome shows the App Store's price, and no screen mentions Stripe or a card", "then $4.99 a month" in t[0] and "Start my free week" in t[0] and "Create your account first" in t[-1] and not bad(" ".join(t)), [seen, bad(" ".join(t)), t[0][-300:], t[-1][:200]])
+    seen, t = first(1)
+    check("first run, free week already used: no screen promises another one", "See the plans" in t[0] and "$4.99 a month" in t[0] and not any(w in " ".join(t) for w in ("No charge", "free week")) and not bad(" ".join(t)), [seen, t[0][-300:], t[3][:300]])
+    seen, t = first(2, False)
+    check("first run before the App Store answers: no price is guessed on the welcome screen", "No charge for 7 days. Cancel anytime." in t[0] and "$" not in t[0], t[0][-300:])
     # who bills this plan? Once the server says Pro too, the app must still send App Store members to Apple, never to Stripe
     def plan(native, row, owned):
         c = br.new_context(viewport={"width": 390, "height": 844})

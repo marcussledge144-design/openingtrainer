@@ -22,7 +22,8 @@ real account, and the last step deletes the account you're signed in to.
 
 **Record** (Control Center > Screen Recording)
 1. Start on the home screen and open ChessSplits.
-2. Get started > Not yet > I play sometimes > Skip for now > Stop blundering > 10 min a day > Makes sense > Continue > Start lesson 1.
+2. On the welcome screen, tap the **second** button, "See the plans" (it may say "Start my free week"). Then: Not yet > I know
+   the rules > Skip to the plans > Stop blundering > Start lesson 1.
 3. On the trial screen, leave Yearly picked and tap the big button. It says "Subscribe for $35.00 a year", because your Apple
    Account already had its free week.
 4. Type the new email, tap Email me a code, type the code, and tap Sign in.
@@ -51,7 +52,8 @@ Attached, recorded on an iPhone running iOS [iOS version]. It starts with openin
 ChessSplits teaches chess to beginners and improving players. Many beginners keep losing to the same few mistakes and don't know what to practice. The app gives them short lessons in order, starting with how the pieces move, then puzzles for their level, opening lessons that explain each move, and a review of their own games.
 
 3. SETUP AND ACCESS
-- Tap Get started and answer the setup questions. Choose "Not yet" when asked if you play online.
+- On the first screen, tap "Start my free week" (or "See the plans" if the Apple Account has already used its trial) and answer the setup questions. Choose "Not yet" when asked if you play online.
+- "Take the free skills test" on the same screen works without an account or a subscription.
 - On the trial screen, pick a plan and tap the button. The app asks for an account first, because the subscription and saved progress also work on our website, chesssplits.com.
 - No demo login is needed. Please use Continue with Apple. The app has no passwords; email sign-in sends a one-time code.
 - Buy with your sandbox account. Everything unlocks.
