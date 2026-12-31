@@ -150,6 +150,34 @@ with sync_playwright() as pw:
     pg.evaluate("localStorage.setItem('ot_basics',JSON.stringify({x_test:1}));__nt.nbSave()"); pg.wait_for_timeout(200)
     pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(2500)
     check("progress restored after iOS clears web storage", pg.evaluate("localStorage.getItem('ot_basics')") == json.dumps({"x_test": 1}, separators=(",", ":")), pg.evaluate("localStorage.getItem('ot_basics')"))
+    ctx.close()
+    # who bills this plan? Once the server says Pro too, the app must still send App Store members to Apple, never to Stripe
+    def plan(native, row, owned):
+        c = br.new_context(viewport={"width": 390, "height": 844})
+        if native: c.add_init_script(STUB)
+        if owned: c.add_init_script("sessionStorage.setItem('__rcOwned','1')")
+        c.route("**/rest/v1/profiles**", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps([row])))
+        c.route("**/rest/v1/progress**", lambda r: r.fulfill(status=200, content_type="application/json", body="[]"))
+        p = c.new_page(); p.on("pageerror", lambda e: errs.append(str(e))); p.goto(URL); p.wait_for_timeout(400); p.evaluate(SETUP)
+        p.evaluate("localStorage.setItem('ot_sess',JSON.stringify({access_token:'a',refresh_token:'r',exp:Date.now()+3e6,uid:'u-test',email:'t@example.com'}))")
+        p.reload(); p.wait_for_timeout(1800); p.click("#acctBtn"); p.wait_for_timeout(300)
+        acct = p.inner_text("#acct"); b = p.locator("#acct a:has-text('Manage plan')"); href = b.get_attribute("href") if b.count() else ""
+        p.click("#acct [data-acct=del]"); p.wait_for_timeout(150); dele = p.inner_text("#acct")
+        if native: b.click(); p.wait_for_timeout(200)
+        opened = [x[2]["url"] for x in calls(p, "Browser", "open") if x[2]] if native else []
+        after = p.inner_text("#acct"); p.evaluate("__nt.more()"); more = p.text_content("#moreBody"); c.close()
+        return acct, href, dele, opened, after, more
+    P = {"pro": True, "plan": "year", "pro_until": "2027-12-30T00:00:00Z"}
+    for name, row in (("App Store plan", dict(P, stripe_subscription=None)), ("App Store plan after an old web plan", dict(P, stripe_subscription="sub_1"))):
+        acct, href, dele, opened, after, more = plan(True, row, True)
+        check(name + ": the app sends you to Apple and never mentions Stripe", "apps.apple.com" in href and any("apps.apple.com/account/subscriptions" in u for u in opened) and "Stripe" not in acct + more and "Apple subscription settings" in acct and "Apple subscription settings" in more, [href, opened, acct[:300]])
+        check(name + ": deleting the account warns that Apple's plan keeps running", "keeps running" in dele and "cancels Pro" not in dele, dele[:500])
+    acct, href, dele, opened, after, more = plan(True, dict(P, stripe_subscription="sub_1"), False)
+    check("web plan in the app: no Stripe page opens, it says to use chesssplits.com", "Stripe" not in acct + more and not any("stripe" in u for u in opened) and "Manage your plan on the web" in after and "cancels Pro" in dele, [opened, acct[:300], after[:200]])
+    acct, href, dele, opened, after, more = plan(False, dict(P, stripe_subscription=None), False)
+    check("App Store plan on the website: points to Apple, not Stripe", "apps.apple.com" in href and "Stripe" not in acct and "iPhone app" in acct and "keeps running" in dele, [href, acct[:300]])
+    acct, href, dele, opened, after, more = plan(False, dict(P, stripe_subscription="sub_1"), False)
+    check("web plan on the website: still Stripe's page", "billing.stripe.com" in href and "email you paid with" in acct and "cancels Pro" in dele, [href, acct[:300]])
     check("no page errors", not errs, errs[:3])
     br.close()
 print("FAILS:", fails); sys.exit(1 if fails else 0)

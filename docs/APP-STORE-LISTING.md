@@ -16,6 +16,9 @@ yearly too. It's set to release automatically once approved. Apple emails the re
 Apple's server notifications are on since Dec 27: Marcus pasted RevenueCat's address (it holds a private token, so don't print it)
 into App Information > App Store Server Notifications, both Production and Sandbox.
 
+**Rejected Dec 28, 2026** (Guideline 2.1, information needed; no fault found). The answers and the recording script are in
+`docs/APP-REVIEW-REPLY.md`.
+
 **If Apple rejects it:** the reason is on the App Review page in App Store Connect. Fix it, make a new build if the app itself
 changes, and reply or resubmit there.
 

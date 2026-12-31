@@ -21,7 +21,8 @@ payment and engine-licence decisions, are in `docs/APP-STORE.md`.
 
 - **Payments.** Apple In-App Purchase through RevenueCat, not Stripe. The paywall shows the App Store price, Apple's renewal
   wording and **Restore purchases**, and hides the creator-code box (those are Stripe codes). "Manage plan" opens Apple's
-  subscriptions page; anyone who subscribed on the web is told to manage it on the web.
+  subscriptions page; anyone who subscribed on the web is told to manage it on the web. `planWhere()` decides which,
+  for every Manage plan button, and the app never shows Stripe's page or name for an App Store plan.
   The free week is promised only when Apple will give it: the app asks RevenueCat whether the product has a free
   introductory offer and whether this Apple ID can still get it (`iapTrial`). If not (the Apple ID already had a trial, or no
   offer is set up), the paywall says "Subscribe for $35.00 a year" and "charged when you confirm" instead of a trial. For

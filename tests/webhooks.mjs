@@ -66,4 +66,20 @@ rows=[{id:U,pro:false,plan:null,pro_until:null,stripe_subscription:null}];await 
 await post(rc,ev("EXPIRATION",-1000));ck("iPhone: Pro turns off when it expires",rows[0].pro===false,rows);
 rows=[{id:U,pro:true,plan:"comp",pro_until:null,stripe_subscription:null}];await post(rc,ev("INITIAL_PURCHASE",1e9));await post(rc,ev("EXPIRATION",-1000));
 ck("iPhone: free Pro survives buying and expiring",rows[0].pro&&rows[0].plan==="comp"&&rows[0].pro_until===null,rows);
+// one Apple ID, two ChessSplits accounts: RevenueCat sends TRANSFER without a product or an end date
+const V="22222222-2222-2222-2222-222222222222",far=new Date(Date.now()+1e9).toISOString(),old=new Date(Date.now()-1e6).toISOString(),mv={event:{type:"TRANSFER",transferred_from:[U],transferred_to:[V],store:"APP_STORE"}},P0={stripe_subscription:null};
+rows=[{id:U,pro:true,plan:"year",pro_until:far,...P0},{id:V,pro:false,plan:null,pro_until:null,...P0}];r=await post(rc,mv);
+ck("iPhone: a plan moved to another account moves Pro with it",r.status===200&&!rows[0].pro&&rows[1].pro&&rows[1].plan==="year"&&rows[1].pro_until===far,rows);
+rows=[{id:U,pro:false,plan:"year",pro_until:old,...P0},{id:V,pro:true,plan:"month",pro_until:far,...P0}];await post(rc,mv);
+ck("iPhone: a move that arrives after the new purchase doesn't turn Pro off",rows[1].pro&&rows[1].plan==="month"&&rows[1].pro_until===far&&!rows[0].pro,rows);
+rows=[{id:U,pro:true,plan:"comp",pro_until:null,...P0},{id:V,pro:false,plan:null,pro_until:null,...P0}];await post(rc,mv);
+ck("iPhone: free Pro never moves",rows[0].pro&&rows[0].plan==="comp"&&!rows[1].pro,rows);
+rows=[{id:U,pro:true,plan:"month",pro_until:far,stripe_subscription:"sub_1"},{id:V,pro:false,plan:null,pro_until:null,...P0}];await post(rc,mv);
+ck("iPhone: a web plan stays with its account",rows[0].pro&&!rows[1].pro,rows);
+rows=[{id:U,pro:true,plan:"year",pro_until:far,...P0}];r=await post(rc,{event:{type:"TRANSFER",transferred_from:[U],transferred_to:["$RCAnonymousID:abc"]}});
+ck("iPhone: a move to nobody we know changes nothing",r.status===200&&rows[0].pro,rows);
+rows=[{id:U,pro:false,plan:"month",pro_until:old,stripe_subscription:"sub_old"}];await post(rc,ev("INITIAL_PURCHASE",1e9));await post(rc,ev("EXPIRATION",-1000));
+ck("iPhone: an old web plan doesn't keep Pro on after the App Store plan ends",!rows[0].pro,rows);
+rows=[{id:U,pro:true,plan:"month",pro_until:far,stripe_subscription:"sub_1"}];await post(rc,ev("INITIAL_PURCHASE",1e9));await post(rc,ev("EXPIRATION",-1000));
+ck("iPhone: a running web plan keeps Pro on when the App Store one ends",rows[0].pro&&rows[0].stripe_subscription==="sub_1",rows);
 fs.rmSync(dir,{recursive:true,force:true});process.exitCode=bad?1:0;

@@ -4818,7 +4818,7 @@ function subInfo(){var s=store.get("ot_sub",null);if(!s)return null;if(s.server)
 function drawMyPlan(){
   var el=$("#myPlan"),I=state.pro?subInfo():null;if(!I){el.hidden=true;return}
   if(I.server){var sv=I.s;el.hidden=false;if(sv.plan==="comp"){el.innerHTML='<b>Your plan: Pro · complimentary</b><div style="color:var(--mute);margin-top:4px">Full access at no charge. Signed in as '+esc((sess()||{}).email||"")+'.</div>';return}
-    el.innerHTML='<b>Your subscription: Pro · '+(sv.plan==="year"?"$35/year":"$4/month")+'</b><div style="color:var(--mute);margin-top:4px">'+(sv.until?'Paid through <b>'+fmtD(new Date(sv.until))+'</b>. ':'')+'Signed in as '+esc((sess()||{}).email||"")+'.</div><div class="row"><span style="color:var(--mute);font-size:13px">Cancel, turn off renewal, change card or get receipts in the secure Stripe portal. Stripe asks for the email you paid with, which may not be the one you sign in with here.</span><a class="btn primary" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a></div>';return}
+    var pw=planWhere();el.innerHTML='<b>Your subscription: Pro · '+(pw.iap?(sv.plan==="year"?"yearly":"monthly"):sv.plan==="year"?"$35/year":"$4/month")+'</b><div style="color:var(--mute);margin-top:4px">'+(sv.until?'Paid through <b>'+fmtD(new Date(sv.until))+'</b>. ':'')+'Signed in as '+esc((sess()||{}).email||"")+'.</div><div class="row"><span style="color:var(--mute);font-size:13px">'+(pw.note||"Cancel, turn off renewal, change card or get receipts in the secure Stripe portal. Stripe asks for the email you paid with, which may not be the one you sign in with here.")+'</span><a class="btn primary" href="'+pw.url+'" target="_blank" rel="noopener">Manage plan</a></div>';return}
   var s=I.s,yr=s.plan==="year",price=yr?"$35/year":"$4/month";el.hidden=false;
   var status;
   if(s.cancelled)status=(new Date()<I.trialEnd?'Cancelled during your free trial. You will not be charged. Pro ends on <b>'+fmtD(I.trialEnd)+'</b>.':'Cancelled. You keep Pro until <b>'+fmtD(I.next)+'</b> and will not be charged again.');
@@ -5536,9 +5536,10 @@ async function syncBoot(){if(!signedIn())return;if(!localStorage.getItem("ot_own
     else syncSoon()}catch(e){}
   proPull()}
 async function proPull(){if(!signedIn())return null;var s=sess();
-  try{var rows=await sbFetch("/rest/v1/profiles?select=pro,plan,pro_until&id=eq."+s.uid,{method:"GET"},true),p=rows&&rows[0];if(!p)return null;
+  try{var rows=await sbFetch("/rest/v1/profiles?select=pro,plan,pro_until,stripe_subscription&id=eq."+s.uid,{method:"GET"},true),p=rows&&rows[0];if(!p)return null;
     var was=state.pro,justPaid=Date.now()-(+localStorage.getItem("ot_paidat")||0)<120000;
-    if(p.pro){state.pro=true;localStorage.setItem("ot_pro","true");localStorage.setItem("ot_sub",JSON.stringify({server:true,plan:p.plan||"month",until:p.pro_until,stripe:true}))}
+    if(p.pro){state.pro=true;localStorage.setItem("ot_pro","true");var sb={server:true,plan:p.plan||"month",until:p.pro_until};if(p.stripe_subscription===null&&p.plan!=="comp")sb.iap=true;else sb.stripe=true; /* paid, but not through Stripe: bought in the iPhone app */
+      localStorage.setItem("ot_sub",JSON.stringify(sb))}
     else if(!justPaid){state.pro=false;localStorage.removeItem("ot_pro");localStorage.removeItem("ot_sub")}
     if(was!==state.pro||p.pro){try{$("#goalOut").innerHTML="";renderGoalGate()}catch(e){}}
     if(state.pro)unlockApp();else if(SETUP&&$("#onb").hidden)lockApp();
@@ -5571,17 +5572,26 @@ function acctOpen(why,after,sub){if(!SB_SET)sbSettings().then(function(){var d=$
 function acctNote(why,sub){if(!signedIn()){acctOpen(why,null,sub);return}ACCT.note={why:why||"",sub:sub||""};ACCT.del=false;acctDraw();modalOpen($("#acct"),"Account")}
 // free Pro given by Marcus: nothing to pay or cancel, so no Stripe page to send them to
 function isComp(){return !!state.pro&&(store.get("ot_sub",{})||{}).plan==="comp"}
-function acctDraw(){var b=$("#acct"),s=sess(),h,msg='<p id="acMsg" class="amsg'+(ACCT.err?' err':'')+'" role="status" aria-live="polite">'+esc(ACCT.msg)+'</p>';
+/* where this plan is managed: Apple for App Store plans, Stripe's page for plans bought on the website. The iPhone app never
+   sends anyone to Stripe (App Store rule 3.1.1): a web subscriber is told to manage it on chesssplits.com (see manageSub). */
+var APPLE_SUBS="https://apps.apple.com/account/subscriptions";
+function planWhere(){var iap=!!(store.get("ot_sub",{})||{}).iap,nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+  if(iap)return {iap:true,url:APPLE_SUBS,note:(nat?"":"You subscribed in the iPhone app. ")+"Change plan or cancel in your Apple subscription settings.",row:"Change plan or cancel in your Apple subscription settings"};
+  if(nat)return {url:STRIPE.portal,note:"You subscribed on chesssplits.com, so changes and cancellation happen there.",row:"You subscribed on chesssplits.com"};
+  return {url:STRIPE.portal,note:"",row:"Cancel, change plan, update your card or get receipts. Use the email you paid with."}}
+function acctDraw(){var b=$("#acct"),s=sess(),h,pw=planWhere(),msg='<p id="acMsg" class="amsg'+(ACCT.err?' err':'')+'" role="status" aria-live="polite">'+esc(ACCT.msg)+'</p>';
   if(signedIn()&&ACCT.note){ /* a message for someone already signed in (acctNote); the panel below would hide it */
     h='<h2>'+esc(ACCT.note.why)+'</h2><p style="margin:0;color:var(--mute)">'+esc(ACCT.note.sub)+'</p><button class="btn primary" data-acct="x" style="width:100%;margin-top:14px">OK</button>';
   }else if(signedIn()){var last=+localStorage.getItem("ot_synced")||0,comp=isComp();
     h='<h2>Your account</h2><p style="margin:0 0 6px;color:var(--mute)">Signed in as <b style="color:var(--text)">'+esc(s.email||"")+'</b></p>'
-     +'<div class="scroller"><div><small>Plan</small><b>'+(comp?"Free Pro, no end date":state.pro?"Subscribed":"No subscription")+'</b></div>'+(comp?'':state.pro?(STRIPE.portal?'<a class="btn" href="'+STRIPE.portal+'" target="_blank" rel="noopener">Manage plan</a>':''):'<button class="btn" data-acct="pro">Start free trial</button>')+'</div>'
-     +(state.pro&&!comp?'<p style="color:var(--mute);font-size:13px;margin:-2px 0 8px">Cancel, change plan, update your card or get receipts on Stripe\'s secure page. Stripe asks for the email you paid with, which may not be the one you sign in with here. <a href="refunds.html" target="_blank" rel="noopener">Refunds and cancellation</a></p>':'')
+     +'<div class="scroller"><div><small>Plan</small><b>'+(comp?"Free Pro, no end date":state.pro?"Subscribed":"No subscription")+'</b></div>'+(comp?'':state.pro?(pw.url?'<a class="btn" href="'+pw.url+'" target="_blank" rel="noopener">Manage plan</a>':''):'<button class="btn" data-acct="pro">Start free trial</button>')+'</div>'
+     +(state.pro&&!comp?'<p style="color:var(--mute);font-size:13px;margin:-2px 0 8px">'+(pw.note||"Cancel, change plan, update your card or get receipts on Stripe's secure page. Stripe asks for the email you paid with, which may not be the one you sign in with here.")+' <a href="refunds.html" target="_blank" rel="noopener">Refunds and cancellation</a></p>':'')
      +'<div class="scroller"><div><small>Progress</small><b>'+(last?'Saved '+agoTxt(last):'Not saved yet')+'</b></div><button class="btn" data-acct="sync">Save now</button></div>'
      +msg+'<button class="btn" data-acct="out" style="width:100%;margin-top:12px">Sign out</button>'
      +'<button class="btn" data-acct="del" style="width:100%;margin-top:8px;color:var(--accent2)">'+(ACCT.del?'Tap again to delete everything':'Delete my account')+'</button>'
-     +(ACCT.del?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">This deletes your account and saved progress for good, and cancels Pro if you have it. Progress on this device stays.</p>':'');
+     +(ACCT.del?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">This deletes your account and saved progress for good'+(pw.iap&&state.pro?'':', and cancels Pro if you have it')+'. Progress on this device stays.</p>'
+      /* Apple 5.1.1(v): deleting the account doesn't stop an App Store subscription, so say how to stop it */
+      +(pw.iap&&state.pro?'<p id="nDelNote" style="font-size:13px;margin:6px 0 0"><b>Your App Store subscription keeps running</b> until you cancel it. On your iPhone, open Settings, tap your name, then Subscriptions.</p>':''):'');
   }else if(ACCT.step==="email"){
     h='<h2>'+esc(ACCT.why||"Save your progress")+'</h2><p style="margin:0 0 12px;color:var(--mute)">'+esc(ACCT.sub||"Sign in to keep your lessons, puzzle rating, saved blunders and Pro on any phone or computer.")+' No password needed.</p><div id="acOauth">'+oauthButtons()+'</div>'
      +'<label for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" aria-describedby="acMsg"'+(ACCT.err?' aria-invalid="true"':'')+' value="'+esc(ACCT.email)+'">'
@@ -6885,7 +6895,7 @@ function navVis(){var n=$("#tbar");if(!n)return;
 var NAV_Q=0;function navSoon(){if(NAV_Q)return;NAV_Q=requestAnimationFrame(function(){NAV_Q=0;navVis()})}
 
 function moreRow(id,t,d){return '<button type="button" class="mrow" data-more="'+id+'"><span class="mrow-t"><b>'+t+'</b><small>'+d+'</small></span>'+ic("chev")+'</button>'}
-function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,portal=pro&&!isComp()&&STRIPE.portal;
+function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,pw=planWhere(),portal=pro&&!isComp()&&pw.url;
   el.innerHTML='<h2 class="more-h">Train</h2><div class="more-list">'
    +moreRow("basics","Learn","20 levels from your first moves to strong club play")
    +moreRow("daily","Today's 10","Ten positions a day for your level, with your past mistakes mixed in")
@@ -6912,7 +6922,7 @@ function moreRender(){var el=$("#moreBody");if(!el)return;var pro=state.pro,port
    +moreRow("stats","Your stats","Ratings, results and how your games are going")
    +'</div><h2 class="more-h">Account and help</h2><div class="more-list">'
    +moreRow("acct",signedIn()?"Account":"Sign in",signedIn()?"Your email, saved progress, sign out":"Save your progress on any phone or computer")
-   +(portal?'<a class="mrow" href="'+STRIPE.portal+'" target="_blank" rel="noopener"><span class="mrow-t"><b>Manage plan</b><small>Cancel, change plan, update your card or get receipts. Use the email you paid with.</small></span>'+ic("chev")+'</a>'
+   +(portal?'<a class="mrow" href="'+portal+'" target="_blank" rel="noopener"><span class="mrow-t"><b>Manage plan</b><small>'+pw.row+'</small></span>'+ic("chev")+'</a>'
      :(pro?'':moreRow("pro","Start free trial","7 days free, then $4 a month. Cancel anytime.")))
    +moreRow("settings","Settings","Board, pieces, sound, coach voice, theme")
    +moreRow("tour","Show me around","The 30-second tour of where everything is")
@@ -7591,7 +7601,8 @@ function iapNote(where,e){try{var m=e&&e.timeout?"timed out at "+e.timeout:((e&&
 function iapCancelled(e){return !!(e&&(e.userCancelled||/cancel/i.test(String(e.code||"")+String(e.message||""))))}
 function iapBusy(on){IAP.busy=on;var b=document.getElementById("tiStart");if(!b)return;
   if(on){if(!b.dataset.t)b.dataset.t=b.innerHTML;b.disabled=true;b.textContent="One moment…"}else{b.disabled=false;if(b.dataset.t){b.innerHTML=b.dataset.t;delete b.dataset.t}}}
-function iapApply(r){var ci=r&&r.customerInfo?r.customerInfo:r,e=ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active[RC_ENT];if(!e)return false;
+function iapEnt(r){var ci=r&&r.customerInfo?r.customerInfo:r;return (ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active[RC_ENT])||null}
+function iapApply(r){var e=iapEnt(r);if(!e)return false;
   state.pro=true;try{localStorage.setItem("ot_pro","true");localStorage.setItem("ot_paidat",String(Date.now()));
     localStorage.setItem("ot_sub",JSON.stringify({server:true,plan:/year|annual/i.test(e.productIdentifier||"")?"year":"month",until:e.expirationDate||null,iap:true}))}catch(x){}
   unlockApp();acctPaint();return true}
@@ -7611,7 +7622,7 @@ function iapRestore(){if(!NP.Purchases||!RC_KEY){acctNote("Nothing to restore ye
   return iapInit().then(function(){return NP.Purchases.restorePurchases()}).then(function(r){if(iapApply(r)){location.reload();return true}
     acctNote("No subscription found","We couldn't find a ChessSplits subscription on this Apple ID. If you subscribed on chesssplits.com, sign in with that email instead.");return false})
   .catch(function(e){iapNote("restore",e);acctNote("Couldn't reach the App Store","Check your connection and try again.");return false})}
-function manageSub(){var s=store.get("ot_sub",{})||{};if(s.iap)openExt("https://apps.apple.com/account/subscriptions");
+function manageSub(){var s=store.get("ot_sub",{})||{};if(s.iap)openExt(APPLE_SUBS);
   else acctNote("Manage your plan on the web","You subscribed on chesssplits.com, so changes and cancellation happen there: sign in on chesssplits.com in a browser and open More, then Manage plan.")}
 /* paywall: Apple's renewal wording, store prices, Restore purchases; no creator-code box (those are Stripe codes) */
 function nPaywall(){var box=$("#setup");if(!NATIVE||!box||box.hidden||!box.querySelector("#tiStart"))return;
@@ -7672,11 +7683,11 @@ if(NATIVE){
   nbRestore();
   /* signing in as someone else wipes this device's progress; drop the native copy too, so it can't come back */
   (function(){var w=wipeLocal;wipeLocal=function(){var x=w.apply(this,arguments);NB_LAST="";try{NP.Preferences&&NP.Preferences.remove({key:"ot_backup"})}catch(e){}return x}})();
-  var _nproPull=proPull;proPull=async function(){var r=await _nproPull.apply(this,arguments);if(!state.pro&&NP.Purchases&&RC_KEY){try{await iapInit();iapApply(await NP.Purchases.getCustomerInfo())}catch(e){}}return r};
+  var _nproPull=proPull;proPull=async function(){var r=await _nproPull.apply(this,arguments);if(signedIn()&&!isComp()&&NP.Purchases&&RC_KEY){try{await iapInit();var ci=await NP.Purchases.getCustomerInfo();
+      if(!state.pro)iapApply(ci);
+      else if(iapEnt(ci)){var s=store.get("ot_sub",{})||{};if(!s.iap){s.iap=true;delete s.stripe;store.set("ot_sub",s);acctPaint()}} /* the server still lists an old web plan, but Apple is the one billing */
+    }catch(e){}}return r};
   (function(){var st=$("#setup");if(st&&window.MutationObserver)new MutationObserver(function(){nPaywall()}).observe(st,{childList:true,subtree:true})})();
-  /* Apple 5.1.1(v): deleting the account doesn't stop an App Store subscription, so say how to stop it */
-  (function(){var prev=acctDraw;acctDraw=function(){var x=prev.apply(this,arguments);try{var s=store.get("ot_sub",{})||{},d=$("#acct");
-    if(ACCT.del&&s.iap&&d&&!d.querySelector("#nDelNote")){var b=d.querySelector('[data-acct="del"]');if(b)b.insertAdjacentHTML("afterend",'<p id="nDelNote" style="font-size:13px;margin:6px 0 0"><b>Your App Store subscription keeps running</b> until you cancel it in Settings, then your name, then Subscriptions.</p>')}}catch(e){}return x}})();
   (function(){var prev=moreRender;moreRender=function(){var x=prev.apply(this,arguments);try{nMore()}catch(e){}return x}})();
   document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#tiRestore,#nRestore,#nLic");if(!t)return;e.preventDefault();
     if(t.id==="nLic")openExt("https://github.com/nmrugg/stockfish.js");else iapRestore()},true);
