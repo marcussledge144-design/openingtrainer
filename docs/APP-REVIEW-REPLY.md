@@ -82,6 +82,6 @@ One auto-renewing subscription, ChessSplits Pro, monthly ($4 in the US) or yearl
 ```
 
 ## In App Store Connect, before resubmitting
-- Change the version from 1.0 to 1.0.1 and attach build 6. (Not tried yet. If the version number is locked, make the build as 1.0 instead.)
+- Change the version from 1.0 to 1.0.1 and attach build 6. (Seen Dec 30: the Version box on the rejected version can be edited.)
 - Replace the screenshots with the new ones in `brand/appstore/`, scaled to 1206 × 2622. The ones there show the old design.
 - Paste the reply into the App Review notes, attach the recording, and send the reply. Marcus says when to send it.
