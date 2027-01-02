@@ -2,6 +2,7 @@
 The backend is faked here, so no account is made and nothing leaves the machine.
   py tests/signin.py [port]"""
 import re, sys, json
+from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright
 PORT = next((a for a in sys.argv[1:] if a.isdigit()), "8765"); URL = "http://127.0.0.1:%s/test.html" % PORT; fails = []
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
@@ -17,7 +18,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
     class Server:
         """Just enough of Supabase Auth: who has which password, and the emailed code 123456."""
-        def __init__(s, pw=None, pro=False, weak=False): s.pw, s.pro, s.weak, s.calls = dict(pw or {}), pro, weak, []; s.down = False; s.slow = ""; s.held = []; s.setup = SETUP; s.nosave = s.noplan = s.new = False; s.saved = []; s.at = "2026-12-28T00:00:00Z"
+        def __init__(s, pw=None, pro=False, weak=False): s.pw, s.pro, s.weak, s.calls = dict(pw or {}), pro, weak, []; s.down = False; s.slow = ""; s.held = []; s.setup = SETUP; s.nosave = s.noplan = s.new = False; s.saved = []; s.at = "2026-12-28T00:00:00Z"; s.data = None
         def names(s): return [c[0] for c in s.calls]
         def __call__(s, r):
             q = r.request; u = q.url; body = {}
@@ -40,10 +41,13 @@ with sync_playwright() as p:
             if "/profiles" in u and s.noplan: return say({"msg": "down"}, 500)
             if "/profiles" in u: return say([{"pro": s.pro, "plan": "year" if s.pro else None, "pro_until": None, "stripe_subscription": "sub" if s.pro else None}])
             if "/progress" in u and s.down: s.calls.append(("progress-failed-" + q.method, None)); return say({"msg": "down"}, 500)
-            if "/progress" in u and q.method == "POST" and s.nosave: return say({"msg": "down"}, 500)
-            if "/progress" in u and q.method == "POST": s.saved.append((body.get("data") or {}).get("ot_hr"))
-            if "/progress" in u and q.method == "GET" and s.new: s.calls.append(("progress-GET", None)); return say([])
-            if "/progress" in u: s.calls.append(("progress-" + q.method, None)); return say([{"data": {"ot_setup": s.setup, "ot_hr": "600"}, "updated_at": s.at}] if q.method == "GET" else [])
+            if "/progress" in u and q.method in ("POST", "PATCH"):   # like the real table: a save names the copy it replaces, and changes nothing if that copy is gone
+                if s.nosave: return say({"msg": "down"}, 500)
+                was = (parse_qs(urlparse(u).query).get("updated_at") or [""])[0].replace("eq.", "", 1)
+                if (was != s.at) if q.method == "PATCH" else not s.new: return say([])
+                s.calls.append(("progress-POST", None)); s.data, s.at, s.new = body["data"], body["updated_at"].replace("Z", "+00:00"), False; s.saved.append(s.data.get("ot_hr")); return say([{"updated_at": s.at}])
+            if "/progress" in u:
+                s.calls.append(("progress-GET", None)); return say([] if s.new else [{"data": s.data or {"ot_setup": s.setup, "ot_hr": "600"}, "updated_at": s.at}])
             say({})
         def release(s): h, s.held, s.slow = s.held, [], ""; [s(r) for r in h]
     def page(srv, seed=SEED, w=390, h=844):
@@ -125,7 +129,7 @@ with sync_playwright() as p:
 
     # already signed in with Google or a code: set a password from the account window; a background save doesn't wipe what's being typed
     srv = Server(pro=True); pg = page(srv, dict(SEED, ot_pro="true", ot_owner="u-g@example.test", ot_sess=json.dumps({"access_token": "tok:g@example.test", "refresh_token": "r", "exp": 4102444800000, "uid": "u-g@example.test", "email": "g@example.test"}), ot_hr="600"))
-    pg.click("#acctBtn"); act(pg, "pw"); pg.fill("#acPass", GOOD); n = srv.names().count("progress-POST"); pg.evaluate("__t.syncPush()"); pg.wait_for_timeout(500); check("a background save leaves the typed password alone", srv.names().count("progress-POST") > n and pg.input_value("#acPass") == GOOD, srv.names())
+    pg.click("#acctBtn"); act(pg, "pw"); pg.fill("#acPass", GOOD); n = srv.names().count("progress-POST"); pg.evaluate("localStorage.ot_mins='11';__t.syncPush()"); pg.wait_for_timeout(500); check("a background save leaves the typed password alone", srv.names().count("progress-POST") > n and pg.input_value("#acPass") == GOOD, srv.names())
     act(pg, "savepw"); said(pg, "Your password is saved"); check("a member without a password can set one", srv.pw == {"g@example.test": GOOD} and "Your account" in txt(pg), (srv.pw, txt(pg)))
     act(pg, "pw"); pg.fill("#acPass", GOOD); act(pg, "savepw"); said(pg, "Your password is saved"); check("typing the same password again is fine", True)
     act(pg, "pw"); act(pg, "skip"); check("Cancel goes back to the account window", "Your account" in txt(pg)); check("the plans page's Sign in button is only for people signed out", not pg.query_selector("[data-tisignin]")); pg.context.close()
@@ -151,7 +155,7 @@ with sync_playwright() as p:
     for name, seed in (("already signed in", MINE), ("signed in long ago, before ot_owner", {k: v for k, v in MINE.items() if k != "ot_owner"})):
         srv = Server(pro=True); srv.at = OLD; pg = page(srv, seed); ok = pg.evaluate("()=>window.__t.syncPush()")
         check("%s, this device is newer: it is kept and saved" % name, ok is True and srv.saved[-1:] == ["450"] and pg.evaluate("localStorage.ot_hr") == "450", (ok, srv.saved, pg.evaluate("localStorage.ot_hr")))
-        srv.nosave = True; pg.click("#acctBtn"); act(pg, "sync"); said(pg, "Couldn't save right now"); check("%s, Save now that fails says so" % name, True); pg.context.close()
+        srv.nosave = True; pg.evaluate("localStorage.ot_mins='15'"); pg.click("#acctBtn"); act(pg, "sync"); said(pg, "Couldn't save right now"); check("%s, Save now that fails says so" % name, True); pg.context.close()
     srv = Server(); srv.new = True; pg = page(srv, dict(SEED, ot_hr="450")); pg.click("#setup [data-tisignin]"); pg.fill("#acEmail", "a@example.test"); act(pg, "send"); pg.fill("#acCode", "123456"); act(pg, "verify"); said(pg, "no subscription")
     check("a brand-new account gets what was done on this device", srv.saved[:1] == ["450"] and pg.evaluate("localStorage.ot_hr") == "450", srv.saved); pg.context.close()
     # signing out while the account's progress is still on its way leaves none of it behind

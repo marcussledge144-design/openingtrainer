@@ -5545,7 +5545,7 @@ renderList();renderStarter();renderGoalGate();showTab("home");
 window.__ot={state:state,OPENINGS:OPENINGS,runLeaks:runLeaks,runGoal:runGoal,T:T,tryMove:tryMove,ms:ms,bz:function(){return BZ},bsol:function(){return bSolution()},sfx:sfx,moveSound:moveSound};
 /* ---------- accounts (Supabase): email-code sign-in, synced progress, Pro from Stripe ---------- */
 var SB={url:"https://yjrdzbxigktpqspdiqzm.supabase.co",key:"sb_publishable_OOX4TCVROZly0qi_sbNRBw_3Tw9RG-I"};
-var NOSYNC={ot_sess:1,ot_pro:1,ot_sub:1,ot_synced:1,ot_paidat:1,ot_owner:1,ot_visited:1};
+var NOSYNC={ot_sess:1,ot_pro:1,ot_sub:1,ot_synced:1,ot_paidat:1,ot_owner:1,ot_visited:1,ot_rev:1};
 // whose progress is on this device; another account signing in starts clean instead of inheriting it
 function wipeLocal(){var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("ot_")===0&&k!=="ot_sess")ks.push(k)}ks.forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}
 function sess(){return store.get("ot_sess",null)}
@@ -5570,7 +5570,50 @@ function acctForget(quiet){COPY_READ=PLAN_SEEN=false;try{localStorage.removeItem
 
 /* progress sync: every ot_* setting on this device, stored as one record per account */
 function snapLocal(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("ot_")===0&&!NOSYNC[k])o[k]=localStorage.getItem(k)}return o}
-function applyRemote(data){var ch=false;Object.keys(data||{}).forEach(function(k){if(k.indexOf("ot_")!==0||NOSYNC[k]||typeof data[k]!=="string")return;if(localStorage.getItem(k)!==data[k]){try{localStorage.setItem(k,data[k]);ch=true}catch(e){}}});return ch}
+/* Two devices, one account. ot_rev = the saved copy this device last loaded or made: {u: account, at: that copy's own time stamp,
+   h: {key: fingerprint of its value}}. A save only goes through while the account still holds that copy. If another device has saved since,
+   its copy is combined with this one: a key changed on one side takes that side; a key changed on both goes through MERGE. */
+function hashS(t){var a=5381,b=52711,i=t.length;while(i--){var c=t.charCodeAt(i);a=(a*33)^c;b=(b*31)^c}return t.length.toString(36)+"."+(a>>>0).toString(36)+"."+(b>>>0).toString(36)}
+function revGet(){var s=sess(),o=store.get("ot_rev",null);return s&&o&&o.u===s.uid&&o.h?o:null}
+function revSet(u,at,data){var h={};Object.keys(data||{}).forEach(function(k){if(k.indexOf("ot_")===0&&!NOSYNC[k]&&typeof data[k]==="string")h[k]=hashS(data[k])});
+  try{localStorage.setItem("ot_rev",JSON.stringify({u:u,at:at,h:h}));localStorage.setItem("ot_synced",String(Date.now()))}catch(e){}}
+function revSame(R,at){return !!(R&&R.at&&at&&Date.parse(R.at)===Date.parse(at))}
+// has anything here changed since that copy?
+function revDirty(snap){var R=revGet();return !R||!R.at||Object.keys(snap).some(function(k){return R.h[k]!==hashS(snap[k])})}
+var MERGE=(function(){
+  function obj(x){return !!x&&typeof x==="object"&&!Array.isArray(x)}
+  function most(a,b){if(typeof a==="number"&&typeof b==="number")return Math.max(a,b);if(!obj(a)||!obj(b))return a==null?b:a;var o=Object.assign({},b);Object.keys(a).forEach(function(k){o[k]=k in b?most(a[k],b[k]):a[k]});return o}
+  function each(pick){return function(a,b){var o=Object.assign({},b);Object.keys(a).forEach(function(k){o[k]=k in b?pick(a[k],b[k]):a[k]});return o}}
+  function mine(a){return a}
+  function list(a,b){var h={},o=[];b.concat(a).forEach(function(x){if(!h[x]){h[x]=1;o.push(x)}});return o}
+  function rows(cap){return function(a,b){var h={};b.concat(a).forEach(function(x){h[x[0]]=x});return Object.keys(h).map(function(k){return h[k]}).sort(function(x,y){return x[0]-y[0]}).slice(-cap)}}
+  // the card answered last: its due date minus the wait it was given
+  function last(days){return function(a,b){var t=function(c){return c.due?c.due-(days[c.box||0]||0)*864e5:0};return t(b)>t(a)?b:a}}
+  function byId(a,b,pick){var at={},o=b.slice();o.forEach(function(x,i){at[x.id]=i});a.forEach(function(x){if(at[x.id]==null)o.push(x);else o[at[x.id]]=pick(x,o[at[x.id]])});return o}
+  function day(d){var m=/^(\d+)-(\d+)-(\d+)/.exec(d||"");return m?m[1]*372+m[2]*31+ +m[3]:0}
+  function streak(n){return function(a,b){var x=day(a.last),y=day(b.last);return y>x||(y===x&&(b[n]||0)>(a[n]||0))?b:a}}
+  var keys=each(mine);
+  return {ot_basics:most,ot_stars:most,ot_camp:most,ot_course:most,ot_ladder:most,ot_vision:most,ot_sprint:most,ot_models:most,ot_spot:most,ot_safe:most,ot_pn:most,
+    ot_gstats:keys,ot_habits:keys,ot_endg:keys,ot_puz:keys,ot_plan:keys,ot_pthm:keys,ot_repp:keys,ot_seen:list,ot_intro:list,ot_rhist:rows(400),ot_phist:rows(300),ot_bres:rows(300),
+    ot_pb:each(function(a,b){return typeof a==="number"&&typeof b==="number"?Math.min(a,b):a}),
+    ot_prog:each(function(a,b){var n=(b.d||0)>(a.d||0)?b:a;return Object.assign({},n,{best:Math.min(a.best,b.best)})}),
+    ot_blunders:function(a,b){return byId(a,b,last(BOX_DAYS)).slice(-300)},ot_rl:each(last([1,3,7,21,60])),
+    ot_rep:function(a,b){var o=Object.assign({},b,a);["w","b"].forEach(function(c){if(a[c]&&b[c])o[c]=Object.assign({},a[c],{lines:byId(a[c].lines||[],b[c].lines||[],mine)})});return o},
+    ot_daily:streak("streak"),ot_streak:streak("n"),
+    ot_day:function(a,b){var x=day(a.d),y=day(b.d);return y>x||(y===x&&((b.ft&&!a.ft)||(b.fin&&!a.fin&&!a.ft)))?b:a}}})();
+function mergeKey(k,l,r){try{var a=JSON.parse(l),b=JSON.parse(r),f=MERGE[k];if(!f||a==null||b==null||typeof a!==typeof b||Array.isArray(a)!==Array.isArray(b))return l;return JSON.stringify(f(a,b))}catch(e){return l}}
+// bring another device's saved copy in. Returns the keys that changed here
+function syncTake(row){var R=revGet(),d=row.data||{},ch=[];
+  Object.keys(d).forEach(function(k){if(k.indexOf("ot_")!==0||NOSYNC[k]||typeof d[k]!=="string")return;var l=localStorage.getItem(k),v=d[k];if(l===v)return;
+    if(R&&l!==null&&hashS(l)!==R.h[k])v=R.h[k]===hashS(v)?l:mergeKey(k,l,v);
+    if(v!==l){localStorage.setItem(k,v);ch.push(k)}}); /* a full phone throws here: nothing is marked as loaded, so nothing gets saved over the account */
+  revSet(sess().uid,row.updated_at,d);if(ch.length)syncMem();return ch}
+// values the page keeps in memory are read again, so an old one is never written back
+function syncMem(){SEEN=null;LVSEL=null;state.prog=store.get("ot_prog",{});P.done=store.get("ot_puz",{})}
+var QUIET={ot_gstats:1,ot_habits:1,ot_rhist:1,ot_phist:1,ot_ratings:1,ot_elo:1};
+// on opening, start over with what arrived (true = reloading). Later it goes in without interrupting, and Home is drawn again
+function syncShow(ch,boot){if(!ch.length)return false;if(boot&&ch.some(function(k){return !QUIET[k]})){location.reload();return true}
+  try{if(!$("#tab-home").hidden){basicsHomeCard();dailyCard();homeOrder()}document.dispatchEvent(new CustomEvent("gstats"))}catch(e){}return false}
 var SYNC_T=null,SYNCING=false;
 function syncSoon(){if(!signedIn())return;clearTimeout(SYNC_T);SYNC_T=setTimeout(function(){syncPush()},2500)}
 /* ot_owner = whose progress this device holds; set only once that account's saved progress has loaded. COPY_READ = this visit has looked at the
@@ -5578,33 +5621,59 @@ function syncSoon(){if(!signedIn())return;clearTimeout(SYNC_T);SYNC_T=setTimeout
    progress over it. Each save, and a timer, tries the load again. */
 var COPY_READ=false;
 function ownsLocal(){var s=sess();return !!s&&localStorage.getItem("ot_owner")===s.uid}
-// a device that already holds this account's progress: load it again only if another device saved since
-async function syncFresh(){var p=await syncPull(),last=+localStorage.getItem("ot_synced")||0,ch=false;
-  if(p&&Date.parse(p.row.updated_at)>last+5000){ch=applyRemote(p.row.data);try{localStorage.setItem("ot_synced",String(Date.now()))}catch(e){}}
-  if(!ch)COPY_READ=true;return ch}
+// a device that already holds this account's progress: bring in what another device saved since
+async function syncFresh(){var p=await syncPull(),R=revGet(),ch=[];
+  if(!p)revSet(sess().uid,null,{});
+  else if(R?!revSame(R,p.row.updated_at):Date.parse(p.row.updated_at)>(+localStorage.getItem("ot_synced")||0)+5000)ch=syncTake(p.row);
+  else if(!R)revSet(sess().uid,p.row.updated_at,p.row.data);
+  return ch}
 // true only if this device's progress reached the account
 async function syncCatchUp(boot){var t=Date.now();
-  try{var own=ownsLocal();if(await(own?syncFresh():syncOnSignIn())){location.reload();return true}
-    if(own){if(!boot)return syncPush();syncSoon()}
-    return (+localStorage.getItem("ot_synced")||0)>=t}
-  catch(e){if(signedIn()){clearTimeout(SYNC_T);SYNC_T=setTimeout(function(){syncPush()},20000)}return false}}
-async function syncPush(keep){if(!signedIn()||SYNCING)return false;if(!ownsLocal()||!COPY_READ){if(!keep)return syncCatchUp();syncSoon();return false}SYNCING=true;var s=sess();
-  try{await sbFetch("/rest/v1/progress",{method:"POST",keepalive:!!keep,headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:s.uid,data:snapLocal(),updated_at:new Date().toISOString()})},true);
-    try{localStorage.setItem("ot_synced",String(Date.now()))}catch(e){}return true}
-  catch(e){return false}finally{SYNCING=false;acctPaint()}}
+  try{var own=ownsLocal();if(!own){if(await syncOnSignIn()){location.reload();return true}return (+localStorage.getItem("ot_synced")||0)>=t}
+    if(syncShow(await syncFresh(),boot))return true;
+    COPY_READ=true;if(!boot)return syncPush();syncSoon();return false}
+  catch(e){if(signedIn())syncLater();return false}}
+function syncLater(){clearTimeout(SYNC_T);SYNC_T=setTimeout(function(){syncPush()},20000)}
+async function syncPush(keep){if(!signedIn())return false;if(SYNCING){if(!keep)syncSoon();return false}
+  if(!ownsLocal()||!COPY_READ){if(!keep)return syncCatchUp();syncSoon();return false}SYNCING=true;var s=sess(),took=[],ok=false;
+  try{for(var i=0;i<4&&!ok;i++){var snap=snapLocal(),R=revGet();
+      if(!revDirty(snap)){try{localStorage.setItem("ot_synced",String(Date.now()))}catch(e){}ok=true;break}
+      var body=JSON.stringify({user_id:s.uid,data:snap,updated_at:new Date().toISOString()}),got=null,q="/rest/v1/progress?select=updated_at&",kp=!!keep&&body.length<6e4; /* browsers refuse a bigger parting request */
+      if(R&&R.at)got=await sbFetch(q+"user_id=eq."+s.uid+"&updated_at=eq."+encodeURIComponent(R.at),{method:"PATCH",keepalive:kp,headers:{Prefer:"return=representation"},body:body},true);
+      else got=await sbFetch(q+"on_conflict=user_id",{method:"POST",keepalive:kp,headers:{Prefer:"resolution=ignore-duplicates,return=representation"},body:body},true);
+      if((sess()||{}).uid!==s.uid)return false;
+      if(got&&got.length){revSet(s.uid,got[0].updated_at,snap);ok=true;break}
+      var p=await syncPull();if((sess()||{}).uid!==s.uid)return false; /* another device saved first */
+      if(p)took=took.concat(syncTake(p.row));else revSet(s.uid,null,{})}
+    return ok}
+  catch(e){if(signedIn()&&!keep)syncLater();return false}finally{SYNCING=false;if(took.length)syncShow(took);acctPaint()}}
 async function syncPull(){var s=sess();var rows=await sbFetch("/rest/v1/progress?select=data,updated_at&user_id=eq."+s.uid,{method:"GET"},true);
   var r=rows&&rows[0];return r?{row:r}:null}
+// coming back to the app: has another device saved since? Only the time stamp is asked for, unless it has changed
+var SYNC_CK=0,SYNC_ACT=Date.now();
+async function syncCheck(){if(!signedIn()||document.visibilityState==="hidden"||SYNCING||LOADING||Date.now()-SYNC_CK<4000)return;SYNC_CK=Date.now();
+  if(!ownsLocal()||!COPY_READ)return syncCatchUp();SYNCING=true;var s=sess(),ch=[];
+  try{var rows=await sbFetch("/rest/v1/progress?select=updated_at&user_id=eq."+s.uid,{method:"GET"},true);
+    if((sess()||{}).uid===s.uid&&rows&&rows[0]&&!revSame(revGet(),rows[0].updated_at)){var p=await syncPull();if(p&&(sess()||{}).uid===s.uid)ch=syncTake(p.row)}}
+  catch(e){}finally{SYNCING=false}
+  syncMem();syncShow(ch);if(COPY_READ&&revDirty(snapLocal()))syncSoon()}
+var SYNC_P=Promise.resolve();
+function syncBack(){SYNC_ACT=Date.now();return SYNC_P=syncCheck()}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")syncBack()});
+window.addEventListener("pageshow",function(e){if(e.persisted)syncBack()});window.addEventListener("focus",syncBack);window.addEventListener("online",syncBack);
+// left open on a second screen: the first touch after a minute away counts as coming back
+["pointermove","pointerdown","keydown"].forEach(function(t){document.addEventListener(t,function(){var n=Date.now();if(n-SYNC_ACT>6e4)syncBack();SYNC_ACT=n},{passive:true,capture:true})});
 // on sign-in: the account's saved progress wins; anything only on this device is kept and added to the account
 var LOADING=null;
 function syncOnSignIn(){if(!LOADING)LOADING=syncLoad().finally(function(){LOADING=null});return LOADING}
 async function syncLoad(){var uid=sess().uid,p=await syncPull(),now=sess(),own=localStorage.getItem("ot_owner"),wiped=false;
   if(!now||now.uid!==uid)throw new Error("signed out while loading");
   if(own&&own!==uid){wipeLocal();wiped=true}
-  var ch=p?applyRemote(p.row.data):false;try{localStorage.setItem("ot_owner",uid)}catch(e){}COPY_READ=true;await syncPush();return ch||wiped}
+  var ch=p?syncTake(p.row).length>0:false;if(!p)revSet(uid,null,{});try{localStorage.setItem("ot_owner",uid)}catch(e){}COPY_READ=true;await syncPush();return ch||wiped}
 // on each visit: if another device saved more recently, load that; otherwise save this device
 async function syncBoot(){if(!signedIn())return;
   if(+localStorage.getItem("ot_synced")&&!localStorage.getItem("ot_owner"))try{localStorage.setItem("ot_owner",sess().uid)}catch(e){} /* signed in and saved before ot_owner existed */
-  await syncCatchUp(true);proPull()}
+  await(SYNC_P=syncCatchUp(true));proPull()}
 // signed out, or switched to another account, in another tab: this tab still has the last person's progress in memory
 window.addEventListener("storage",function(e){if(e.key==="ot_owner"&&e.oldValue&&e.oldValue!==e.newValue)location.reload()});
 var PLAN_SEEN=false; /* this account's plan has been read from the server since signing in */
@@ -5757,7 +5826,7 @@ document.addEventListener("click",async function(e){
     if(ACCT.reset&&!box.hidden){ACCT.hold=j;acctStep("newpw");return}
     if(ACCT.pw)try{await pwPut(j.access_token,ACCT.pw)}catch(er){if(!box.hidden&&lc()){ACCT.hold=j;ACCT.pw="";acctStep("newpw",pwErr(er),true);return}}
     await acctIn(j);return}
-  if(k==="sync"){a.disabled=true;acctMsg("Saving…");var ok=await syncPush();acctDraw();acctMsg(ok?"Saved.":"Couldn't save right now. It will try again automatically.",!ok);return}
+  if(k==="sync"){a.disabled=true;acctMsg("Saving…");SYNC_CK=0;await syncCheck();var ok=await syncPush();acctDraw();acctMsg(ok?"Saved.":"Couldn't save right now. It will try again automatically.",!ok);return}
   if(k==="out"){var mine=ownsLocal();a.disabled=true;acctMsg(mine?"Saving your progress…":"Signing out…");var saved=!mine||await syncPush();
     if(!saved){a.disabled=false;acctMsg("Couldn't save your latest progress, so you're still signed in. Check your connection and try again.",true);return}
     try{await sbFetch("/auth/v1/logout",{method:"POST"},true)}catch(x){}
@@ -5770,7 +5839,7 @@ document.addEventListener("click",async function(e){
 });
 // save whenever progress changes, and when the page is hidden
 (function(){var set0=store.set;store.set=function(k,v){set0.call(store,k,v);if(!NOSYNC[k])syncSoon()}})();
-document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&SYNC_T&&signedIn()){clearTimeout(SYNC_T);SYNC_T=null;syncPush(true)}});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&signedIn()&&COPY_READ&&ownsLocal()&&revDirty(snapLocal())){clearTimeout(SYNC_T);syncPush(true)}});
 // left open overnight: a new day means a new "today", so Home and a finished daily puzzle refresh themselves
 (function(){var day=dkey(new Date());
   function check(){if(document.visibilityState==="hidden")return;var d=dkey(new Date());if(d===day)return;day=d;
