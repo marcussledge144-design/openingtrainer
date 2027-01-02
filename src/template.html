@@ -2823,7 +2823,8 @@ function bMsg(h,k){
   msgSound(k);var m=$("#bMsg");m.className="msg "+(k||"");m.innerHTML=h;msgIntoView(m);
   if(BZ&&BZ.rated&&BZ.cur&&!BZ.done){var c=$("#bCrumb");if(c&&c.querySelector(".rc")&&!/This puzzle/.test(c.textContent))c.innerHTML=pRatedHead(null)}}
 function bDots(){if(!BZ.need)return "";var h='<span class="dots">';for(var k=0;k<BZ.need;k++)h+='<i class="'+(k<BZ.right?"on":"")+'"></i>';return h+'</span>'}
-function bCrumbTxt(){var t=BZ.cur&&BZ.cur.title&&BZ.cur.puz?BZ.cur.title:"",c=BZ.crumb||"",h=$("#bTitle");if(t&&h&&h.textContent===c)return t;return (c+(t?" · "+t:"")).replace(/ · /g,", ")}
+function bCrumbTxt(){var hide=(!BZ.done&&(BZ.daily||BZ.check||(BZ.l&&/^(Common mistakes|Mixed review)$/.test(BZ.l.title))))||(BZ.ask&&BZ.ask===BZ.cur),t=BZ.cur&&BZ.cur.title&&BZ.cur.puz&&!hide?BZ.cur.title:"",c=BZ.crumb||"",h=$("#bTitle");if(BZ.daily&&BZ.cur&&(hide||BZ.cur.bid))return hide?"Mixed ideas":"Your own game";if(t&&h&&h.textContent===c)return t;return (c+(t?" · "+t:"")).replace(/ · /g,", ")}
+function bCrumbSet(){var c=$("#bCrumb .crumb");if(c)c.textContent=bCrumbTxt()}
 function bHead(){var pk=BZ.daily?"daily":BZ.l&&BZ.l.id?"L:"+BZ.l.id:null,pb=pk?pbGet(pk):null;$("#bCrumb").innerHTML='<span class="crumb">'+esc(bCrumbTxt())+'</span>'+(BZ.need?'<span class="prow2">'+bDots()+'<span class="num">'+BZ.right+'/'+BZ.need+'</span>'+''+'</span>':'');
   var Le=$("#bLesson");if(Le)Le.classList.toggle("rated",!!(BZ&&BZ.rated));
   if(BZ&&BZ.l&&BZ.l.timed&&!BZ.t0&&!BZ.review&&$("#lintro").hidden)BZ.t0=Date.now()}
@@ -3137,14 +3138,15 @@ function bNextItem(){
   else{BZ.game=new Chess(BZ.cur.fen);if(BZ.cur.bid)BZ.flip=BZ.game.turn()==="b";bMsg((BZ.review&&BZ.cur.title&&BZ.cur.bid?'<small style="color:var(--mute)">'+esc(BZ.cur.title)+'</small><br>':'')+"<b>"+esc(BZ.cur.prompt||"")+"</b>");$("#bBtns").innerHTML='<button class="btn" id="bHintL">Hint</button><button class="btn" id="bRedo">Start over</button>'}
   bHead();bDraw();
 }
-function bGotOne(text){if(BZ.blunder&&BZ.cur&&BZ.cur.bid)blunderResult(BZ.cur.bid,!BZ.missed);if(BZ.cur&&BZ.cur.puz&&!BZ.missed)markSeen(BZ.cur.id);
+function bGotOne(text){BZ.ftL=BZ.ftL||[];if(BZ.cur&&BZ.ftL.indexOf(BZ.cur)<0){BZ.ftL.push(BZ.cur);if(!BZ.missed)BZ.ft=(BZ.ft||0)+1}   // first try only: a missed one comes back, and doesn't count then
+  if(BZ.blunder&&BZ.cur&&BZ.cur.bid)blunderResult(BZ.cur.bid,!BZ.missed);if(BZ.cur&&BZ.cur.puz&&!BZ.missed)markSeen(BZ.cur.id);
   if(!BZ.missed)BZ.right++;else BZ.queue.push(BZ.cur);
   BZ.done=true;bHead();
   if(BZ.right>=BZ.need){BZ.doneAll=true;BZ.finalMs=Date.now()-BZ0;
     if(!BZ.review&&BZ.l.id)bMark(BZ.l.id);
     if(BZ.daily){var sk=dailyFinished();text+='<span class="why">Daily streak: <b>'+sk+' day'+(sk>1?'s':'')+'</b></span>'}
     var sk2=BZ.daily?"daily":BZ.l&&BZ.l.id?"L:"+BZ.l.id:BZ.blunder?"blunders":BZ.review?"rev:"+(BZ.crumb||""):null;
-    bMsg(text+(BZ.review||!BZ.l.id?'<span class="why">'+(BZ.review?'Review':'Blunder training')+' done: '+BZ.right+' of '+BZ.need+' right first try.</span>':'<span class="why"><b>Lesson complete!</b></span>')+(sk2?splitResult(sk2,Date.now()-BZ0):''),"ok");bNextBtn();return}
+    bMsg(text+(BZ.review||!BZ.l.id?'<span class="why">'+(BZ.review?'Review':'Blunder training')+' done: '+(BZ.ft||0)+' of '+BZ.need+' right first try.</span>':'<span class="why"><b>Lesson complete!</b></span>')+(sk2?splitResult(sk2,Date.now()-BZ0):''),"ok");bNextBtn();return}
   bMsg(text+(BZ.missed?'<span class="why">Correct. You needed a try or a hint, so this one comes back once more so it sticks.</span>':'<span class="why">'+BZ.right+' of '+BZ.need+' done.</span>'),"ok");
   $("#bBtns").innerHTML='<button class="btn primary" id="bNextItem">Next</button>';
   clearTimeout(BZ.t);BZ.t=setTimeout(function(){if($("#bNextItem"))bNextItem()},BZ.missed?3000:1500);
@@ -3751,6 +3753,11 @@ var bMark0=bMark;bMark=function(id){var had=!!bProg()[id];bMark0(id);if(!had&&rl
 function rlDue(){var r=rlAll(),n=Date.now();return Object.keys(r).filter(function(id){return r[id].due<=n&&!r[id].done&&rlWorth(id)}).sort(function(a,b){return r[a].due-r[b].due})}
 function rlResult(id,ok){var r=rlAll(),e=r[id];if(!e)return;if(ok&&e.box>=RL_INT.length-1){e.done=1}else{e.box=ok?e.box+1:Math.max(0,e.box-2);e.due=Date.now()+RL_INT[e.box]*DAY}store.set("ot_rl",r)}
 window.__rlDue=rlDue;
+// up to n lessons that are due again, one position from each; the daily plan (end of this script) mixes them in
+function rlPicks(n){return rlDue().map(findLesson).filter(function(L){return L&&!(L.theme&&RL_FAIL[L.id])}).slice(0,n)}
+window.__rlCount=function(n){return rlPicks(n).length};
+window.__rlItems=function(n){var due=rlPicks(n);return Promise.all(due.map(function(L){return L.theme&&!LPC[lessonPath(L.id)]?getJSON(lessonPath(L.id)).catch(function(){RL_FAIL[L.id]=1}):null})).then(function(){
+  var out=[];due.forEach(function(L){var pool=RL_FAIL[L.id]?[]:poolFor(L);if(!pool||!pool.length){RL_FAIL[L.id]=1;return}var x=Object.assign({},pool[Math.floor(Math.random()*pool.length)]);x.title="Review: "+L.title;x.rl=L.id;out.push(x)});return out})};
 var openDaily0=openDaily;openDaily=function(){
   var due=rlDue().map(findLesson).filter(function(L){return L&&!(L.theme&&RL_FAIL[L.id])}).slice(0,2);
   var need=due.filter(function(L){return L.theme&&!LPC[lessonPath(L.id)]}).map(function(L){return getJSON(lessonPath(L.id)).catch(function(){RL_FAIL[L.id]=1;return null})});
@@ -3844,12 +3851,12 @@ var bGotOne1=bGotOne;bGotOne=function(text){var c=BZ.cur,mixed=BZ.daily||BZ.revi
   var SIM={"Forks":["Pins","Skewers","Double check"],"Pins":["Skewers","Forks","Discovered attacks"],"Skewers":["Pins","Forks","Discovered attacks"],"Discovered attacks":["Double check","Pins","Forks"],"Double check":["Discovered attacks","Forks","Pins"],"Free pieces":["Trapped pieces","Removing the defender","Forks"],"Trapped pieces":["Free pieces","Forks","Pins"],"Removing the defender":["Free pieces","Pins","Forks"],"Back-rank mates":["Smothered mates","Hook mates"],"Smothered mates":["Back-rank mates","Hook mates"],"Hook mates":["Back-rank mates","Smothered mates"]};
   var m=$("#bMsg");if(!m)return;
   if(!SIM[c.title]||SE_N>=2){m.insertAdjacentHTML("beforeend",'<span class="why">The idea: <b style="color:var(--text)">'+esc(c.title)+'</b>, '+esc(DEF[c.title])+'.</span>');return}
-  SE_N++;clearTimeout(BZ.t);
+  SE_N++;clearTimeout(BZ.t);BZ.ask=c;bCrumbSet();   // the line above the board mustn't answer the question
   var opts=shuffle([c.title].concat(shuffle(SIM[c.title]).slice(0,2)));
   m.insertAdjacentHTML("beforeend",'<span class="why seq" data-ans="'+esc(c.title)+'"><b style="color:var(--text)">Quick check: which idea won it?</b><span class="seopts">'+opts.map(function(o){return '<button class="btn" data-se="'+esc(o)+'">'+esc(o)+'</button>'}).join("")+'</span></span>');
 };
 document.addEventListener("click",function(e){var b=e.target.closest("[data-se]");if(!b)return;var box=b.closest(".seq"),ans=box.dataset.ans,ok=b.dataset.se===ans;
-  box.querySelectorAll("[data-se]").forEach(function(x){x.disabled=true});
+  box.querySelectorAll("[data-se]").forEach(function(x){x.disabled=true});if(BZ){BZ.ask=null;bCrumbSet()}
   box.insertAdjacentHTML("beforeend",'<span class="seres '+(ok?"ok":"no")+'">'+(ok?"Right: ":"This one is mainly "+esc(ans.toLowerCase())+": ")+esc(DEF[ans])+'.</span>');var nb=$("#bNextItem");if(nb)nb.focus()});
 })();
 
@@ -4234,14 +4241,16 @@ function planGo(k){var d=skillNow(),weak=d?skillRows(d,null)[0].a.k:null;
   if(k==="open"){showTab("openings");return}
   if(k==="blunders"){openBlunders();if(BZ&&BZ.blunder){BZ.home=true;$("#bBack").textContent="Home"}return}
   if(k==="games"){showTab("leaks");return}}
+function planBars(mix){var top=mix.items.reduce(function(m,it){return Math.max(m,it.pct)},1);
+  return '<ul class="wp-mix">'+mix.items.map(function(it){return '<li><span>'+esc(it.name)+(it.boost?' <small>extra</small>':'')+'</span><i aria-hidden="true"><b style="width:'+Math.round(100*it.pct/top)+'%"></b></i><span class="num">'+it.pct+'%</span></li>'}).join("")+'</ul>'}
+function planRows(items){var done=planDone();
+  return '<ul class="wp-today">'+items.map(function(it){var on=!!done[it.k];return '<li class="'+(on?"on":"")+'"><label class="wp-ck"><input type="checkbox" data-plan="'+it.k+'"'+(on?" checked":"")+'><span class="sr-only">Mark done: '+esc(it.t)+'</span></label><button class="wp-go" type="button" data-plango="'+it.k+'"><b>'+esc(it.t)+'</b><small>'+(it.s?esc(it.s)+', ':'')+it.m+' min</small></button></li>'}).join("")+'</ul>'}
 function planCardHTML(){var mix=planMix(),items=planToday(),done=planDone(),M=dayMins(),nd=items.filter(function(x){return done[x.k]}).length;
-  var top=mix.items.reduce(function(m,it){return Math.max(m,it.pct)},1);
-  var bar='<ul class="wp-mix">'+mix.items.map(function(it){return '<li><span>'+esc(it.name)+(it.boost?' <small>extra</small>':'')+'</span><i aria-hidden="true"><b style="width:'+Math.round(100*it.pct/top)+'%"></b></i><span class="num">'+it.pct+'%</span></li>'}).join("")+'</ul>';
-  var td='<ul class="wp-today">'+items.map(function(it){var on=!!done[it.k];return '<li class="'+(on?"on":"")+'"><label class="wp-ck"><input type="checkbox" data-plan="'+it.k+'"'+(on?" checked":"")+'><span class="sr-only">Mark done: '+esc(it.t)+'</span></label><button class="wp-go" type="button" data-plango="'+it.k+'"><b>'+esc(it.t)+'</b><small>'+(it.s?esc(it.s)+', ':'')+it.m+' min</small></button></li>'}).join("")+'</ul>';
   return '<div class="wp" id="weekPlan"><div class="wp-h"><h2>This week\'s plan</h2><span>'+M+' min a day</span></div>'
-    +'<p class="wp-why">Set for '+esc(mix.band.toLowerCase())+(mix.weak?', with extra time on your weakest areas from the skills test':'')+'.</p>'+bar
-    +'<div class="wp-th"><h3>Today</h3><span class="num">'+nd+' of '+items.length+' done</span></div>'+td+'</div>'}
-document.addEventListener("change",function(e){var c=e.target.closest&&e.target.closest("[data-plan]");if(!c)return;planCheck(c.dataset.plan,c.checked);var w=$("#weekPlan");if(w)w.outerHTML=planCardHTML()});
+    +'<p class="wp-why">Set for '+esc(mix.band.toLowerCase())+(mix.weak?', with extra time on your weakest areas from the skills test':'')+'.</p>'+planBars(mix)
+    +'<div class="wp-th"><h3>Today</h3><span class="num">'+nd+' of '+items.length+' done</span></div>'+planRows(items)+'</div>'}
+function planPaint(){var w=$("#weekPlan");if(w)w.outerHTML=planCardHTML()}
+document.addEventListener("change",function(e){var c=e.target.closest&&e.target.closest("[data-plan]");if(!c)return;planCheck(c.dataset.plan,c.checked);planPaint()});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-plango]");if(b){planCheck(b.dataset.plango,true);planGo(b.dataset.plango)}});
 
 /* ---- the ladder ---- */
@@ -6469,6 +6478,217 @@ if(window.__OT_TEST)window.__ol={st:function(){var L=OL.on&&olCur();return {on:O
   go:function(i,ph){olGo(i,ph)},act:olAct,speed:function(x){OL.sp=x},note:function(n){return noteFor(n)},short:olShort,ls:function(){return OL.ls},pages:olPages,list:function(){return OL.ls.map(function(l){return {k:l.k,c:l.c,n:l.n,who:l.who,done:olDone(l)}})},
   play:function(san){var m=olFind(san||olWant());if(m)olMove(m);return !!m},last:olLast};
 /* ---------- end of the opening lesson ---------- */
+/* ---------- Daily plan (Jan 1, 2027): yesterday's games, common mistakes, puzzles ----------
+   Home's "Today's plan" card and the set behind Today's 10. The research it follows, with sources and how strong each
+   finding is, is in docs/research/DAILY-PLAN.md. In short: find the move before seeing it, a day after the mistake, then
+   after longer and longer gaps; mix the ideas and don't name them; keep most of it solvable; end on one if-then habit.
+   Once a day, for members who linked a username, the last week's games are fetched. Games from yesterday (or the latest
+   day with new ones) go to the front of the background analysis, and the three costliest moves, checked again at a deeper
+   setting, become training positions in ot_blunders, where they keep coming back on the usual schedule.
+   ot_day = {d,at,st,from,n,w,l,dr,tot,ids,fin,adj,ft,c?,done?}: see docs/DATA.md.
+   Test hooks (only with window.__OT_TEST, in window.__p): dpTake(pgn,user), dpRun(), dpMix(), dpState(), dpCheck(). */
+var DP={want:{},busy:false,fin:false,err:false},DP_MAX=3,DP_GAMES=5;
+var DP_IF={
+  hung:"If I've picked a move, then I check what could take that piece before I let go of it.",
+  free:"If my opponent just moved, then I look for anything they left undefended.",
+  fork:"If a knight or queen is near my pieces, then I look for the square where it hits two of them.",
+  mate:"If their king is short of squares, then I look at every check first.",
+  allowmate:"If my opponent just moved, then I ask what they're threatening, starting with my king.",
+  punish:"If their move looks odd, then I go through checks, captures and threats before I answer."};
+var DP_SAID={hung:"That left a piece hanging.",free:"There was a free piece to take.",fork:"That walked into a fork.",mate:"There was a checkmate here.",allowmate:"That let them checkmate you.",punish:"Their last move was a mistake you could have punished."};
+function dpGet(){var o=store.get("ot_day",null);return o&&typeof o==="object"?o:{}}
+function dpPut(o){store.set("ot_day",Object.assign(dpGet(),o))}
+function dpList(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1]}
+function dpLow(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+// the day a game started on, in the member's own time zone
+function dpDay(g){var m=/^(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d)/.exec(g.when||"");return m?dkey(new Date(m[1]+"T"+m[2]+"Z")):g.date}
+
+/* ---- what goes into today's set: [yesterday's games, common mistakes, puzzles], always 10 in all ---- */
+function dpHabits(){var D=dpGet(),c={},hc=habitCounts().c,by={};blunders().forEach(function(b){by[b.id]=b});
+  (D.ids||[]).forEach(function(id){var b=by[id];if(b&&HABIT[b.habit])c[b.habit]=(c[b.habit]||0)+2});
+  Object.keys(hc).forEach(function(k){if(hc[k]>=2&&HABIT[k])c[k]=(c[k]||0)+hc[k]});
+  return Object.keys(c).sort(function(a,b){return c[b]-c[a]})}
+function dpThemes(){var o=[],add=function(t){if(THEME_NAMES[t]&&o.indexOf(t)<0)o.push(t)},d=skillNow(),r=curRating()||prate();
+  dpHabits().slice(0,2).forEach(function(h){add(HABIT[h].theme)});
+  if(d){var row=skillRows(d,null)[0];if(row&&row.lab!=="Strong"&&row.a.th)add(row.a.th[0])}
+  mbTop(r,3).forEach(function(x){add(x[0])});
+  return o.slice(0,2)}
+function dpMix(){var now=Date.now(),D=dpGet(),fresh={},hc=habitCounts().c,rep=function(b){return b.habit&&(hc[b.habit]||0)>=2?1:0};
+  (D.ids||[]).forEach(function(id){fresh[id]=1});
+  var due=blunders().filter(function(b){return (b.due||0)<=now&&b.accept&&b.accept.length});
+  var games=due.filter(function(b){return fresh[b.id]}).slice(0,DP_MAX);
+  var own=due.filter(function(b){return !fresh[b.id]}).sort(function(a,b){return rep(b)-rep(a)||(a.due||0)-(b.due||0)}).slice(0,3),top=3-own.length;
+  var rl=window.__rlCount?window.__rlCount(2):0;
+  return {games:games,own:own,top:top,rl:rl,puz:10-games.length-3-rl,themes:dpThemes()}}
+
+/* ---- the set itself ---- */
+// puzzles sit a little under your rating, and move with your first-try results, so most of them are solvable
+function dpTarget(){return clampN(Math.round((curRating()||prate())-150+(dpGet().adj||0)),350,2700)}
+function dpOwn(b,fresh){var l=b.loss||0;
+  return {fen:b.fen,accept:b.accept,bid:b.id,title:fresh?"From "+dpGamesName().replace(/^Yest/,"yest"):"Your mistake",
+    prompt:(fresh?"You":"From an older game: you")+" played "+b.played+(b.opp?" against "+b.opp:"")+" here"+(b.move?", on move "+b.move:"")+". Find a better move.",
+    done:"Better: "+b.accept.join(" or ")+". "+(b.habit&&DP_SAID[b.habit]?DP_SAID[b.habit]+" ":l<900?"Your move "+b.played+" lost about "+(l/100).toFixed(1)+" pawns. ":"")+(b.habit&&HABIT[b.habit]?HABIT[b.habit].tip:"")}}
+function dpItems(M,rl){var band=mistakeBand(),d=LPC["puzzles/mistakes/"+band+".json"],s=seenSet(),used={},t=dpTarget(),out=[];
+  var small=function(x,th){used[x[3]]=1;return {puz:true,fill:1,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3],title:THEME_NAMES[th]||th}};
+  M.games.forEach(function(b){out.push(dpOwn(b,true))});M.own.forEach(function(b){out.push(dpOwn(b,false))});rl.forEach(function(x){out.push(x)});
+  // what players at this rating miss most
+  var ths=d.themes.slice(0,3).map(function(x){return x[0]});
+  for(var i=0;i<M.top;i++){var th=ths[i%ths.length],a=shuffle((d.puz[th]||[]).filter(function(x){return !used[x[3]]&&!s[x[3]]}));if(!a.length)a=shuffle((d.puz[th]||[]).filter(function(x){return !used[x[3]]}));if(a.length)out.push(small(a[0],th))}
+  // puzzles: about half on today's ideas, the rest anything near the same level
+  var need=10-out.length,bands=R2?r2Bands(t):[],pool=[];bands.forEach(function(b){pool=pool.concat(r2Pool(b))});
+  pool=shuffle(pool.filter(function(x){return !s[x[3]]&&!used[x[3]]&&Math.abs(x[2]-t)<=150}));
+  var ix=M.themes.map(function(x){return R2?R2.themes.indexOf(x):-1}),named=function(x){var n=(x[4]||[]).map(function(k){return R2.themes[k]}).filter(function(k){return THEME_NAMES[k]});return n[0]||null};
+  var take=function(list,n){list.slice(0,n).forEach(function(x){var nm=M.themes.filter(function(k){return (x[4]||[]).indexOf(R2.themes.indexOf(k))>=0})[0]||named(x);used[x[3]]=1;out.push({puz:true,fill:1,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3],title:THEME_NAMES[nm]||"",themes:(x[4]||[]).map(function(k){return R2.themes[k]})})})};
+  take(pool.filter(function(x){return (x[4]||[]).some(function(k){return ix.indexOf(k)>=0})}),Math.ceil(need/2));
+  take(pool.filter(function(x){return !used[x[3]]&&named(x)}),10-out.length);
+  if(out.length<10){var rest=[];d.themes.slice(0,5).forEach(function(x){(d.puz[x[0]]||[]).forEach(function(p){if(!used[p[3]]&&!s[p[3]])rest.push([p,x[0]])})});shuffle(rest).slice(0,10-out.length).forEach(function(p){out.push(small(p[0],p[1]))})}
+  return shuffle(out).slice(0,10)}
+function dpIntro(M){var a=[];if(M.games.length)a.push(M.games.length+" from "+dpGamesName().replace(/^Yest/,"yest"));a.push("3 common mistakes");a.push((M.puz+M.rl)+" puzzles");
+  return dpList(a)+", mixed together. Nothing tells you which idea to look for, the same as in a real game."}
+openDaily=function(){if(DP.opening)return;DP.opening=true;var band=mistakeBand(),path="puzzles/mistakes/"+band+".json";dpSay("");
+  Promise.all([getJSON(path),window.__rlItems?window.__rlItems(2):[],r2Prep(dpTarget()).catch(function(){})]).then(function(got){DP.opening=false;
+    var M=dpMix(),items=dpItems(M,got[1]||[]);if(!items.length)throw new Error("empty");
+    BZ={l:{kind:"task",title:"Today's training"},review:true,daily:true,blunder:true,right:0,need:items.length,queue:items,crumb:"Today's 10",sel:null,hint:null,last:null,fails:0,done:false};
+    showTab("basics");$("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
+    $("#bBack").textContent="Home";BZ0=Date.now();$("#bTitle").textContent="Today's 10";$("#bText").textContent=dpIntro(M);$("#bTip").hidden=false;bNextItem()
+  }).catch(function(){DP.opening=false;var m="Couldn't load today's puzzles. Check your connection and try again.";alertHome(m);dpSay(m);if(!$("#tab-basics").hidden)bMsgList(m)})};
+function dpSay(m){var el=$("#dpMsg");if(el)el.textContent=m}
+// a position that has been shown can't be swapped out any more
+bNextItem=(function(o){return function(){var r=o.apply(this,arguments);if(BZ&&BZ.cur&&BZ.cur.fill)BZ.cur.fill=0;return r}})(bNextItem);
+// the check finished while Today's 10 was already open: swap the new positions in for puzzles not reached yet
+function dpInject(list){if(!BZ||!BZ.daily||BZ.doneAll||$("#tab-basics").hidden)return 0;var n=0;
+  list.forEach(function(b){for(var i=BZ.queue.length-1;i>=0;i--)if(BZ.queue[i].fill===1){BZ.queue[i]=dpOwn(b,true);n++;return}});return n}
+// the end of the set: how it went, the one thing to watch for, and how hard tomorrow's puzzles should be
+bGotOne=(function(o){return function(text){var c=BZ.cur,first=!!(c&&BZ.daily&&(BZ.ftL||[]).indexOf(c)<0),miss=BZ.missed;
+  if(first&&c.puz&&!c.rl){BZ.pz=BZ.pz||[0,0];BZ.pz[1]++;if(!miss)BZ.pz[0]++}
+  var was=dailyDoneToday(),r=o.apply(this,arguments);
+  if(BZ.daily&&BZ.doneAll&&!BZ.dpEnd){BZ.dpEnd=1;
+    if(!was){var p=BZ.pz||[0,0],q=p[1]?p[0]/p[1]:null,up={ft:[BZ.ft||0,BZ.need]};if(p[1]>=3)up.adj=clampN((dpGet().adj||0)+(q>=0.9?40:q<0.65?-60:0),-300,200);dpPut(up)}
+    var m=$("#bMsg");if(m)m.insertAdjacentHTML("beforeend",'<span class="why dp-if"><b>In your next game:</b> '+esc(dpRule())+'</span>')}
+  return r}})(bGotOne);
+function dpRule(){var h=dpHabits()[0];return DP_IF[h]||"If my opponent just moved, then I ask what that move attacks before I think about mine."}
+
+/* ---- yesterday's games: fetch once a day, check them in the background ---- */
+function dpSites(){var a=cnLoad();return ["lichess","chesscom"].filter(function(s){return a[s]}).map(function(s){return [s,a[s]]})}
+async function dpFetch(s,u){
+  if(s==="lichess"){var r=await fetch("https://lichess.org/api/games/user/"+encodeURIComponent(u)+"?since="+(Date.now()-8*DAYMS)+"&max=60&moves=true&tags=true&clocks=true&evals=false&opening=true",{headers:{Accept:"application/x-chess-pgn"}});if(!r.ok)throw new Error("status "+r.status);return r.text()}
+  // Chess.com keeps one file a month; early in a month the last week reaches into the one before
+  var now=new Date(),ago=new Date(Date.now()-8*DAYMS),ms=[now],txt="";if(ago.getUTCMonth()!==now.getUTCMonth())ms.push(ago);
+  for(var i=0;i<ms.length;i++){var x=await ccFetch("player/"+encodeURIComponent(u.toLowerCase())+"/games/"+ms[i].getUTCFullYear()+"/"+("0"+(ms[i].getUTCMonth()+1)).slice(-2)+"/pgn");
+    if(x.ok)txt+="\n\n"+await x.text();else if(x.status!==404)throw new Error("status "+x.status)}
+  return txt}
+var DAYMS=864e5;
+function dpRecent(txt){var cut=Date.now()-9*DAYMS;return splitGames(txt).filter(function(p){var m=/\[(?:UTC)?Date "(\d{4})\.(\d\d)\.(\d\d)"\]/.exec(p);return !m||Date.UTC(+m[1],+m[2]-1,+m[3])>=cut}).join("\n\n")}
+// which games are worth checking first: losses, then draws; slower games before fast ones
+function dpRank(list){var sc=function(g){var t=/daily/i.test(g.tc)?60:parseFloat(g.tc)||0;return (g.res==="L"?4:g.res==="D"?2:0)+(t>=10?2:t>=3?1:0)};
+  return list.slice().sort(function(a,b){return sc(b)-sc(a)||(a.when<b.when?1:-1)}).slice(0,DP_GAMES)}
+function dpTake(games){var t=dkey(new Date()),y=dkey(yday()),by={},D=dpGet();
+  games.forEach(function(g){var d=dpDay(g);if(d&&d<t&&g.moves>=10)(by[d]=by[d]||[]).push(g)});
+  var day=by[y]?y:Object.keys(by).sort().pop()||null;
+  if(!day||(D.fin&&D.from&&day<=D.from)){dpPut({d:today(),at:Date.now(),st:"none",ids:[]});return 0}
+  var l=by[day],cnt=function(r){return l.filter(function(g){return g.res===r}).length},pick=dpRank(l),same=D.from===day&&D.c;
+  dpPut({d:today(),at:Date.now(),st:"ok",from:day,n:l.length,w:cnt("W"),l:cnt("L"),dr:cnt("D"),tot:pick.length,ids:[],fin:0,c:same?D.c:[],done:same?D.done||[]:[]});
+  DP.fin=false;DP.want={};var done=dpGet().done;pick.forEach(function(g){if(done.indexOf(gameKey(g))<0)DP.want[gameKey(g)]=g});
+  dpPush();return pick.length}
+function dpLeft(){return Object.keys(DP.want).length}
+// put the wanted games at the front of the background analysis (never in front of the one being worked on)
+function dpPush(){var ks=Object.keys(DP.want);if(!ks.length)return;var have=GST.q.slice(0,1),at=GST.work?1:0;
+  GST.q=GST.q.filter(function(g,i){return (i===0&&GST.work)||!DP.want[gameKey(g)]});
+  GST.q.splice.apply(GST.q,[Math.min(at,GST.q.length),0].concat(ks.filter(function(k){return !(GST.work&&have[0]&&gameKey(have[0])===k)}).map(function(k){return DP.want[k]})))}
+gstQueue=(function(o){return function(){var r=o.apply(this,arguments);dpPush();return r}})(gstQueue);
+// Today's 10 is the one screen the check keeps running behind, so yesterday's games can still make it into the set
+gstBusy=(function(o){return function(){if(dpLeft()&&BZ&&BZ.daily&&!$("#tab-basics").hidden)return !!(ENG.cur||ENG.q.length);return o.apply(this,arguments)}})(gstBusy);
+// the biggest drops in winning chances in one analysed game: two at most
+function dpMoments(g,P,X){var fk={an:{best:X.bm,raw:X.raw},hist:P.hist,fens:P.fens,col:g.col},out=[];
+  P.hist.forEach(function(m,j){if(m.color!==g.col||X.ev[j]==null||X.ev[j+1]==null||!X.bm[j]||X.bm[j].san===m.san)return;var a=X.ev[j],b=-X.ev[j+1],drop=winPct(a)-winPct(b);
+    if(drop>=12&&a-b>=150)out.push({k:gameKey(g),fen:P.fens[j],san:m.san,drop:Math.round(drop*10)/10,h:habitOf(fk,j),opp:g.opp||"",date:g.date||"",mv:Math.floor(j/2)+1})});
+  return out.sort(function(a,b){return b.drop-a.drop}).slice(0,2)}
+gstBuild=(function(o){return function(g,P,ev,be,X){var S=o.apply(this,arguments);try{var k=gameKey(g);
+    if(X&&DP.want[k]){var D=dpGet();delete DP.want[k];dpPut({c:(D.c||[]).concat(dpMoments(g,P,X)),done:(D.done||[]).concat([k])});if(!dpLeft())setTimeout(dpFinish,0);else dpPaint()}}catch(e){}
+  return S}})(gstBuild);
+// the analysis skips a game it can't read without a word; don't wait for one that is no longer in its queue
+function dpSweep(){if(!dpLeft()||GST.work)return;var q={};GST.q.forEach(function(g){q[gameKey(g)]=1});Object.keys(DP.want).forEach(function(k){if(!q[k])delete DP.want[k]});if(!dpLeft())dpFinish()}
+// every wanted game is through: look again, deeper, at the worst moments and keep the ones that hold up
+async function dpFinish(){if(DP.fin)return;DP.fin=true;var D=dpGet(),from=D.from,c=(D.c||[]).slice().sort(function(a,b){return b.drop-a.drop}),per={},save=[];
+  try{for(var i=0;i<c.length&&i<9&&save.length<DP_MAX;i++){var x=c[i];if(D.n>1&&(per[x.k]||0)>=2)continue;
+      var r=await engEval(x.fen,12,3),g=new Chess(x.fen),all=g.moves({verbose:true}),best=clampCp(r[0].cp),acc=[];
+      r.forEach(function(v){if(clampCp(v.cp)<best-50)return;var m=all.filter(function(y){return y.from+y.to+(y.promotion||"")===v.move})[0];if(m)acc.push(m.san)});
+      if(!acc.length||acc.map(ms).indexOf(ms(x.san))>=0||!g.move(x.san))continue;
+      var after=g.in_checkmate()?1500:g.game_over()?0:-clampCp((await engEval(g.fen(),11,1))[0].cp);
+      if(winPct(best)-winPct(after)<12)continue;
+      per[x.k]=(per[x.k]||0)+1;save.push({id:x.fen+"|"+x.san,fen:x.fen,played:x.san,accept:acc,loss:Math.round(best-after),opp:x.opp,date:x.date,move:x.mv,habit:x.h||null,k:x.k})}
+  }catch(e){DP.err=true;DP.fin=false;dpPaint();return}
+  D=dpGet();if(D.from!==from)return;delete D.c;delete D.done;
+  // the same note a full review leaves, so a habit that keeps coming back is noticed without opening every game
+  var log=store.get("ot_habits",{})||{};save.forEach(function(b){if(!b.habit)return;var e=log[b.k];if(e&&!e.dp)return;e=log[b.k]=e||{t:Date.now(),h:[],opp:b.opp,date:b.date,dp:1};if(!e.h.some(function(h){return h[1]===b.fen}))e.h.push([b.habit,b.fen,b.played,b.accept[0],b.loss,b.move])});
+  var ks=Object.keys(log).sort(function(a,b){return log[a].t-log[b].t});while(ks.length>30)delete log[ks.shift()];store.set("ot_habits",log);
+  save.forEach(function(b){delete b.k});if(save.length)saveBlunders(save);
+  D.fin=1;D.ids=save.map(function(b){return b.id});store.set("ot_day",D);
+  dpInject(save);dpPaint()}
+async function dpCheck(){if(DP.busy||dpLeft())return;DP.busy=true;DP.err=false;dpPaint();var si=dpSites(),games=[],bad=0;
+  for(var i=0;i<si.length;i++)try{games=games.concat(grParse(dpRecent(await dpFetch(si[i][0],si[i][1])),si[i][1].toLowerCase()))}catch(e){bad++}
+  DP.busy=false;
+  if(si.length&&bad===si.length)dpPut({d:today(),at:Date.now(),st:"err",ids:dpGet().d===today()?dpGet().ids||[]:[]});
+  else if(dpTake(games)){if(!dpLeft())dpFinish();else if(!GST.user&&!GST.running&&!GST.work)gstStart()}
+  dpPaint()}
+// once a day; again after 10 minutes if the site couldn't be reached, or after 2 hours if it had nothing new yet
+function dpDue(){var D=dpGet(),age=Date.now()-(D.at||0);if(!state.pro||!curRating()||!dpSites().length||DP.busy||dpLeft()||DP.err)return false;
+  if(D.d!==today())return true;return D.st==="err"?age>6e5:D.st==="none"?age>72e5:!D.fin&&!DP.fin}
+function dpMaybe(){if(window.__OT_TEST&&!window.__DP_AUTO)return;clearTimeout(DP.t);DP.t=setTimeout(function(){if($("#tab-home").hidden)return;if(dpDue())dpCheck();else if(dpLeft()&&!GST.user&&!GST.running&&!GST.work)gstStart()},1500)}
+
+/* ---- the card on Home ---- */
+function dpGamesName(){var D=dpGet();if(!D.from||D.from===dkey(yday()))return "Yesterday's games";return new Date(D.from+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"})+"'s games"}
+function dpFirstLesson(){return lvKey()==="beginner"&&!bCount()[0]}
+function dpGamesRow(M){var D=dpGet(),on=D.d===today(),row=function(n,t,s,x){return '<li><span class="num">'+n+'</span><span><b>'+t+'</b><small>'+s+'</small>'+(x||"")+'</span></li>'};
+  if(!dpSites().length)return row(0,"Yesterday's games","Add your Chess.com or Lichess name, and each day starts with your own mistakes.",'<button class="cl-link" type="button" data-go2="leaks">Add my username</button>');
+  if(DP.err||GST.err&&dpLeft())return row(0,"Yesterday's games","Couldn't check them on this device. The rest of your plan is ready.");
+  if(DP.busy||(!on&&dpDue()))return row(0,"Yesterday's games","Looking for new games");
+  if(dpLeft()||(on&&D.st==="ok"&&!D.fin)){var d=(D.tot||0)-dpLeft();return row(0,dpGamesName(),(GST.user?"Paused in Your stats":"Finding your costliest moves")+", "+d+" of "+plural(D.tot||0,"game")+" checked")}
+  if(M.games.length){var o=[];M.games.forEach(function(b){if(b.opp&&o.indexOf(b.opp)<0)o.push(b.opp)});return row(M.games.length,dpGamesName(),"Your costliest moves"+(o.length?" against "+esc(dpList(o)):""))}
+  if(on&&D.st==="err")return row(0,"Yesterday's games","Couldn't reach "+(dpSites()[0][0]==="lichess"?"Lichess":"Chess.com")+". We'll try again in a few minutes.");
+  if(on&&D.st==="ok"&&D.fin&&!(D.ids||[]).length)return row(0,dpGamesName(),"No big mistakes in "+plural(D.n,"game")+". Nice work.");
+  if(on&&D.st==="ok")return row(0,dpGamesName(),"You've been through these. They'll come back soon.");
+  return row(0,"Yesterday's games","Nothing new yet. Play one today and tomorrow starts with it.")}
+function dpRowsHTML(){var M=dpMix(),r=curRating()||prate(),hs=[];M.own.forEach(function(b){var n=b.habit&&HABIT[b.habit]&&dpLow(HABIT[b.habit].name);if(n&&hs.indexOf(n)<0)hs.push(n)});
+  var near="players near "+Math.floor(r/100)*100+" miss most",ts=mbTop(r,3).slice(0,Math.max(1,M.top)).map(function(x){return dpLow(THEME_NAMES[x[0]])});
+  var cm=M.own.length?(hs.length?hs.slice(0,2).join(", "):"from your older games")+(M.top?", and what "+near:""):"what "+near+": "+dpList(ts);
+  var th=M.themes.map(function(t){return dpLow(THEME_NAMES[t])}),pz=dpList(th)+(th.length?", plus a few others":"a mix of ideas")+(M.rl?" and "+plural(M.rl,"lesson review"):"");
+  var up=function(s){return esc(s.charAt(0).toUpperCase()+s.slice(1))};
+  return dpGamesRow(M)+'<li><span class="num">3</span><span><b>Common mistakes</b><small>'+up(cm)+'</small></span></li>'
+    +'<li><span class="num">'+(M.puz+M.rl)+'</span><span><b>Puzzles</b><small>'+up(pz)+'</small></span></li>'}
+function dpTop(){var D=dpGet(),b=dpMix().games[0];if(!b)return "";
+  return '<div class="dp-top">'+mbHTML(b.fen,{flip:b.fen.split(" ")[1]==="b"})+'<p><b>You played '+esc(b.played)+' here'+(b.opp?' against '+esc(b.opp):'')+'.</b> There was something better.<small>'+plural(D.n,"game")+(D.from===dkey(yday())?" yesterday":"")+': '+dpList([D.w?D.w+" won":"",D.l?D.l+" lost":"",D.dr?D.dr+" drawn":""].filter(Boolean))+'</small></p></div>'}
+function dpBody(){return (dailyDoneToday()?'':dpTop())+'<ul class="dp-mix">'+dpRowsHTML()+'</ul>'}
+function dpDoneBody(){var D=dpGet(),f=D.ft,d1=new Date();d1.setHours(23,59,59,0);var n=blunders().filter(function(b){return (b.due||0)<=d1.getTime()+DAYMS}).length;
+  return '<p class="dp-done">'+ic("check")+'<span><b>Today\'s 10 is done'+(f&&f[1]?': '+f[0]+' of '+f[1]+' right first try':'')+'.</b> '+(n?(n===1?'One of your own mistakes comes':Math.min(n,6)+' of your own mistakes come')+' back tomorrow. The gap helps them stick.':'Come back tomorrow for a new set.')+'</span></p>'}
+function dpCardHTML(){var mix=planMix(),M=dayMins(),done=dailyDoneToday(),lf=dpFirstLesson(),go=$("#goBtn"),next=go?go.textContent:"Start";
+  // the 10 take about 10 minutes; whatever the chosen minutes a day leave over goes to more puzzles
+  var all=planToday().filter(function(x){return x.k!=="blunders"}),pz=all.filter(function(x){return x.k==="puzzles"})[0],more=all.filter(function(x){return x!==pz&&!(lf&&x.k==="lessons")});
+  var left=Math.round(all.reduce(function(m,x){return x===pz?m:m-x.m},M-10));if(pz&&left>=5)more.push({k:"puzzles",t:"More puzzles",s:pz.s,m:left});
+  return '<section class="wp dp" id="weekPlan" aria-labelledby="dpH"><div class="wp-h"><h2 id="dpH">Today\'s plan</h2><span>'+(done?'':lf?'A lesson, then 10 positions':'10 positions, about 10 min')+'</span></div>'
+    +(lf&&!done?'<button class="btn primary dp-go" type="button" data-goproxy="1">'+esc(next)+'</button>':'')
+    +'<div id="dpBody">'+(done?dpDoneBody():dpBody())+'</div>'
+    +(done?'':'<button class="btn '+(lf?'':'primary ')+'dp-go" type="button" data-dpgo="1">Start today\'s 10</button>')
+    +'<p class="dp-msg" id="dpMsg" role="status"></p>'
+    +'<p class="dp-rule"><b>In your next game:</b> '+esc(dpRule())+'</p>'
+    +(more.length?'<h3>'+(M>=20?'Then':'If you have more time')+'</h3>'+planRows(more):'')
+    +'<details class="dp-d"><summary>This week\'s mix</summary><p class="wp-why">Set for '+esc(mix.band.toLowerCase())+', '+M+' minutes a day'+(mix.weak?', with extra time on your weakest areas from the skills test':'')+'.</p>'+planBars(mix)+'</details>'
+    +'<details class="dp-d"><summary>Why it\'s built this way</summary><ul class="dp-why"><li><b>You find the move first.</b> Pulling an answer out of memory teaches more than being shown it.</li><li><b>Mistakes come back.</b> The next day, then after 3, 7, 14 and 30 days as you keep getting them right. Miss one and it starts over.</li><li><b>Everything is mixed.</b> Nobody tells you it\'s a fork in a real game, so nobody does here.</li><li><b>Most of it is solvable.</b> The puzzles get easier or harder with your results.</li></ul></details></section>'}
+planPaint=(function(o){return function(){var w=$("#weekPlan");if(w&&w.classList.contains("dp")){var k=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.plan;w.outerHTML=dpCardHTML();if(k){var c=document.querySelector('#weekPlan [data-plan="'+k+'"]');if(c)c.focus()}return}return o.apply(this,arguments)}})(planPaint);
+function dpPaint(){var b=$("#dpBody");if(b&&!$("#tab-home").hidden&&!dailyDoneToday())b.innerHTML=dpBody()}
+document.addEventListener("gstats",function(){dpSweep();dpPaint()});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-dpgo]"))openDaily()});
+// phones: the plan comes right after your rating; wider screens: top of the second column
+var DP_NAR=window.matchMedia?matchMedia("(max-width:899px)"):{matches:false};
+homeRender=(function(o){return function(){var x=o.apply(this,arguments);try{var w=$("#weekPlan"),row=$("#dailyCard"),rm=document.querySelector("#runPanel .rg-main");if(row)row.hidden=!!w;
+    if(w){var h=document.querySelector("#runPanel .climb-h");w.outerHTML=dpCardHTML();w=$("#weekPlan");if(DP_NAR.matches&&h)h.insertAdjacentElement("afterend",w);if(rm)rm.hidden=!dailyDoneToday()}
+    dpMaybe()}catch(e){}return x}})(homeRender);
+if(DP_NAR.addEventListener)DP_NAR.addEventListener("change",function(){if(!$("#tab-home").hidden)homeRender()});
+// the tour's Today's 10 stop points at the plan when it's there
+tourSteps=(function(o){return function(){var s=o.apply(this,arguments);if($("#weekPlan"))s.forEach(function(x){if(x.sel==="#dailyCard"){x.sel="#weekPlan";x.t="Today's plan";x.d="Ten positions a day: mistakes from yesterday's games, ones you keep making, and a few puzzles."}});return s}})(tourSteps);
+try{if(!$("#tab-home").hidden)homeRender()}catch(e){}
+if(window.__OT_TEST)Object.assign(__eh,{dpTake:function(pgn,u){return dpTake(grParse(dpRecent(pgn),String(u).toLowerCase()))},dpRun:async function(){await gstLoop(true,DP_GAMES,6);dpSweep();for(var i=0;i<600&&!dpGet().fin;i++)await gstSleep(50);return dpGet()},dpMix:dpMix,dpState:dpGet,dpCheck:dpCheck,dpHabits:dpHabits,dpRule:dpRule,dpTarget:dpTarget,dpLeft:dpLeft}),__pv&&Object.assign(__pv,__eh);
+/* ---------- end of the daily plan ---------- */
 })();
 </script>
 <style id="climb">
@@ -7189,6 +7409,29 @@ html[data-theme="dark"] .seg button.on{background:#3a444b}
   #trainer.ol .side>.btns .btn{padding:8px 12px;font-size:16px}#trainer.ol .side>.btns .ol-back{padding:0}
   #trainer.ol .ol-list{position:absolute;z-index:20;top:calc(66px + env(safe-area-inset-top));left:0;right:0;max-height:calc(100svh - 84px);overflow:auto;overscroll-behavior:contain;padding:4px 14px 14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 40px rgba(16,20,24,.18)}
 }
+/* Daily plan (Jan 2027): Home's "Today's plan" card */
+#runPanel>.dp{margin:16px 0 24px}
+.dp-top{display:flex;gap:14px;align-items:center;margin:12px 0 2px}
+.dp-top .mb{width:104px;flex:none}
+.dp-top p{margin:0;font-size:15px;line-height:1.45;min-width:0;overflow-wrap:anywhere}.dp-top small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.dp-mix{list-style:none;margin:10px 0 0;padding:0}
+.dp-mix li{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.dp-mix .num{font:600 18px/1.25 "Rubik";text-align:center}
+.dp-mix b{display:block;font:500 15px/1.35 "Rubik"}
+.dp-mix small{display:block;font:400 13px/1.4 "Rubik";color:var(--mute);margin-top:2px}
+.dp-mix .cl-link{min-height:44px;margin:0;padding:10px 0}
+.dp-go{width:100%;min-height:48px;margin-top:10px;justify-content:center;font-size:16px;border-radius:12px}
+.dp-msg{margin:10px 0 0;font-size:13px;color:var(--bad)}.dp-msg:empty{display:none}
+.dp-rule{margin:14px 0 0;font-size:15px;line-height:1.45}
+.dp-done{display:flex;gap:10px;margin:12px 0 0;font-size:15px;line-height:1.45}.dp-done .ic{flex:none;width:20px;height:20px;color:var(--accent);margin-top:1px}
+.dp-d{border-top:1px solid var(--line);margin-top:12px}.dp-d+.dp-d{margin-top:0}
+.dp-d summary{display:flex;align-items:center;min-height:44px;font:500 15px "Rubik";cursor:pointer;list-style:none}
+.dp-d summary::-webkit-details-marker{display:none}
+.dp-d summary::after{content:"";width:8px;height:8px;margin:-4px 4px 0 auto;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.dp-d[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.dp-d:last-child summary{margin-bottom:-10px}.dp-d[open]:last-child summary{margin-bottom:0}
+.dp-why{margin:0 0 4px;padding:0 0 0 18px;font-size:13px;line-height:1.5;color:var(--mute)}.dp-why li+li{margin-top:6px}.dp-why b{color:var(--text);font-weight:500}
+#tab-home [hidden]{display:none!important}
 /* iPhones zoom the whole page in when you tap a text box under 16px, and leave it that way. The app can't be pinched
    back out, so this left members stuck (Jan 1, 2027). Every box you can type or pick in stays at 16px on touch screens. */
 @media (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not(#acCode),select,textarea{font-size:16px!important}}

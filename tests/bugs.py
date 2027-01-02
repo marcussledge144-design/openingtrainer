@@ -88,7 +88,7 @@ with sync_playwright() as p:
     pg.context.close()
     for wd, day in (("Thursday", 31), ("Friday", 32)):  # the plan has a slow game on some weekdays only, so compare its minutes, not its length
         pg = page(390, 844, at=dt.datetime(2026, 12, 1, 20, 0, tzinfo=dt.timezone.utc) + dt.timedelta(days=day - 1))
-        plan = lambda: pg.evaluate("()=>[localStorage.ot_mins||null,((document.querySelector('.wp-th')||{}).parentElement||{}).innerText||'']")
+        plan = lambda: pg.evaluate("()=>[localStorage.ot_mins||null,[...document.querySelectorAll('#weekPlan h3,#weekPlan .wp-today')].map(x=>x.innerText).join(' | ')]")
         pg.click("#gearBtn"); pg.click('#setup [data-sd="1"]'); pg.click('#setup [data-sd="1"]'); s30 = txt(pg, "#setup"); pg.click("#setupDone"); pg.wait_for_timeout(300); big = plan()
         pg.click("#gearBtn"); [pg.click('#setup [data-sd="-1"]') for _ in range(4)]; pg.click("#setupDone"); pg.wait_for_timeout(300); small = plan()
         check("time a day can be changed in Settings and changes the plan (%s)" % wd, "30+ min" in s30 and big[0] == "30" and small[0] == "5" and big[1] and big[1] != small[1], (big, small)); pg.context.close()

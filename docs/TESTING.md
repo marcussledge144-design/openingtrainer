@@ -55,6 +55,9 @@ Can't be checked from a cloud sandbox (the site is often blocked there). After p
 ## CI (GitHub Actions, `.github/workflows/tests.yml`)
 Every push and pull request: build, check the committed `index.html` matches the build, then `smoke.py --strict` (fails on any blocker, major or minor), `migrate.py`, `launch.py`, `p19.py --quick`. About 7 minutes. On failure the report and screenshots are attached to the run as `test-report`. Cloudflare deploys `main` on its own, so CI does not block a deploy: wait for a green run on the branch before pushing to `main`.
 
+## The daily plan
+`python tests/plan.py` plays Today's 10 with made-up games dated yesterday: what goes in the set, the fetch and check of a linked account, the site being down, no internet, honest first-try counts, and ideas staying hidden until solved. Automatic fetching is off in test pages unless the test sets `window.__DP_AUTO`. About 90 seconds.
+
 ## Payment handlers
 `python tests/freeze.py` imports 120 games and opens one, and fails if the page can't react to a tap for 2 seconds. `node tests/book.mjs` checks that `bookPlay()`, the fast reader behind the book moves, matches chess.js on every opening line, and that `gameRead()`, which reads imported games, gives the same tags and moves as chess.js on whole games (25 seconds). Never replay all openings with `new Chess()`: it took 21 seconds and froze the page (fixed Dec 31).
 

@@ -90,6 +90,8 @@ jobs:
         run: python tests/native.py 8765
       - name: Importing and opening games never freezes the page
         run: python tests/freeze.py 8765
+      - name: The daily plan
+        run: python tests/plan.py 8765
       - name: Accessibility spot-check
         run: python tests/a11y.py 8765
       - name: Node for the payment handler tests

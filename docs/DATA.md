@@ -18,6 +18,7 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_elo`, `ot_hr`, `ot_rhist` | current rating, home rating, rating history (one point per day, last 400) |
 | `ot_goal`, `ot_goalpick` | rating goal; what the player wants (win more, etc.) |
 | `ot_mins`, `ot_daily`, `ot_streak` | minutes per day; Today's 10 state `{last, streak}`; daily puzzle streak |
+| `ot_day` | the daily plan (Jan 2027): `{d, at, st:"ok"\|"none"\|"err", from, n, w, l, dr, tot, ids, fin, adj, ft}`. `d` = the day it was made, `from` = the day the games are from, `n/w/l/dr` = games, won, lost, drawn, `ids` = the `ot_blunders` ids picked from them, `fin` 1 = check finished, `adj` = puzzle difficulty shift (-300 to 200), `ft` = `[right first try, total]` of the last set. `c` and `done` exist only while games are being checked. Missing = nothing checked yet |
 | `ot_plan` | weekly plan check-offs by day |
 | `ot_basics` | finished Learn lessons `{lessonId: 1}` |
 | `ot_stars` | Learn stars per lesson `{lessonId: 1–3}` |
@@ -41,7 +42,7 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_rep` | Prompt 18 repertoire `{w:{lines:[{id,n,m,src,at}]},b:{...}}`: id = stable 6-char id (never an index), n = name, m = SAN moves, src = user/course/explorer/game/pgn, at = day number added. Max 200 lines per color |
 | `ot_repp` | repertoire progress `{lineId:{s,b,d,miss}}`: Leitner box b (0 new, 1 to 5), s = clean runs in a row while new (3 learns it), d = due day number, miss = total misses. Reviews after 1, 3, 7, 14, 30 days; a miss sends the line to box 1 |
 | `ot_conv` | "convert it" list (won positions you let slip, replayed vs full strength) |
-| `ot_habits`, `ot_blunders`, `ot_bres` | mistake habits per game; blunder training cards; blunder results log (last 300) |
+| `ot_habits`, `ot_blunders`, `ot_bres` | mistake habits per game (`dp:1` = noted by the daily plan, replaced by a full review of that game); blunder training cards; blunder results log (last 300) |
 | `ot_board` | board controls: `{marks:true, premove:true, warn:true}` (Settings, "Board: arrows and marks", "Board: premoves", and "Warn me before I give away a piece" in games vs the engine). Missing = all on. |
 | `ot_tour` | `1` once the first-time tour was finished or skipped (synced). Missing = show it on Home for a member who finished onboarding. Replay from More, Show me around. |
 | `ot_vision` | Board vision bests: `{w, b, r, last:[{d, s, n}]}` (best squares in 30 s as White, Black, Both; last 20 runs). Missing = no runs yet. |

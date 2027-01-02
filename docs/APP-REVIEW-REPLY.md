@@ -90,6 +90,7 @@ One auto-renewing subscription, ChessSplits Pro, monthly ($4 in the US) or yearl
 ## In App Store Connect, before resubmitting
 - Done Dec 31 on Apple's version page, saved, nothing sent: version 1.0.1, build 6 attached, the six new screenshots, and these answers in
   the review notes. Both subscriptions are still in the submission.
-- When build 7 arrives: swap it in for build 6, and change "1.0.1 (6)" to "1.0.1 (7)" in the first line of the review notes.
+- Done Jan 1, saved, nothing sent: build 7 swapped in for build 6, and the first line of the review notes says "1.0.1 (7)".
+- Jan 1: Marcus has filmed the recording on build 7. It shows the page stuck zoomed in after the username box on the review screen was tapped. Fixed in 11f7895, which is in no build yet. Watch the recording in full before it goes anywhere.
 - Then attach the recording and send the reply. Marcus says when. Buttons seen on Apple's pages (Dec 31, none pressed): "Update Review" on
   the version page; "Reply to App Review" and "Resubmit to App Review" (gray until something changes) under App Review > the submission.

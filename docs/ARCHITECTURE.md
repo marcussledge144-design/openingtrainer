@@ -40,7 +40,7 @@ Prompt 14 Phase 2 (Dec 18) flattened most of these. `bMsg`, `bHead`, `placeResul
 
 | id | Label / screen | Main functions |
 |---|---|---|
-| `home` | Home: rating ladder ("the climb"), Continue button, rows for Learn, Today's 10, Puzzles, Review, Practice, Goal planner, weekly plan card | `homeRender`, `climbHTML`, `homeTiles`, `dailyCard`, `planCardHTML`, `basicsHomeCard` |
+| `home` | Home: rating ladder ("the climb"), Continue button, rows for Learn, Today's 10, Puzzles, Review, Practice, Goal planner, Today's plan card (`#weekPlan`) | `homeRender`, `climbHTML`, `homeTiles`, `dailyCard`, `planCardHTML`, `basicsHomeCard` |
 | `basics` | Learn: the mountain map (6 tiers, 20 levels), lessons, mini-games, camp checks | `basicsList`, `mapHTML`, `openLesson`, `bNextItem`, `bDraw`, `bGotOne`, `openCamp` (see LEARN.md) |
 | `puzzles` | Puzzles: rated puzzles (Glicko-style rating), daily famous-game puzzle, themes | `openRated`, `ratedNext`, `r2Load`, `r2Pick`, `puzRate`, `g2get/g2upd`, `thStats` |
 | `openings` | Practice: 100+ opening courses (37 inline in `openings.js`, the rest and all deeper lines from `openings/catalog.json`), grouped by side and family. Tapping one opens the simple lesson (`#trainer.ol`): arrow and reason, then once from memory; lines, traps, common mistakes and plans are lessons in one list (`docs/prompts/OPENING-LESSON.md`) | `openTrainer` → `olOpen`; state `OL`; phases `see`, `ask`, `mem`, `watch`, `slip`, `page`, `end`; `olLessons`, `olGo`, `olRun`, `olPaint`, `olMove`, `olHint`, `olEnd`, `olGrade` (spaced review), `olLast` (Home's Continue), `bdGuide` (the arrow), `explainWrong`; Prompt 19: `opCatalog`, `opContent`, `opMerge`, `opRenderList`, `noteFor` (prefix notes first, then the old `WHY`). `runStep`, `courseTry`, `drawCourse` and `finishLine` are empty here and filled in by My repertoire. Test hook: `window.__ol` |
@@ -56,9 +56,9 @@ Other flows:
 - **Trial intro / paywall** (`openTrialIntro`, `goCheckout`, `payLink`): hard paywall. Card up front, 7-day trial (14 with a creator code). `lockApp` / `unlockApp`.
 - **Account** (`acctOpen`, `oauthGo`, `syncBoot`, `syncPush/Pull`, `wipeLocal`): email magic link (OTP) or Google sign-in through Supabase Auth.
 - **Skills test** (`openDiag`, `diagNext`, `diagResult`, `diagPerf`): mixed puzzles by area, rating estimate per area.
-- **Today's 10** (`openDaily`, `dailyState`): daily mixed set incl. spaced-review items and blunders due.
+- **Today's plan and Today's 10** (`dpCardHTML`, `dpMix`, `openDaily`, `dailyState`; the `dp*` block at the end of the main script): always 10 positions from yesterday's games, common mistakes and puzzles. `dpCheck` fetches a linked account's games once a day, `dpPush` puts them at the front of the background analysis (`GST.q`), `gstBuild` hands each result to `dpMoments`, and `dpFinish` re-checks the worst moments and saves up to 3 to `ot_blunders`. The reasons are in `docs/research/DAILY-PLAN.md`.
 - **Blunder training** (`openBlunders`, `blunders`, `BOX_DAYS`): your own mistakes from imported games, Leitner boxes 0/1/3/7/14/30 days.
-- **Weekly plan** (`planMix`, `planToday`): minutes split across Learn / puzzles / review / practice by rating band.
+- **Weekly mix** (`planMix`, `planToday`, `planBars`; a fold-out on the plan card, and the whole card on the free skills-test result through `planCardHTML`): minutes split across Learn / puzzles / review / practice by rating band.
 - **Coach voice** (`speak`, `voToggle`): browser speech for coach lines.
 - **Splits / personal bests** (`splitResult`, `pbGet`): timing per lesson shown like speedrun splits.
 - **Board input shared by every board:** boards are drawn with `boardHTML` into `innerHTML`, and each screen has its own click handler. Two document-level modules sit on top: drag-and-drop (replays a drag as two taps) and Prompt 20D marks/arrows/premoves (`bdOpt`, overlay `svg.bd-ov` redrawn by a MutationObserver after each render; premoves are saved while the other side is to move and replayed as taps; per-board side-to-move comes from its `adapt()` table). A new interactive board only needs its id added to their board lists.
