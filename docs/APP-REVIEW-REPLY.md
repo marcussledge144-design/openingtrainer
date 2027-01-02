@@ -15,8 +15,8 @@ people to Stripe's page to manage their plan, which App Store rule 3.1.1 doesn't
 with the same step numbers. It was made on a computer, so never send it to Apple.
 
 **Before you start**
-1. Settings > General > Software Update: install the newest iOS (27.3 came out Dec 14). Apple asks for the latest one. Claude reads the
-   version number from TestFlight afterwards.
+1. Charge the phone and leave it plugged in, then Settings > General > Software Update: install the newest iOS (27.3 came out Dec 14).
+   Apple asks for the latest one. Check Settings > General > About shows the new number before filming.
 2. Delete ChessSplits from the phone, then install the newest build, **1.0.1 (9)**, from TestFlight, so it opens like it does for a new
    person. Your progress is saved in your account.
 3. Turn on Do Not Disturb, so no messages show up in the video.
@@ -27,7 +27,7 @@ with the same step numbers. It was made on a computer, so never send it to Apple
 real account, and the last step deletes the account you're signed in to.
 
 **Record** (Control Center > Screen Recording)
-1. Start on the home screen and open ChessSplits.
+1. Close ChessSplits. Start the recording first, go to the home screen, then tap the ChessSplits icon. Apple wants to see the app open.
 2. On the welcome screen, tap the **second** button, "See the plans" (it may say "Start my free week"). Then: Not yet > I know
    the rules > Skip to the plans > Stop blundering > Start lesson 1.
 3. On the trial screen, pick **Monthly** and tap the big button. It says "Subscribe for $4.00 a month", because your Apple Account already
@@ -35,7 +35,8 @@ real account, and the last step deletes the account you're signed in to.
    buy the same one again. If you need another take after buying, pick the other plan that time.
 4. Type the new email and a made-up password (8 characters or more, not one you use anywhere), then tap Create account. Type the code from
    the email and tap Create account again. If the window says "Sign in" at the top, tap Create account at the bottom of it first.
-5. Apple's window opens. If it doesn't, tap the big button again. Confirm it. TestFlight purchases are free.
+5. Apple's window opens. If it doesn't, tap the big button again. Confirm it. TestFlight purchases are free. If the app goes to Home
+   without Apple's window, that account already has Pro: stop, and start over with an email that has no account.
 6. Tap Skip tour on the welcome card. Tap Start: The rook > Start. Tap the rook, then a star. Do that twice, then tap All lessons at the top.
 7. Puzzles > Start rated puzzles. Solve one, scroll to the top and tap Puzzles.
 8. Practice > London System. Tap Next three times, then the back arrow at the top.
@@ -48,6 +49,10 @@ real account, and the last step deletes the account you're signed in to.
 12. Stop the recording.
 
 If anything looks wrong on the way, stop and tell Claude. Don't send that recording.
+
+**Take 2 (Jan 2, 2:58 AM, build 9, 4 min 23 s): not usable for Apple.** It starts with the app already open, it was signed up with an address
+that already had Pro, so Apple's purchase window never opens, and the phone was still on iOS 27.2.1. Everything else worked on a real
+iPhone: password sign-up, Today's plan, lesson, puzzle, opening, game review, Manage plan (Apple's page) and deleting the account.
 
 Every step was walked through on build 9's code on Jan 2 (pretend plugins, on a computer), and all of them matched.
 
