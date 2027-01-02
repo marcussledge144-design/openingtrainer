@@ -7,7 +7,7 @@ s=open(IDX,encoding='utf-8').read()
 MAIN='<script>\n(function(){\n"use strict";'
 assert s.count(MAIN)==1, 'main script start not found'
 s=s.replace(MAIN,'<script>window.__OT_TEST=1;</script>\n'+MAIN)
-hook='window.__t={showTab:showTab,openTrainer:openTrainer,T:function(){return T},openTrialIntro:openTrialIntro,acctOpen:acctOpen,openOnboard:openOnboard,lockApp:lockApp,unlockApp:unlockApp,ex:explainWrong,eng:engEval,levels:levels,bProg:bProg,openDaily:function(){openDaily()},BZ:function(){return BZ},C:function(){return C},got:function(t){bGotOne(t)},grParse:grParse,GR:function(){return GR},ogr:function(i){openGameReview(i)},badge:grBadge};\n'
+hook='window.__t={showTab:showTab,openTrainer:openTrainer,T:function(){return T},openTrialIntro:openTrialIntro,acctOpen:acctOpen,syncPush:syncPush,openOnboard:openOnboard,lockApp:lockApp,unlockApp:unlockApp,ex:explainWrong,eng:engEval,levels:levels,bProg:bProg,openDaily:function(){openDaily()},BZ:function(){return BZ},C:function(){return C},got:function(t){bGotOne(t)},grParse:grParse,GR:function(){return GR},ogr:function(i){openGameReview(i)},badge:grBadge};\n'
 i=s.rindex('})();\n</script>')
 open(TEST,'w',encoding='utf-8').write(s[:i]+hook+s[i:])
 s=open(TEST,encoding='utf-8').read()

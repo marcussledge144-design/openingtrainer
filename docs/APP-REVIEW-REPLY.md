@@ -93,6 +93,8 @@ One auto-renewing subscription, ChessSplits Pro, monthly ($4 in the US) or yearl
 - Done Jan 1, saved, nothing sent: build 7 swapped in for build 6, and the first line of the review notes says "1.0.1 (7)".
 - Jan 1: Marcus has filmed the recording on build 7. Watched in full: 4 min 20 s, 399 MB, in Marcus's Downloads folder. It has every step except opening Manage plan. From 3:20 the page is stuck zoomed in and its right edge is cut off; build 8 fixes that and the reply says so.
 - Done Jan 1 about 9:35 PM, saved, checked after a reload, nothing sent: build 8 swapped in for build 7. The review notes now say "1.0.1 (8)", that the recording shows build 7, why the page looks zoomed in from 3:20, and "the account window with the plan" instead of "managing the plan".
+- Jan 1: Marcus tried build 8 on an iPhone. The page stays the same size when you tap the username box, so the zoom fix works.
+- "The app has no passwords" is true for build 8. Passwords come with the next app build; change answer 3 then.
 - Still to do, each with Marcus's yes: add the iOS version, attach the recording, send the reply.
 - Then attach the recording and send the reply. Marcus says when. Buttons seen on Apple's pages (Dec 31, none pressed): "Update Review" on
   the version page; "Reply to App Review" and "Resubmit to App Review" (gray until something changes) under App Review > the submission.

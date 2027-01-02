@@ -4,7 +4,7 @@ Nothing secret is in this repo. Secrets live only in the Supabase and Stripe das
 
 ## Supabase
 - Project ref `yjrdzbxigktpqspdiqzm` (`https://yjrdzbxigktpqspdiqzm.supabase.co`). The publishable (anon) key is in the page, which is normal.
-- Auth: email magic link (OTP) and Google. Sign in with Apple is still to do.
+- Auth: email with a password or an emailed code (OTP), Google, and Apple (iPhone app only). Passwords (Jan 1, 2027) use Supabase's own email provider: `POST /auth/v1/token?grant_type=password` to sign in, and `PUT /auth/v1/user` to set one after a code is checked. The app never calls `/auth/v1/signup` or `/recover`, so no extra email templates are needed. The app asks for 8 to 72 characters; Supabase's own minimum is a dashboard setting (not checked). Nightly snapshots don't include password hashes.
 - Migration: `accounts_progress_pro` (Dec 15, 2026).
 - Tables (both with row-level security on):
   - `profiles`: `id` (= auth user id), `email`, `pro` (bool), `plan`, `pro_until`, `stripe_customer` (unique), `stripe_subscription`, `created_at`, `updated_at`. A row is created for each new user by the `on_auth_user_created` trigger (`handle_new_user`). Policy: "read own profile" (SELECT only). No user can write it; only the webhook (service role) changes `pro`.

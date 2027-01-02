@@ -164,6 +164,10 @@ App Review can't receive. Options:
   trial with their sandbox account (sandbox purchases are free). That's how they test In-App Purchase anyway.
 - (b) You make an email account for them and watch that inbox during review to pass on codes (slow; review can take a day or two).
 - (c) Claude adds a reviewer-only password sign-in. More code and one more thing to keep secure; only if Apple insists.
+
+*Jan 1, 2027:* the website code now has passwords for everyone. Builds up to 8 don't. From the next app build on, "the app has no passwords" is
+wrong here and in `APP-REVIEW-REPLY.md`, and a demo account with a password becomes possible (Marcus makes it and types its password).
+
 Claude can switch Pro on for whichever account you choose.
 
 ## Still to make

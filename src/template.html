@@ -622,7 +622,9 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1) brightness(
 .gear{min-width:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .gear svg{width:18px;height:18px}
 .gear.acct{margin-left:auto}.gear.acct+.gear{margin-left:8px}.gear.acct.signed{color:var(--text);border-color:var(--text)}
-#acct label{display:block;font-size:15px;color:var(--mute);margin-top:12px}#acct .in{width:100%;margin-top:4px}#acct .amsg{min-height:20px;font-size:15px;color:var(--mute);margin:8px 0 0}#acct .amsg.err{color:var(--bad)}#acct #acCode{font-size:22px;letter-spacing:.3em;text-align:center;font-family:var(--mono,monospace)}
+#acct label{display:block;font-size:15px;color:var(--mute);margin-top:12px}#acct .in{width:100%;margin-top:4px}#acct .amsg{min-height:20px;font-size:15px;color:var(--mute);margin:8px 0 0}#acct .amsg.err{color:var(--bad)}.ac-pass{position:relative;margin-top:4px}#acct .ac-pass .in{margin-top:0;padding-right:76px}.ac-pass button{position:absolute;right:2px;top:0;bottom:0;min-width:64px;min-height:44px;background:none;border:0;font:inherit;font-size:15px;color:var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ac-hint{margin:6px 0 0;font-size:13px;color:var(--mute)}.ac-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}.ac-links .linkbtn{width:auto;min-height:44px}.ac-alt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}#acct h2:focus{outline:0}
+.btn.top-signin{flex:none;min-height:44px;padding:0 16px;font-size:15px}.sbox>.top-signin{float:right;margin:0 0 8px 12px}.setup.ob-full .sbox>.top-signin{position:absolute;top:0;right:4px;margin:0}.setup.ob-full .box:has(>.top-signin){padding-top:48px}
+#acct #acCode{font-size:22px;letter-spacing:.3em;text-align:center;font-family:var(--mono,monospace)}
 /* touch devices get full 44px targets */
 @media (pointer:coarse){
   .btn,.seg button,.lvtabs button,.homebtn,.gear,.in,select.in,.filters input,.filters select{min-height:44px}
@@ -1327,7 +1329,7 @@ function trialLine(){var i=appIAP(),p=i?(i.prices&&i.prices.month)||"":"$4";
   return noTrial()?(p?p+" a month. ":"")+"Cancel anytime.":"No charge for "+trialDays()+" days"+(p?", then "+p+" a month":"")+". Cancel anytime."}
 // Stripe checkout needs an account, so the payment is tied to it. Returns true if it took over.
 function goCheckout(plan,retry){var link=payLink(plan);if(!link){acctOpen("Checkout isn't available right now",null,"Please try again in a few minutes.");return true}
-  if(!signedIn()){acctOpen("Step 1 of 2: save your plan",function(){try{if(window.__otVisit)window.__otVisit("signup")}catch(e){}if(retry)retry()},"Next, add a card on Stripe. No charge for "+trialDays()+" days. Cancel anytime. No password needed.");return true}
+  if(!signedIn()){acctOpen("Step 1 of 2: save your plan",function(){try{if(window.__otVisit)window.__otVisit("signup")}catch(e){}if(retry)retry()},"Next, add a card on Stripe. No charge for "+trialDays()+" days. Cancel anytime.","up");return true}
   var qs=[],ss=sess();if(codeOK())qs.push("prefilled_promo_code="+encodeURIComponent(state.code));qs.push("client_reference_id="+encodeURIComponent(ss.uid));if(ss.email)qs.push("prefilled_email="+encodeURIComponent(ss.email));
   try{if(window.__otVisit)window.__otVisit("trial_start")}catch(e){}
   location.href=link+(link.indexOf("?")<0?"?":"&")+qs.join("&");return true}
@@ -3273,7 +3275,7 @@ function modalClose(box){box.hidden=true;if(!document.querySelector(".setup:not(
   if(MODAL_PREV&&document.body.contains(MODAL_PREV))try{MODAL_PREV.focus({preventScroll:true})}catch(e){}MODAL_PREV=null}}
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
   var pr=$("#promo");if(pr&&!pr.hidden){var x=pr.querySelector("[data-pp=x]");if(x)x.click();return}
-  var ac=$("#acct");if(ac&&!ac.hidden){modalClose(ac);return}
+  var ac=$("#acct");if(ac&&!ac.hidden){acctClose();return}
   var s=$("#setup");if(s&&!s.hidden){var k=s.querySelector("#setupX");if(k)k.click()}});
 function firstPay(plan){var full=plan==="year"?35:4;return codeOK()?full*0.8:full}
 function money(n){return "$"+(n%1?n.toFixed(2):n)}
@@ -3341,7 +3343,7 @@ function openTrialIntro(){
   var box=$("#setup"),plan="year",codeOpen=false,codeErr="";TRIAL_SHOWN=true;try{if(window.__otVisit)window.__otVisit("paywall_view")}catch(e){}
   function draw(){
     var fp=firstPay(plan),full=plan==="year"?35:4;
-    box.innerHTML='<div class="box sbox"><h2 id="trialH">Start your '+trialDays()+'-day free trial</h2>'
+    box.innerHTML='<div class="box sbox">'+(signedIn()?'':'<button class="btn top-signin" data-tisignin>Sign in</button>')+'<h2 id="trialH">Start your '+trialDays()+'-day free trial</h2>'
     +'<p class="ti-lead">Every lesson, puzzle and game review, set to your level.</p>'+tiShow()
     +'<ul class="ti-list"><li><b>A plan for your rating</b>, one step a day</li><li><b>140 lessons</b>, from your first moves up</li><li><b>2.6 million puzzles</b>, picked for your level</li><li><b>100+ openings</b>, with a reason for every move</li><li><b>Your Lichess or Chess.com games</b> reviewed</li></ul>'
     +'<div class="plans"><button class="plan'+(plan==="month"?" on":"")+'" data-tp="month" aria-pressed="'+(plan==="month")+'"><b>Monthly</b><span class="amt">$4<span class="per">/month</span></span><small>billed every month</small><small class="tiny">&nbsp;</small></button>'
@@ -3367,7 +3369,7 @@ function openTrialIntro(){
     if(eid(e)==="tiApply"){var v=($("#tiCode").value||"").trim().toUpperCase();if(CREATOR_CODES[v]){state.code=v;store.set("ot_code",v);codeErr="";if(typeof drawPlan==="function")drawPlan()}else if(v){codeErr="We don't recognize “"+v+"”. Check the spelling, or continue without a code."}draw();if(codeErr){var i2=$("#tiCode");if(i2){i2.value=v;i2.focus()}}return}
     if(eid(e)==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}goCheckout(plan,function(){var t=document.getElementById("tiStart");if(t)t.click()})}
     else if(eid(e)==="tiFree"){freeTest()}
-    else if(eid(e)==="tiSignin"){acctOpen("Welcome back",async function(ch){await proPull();if(ch&&!state.pro)try{sessionStorage.setItem("ot_nosub","1")}catch(x){}if(state.pro||ch)location.reload();else noSubNote()},"Sign in with the email you subscribed with.")}
+    else if(eid(e)==="tiSignin"||e.target.closest("[data-tisignin]")){acctOpen("Welcome back",async function(ch){await proPull();if(ch&&!state.pro)try{sessionStorage.setItem("ot_nosub","1")}catch(x){}if(state.pro||ch)location.reload();else noSubNote()},"Sign in with the email you subscribed with.")}
   };
   box.onkeydown=function(e){if(e.key==="Enter"&&e.target.id==="tiCode"){e.preventDefault();var a=$("#tiApply");if(a)a.click()}};
 }
@@ -3399,7 +3401,7 @@ async function sbFetch(path,opt,auth){
   opt=opt||{};var h=Object.assign({apikey:SB.key,"Content-Type":"application/json"},opt.headers||{});
   if(auth){var t=await sbToken();if(!t){var ne=new Error("signed out");ne.status=401;throw ne}h.Authorization="Bearer "+t}
   var r=await fetch(SB.url+path,Object.assign({},opt,{headers:h}));
-  if(!r.ok){var m="";try{var j=await r.json();m=j.msg||j.message||j.error_description||j.error||""}catch(e){}var er=new Error(m||("status "+r.status));er.status=r.status;throw er}
+  if(!r.ok){var m="",cd="";try{var j=await r.json();m=j.msg||j.message||j.error_description||j.error||"";cd=j.error_code||""}catch(e){}var er=new Error(m||("status "+r.status));er.status=r.status;er.code=cd;throw er}
   var tx=await r.text();return tx?JSON.parse(tx):null}
 function keepSess(j){var old=sess()||{};store.set("ot_sess",{access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:(j.user&&j.user.id)||old.uid,email:(j.user&&j.user.email)||old.email})}
 var REFRESHING=null;
@@ -3458,18 +3460,21 @@ var APPLE_WEB=false;
 function oauthButtons(){var ex=(SB_SET&&SB_SET.external)||{},h="",nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
   if(ex.apple&&(nat||APPLE_WEB))h+='<button class="btn oauth apple" data-oauth="apple">'+IC_APPLE+'<span>Continue with Apple</span></button>';
   if(ex.google&&!inAppBrowser())h+='<button class="btn oauth google" data-oauth="google">'+IC_GOOGLE+'<span>Continue with Google</span></button>';
-  if(ex.google&&inAppBrowser()&&!h)return '<p class="oauth-note">Google sign-in doesn\'t work inside this app\'s browser. Use your email below, and we\'ll send you a code.</p>';
+  if(ex.google&&inAppBrowser()&&!h)return '<p class="oauth-note">Google sign-in doesn\'t work inside this app\'s browser. Use your email below.</p>';
   return h?'<div class="oauth-row">'+h+'</div><div class="or"><span>or use your email</span></div>':""}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-oauth]");if(b){b.disabled=true;oauthGo(b.dataset.oauth)}});
 
-/* account dialog */
-var ACCT={step:"email",email:"",msg:"",err:false,why:"",sub:"",after:null,del:false};
+/* account dialog. step: email (mode "in" = sign in, "up" = create an account), code (typed from the email), newpw (choose a password).
+   A password is only ever saved after the emailed code proves the address is theirs, so nobody can set one on someone else's email.
+   pw: what they typed, kept in memory until the code is checked. reset: they forgot it. hold: a checked session waiting for its new password;
+   it isn't saved on the device yet, because a signed-in device starts syncing and could overwrite the account's progress. */
+var ACCT={step:"email",mode:"in",email:"",msg:"",err:false,why:"",sub:"",after:null,del:false,pw:"",reset:false,hold:null,onx:null};
 function acctPaint(){var b=$("#acctBtn");if(b){var on=signedIn();b.classList.toggle("signed",on);b.setAttribute("aria-label",on?"Account (signed in)":"Account: sign in to save progress")}
-  var d=$("#acct");if(d&&!d.hidden&&signedIn())acctDraw()}
+  var d=$("#acct");if(d&&!d.hidden&&signedIn()&&ACCT.step!=="newpw")acctDraw()} /* a redraw would wipe a password being typed */
 function acctMsg(t,err){ACCT.msg=t;ACCT.err=!!err;var m=$("#acct .amsg");if(m){m.textContent=t;m.classList.toggle("err",!!err)}}
 function agoTxt(ts){var m=Math.round((Date.now()-ts)/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
-function acctOpen(why,after,sub){if(!SB_SET)sbSettings().then(function(){var d=$("#acct");if(d&&!d.hidden&&!signedIn()&&ACCT.step==="email"){ /* fill only the slot for the Google and Apple buttons: redrawing the window here closed the keyboard and lost taps on slow connections. Someone who already typed an address keeps the window as it is, so nothing moves under their finger */
-    var v=($("#acEmail")||{}).value,o=$("#acOauth");if(o&&(!v||v===ACCT.email)&&!ACCT.msg&&!d.querySelector('[data-acct="send"]').disabled)o.innerHTML=oauthButtons()}});ACCT.note=null;ACCT.why=why||"";ACCT.sub=sub||"";ACCT.after=after||null;ACCT.msg="";ACCT.err=false;ACCT.del=false;if(!(ACCT.step==="code"&&ACCT.email))ACCT.step="email";acctDraw();modalOpen($("#acct"),"Account")}
+function acctOpen(why,after,sub,mode){if(!SB_SET)sbSettings().then(function(){var d=$("#acct");if(d&&!d.hidden&&!signedIn()&&ACCT.step==="email"){ /* fill only the slot for the Google and Apple buttons: redrawing the window here closed the keyboard and lost taps on slow connections. Someone who already typed an address keeps the window as it is, so nothing moves under their finger */
+    var v=($("#acEmail")||{}).value,o=$("#acOauth");if(o&&(!v||v===ACCT.email)&&!ACCT.msg&&!d.querySelector('[data-acct="send"]').disabled)o.innerHTML=oauthButtons()}});ACCT.note=null;ACCT.why=why||"";ACCT.sub=sub||"";ACCT.after=after||null;ACCT.msg="";ACCT.err=false;ACCT.del=false;ACCT.onx=null;ACCT.mode=mode||"in";if(!(ACCT.step==="code"&&ACCT.email)){ACCT.step="email";ACCT.pw="";ACCT.reset=false}acctDraw();modalOpen($("#acct"),"Account")}
 /* acctOpen shows its message only to someone signed out; signed in, it opens their account panel. acctNote always shows the message. */
 function acctNote(why,sub){if(!signedIn()){acctOpen(why,null,sub);return}ACCT.note={why:why||"",sub:sub||""};ACCT.del=false;acctDraw();modalOpen($("#acct"),"Account")}
 // free Pro given by Marcus: nothing to pay or cancel, so no Stripe page to send them to
@@ -3482,57 +3487,93 @@ function planWhere(){var iap=!!(store.get("ot_sub",{})||{}).iap,nat=!!(window.Ca
   if(nat)return {url:STRIPE.portal,note:"You subscribed on chesssplits.com, so changes and cancellation happen there.",row:"You subscribed on chesssplits.com"};
   return {url:STRIPE.portal,note:"",row:"Cancel, change plan, update your card or get receipts. Use the email you paid with."}}
 function acctDraw(){var b=$("#acct"),s=sess(),h,pw=planWhere(),msg='<p id="acMsg" class="amsg'+(ACCT.err?' err':'')+'" role="status" aria-live="polite">'+esc(ACCT.msg)+'</p>';
-  if(signedIn()&&ACCT.note){ /* a message for someone already signed in (acctNote); the panel below would hide it */
+  if(ACCT.step==="newpw"){
+    h='<h2 tabindex="-1">Choose a new password</h2><p style="margin:0;color:var(--mute)">For <b style="color:var(--text)">'+esc(ACCT.hold?ACCT.email:s&&s.email||"")+'</b></p>'
+     +acctPass("New password","new-password",true)+msg+'<button class="btn primary" data-acct="savepw" style="width:100%;margin-top:10px">Save password</button>'
+     +'<button class="linkbtn" type="button" data-acct="skip">'+(ACCT.hold?"Skip for now":"Cancel")+'</button>';
+  }else if(signedIn()&&ACCT.note){ /* a message for someone already signed in (acctNote); the panel below would hide it */
     h='<h2>'+esc(ACCT.note.why)+'</h2><p style="margin:0;color:var(--mute)">'+esc(ACCT.note.sub)+'</p><button class="btn primary" data-acct="x" style="width:100%;margin-top:14px">OK</button>';
   }else if(signedIn()){var last=+localStorage.getItem("ot_synced")||0,comp=isComp();
     h='<h2>Your account</h2><p style="margin:0 0 6px;color:var(--mute)">Signed in as <b style="color:var(--text)">'+esc(s.email||"")+'</b></p>'
      +'<div class="scroller"><div><small>Plan</small><b>'+(comp?"Free Pro, no end date":state.pro?"Subscribed":"No subscription")+'</b></div>'+(comp?'':state.pro?(pw.url?'<a class="btn" href="'+pw.url+'" target="_blank" rel="noopener">Manage plan</a>':''):'<button class="btn" data-acct="pro">Start free trial</button>')+'</div>'
      +(state.pro&&!comp?'<p style="color:var(--mute);font-size:13px;margin:-2px 0 8px">'+(pw.note||"Cancel, change plan, update your card or get receipts on Stripe's secure page. Stripe asks for the email you paid with, which may not be the one you sign in with here.")+' <a href="refunds.html" target="_blank" rel="noopener">Refunds and cancellation</a></p>':'')
      +'<div class="scroller"><div><small>Progress</small><b>'+(last?'Saved '+agoTxt(last):'Not saved yet')+'</b></div><button class="btn" data-acct="sync">Save now</button></div>'
-     +msg+'<button class="btn" data-acct="out" style="width:100%;margin-top:12px">Sign out</button>'
+     +msg+'<button class="btn" data-acct="pw" style="width:100%;margin-top:12px">Set or change password</button>'
+     +'<button class="btn" data-acct="out" style="width:100%;margin-top:8px">Sign out</button>'
      +'<button class="btn" data-acct="del" style="width:100%;margin-top:8px;color:var(--accent2)">'+(ACCT.del?'Tap again to delete everything':'Delete my account')+'</button>'
      +(ACCT.del?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">This deletes your account and saved progress for good'+(pw.iap&&state.pro?'':', and cancels Pro if you have it')+'. Progress on this device stays.</p>'
       /* Apple 5.1.1(v): deleting the account doesn't stop an App Store subscription, so say how to stop it */
       +(pw.iap&&state.pro?'<p id="nDelNote" style="font-size:13px;margin:6px 0 0"><b>Your App Store subscription keeps running</b> until you cancel it. On your iPhone, open Settings, tap your name, then Subscriptions.</p>':''):'');
   }else if(ACCT.step==="email"){
-    h='<h2>'+esc(ACCT.why||"Save your progress")+'</h2><p style="margin:0 0 12px;color:var(--mute)">'+esc(ACCT.sub||"Sign in to keep your lessons, puzzle rating, saved blunders and Pro on any phone or computer.")+' No password needed.</p><div id="acOauth">'+oauthButtons()+'</div>'
-     +'<label for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" aria-describedby="acMsg"'+(ACCT.err?' aria-invalid="true"':'')+' value="'+esc(ACCT.email)+'">'
-     +msg+'<button class="btn primary" data-acct="send" style="width:100%;margin-top:10px">Email me a code</button>'
-     +'<p style="color:var(--mute);font-size:13px;margin:10px 0 0">New here? The same code creates your account. Everything you\'ve done on this device comes with you.</p>';
+    var up=ACCT.mode==="up";
+    h='<h2 tabindex="-1">'+esc(ACCT.why||(up?"Create your account":"Sign in"))+'</h2><p style="margin:0 0 12px;color:var(--mute)">'+esc(ACCT.sub||(up?"Everything you've done on this device comes with you.":"Your lessons, puzzle rating, saved blunders and Pro come with you on any phone or computer."))+'</p><div id="acOauth">'+oauthButtons()+'</div>'
+     +'<label for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="'+(up?"email":"username")+'" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="acMsg"'+(ACCT.err?' aria-invalid="true"':'')+' value="'+esc(ACCT.email)+'">'
+     +acctPass("Password",up?"new-password":"current-password",up)
+     +msg+'<button class="btn primary" data-acct="'+(up?"create":"login")+'" style="width:100%;margin-top:10px">'+(up?"Create account":"Sign in")+'</button>'
+     +'<div class="ac-links">'+(up?'':'<button class="linkbtn" type="button" data-acct="forgot">Forgot password?</button>')+'<button class="linkbtn" type="button" data-acct="send">'+(up?"Use an emailed code instead":"Email me a code")+'</button></div>'
+     +'<div class="ac-alt"><span>'+(up?"Already have an account?":"New here?")+'</span><button class="btn" data-acct="'+(up?"toin":"toup")+'">'+(up?"Sign in":"Create account")+'</button></div>';
   }else{
-    h='<h2>Check your email</h2><p style="margin:0;color:var(--mute)">We sent a code to <b style="color:var(--text)">'+esc(ACCT.email)+'</b>. It can take a minute. Check spam too.</p>'
+    h='<h2 tabindex="-1">Check your email</h2><p style="margin:0;color:var(--mute)">We sent a code to <b style="color:var(--text)">'+esc(ACCT.email)+'</b>'+(ACCT.reset?". Type it here, then choose a new password.":ACCT.pw?" to check it's yours. Next time, your password is enough.":".")+' It can take a minute. Check spam too.</p>'
      +'<label for="acCode">Code</label><input class="in" id="acCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]*" aria-describedby="acMsg"'+(ACCT.err?' aria-invalid="true"':'')+'>'
-     +msg+'<button class="btn primary" data-acct="verify" style="width:100%;margin-top:10px">Sign in</button>'
+     +msg+'<button class="btn primary" data-acct="verify" style="width:100%;margin-top:10px">'+(ACCT.reset?"Continue":ACCT.pw?"Create account":"Sign in")+'</button>'
      +'<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-acct="back" style="flex:1">Different email</button><button class="btn" data-acct="send" style="flex:1">New code</button></div>';
   }
   h+='<p style="margin:14px 0 0;font-size:13px;text-align:center"><a class="lg" href="terms.html" target="_blank" rel="noopener" style="color:var(--mute)">Terms</a> · <a class="lg" href="privacy.html" target="_blank" rel="noopener" style="color:var(--mute)">Privacy policy</a> · <a class="mailto" href="mailto:marcus@chesssplits.com" style="color:var(--mute)">marcus@chesssplits.com</a></p>';
   b.innerHTML='<div class="box sbox"><button class="closex" data-acct="x" aria-label="Close">✕</button>'+h+'</div>'}
-document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var d=$("#acct");if(!d||d.hidden)return;var t=e.target;if(t&&t.id==="acEmail"){e.preventDefault();var b=d.querySelector('[data-acct=send]');if(b)b.click()}if(t&&t.id==="acCode"){e.preventDefault();var v=d.querySelector('[data-acct=verify]');if(v)v.click()}});
+function acctPass(label,ac,hint){return '<label for="acPass">'+label+'</label><div class="ac-pass"><input class="in" id="acPass" type="password" autocomplete="'+ac+'" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="'+(hint?"acHint ":"")+'acMsg"><button type="button" data-acct="show" aria-label="Show password" aria-pressed="false">Show</button></div>'+(hint?'<p id="acHint" class="ac-hint">At least 8 characters</p>':'')}
+function pwBad(p){return p.length<8?"Use at least 8 characters for your password.":new TextEncoder().encode(p).length>72?"That password is too long. Use 72 characters or fewer.":""}
+function pwErr(er){return er.code==="reauthentication_needed"?"For safety, sign out and back in, then try again.":er.code==="weak_password"||er.status===422?"That password is too easy to guess. Try a longer one.":er.status===401||er.status===403?"Couldn't save your password. Sign in again, then try once more.":"Couldn't save your password. Check your connection and try again."}
+function pwPut(tok,p){var o={method:"PUT",body:JSON.stringify({password:p})};if(tok)o.headers={Authorization:"Bearer "+tok};
+  return sbFetch("/auth/v1/user",o,!tok).catch(function(er){if(er.code!=="same_password")throw er})} /* already their password: nothing to do */
+function acctStep(step,msg,err){ACCT.step=step;ACCT.msg=msg||"";ACCT.err=!!err;acctDraw();var h=$("#acct h2"),i=step==="code"?$("#acCode"):step==="newpw"?$("#acPass"):null;if(i||h)try{(i||h).focus({preventScroll:true})}catch(e){}}
+// the address in the box, or "" after saying what's wrong with it
+function acctEmail(){var ei=$("#acEmail"),em=(ei?ei.value:ACCT.email).trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){acctMsg(em?"Type a valid email address.":"Type your email first.",true);if(ei)ei.focus();return ""}ACCT.email=em;return em}
+async function acctSend(a){a.disabled=true;acctMsg("Sending your code…");
+  try{await sbFetch("/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:JSON.stringify({email:ACCT.email,create_user:true})});acctStep("code")}
+  catch(er){a.disabled=false;acctMsg(er.status===429?"Too many codes asked for. Wait a minute, then try again.":er.status?"Couldn't send the code (error "+er.status+(er.message&&er.message.indexOf("status")<0?": "+er.message:"")+"). Try again in a minute.":NO_SERVER,true)}}
+var NO_SERVER="Couldn't reach the sign-in server. If you opened this inside another app, open it in your browser instead.";
+// signed in by any route (password, code or a new password): load the account's progress, then carry on with what they were doing
+async function acctIn(j,note){var box=$("#acct");keepSess(j);ACCT.step="email";ACCT.pw="";ACCT.reset=false;ACCT.hold=null;acctMsg("Loading your progress…");
+  var changed=false;try{changed=await syncOnSignIn()}catch(se){}
+  await proPull();acctPaint();
+  var after=ACCT.after;ACCT.after=null;
+  if(after){modalClose(box);after(changed);return}
+  if(changed){location.reload();return}
+  ACCT.msg=note||"You're signed in. Your progress is saved to your account.";ACCT.err=false;acctDraw()}
+// closing the window while a new password is being chosen still signs them in: the code was right
+function acctClose(){var h=ACCT.hold,ox=ACCT.onx;ACCT.note=null;ACCT.onx=null;if(ACCT.step==="newpw")ACCT.step="email";modalClose($("#acct"));if(h)acctIn(h);else if(ox&&!signedIn())ox()}
+document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var d=$("#acct");if(!d||d.hidden)return;var t=e.target;if(t&&/^(acEmail|acPass|acCode)$/.test(t.id)){e.preventDefault();var b=d.querySelector(".btn.primary");if(b&&!b.disabled)b.click()}});
 document.addEventListener("click",async function(e){
   if(e.target.closest("#acctBtn")){acctOpen();return}
   var a=e.target.closest("[data-acct]");if(!a)return;var k=a.dataset.acct,box=$("#acct");
-  if(k==="x"){ACCT.note=null;modalClose(box);return}
-  if(k==="back"){ACCT.step="email";ACCT.msg="";acctDraw();var ie=$("#acEmail");if(ie)ie.focus();return}
+  if(k==="x"){acctClose();return}
+  if(k==="back"){ACCT.pw="";ACCT.reset=false;ACCT.step="email";ACCT.msg="";ACCT.err=false;acctDraw();var ie=$("#acEmail");if(ie)ie.focus();return}
+  if(k==="toup"||k==="toin"){var ty=$("#acEmail");ACCT.email=ty?ty.value.trim():ACCT.email;ACCT.mode=k==="toup"?"up":"in";ACCT.why="";ACCT.sub="";acctStep("email");return}
+  if(k==="show"){var pi=$("#acPass"),on=pi.type==="password";pi.type=on?"text":"password";a.textContent=on?"Hide":"Show";a.setAttribute("aria-label",on?"Hide password":"Show password");a.setAttribute("aria-pressed",on);return}
+  if(k==="pw"){acctStep("newpw");return}
+  if(k==="skip"){if(ACCT.hold)acctIn(ACCT.hold);else acctStep("email");return}
+  if(k==="login"){if(!acctEmail())return;var p1=$("#acPass").value;if(!p1){acctMsg("Type your password, or tap Email me a code.",true);$("#acPass").focus();return}
+    a.disabled=true;acctMsg("Signing in…");var jl;
+    try{jl=await sbFetch("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:ACCT.email,password:p1})})}
+    catch(er){a.disabled=false;acctMsg(er.status===429?"Too many tries. Wait a minute, then try again.":er.status===400||er.status===401||er.status===403||er.status===422?"That email and password don't match. Never set a password? Tap Email me a code.":er.status?"Couldn't sign in (error "+er.status+"). Try again in a minute.":NO_SERVER,true);return}
+    await acctIn(jl);return}
+  if(k==="create"){if(!acctEmail())return;var p2=$("#acPass").value,bad=pwBad(p2);if(bad){acctMsg(bad,true);$("#acPass").focus();return}
+    ACCT.pw=p2;ACCT.reset=false;await acctSend(a);return}
+  if(k==="forgot"){if(!acctEmail())return;ACCT.pw="";ACCT.reset=true;await acctSend(a);return}
+  if(k==="savepw"){var p3=$("#acPass").value,bd=pwBad(p3);if(bd){acctMsg(bd,true);$("#acPass").focus();return}
+    a.disabled=true;acctMsg("Saving…");
+    try{await pwPut(ACCT.hold&&ACCT.hold.access_token,p3)}catch(er){a.disabled=false;acctMsg(pwErr(er),true);return}
+    if(ACCT.hold)await acctIn(ACCT.hold,"Your new password is saved, and you're signed in.");else if(ACCT.step==="newpw")acctStep("email","Your password is saved.");return}
   if(k==="pro"){modalClose(box);lockApp();return}
-  if(k==="send"){var ei=$("#acEmail"),em=((ei&&ei.value)||ACCT.email).trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){acctMsg("Type a valid email address.",true);return}
-    ACCT.email=em;a.disabled=true;acctMsg("Sending…");
-    try{await sbFetch("/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:JSON.stringify({email:em,create_user:true})});ACCT.step="code";ACCT.msg="";ACCT.err=false;acctDraw();var c=$("#acCode");if(c)c.focus()}
-    catch(er){a.disabled=false;acctMsg(er.status===429?"Too many codes asked for. Wait a minute, then try again.":er.status?"Couldn't send the code (error "+er.status+(er.message&&er.message.indexOf("status")<0?": "+er.message:"")+"). Try again in a minute.":"Couldn't reach the sign-in server. If you opened this inside another app, open it in your browser instead.",true)}
-    return}
+  if(k==="send"){if(ACCT.step==="email"){if(!acctEmail())return;ACCT.pw="";ACCT.reset=false}await acctSend(a);return}
   if(k==="verify"){var code=(($("#acCode")||{}).value||"").replace(/\D/g,"");
     if(code.length<6){acctMsg("Type the code from the email.",true);return}
-    a.disabled=true;acctMsg("Signing in…");
-    try{var j=await sbFetch("/auth/v1/verify",{method:"POST",body:JSON.stringify({type:"email",email:ACCT.email,token:code})});
-      keepSess(j);ACCT.step="email";acctMsg("Loading your progress…");
-      var changed=false;try{changed=await syncOnSignIn()}catch(se){}
-      await proPull();acctPaint();
-      var after=ACCT.after;ACCT.after=null;
-      if(after){modalClose(box);after(changed);return}
-      if(changed){location.reload();return}
-      ACCT.msg="You're signed in. Your progress is saved to your account.";ACCT.err=false;acctDraw()}
-    catch(er){a.disabled=false;acctMsg(er.status===400||er.status===403||er.status===401?"That code didn't work or has expired. Check it, or tap New code.":"Couldn't sign in. Check your connection and try again.",true)}
-    return}
+    a.disabled=true;acctMsg("Checking your code…");var j;
+    try{j=await sbFetch("/auth/v1/verify",{method:"POST",body:JSON.stringify({type:"email",email:ACCT.email,token:code})})}
+    catch(er){a.disabled=false;acctMsg(er.status===400||er.status===403||er.status===401?"That code didn't work or has expired. Check it, or tap New code.":"Couldn't sign in. Check your connection and try again.",true);return}
+    if(ACCT.reset){ACCT.hold=j;acctStep("newpw");return}
+    if(ACCT.pw)try{await pwPut(j.access_token,ACCT.pw)}catch(er){ACCT.hold=j;ACCT.pw="";acctStep("newpw",pwErr(er),true);return}
+    await acctIn(j);return}
   if(k==="sync"){a.disabled=true;acctMsg("Saving…");var ok=await syncPush();acctDraw();acctMsg(ok?"Saved.":"Couldn't save right now. It will try again automatically.",!ok);return}
   if(k==="out"){a.disabled=true;acctMsg("Saving your progress…");var saved=await syncPush();
     if(!saved){a.disabled=false;acctMsg("Couldn't save your latest progress, so you're still signed in. Check your connection and try again.",true);return}
@@ -3578,10 +3619,10 @@ function obLevelName(){var lv=OB.r?lvFromR(OB.r):obLevel();return levels()[Math.
 function obDraw(){
   var box=$("#onb"),steps=obSteps(),k=steps[OB.i],n=steps.length,body="",cta="";
   var bar='<div class="ob-top">'+(OB.i>0?'<button class="ob-back" data-ob="back" aria-label="Back">'+ic("back")+'</button>':'<span class="ob-back"></span>')
-    +'<div class="ob-bar" role="progressbar" aria-valuemin="1" aria-valuemax="'+n+'" aria-valuenow="'+(OB.i+1)+'" aria-label="Step '+(OB.i+1)+' of '+n+'">'+steps.map(function(_,j){return '<i class="'+(j<OB.i?'done':j===OB.i?'now':'')+'"></i>'}).join("")+'</div></div>';
+    +'<div class="ob-bar" role="progressbar" aria-valuemin="1" aria-valuemax="'+n+'" aria-valuenow="'+(OB.i+1)+'" aria-label="Step '+(OB.i+1)+' of '+n+'">'+steps.map(function(_,j){return '<i class="'+(j<OB.i?'done':j===OB.i?'now':'')+'"></i>'}).join("")+'</div>'+(k==="hi"?'<button class="btn top-signin" data-ob="signin">Sign in</button>':'')+'</div>';
   if(k==="hi"){
     body='<div class="ob-hero"><div class="logo">'+((document.querySelector(".logo-mark")||{}).outerHTML||"")+'<span class="lw">Chess<span>Splits</span></span></div><h1>Anyone can learn chess.</h1><p>The moves, the tricks and the plans, one short lesson at a time.</p><div class="ob-demo" id="obDemo" aria-hidden="true"></div><p class="ob-demo-cap" id="obDemoCap">A knight can attack two pieces at once.</p><p>Find out what\'s costing you games. Free, with no card and no account.</p></div>';
-    cta='<button class="btn primary ob-go" data-ob="freetest">Take the free skills test</button><button class="btn ob-alt" data-ob="next">'+(noTrial()?"See the plans":"Start my free week")+'</button><p class="ob-price">'+esc(trialLine())+'</p><button class="ob-link" data-ob="signin">I already have an account</button><p class="ob-legal">No ads, no tracking cookies. <span style="white-space:nowrap"><a href="cookies.html" target="_blank" rel="noopener">Storage</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></span></p>';
+    cta='<button class="btn primary ob-go" data-ob="freetest">Take the free skills test</button><button class="btn ob-alt" data-ob="next">'+(noTrial()?"See the plans":"Start my free week")+'</button><p class="ob-price">'+esc(trialLine())+'</p><p class="ob-legal">No ads, no tracking cookies. <span style="white-space:nowrap"><a href="cookies.html" target="_blank" rel="noopener">Storage</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></span></p>';
   }else if(k==="site"){
     body='<h1>Do you play online?</h1><p>Connect your account and we\'ll read your real rating. Just your username, no password.</p>'
       +obOpt("site:lichess","Lichess","",OB.site==="lichess")+obOpt("site:chesscom","Chess.com","",OB.site==="chesscom")+obOpt("site:none","Not yet","I'll pick my level instead",OB.site==="none");
@@ -3656,7 +3697,7 @@ document.addEventListener("click",async function(e){
   if(v==="freetest"){if(!SETUP){SETUP={style:"classic",board:boardTheme(),level:"beginner",sound:true};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}}
     obClose();applySetup();renderStarter();renderList();freeTest();return}
   if(v==="signin"){obClose();acctOpen("Welcome back",function(){if(!SETUP){SETUP={style:"classic",board:boardTheme(),level:lvKey(),sound:true};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}}location.reload()},"Sign in and your progress, level and Pro come with you.");
-    var x=$("#acct .closex");if(x)x.addEventListener("click",function(){if(!signedIn())openOnboard()},{once:true});return}
+    ACCT.onx=openOnboard;return}
   if(v.indexOf("site:")===0){OB.site=v.slice(5);OB.R=null;OB.r=null;if(OB.site==="none")OB.user="";b.classList.add("on");setTimeout(obNext,140);return}
   if(v==="nouser"){OB.site="none";OB.user="";OB.R=null;OB.r=null;obNext();return}
   if(v==="find"){var u=(($("#obUser")||{}).value||"").trim();if(!u){OB.msg="Type your username first.";obDraw();return}
@@ -5519,7 +5560,7 @@ function iapApply(r){var e=iapEnt(r);if(!e)return false;
     localStorage.setItem("ot_sub",JSON.stringify({server:true,plan:/year|annual/i.test(e.productIdentifier||"")?"year":"month",until:e.expirationDate||null,iap:true}))}catch(x){}
   unlockApp();acctPaint();return true}
 function iapBuy(plan,retry){
-  if(!signedIn()){acctOpen("Create your account first",retry,"Pro is tied to your account, so it works on every device and you can manage it anytime.");return true}
+  if(!signedIn()){acctOpen("Create your account first",retry,"Pro is tied to your account, so it works on every device and you can manage it anytime.","up");return true}
   if(!NP.Purchases||!RC_KEY){acctNote("Subscriptions aren't open in the app yet","Please try again after the next update.");return true}
   if(IAP.busy)return true;iapBusy(true);
   iapStep("setup",iapInit(),IAP.wait).then(function(){return IAP.offer?{current:IAP.offer}:iapStep("offerings",NP.Purchases.getOfferings(),IAP.wait)}).then(function(o){var c=o&&o.current,pk=c&&(plan==="year"?c.annual:c.monthly);if(!pk)throw new Error("no "+plan+" package in the current offering");

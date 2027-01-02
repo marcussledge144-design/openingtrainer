@@ -1,0 +1,108 @@
+"""Signing in: the Sign in button, passwords, emailed codes, a forgotten password and setting a password later.
+The backend is faked here, so no account is made and nothing leaves the machine.
+  py tests/signin.py [port]"""
+import sys, json
+from playwright.sync_api import sync_playwright
+PORT = next((a for a in sys.argv[1:] if a.isdigit()), "8765"); URL = "http://127.0.0.1:%s/test.html" % PORT; fails = []
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
+def check(name, ok, extra=""):
+    print(("PASS " if ok else "FAIL ") + name + ((" " + str(extra)[:500]) if extra != "" and not ok else ""), flush=True)
+    if not ok: fails.append(name)
+SETUP = json.dumps({"style": "classic", "level": "beginner", "sound": False, "theme": "light"})
+SEED = {"ot_setup": SETUP, "ot_tour": "1", "ot_trialseen": "1"}
+CORS = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*"}
+GOOD = "made-up-pass-1"   # made up for this file; it opens nothing
+
+with sync_playwright() as p:
+    b = p.chromium.launch(); errs = []
+    class Server:
+        """Just enough of Supabase Auth: who has which password, and the emailed code 123456."""
+        def __init__(s, pw=None, pro=False, weak=False): s.pw, s.pro, s.weak, s.calls = dict(pw or {}), pro, weak, []
+        def names(s): return [c[0] for c in s.calls]
+        def __call__(s, r):
+            q = r.request; u = q.url; body = {}
+            try: body = json.loads(q.post_data or "{}")
+            except Exception: pass
+            def say(o, st=200): r.fulfill(status=st, content_type="application/json", body=json.dumps(o), headers=CORS)
+            if q.method == "OPTIONS": return r.fulfill(status=200, headers=CORS)
+            sess = lambda em: {"access_token": "tok:" + em, "refresh_token": "r", "expires_in": 99999, "user": {"id": "u-" + em, "email": em}}
+            if "/auth/v1/settings" in u: return say({"external": {"google": True}})
+            if "grant_type=password" in u:
+                s.calls.append(("password", body)); return say(sess(body["email"])) if s.pw.get(body["email"]) == body["password"] else say({"error_code": "invalid_credentials", "msg": "Invalid login credentials"}, 400)
+            if "/auth/v1/otp" in u: s.calls.append(("code", body)); return say({})
+            if "/auth/v1/verify" in u: s.calls.append(("verify", body)); return say(sess(body["email"])) if body["token"] == "123456" else say({"msg": "expired"}, 403)
+            if "/auth/v1/user" in u and q.method == "PUT":
+                em = (q.headers.get("authorization") or "").replace("Bearer tok:", ""); s.calls.append(("setpw", em))
+                if s.weak: s.weak = False; return say({"error_code": "weak_password", "msg": "weak"}, 422)
+                if s.pw.get(em) == body["password"]: return say({"error_code": "same_password", "msg": "same"}, 422)
+                s.pw[em] = body["password"]; return say({"id": "u-" + em, "email": em})
+            if "/profiles" in u: return say([{"pro": s.pro, "plan": "year" if s.pro else None, "pro_until": None, "stripe_subscription": "sub" if s.pro else None}])
+            if "/progress" in u: s.calls.append(("progress-" + q.method, None)); return say([{"data": {"ot_setup": SETUP, "ot_hr": "600"}, "updated_at": "2026-12-28T00:00:00Z"}] if q.method == "GET" else [])
+            say({})
+    def page(srv, seed=SEED, w=390, h=844):
+        c = b.new_context(viewport={"width": w, "height": h}, service_workers="block"); pg = c.new_page(); pg.set_default_timeout(9000); pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.route("https://*.supabase.co/**", srv); pg.goto(URL); pg.evaluate("d=>{localStorage.clear();for(const k in d)localStorage.setItem(k,d[k])}", seed); pg.reload(); pg.wait_for_function("window.__t&&window.__p"); pg.wait_for_timeout(700); return pg
+    txt = lambda pg, s="#acct": pg.evaluate("s=>{const e=document.querySelector(s);return e&&!e.hidden?e.innerText.replace(/\\s+/g,' '):''}", s)
+    act = lambda pg, k: pg.click('#acct [data-acct="%s"]' % k)
+    said = lambda pg, t: pg.wait_for_function("t=>(document.querySelector('#acct .amsg')||{}).textContent.includes(t)", arg=t)
+    sess = lambda pg: pg.evaluate("()=>(JSON.parse(localStorage.ot_sess||'null')||{}).email||null")
+    stored = lambda pg, v: pg.evaluate("v=>JSON.stringify(localStorage).includes(v)||JSON.stringify(sessionStorage).includes(v)", v)
+
+    # the button is on screen at once, on the first screen and on the plans page, on small phones too
+    for w, h in ((375, 667), (390, 844), (1280, 800)):
+        for name, seed, sel in (("first screen", {}, '#onb [data-ob="signin"]'), ("plans page", SEED, "#setup [data-tisignin]")):
+            pg = page(Server(), seed, w, h); r = pg.evaluate("s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {t:e.innerText,over:[...document.querySelectorAll('#trialH')].some(x=>{const g=document.createRange();g.selectNodeContents(x);return [...g.getClientRects()].some(q=>q.bottom>r.top&&q.top<r.bottom-3&&q.right>r.left)}),top:r.top,bottom:r.bottom,right:r.right,h:r.height,hit:t===e}}", sel)
+            check("%s: a Sign in button shows without scrolling, %d wide" % (name, w), r and r["t"] == "Sign in" and r["top"] >= 0 and r["bottom"] <= h and r["right"] <= w and r["h"] >= 44 and r["hit"] and not r["over"], r); pg.context.close()
+
+    # first screen: sign in with a password
+    srv = Server({"a@example.test": GOOD}, pro=True); pg = page(srv, {})
+    pg.click('#onb [data-ob="signin"]'); pg.fill("#acEmail", "a@example.test"); act(pg, "login"); said(pg, "Type your password")
+    pg.fill("#acPass", "wrong-one"); act(pg, "login"); said(pg, "don't match")
+    check("a wrong password says so, keeps the email and offers a code", pg.input_value("#acEmail") == "a@example.test" and "Email me a code" in txt(pg) and sess(pg) is None, txt(pg))
+    act(pg, "show"); shown = pg.get_attribute("#acPass", "type"), txt(pg, '#acct [data-acct="show"]'); act(pg, "show")
+    check("Show and Hide work on the password", shown == ("text", "Hide") and pg.get_attribute("#acPass", "type") == "password", shown)
+    pg.fill("#acPass", GOOD); pg.keyboard.press("Enter"); pg.wait_for_function("()=>localStorage.ot_sess&&localStorage.ot_hr==='600'&&document.querySelector('#acct').hidden&&document.querySelector('#onb').hidden&&document.querySelector('#setup').hidden"); pg.wait_for_timeout(1500)   # the page reloads once the account's progress is in
+    check("the right password signs in, brings the progress back and opens the app", sess(pg) == "a@example.test" and "code" not in srv.names(), srv.names())
+    n = srv.names(); check("the account's progress is loaded before this device's is saved", n.index("progress-GET") < n.index("progress-POST"), n)
+    check("the password is not kept on the device", not stored(pg, GOOD)); pg.context.close()
+
+    # closing the window from the first screen goes back to it, whatever was open in it
+    for how in ("x", "Escape"):
+        pg = page(Server(), {}); pg.click('#onb [data-ob="signin"]'); act(pg, "toup"); act(pg, "x") if how == "x" else pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
+        check("closing with %s goes back to the first screen" % how, pg.is_visible('#onb [data-ob="signin"]') and not pg.is_visible("#acct")); pg.context.close()
+
+    # new account with a password: short ones are refused, the code proves the email, then the password is saved
+    srv = Server(); pg = page(srv); pg.click("#tiStart"); pg.wait_for_selector("#acct h2")
+    check("starting the trial opens Create account", pg.is_visible('#acct [data-acct="create"]') and "No password" not in txt(pg) and "Step 1 of 2" in txt(pg), txt(pg))
+    pg.evaluate("()=>{window.__gone=0;__t.acctOpen('Create your account',null,'','up')}")
+    act(pg, "create"); said(pg, "Type your email first"); pg.fill("#acEmail", "new@example"); act(pg, "create"); said(pg, "valid email")
+    pg.fill("#acEmail", "new@example.test"); pg.fill("#acPass", "short"); act(pg, "create"); said(pg, "at least 8"); check("nothing is sent for a short password", srv.calls == [], srv.calls)
+    pg.fill("#acPass", GOOD); act(pg, "create"); pg.wait_for_selector("#acCode"); check("no password is saved before the code is checked", srv.names() == ["code"] and not srv.pw and "password" not in json.dumps(srv.calls), srv.calls)
+    pg.fill("#acCode", "999999"); act(pg, "verify"); said(pg, "didn't work"); act(pg, "send"); pg.wait_for_timeout(300); pg.fill("#acCode", "123456"); act(pg, "verify"); pg.wait_for_function("()=>localStorage.ot_sess")
+    pg.wait_for_timeout(1500); check("the right code creates the account with that password", srv.pw == {"new@example.test": GOOD} and sess(pg) == "new@example.test", (srv.pw, srv.names())); check("the new password is not kept on the device", not stored(pg, GOOD)); pg.context.close()
+
+    # the server turns a password down after the code: the person picks another and is still signed in
+    srv = Server(weak=True); pg = page(srv); pg.evaluate("__t.acctOpen('',null,'','up')"); pg.fill("#acEmail", "w@example.test"); pg.fill("#acPass", "password1"); act(pg, "create"); pg.wait_for_selector("#acCode"); pg.fill("#acCode", "123456"); act(pg, "verify"); pg.wait_for_selector('#acct [data-acct="savepw"]')
+    check("a refused password asks for another one", "too easy" in txt(pg), txt(pg)); pg.fill("#acPass", GOOD); act(pg, "savepw"); pg.wait_for_function("()=>localStorage.ot_sess"); check("the second password is saved", srv.pw == {"w@example.test": GOOD}, srv.pw); pg.context.close()
+
+    # forgot password: a code, then a new one. Nothing syncs until that's done, so this device can't overwrite the account
+    srv = Server({"f@example.test": "old-password"}); pg = page(srv); pg.click("#setup [data-tisignin]"); act(pg, "forgot"); said(pg, "Type your email first"); pg.fill("#acEmail", "f@example.test"); act(pg, "forgot"); pg.wait_for_selector("#acCode")
+    check("the code screen says what happens next", "choose a new password" in txt(pg), txt(pg)); pg.fill("#acCode", "123456"); act(pg, "verify"); pg.wait_for_selector('#acct [data-acct="savepw"]'); pg.evaluate("()=>{const s=localStorage;s.setItem('ot_hr','1');document.dispatchEvent(new Event('visibilitychange'))}"); pg.wait_for_timeout(2800)
+    check("no progress is sent while the new password is being chosen", not any(x.startswith("progress") for x in srv.names()) and sess(pg) is None, srv.names())
+    pg.fill("#acPass", GOOD); act(pg, "savepw"); pg.wait_for_function("()=>localStorage.ot_sess"); pg.wait_for_timeout(1200)
+    check("the new password replaces the old one", srv.pw == {"f@example.test": GOOD} and sess(pg) == "f@example.test", srv.pw); pg.context.close()
+    srv = Server({"f@example.test": "old-password"}); pg = page(srv); pg.evaluate("__t.acctOpen()"); pg.fill("#acEmail", "f@example.test"); act(pg, "forgot"); pg.wait_for_selector("#acCode"); pg.fill("#acCode", "123456"); act(pg, "verify"); pg.wait_for_selector('#acct [data-acct="savepw"]'); pg.keyboard.press("Escape"); pg.wait_for_function("()=>localStorage.ot_sess")
+    check("closing that step still signs in and leaves the old password", srv.pw == {"f@example.test": "old-password"}); pg.context.close()
+
+    # a code alone still works, and never touches the password
+    srv = Server({"c@example.test": "old-password"}); pg = page(srv); pg.evaluate("__t.acctOpen()"); pg.fill("#acEmail", "c@example.test"); pg.fill("#acPass", "typed-by-mistake"); act(pg, "send"); pg.wait_for_selector("#acCode"); pg.fill("#acCode", "123456"); act(pg, "verify"); pg.wait_for_function("()=>localStorage.ot_sess"); pg.wait_for_timeout(800)
+    check("signing in by code leaves the password alone", srv.pw == {"c@example.test": "old-password"} and "setpw" not in srv.names(), srv.names()); pg.context.close()
+
+    # already signed in with Google or a code: set a password from the account window; a background save doesn't wipe what's being typed
+    srv = Server(pro=True); pg = page(srv, dict(SEED, ot_pro="true", ot_owner="u-g@example.test", ot_sess=json.dumps({"access_token": "tok:g@example.test", "refresh_token": "r", "exp": 4102444800000, "uid": "u-g@example.test", "email": "g@example.test"}), ot_hr="600"))
+    pg.click("#acctBtn"); act(pg, "pw"); pg.fill("#acPass", GOOD); n = srv.names().count("progress-POST"); pg.evaluate("__t.syncPush()"); pg.wait_for_timeout(500); check("a background save leaves the typed password alone", srv.names().count("progress-POST") > n and pg.input_value("#acPass") == GOOD, srv.names())
+    act(pg, "savepw"); said(pg, "Your password is saved"); check("a member without a password can set one", srv.pw == {"g@example.test": GOOD} and "Your account" in txt(pg), (srv.pw, txt(pg)))
+    act(pg, "pw"); pg.fill("#acPass", GOOD); act(pg, "savepw"); said(pg, "Your password is saved"); check("typing the same password again is fine", True)
+    act(pg, "pw"); act(pg, "skip"); check("Cancel goes back to the account window", "Your account" in txt(pg)); check("the plans page's Sign in button is only for people signed out", not pg.query_selector("[data-tisignin]")); pg.context.close()
+    check("no page errors", not errs, errs); b.close()
+print("FAILS:", fails); sys.exit(1 if fails else 0)
