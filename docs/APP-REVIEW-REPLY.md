@@ -118,6 +118,8 @@ In answer 1, "the account window with the plan" then becomes "managing the subsc
   screenshot is the new Home. Screenshots sit behind the "Header and Search Results" menu > App Previews and Screenshots.
 - Jan 2: Marcus chose the existing recording. A 9 MB copy, just as clear, is `marketing/private/app-review/recording-for-apple.mp4`, small enough
   for Claude to attach. Apple's saved notes already fit this recording.
+- Jan 2: the recording was made on iOS 27.2.1, but iOS 27.3 came out Dec 14 and Apple asked for "the latest operating system". Marcus decides
+  whether to send it anyway or update the iPhone and film build 9.
 - Still to do, each with Marcus's yes: open build 9 once on the iPhone, attach the recording, send the reply, resubmit.
 - Then attach the recording and send the reply. Marcus says when. Buttons seen on Apple's pages (Dec 31, none pressed): "Update Review" on
   the version page; "Reply to App Review" and "Resubmit to App Review" (gray until something changes) under App Review > the submission.
