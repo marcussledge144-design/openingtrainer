@@ -3,7 +3,7 @@
 Apple rejected 1.0 (build 4) under Guideline 2.1, "Information Needed". It found no fault in the app. It wants seven answers and a
 screen recording from a real iPhone, sent as a reply in App Store Connect and also pasted into the App Review notes.
 
-**Order:** the recording is done (Jan 1, on build 7). Next: build 1.0.1 (8) on Apple's page, then the reply. Don't record or resubmit build 6: importing games
+**Order:** the recording is done (Jan 1, on build 7) and build 1.0.1 (8) is on Apple's page. Next: the reply. Don't record or resubmit build 6: importing games
 in it freezes the app for 20 seconds or more (found Dec 31 while making the practice video; fixed after build 6 was made). Build 4 sent
 people to Stripe's page to manage their plan, which App Store rule 3.1.1 doesn't allow.
 
@@ -92,6 +92,7 @@ One auto-renewing subscription, ChessSplits Pro, monthly ($4 in the US) or yearl
   the review notes. Both subscriptions are still in the submission.
 - Done Jan 1, saved, nothing sent: build 7 swapped in for build 6, and the first line of the review notes says "1.0.1 (7)".
 - Jan 1: Marcus has filmed the recording on build 7. Watched in full: 4 min 20 s, 399 MB, in Marcus's Downloads folder. It has every step except opening Manage plan. From 3:20 the page is stuck zoomed in and its right edge is cut off; build 8 fixes that and the reply says so.
-- Still to do, each with Marcus's yes: swap build 7 for build 8, change "1.0.1 (7)" to "1.0.1 (8)" in the review notes, add the iOS version, attach the recording, send the reply.
+- Done Jan 1 about 9:35 PM, saved, checked after a reload, nothing sent: build 8 swapped in for build 7. The review notes now say "1.0.1 (8)", that the recording shows build 7, why the page looks zoomed in from 3:20, and "the account window with the plan" instead of "managing the plan".
+- Still to do, each with Marcus's yes: add the iOS version, attach the recording, send the reply.
 - Then attach the recording and send the reply. Marcus says when. Buttons seen on Apple's pages (Dec 31, none pressed): "Update Review" on
   the version page; "Reply to App Review" and "Resubmit to App Review" (gray until something changes) under App Review > the submission.
