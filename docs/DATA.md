@@ -14,7 +14,8 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_code` | creator code entered; ignored unless it is in `CREATOR_CODES` |
 | `ot_trialseen`, `ot_paidat` | trial intro shown; time of last return from Stripe checkout (grace period before `proPull` can revoke Pro) |
 | `ot_sess`, `ot_synced`, `ot_owner` | Supabase session, last sync, account whose progress this device holds. `ot_owner` is set only once that account's saved progress has loaded; `syncPush` saves nothing until it matches the signed-in account and this visit has read the account's saved copy |
-| `ot_accts`, `ot_ratings` | linked Lichess/Chess.com usernames; imported ratings |
+| `ot_rev` | the account copy this device last saw: `{u: account, at: that copy's own time stamp, h: {key: fingerprint}}`. Device-only (in `NOSYNC`). It lets a save tell "changed here" from "changed on the other device". Without it (older versions) the newer time stamp wins, once |
+| `ot_accts`, `ot_ratings` | linked Lichess/Chess.com usernames; imported ratings `{site, u, at, r: {rapid: {r, n, prov, t}}}` (`t` = when the last game in that time control ended, Chess.com only; may be missing) |
 | `ot_elo`, `ot_hr`, `ot_rhist` | current rating, home rating, rating history (one point per day, last 400) |
 | `ot_goal`, `ot_goalpick` | rating goal; what the player wants (win more, etc.) |
 | `ot_mins`, `ot_daily`, `ot_streak` | minutes per day; Today's 10 state `{last, streak}`; daily puzzle streak |

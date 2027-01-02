@@ -1902,8 +1902,8 @@ function bkKey(fen){return fen.split(" ").slice(0,3).join(" ")}
 /* Replays opening lines without the full chess engine. chess.js works out every legal move to read one move, which froze the
    page for 10-20 seconds over all our opening lines. at(key, san) runs before each move with the position's key (the first 3
    FEN fields, like fkey/bkKey); returns the key after the last move, or null if a move can't be read. tests/book.mjs checks
-   that it matches chess.js on every opening line we ship. */
-function bookPlay(sans,at){
+   that it matches chess.js on every opening line we ship. n = stop calling at() after this many moves (the keys cost the most). */
+function bookPlay(sans,at,n){
   var B="rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR".split(""),w=true,ca="KQkq",F="abcdefgh";
   var ST={n:[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],b:[[1,1],[1,-1],[-1,1],[-1,-1]],r:[[1,0],[-1,0],[0,1],[0,-1]]};ST.q=ST.k=ST.b.concat(ST.r);
   function key(){var s="",e=0;for(var i=0;i<64;i++){if(B[i]===".")e++;else{if(e){s+=e;e=0}s+=B[i]}if(i%8===7){if(e){s+=e;e=0}if(i<63)s+="/"}}return s+(w?" w ":" b ")+(ca||"-")}
@@ -1914,7 +1914,7 @@ function bookPlay(sans,at){
   function safe(f,t){var a=B[f],b=B[t],K=B.indexOf(my("k")),r;B[f]=".";B[t]=a;if(K===f)K=t;
     r=!["q","r","b","n"].some(function(k){return from(opp(k),K).length});B[f]=a;B[t]=b;return r}
   for(var i=0;i<sans.length;i++){
-    var s=sans[i].replace(/[+#!?]/g,""),m,f=-1,t,r0=w?56:0;at(key(),sans[i]);
+    var s=sans[i].replace(/[+#!?]/g,""),m,f=-1,t,r0=w?56:0;if(!(i>=n))at(key(),sans[i]);
     if(/^O-O/.test(s)){var L=s==="O-O-O",kf=r0+4;if(B[kf]!==my("k"))return null;
       B[kf]=".";B[r0+(L?0:7)]=".";B[r0+(L?2:6)]=my("k");B[r0+(L?3:5)]=my("r");ca=ca.replace(w?/[KQ]/g:/[kq]/g,"")}
     else{if(!(m=/^([KQRBN]?)([a-h]?)([1-8]?)x?([a-h])([1-8])(?:=([QRBN]))?$/.exec(s)))return null;
@@ -1930,13 +1930,18 @@ function bookPlay(sans,at){
   return key()}
 /* Reads one imported game: {h: its tags, sans: its moves}, or null. Ordinary games go through bookPlay; anything else (chess
    variants, set-up positions, notes with side lines, text it can't follow) goes through chess.js, which takes 20 times longer
-   and locked the page for seconds on a big import. tests/book.mjs checks that both give the same answer. */
-function gameRead(p){
+   and locked the page for seconds on a big import. tests/book.mjs checks that both give the same answer.
+   Each game is read once and remembered (Review, the daily plan and the automatic import all ask), so treat the answer as read-only.
+   gameKeys: the positions before its first 30 moves. */
+var GREAD=new Map();
+function gameRead(p){var g=GREAD.get(p);if(g===undefined){g=gameRead1(p);if(GREAD.size>1500)GREAD.clear();GREAD.set(p,g)}return g}
+function gameKeys(g){if(!g.ks){g.ks=[];if(!g.h.FEN)bookPlay(g.sans.slice(0,30),function(k){g.ks.push(k)})}return g.ks}
+function gameRead1(p){
   var x=/^((?:\[[A-Z][A-Za-z]* ".*"\]\n)+)\n([\s\S]+)$/.exec(p),h={},c;
   if(x){x[1].trim().split("\n").forEach(function(l){var t=/^\[([A-Za-z]+) "(.*)"\]$/.exec(l);h[t[1]]=t[2]});
     if(!h.FEN&&!h.SetUp&&(!h.Variant||/^standard$/i.test(h.Variant))){
       var v=x[2].replace(/\{[^}]*\}/g," ").replace(/\d+\.(\.\.)?/g," ").trim().split(/\s+/);
-      if(/^(1-0|0-1|1\/2-1\/2|\*)$/.test(v[v.length-1])){v.pop();if(v.length&&!/[!?]/.test(v.join(""))&&bookPlay(v,function(){}))return {h:h,sans:v}}}}
+      if(/^(1-0|0-1|1\/2-1\/2|\*)$/.test(v[v.length-1])){v.pop();var ks=[];if(v.length&&!/[!?]/.test(v.join(""))&&bookPlay(v,function(k){ks.push(k)},30))return {h:h,sans:v,ks:ks}}}}
   c=new Chess();return c.load_pgn(p)?{h:c.header(),sans:c.history()}:null}
 function bookLoad(){if(BOOK)return Promise.resolve(BOOK);if(BOOKP)return BOOKP;
   BOOKP=getJSON("openings-db.json").then(function(d){var pos={},nm={};
@@ -2437,12 +2442,13 @@ $("#pBtns").addEventListener("click",function(e){
 
 /* ---------- leak finder ---------- */
 var TREE=null;
-function buildTree(){
-  TREE={};
-  OPENINGS.forEach(function(o){o.lines.forEach(function(l){
-    bookPlay(l.m.split(/\s+/),function(k,t){(TREE[k]=TREE[k]||{})[ms(t)]=1});
-  })});
-}
+function treeAdd(T,l){bookPlay(l.m.split(/\s+/),function(k,t){(T[k]=T[k]||{})[ms(t)]=1})}
+function buildTree(){TREE={};OPENINGS.forEach(function(o){o.lines.forEach(function(l){treeAdd(TREE,l)})})}
+// The slow parts of runLeaks, done ahead in steps of about 20 ms so a phone keeps scrolling while a few hundred games come in
+async function leaksWarm(txt){var t=performance.now(),T={};
+  async function rest(){if(performance.now()-t>20){await new Promise(function(r){setTimeout(r,0)});t=performance.now()}}
+  if(!TREE){for(var i=0;i<OPENINGS.length;i++)for(var j=0;j<OPENINGS[i].lines.length;j++){treeAdd(T,OPENINGS[i].lines[j]);await rest()}TREE=TREE||T}
+  var g=splitGames(txt);for(var k=0;k<g.length;k++){var r=gameRead(g[k]);if(r)gameKeys(r);await rest()}}
 function splitGames(txt){
   txt=txt.replace(/\r/g,"").trim();if(!txt)return[];
   var parts=txt.split(/\n\s*\n(?=\[Event )/);
@@ -2455,59 +2461,91 @@ function cnLinks(u,s){
   if(s==="lichess")return [["Open my Lichess games (PGN)","https://lichess.org/api/games/user/"+encodeURIComponent(u)+"?max=50"]];
   var d=new Date(),out=[];for(var k=0;k<3;k++){var y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0");out.push([(k===0?"This month":k===1?"Last month":"2 months ago")+" (PGN)","https://api.chess.com/pub/player/"+encodeURIComponent(u.toLowerCase())+"/games/"+y+"/"+m+"/pgn"]);d.setMonth(d.getMonth()-1)}return out;
 }
-async function cnImport(){
-  var u=$("#cnUser").value.trim(),msg=$("#cnMsg"),s=CN.site;
-  if(!u){msg.textContent="Type your username first.";return}
-  msg.textContent="Importing…";
-  var rp=cnRatings(s,u).then(function(R){if(R)store.set("ot_ratings",R);return R}).catch(function(){return null});
-  try{
-    var pgn="";
-    if(s==="lichess"){
-      var r=await fetch("https://lichess.org/api/games/user/"+encodeURIComponent(u)+"?max=50&moves=true&tags=true&clocks=true&evals=false&opening=true",{headers:{Accept:"application/x-chess-pgn"}});
-      if(r.status===404){msg.textContent="No Lichess user named "+u+". Check the spelling.";return}
-      if(!r.ok)throw new Error("status "+r.status);
-      pgn=await r.text();
-    }else{
-      var a=await ccFetch("player/"+encodeURIComponent(u.toLowerCase())+"/games/archives");
-      if(a.status===404){msg.textContent="No Chess.com user named "+u+". Check the spelling.";return}
-      if(!a.ok)throw new Error("status "+a.status);
-      var list=(await a.json()).archives||[],pick=list.slice(-3).reverse();
-      for(var i=0;i<pick.length;i++){var x=await ccFetch(pick[i].replace(/^https:\/\/api\.chess\.com\/pub\//,"")+"/pgn");if(x.ok)pgn+="\n\n"+await x.text()}
-    }
-    if(!pgn.trim()){msg.textContent="No games found for "+u+".";return}
-    $("#pgnIn").value=pgn.trim();$("#uname").value=u;REV_EDIT=false;cnSave(s,u);
-    await rp;REV_EDIT=false;
-    var n=splitGames(pgn).length;msg.textContent="Imported "+n+" games and your ratings. Analyzing…";runLeaks();
+// One import at a time, shared by Review, the daily plan and the automatic check (Prompt 21, near the end of this script).
+// p = the import under way, f = its games (PGN), k = whose, n = its number, loud = someone is watching it, pgn/done/at = the last one that worked
+var CNI={p:null,f:null,k:"",n:0,loud:false,pgn:"",done:"",at:0,bad:"",mon:{},same:false,was:null,cap:false,rest:false};
+function cnKey(s,u){return s+":"+String(u||"").trim().toLowerCase()}
+function cnName(s){return s==="lichess"?"Lichess":"Chess.com"}
+// auto = {s,u}: the automatic check. It says nothing in Review unless someone opens it, and waits for a quiet moment before reading the games
+function cnImport(auto){
+  var msg=$("#cnMsg"),s=auto?auto.s:CN.site,u=auto?auto.u:$("#cnUser").value.trim(),k=cnKey(s,u);
+  if(!u){msg.textContent="Type your username first.";return Promise.resolve(false)}
+  if(!auto)msg.textContent="Importing…";
+  if(CNI.p&&CNI.k===k){if(!auto)CNI.loud=true;return CNI.p}
+  var n=++CNI.n;CNI.k=k;CNI.loud=!auto;
+  var p=cnRun(s,u,k,n,!!auto).catch(function(){return false}).then(function(ok){if(CNI.n===n)CNI.p=null;return ok});return CNI.p=p}
+function cnGone(s,u){var e=new Error("no user");e.say="No "+cnName(s)+" user named "+u+". Check the spelling.";return e}
+async function cnPgn(s,u){
+  if(s==="lichess"){
+    var r=await fetch("https://lichess.org/api/games/user/"+encodeURIComponent(u)+"?max=50&moves=true&tags=true&clocks=true&evals=false&opening=true",{headers:{Accept:"application/x-chess-pgn"},cache:"no-store"});
+    if(r.status===404)throw cnGone(s,u);if(!r.ok)throw new Error("status "+r.status);return r.text()}
+  var a=await ccFetch("player/"+encodeURIComponent(u.toLowerCase())+"/games/archives");
+  if(a.status===404)throw cnGone(s,u);if(!a.ok)throw new Error("status "+a.status);
+  var pgn="",list=(await a.json()).archives||[],pick=list.slice(-3).reverse(),d=new Date(),cur=d.getUTCFullYear()+"/"+("0"+(d.getUTCMonth()+1)).slice(-2);
+  for(var i=0;i<pick.length;i++){var at=pick[i].replace(/^https:\/\/api\.chess\.com\/pub\//,""),t=CNI.mon[at];
+    if(t==null){var x=await ccFetch(at+"/pgn");if(!x.ok)continue;t=await x.text();if(at.slice(-7)<cur)CNI.mon[at]=t} /* a finished month never changes */
+    pgn+="\n\n"+t}
+  return pgn}
+// Chess.com's stats page can be hours behind, but every game carries the rating after it: a game that ended later has the newer number
+function ccTc(tc){if(/^1\/\d+$/.test(tc||""))return "daily";var m=/^(\d+)(?:\+(\d+))?$/.exec(tc||"");if(!m)return null;var t=+m[1]+40*(+m[2]||0);return t<180?"bullet":t<600?"blitz":"rapid"}
+function ccNewest(R,pgn,u){var me=u.toLowerCase(),new1={};
+  splitGames(pgn).forEach(function(p){var h={},re=/^\[(\w+) "([^"]*)"\]/gm,m,top=p.split("\n\n")[0];while((m=re.exec(top)))h[m[1]]=m[2];
+    var w=(h.White||"").toLowerCase()===me,k=ccTc(h.TimeControl),elo=+(w?h.WhiteElo:h.BlackElo);if(h.Variant||!k||!elo||(!w&&(h.Black||"").toLowerCase()!==me))return;
+    var t=Date.parse((h.EndDate||h.UTCDate||"").replace(/\./g,"-")+"T"+(h.EndTime||h.UTCTime||"").slice(0,8)+"Z"),x=R.r[k];if(!t||(x&&t<=(x.t||0)+6e4))return;
+    var o=new1[k]=new1[k]||{t:0,n:0};o.n++;if(t>o.t){o.t=t;o.r=elo}});
+  Object.keys(new1).forEach(function(k){var x=R.r[k],o=new1[k];if(x&&!x.t)return;R.r[k]={r:o.r,n:(x?x.n:0)+o.n,t:o.t}});return R}
+// A name that's already linked: only a new number replaces yours, so what you gained from puzzles stays, and your Learn level is left alone
+function rateTake(r,official){if(CNI.same&&curRating()&&(!official||Math.round(r)===CNI.was))return false;applyRating(r,CNI.same);return true}
+async function cnRun(s,u,k,n,auto){
+  var msg=$("#cnMsg"),old=store.get("ot_ratings",null),mine=function(){return CNI.n===n&&(!auto||cnKey(s,cnLoad()[s])===k)},same=cnKey(s,cnLoad()[s])===k&&!!store.get("ot_lv",null);
+  var was=old&&cnKey(old.site,old.u)===k?mainRating(old):null;was=was?was.r:null;
+  function take(f){CNI.same=same;CNI.was=was;CNI.cap=auto&&!CNI.loud;try{return f()}finally{CNI.same=CNI.cap=false}}
+  var rp=cnRatings(s,u).catch(function(){return null}),pgn="";CNI.f=cnPgn(s,u);CNI.f.at=Date.now();
+  try{pgn=(await CNI.f).trim();var R=await rp;if(!mine())return false;
+    if(!pgn){var none=new Error("no games");none.say="No games found for "+u+".";throw none}
+    if(R){if(s==="chesscom")ccNewest(R,pgn,u);store.set("ot_ratings",R)}
+    CNI.at=Date.now();CNI.bad="";
+    if(auto&&!CNI.loud&&CNI.done===k&&CNI.pgn===pgn){var m0=mainRating(R);if(m0)take(function(){rateTake(m0.r,true)});return true} /* nothing new */
+    for(var ready=false;;ready=true){
+      while(!CNI.loud&&aiBusy()){await gstSleep(1500);if(!mine())return false}
+      if(ready)break;await leaksWarm(pgn);if(!mine())return false}
+    $("#pgnIn").value=pgn;$("#uname").value=u;if(!auto||CNI.loud||!REV_EDIT){REV_EDIT=false;cnSetSite(s);$("#cnUser").value=u}cnSave(s,u);CNI.pgn=pgn;CNI.done=k;
+    msg.textContent="Imported "+splitGames(pgn).length+" games and your ratings. Analyzing…";take(runLeaks);return true
   }catch(e){
-    rp.then(function(R){var m=mainRating(R);if(m){applyRating(m.r);$("#leakOut").innerHTML=ratingsPanel(R)}});
+    if(!mine())return false;
+    var got=await rp,m=mainRating(got);if(!mine())return false;
+    if(m){store.set("ot_ratings",got);take(function(){rateTake(m.r,true)});if(CNI.loud)$("#leakOut").innerHTML=ratingsPanel(got)}
+    CNI.bad=e.say||"Couldn't reach "+cnName(s)+".";if(m&&!e.say)CNI.bad="";
+    if(!CNI.loud){msg.textContent="";return false}
+    if(e.say){msg.textContent=e.say;return false}
     var ls=cnLinks(u,s).map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>'}).join(" · ");
-    msg.innerHTML="Couldn't reach "+(s==="lichess"?"Lichess":"Chess.com")+" from here. "+(s==="lichess"?"Open the link, select all the text, copy it, paste it below":"Open a month below, select all the text (or save the file and open it), copy it, paste it below")+", and type your username. "+ls;
-    $("#uname").value=u;
-  }
+    msg.innerHTML="Couldn't reach "+cnName(s)+" from here. "+(s==="lichess"?"Open the link, select all the text, copy it, paste it below":"Open a month below, select all the text (or save the file and open it), copy it, paste it below")+", and type your username. "+ls;
+    $("#uname").value=u;return false}
 }
 document.addEventListener("click",function(e){var b=e.target.closest("#cnSite button");if(b)cnSetSite(b.dataset.site);if(e.target.closest("#cnGo"))cnImport()});
 /* ---------- official ratings from Lichess / Chess.com ---------- */
 var TC_NAMES={rapid:"Rapid",classical:"Classical",daily:"Daily",blitz:"Blitz",bullet:"Bullet"},TC_ORDER=["rapid","classical","daily","blitz","bullet"];
 // Chess.com is read through our server function (it needs a User-Agent browsers can't send, and blocks some cross-site reads)
-function ccFetch(path){return fetch(SB.url+"/functions/v1/chesscom?p="+encodeURIComponent(path))}
+function ccFetch(path){return fetch(SB.url+"/functions/v1/chesscom?p="+encodeURIComponent(path),{cache:"no-store"})}
 async function cnRatings(site,u){
   var out={site:site,u:u,at:Date.now(),r:{}};
   if(site==="lichess"){
-    var r=await fetch("https://lichess.org/api/user/"+encodeURIComponent(u));if(r.status===404)return null;if(!r.ok)throw new Error("status "+r.status);
+    var r=await fetch("https://lichess.org/api/user/"+encodeURIComponent(u),{cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw new Error("status "+r.status);
     var j=await r.json(),pf=j.perfs||{};
     TC_ORDER.forEach(function(k){var x=pf[k];if(x&&x.rating&&x.games>0)out.r[k]={r:Math.round(x.rating),n:x.games,prov:!!x.prov}});
   }else{
     var a=await ccFetch("player/"+encodeURIComponent(u.toLowerCase())+"/stats");if(a.status===404)return null;if(!a.ok)throw new Error("status "+a.status);
     var c=await a.json();
-    TC_ORDER.forEach(function(k){var x=c["chess_"+k];if(x&&x.last&&x.last.rating){var rc=x.record||{};out.r[k]={r:Math.round(+x.last.rating)||0,n:(+rc.win||0)+(+rc.loss||0)+(+rc.draw||0)}}});
+    TC_ORDER.forEach(function(k){var x=c["chess_"+k];if(x&&x.last&&x.last.rating){var rc=x.record||{};out.r[k]={r:Math.round(+x.last.rating)||0,n:(+rc.win||0)+(+rc.loss||0)+(+rc.draw||0),t:(+x.last.date||0)*1000}}});
   }
   return out;
 }
 // the rating we train from: slowest time control with real games behind it
 function mainRating(R){if(!R||!R.r)return null;var best=null;
   TC_ORDER.forEach(function(k){var x=R.r[k];if(!x)return;if(!best||(best.thin&&x.n>=10&&!x.prov))best={k:k,r:x.r,n:x.n,thin:x.n<10||x.prov}});return best}
-function applyRating(r){r=Math.round(r);store.set("ot_elo",r);store.set("ot_hr",r);if(!store.get("ot_pn",0))store.set("ot_prate",r);
-  LVSEL=lvFromR(r);store.set("ot_lv",LVSEL);var g=$("#gCur");if(g){g.value=r;var gg=$("#gGoal");if(gg&&(+gg.value<=r||!store.get("ot_goal",null)))gg.value=goalRating(r)}if($("#goalOut"))$("#goalOut").innerHTML="";drawBegin()}
+// keep = leave the Learn level the member is on
+function applyRating(r,keep){r=Math.round(r);store.set("ot_elo",r);store.set("ot_hr",r);if(!store.get("ot_pn",0))store.set("ot_prate",r);
+  if(!keep){LVSEL=lvFromR(r);store.set("ot_lv",LVSEL)}var g=$("#gCur");if(g){g.value=r;var gg=$("#gGoal");if(gg&&(+gg.value<=r||!store.get("ot_goal",null)))gg.value=goalRating(r)}if($("#goalOut"))$("#goalOut").innerHTML="";drawBegin()}
 function ratingsPanel(R){var m=mainRating(R),site=R.site==="lichess"?"Lichess":"Chess.com",L=levels()[lvFromR(m.r)-1];
   var chips=TC_ORDER.filter(function(k){return R.r[k]}).map(function(k){var x=R.r[k];return '<span style="display:inline-flex;gap:6px;align-items:baseline;border:1px solid '+(k===m.k?'var(--text)':'var(--line)')+';border-radius:8px;padding:4px 10px;font-size:15px">'+TC_NAMES[k]+' <b class="num">'+x.r+'</b><small style="color:var(--mute)">'+x.n+' games</small></span>'}).join("");
   return '<div class="panel"><h2>Your '+site+' ratings</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px">'+chips+'</div><p>We train from your <b>'+TC_NAMES[m.k]+' '+m.r+'</b>'+(m.thin?' (only a few games, so it may move a lot)':'')+'. That puts you in <b>'+esc(L.name)+'</b>, and it\'s now the starting point in your goal planner.</p>'+beginBtn()+'</div>'}
@@ -2578,7 +2616,7 @@ function runLeaks(){
     if(!col){skipped++;return}
     used++;var myElo=+(col==="w"?h.WhiteElo:h.BlackElo),when=(h.UTCDate||h.Date||"")+" "+(h.UTCTime||h.Time||"");if(myElo>100&&(eloSeen===null||when>=eloWhen)){eloSeen=myElo;eloWhen=when}
     var res=h.Result||"",lost=(col==="w"&&res==="0-1")||(col==="b"&&res==="1-0");if(lost)losses++;
-    var keys=[],start=gm.sans.slice(0,30);if(!h.FEN)bookPlay(start,function(k){keys.push(k)});
+    var start=gm.sans.slice(0,30),keys=gameKeys(gm);
     for(var i=0;i<keys.length;i++){
       var k=keys[i],node=TREE[k];if(!node)break;
       var san=ms(start[i]);
@@ -2605,8 +2643,8 @@ function runLeaks(){
   if(opp.length){html+='<div class="panel"><h2>Where opponents surprised you</h2><p>These are places an opponent played an unusual move. Study what they played and how you responded.</p>';opp.slice(0,8).forEach(function(r){html+='<div class="leak"><div><b>'+esc(r.move)+'</b> on move '+Math.ceil(r.ply/2)+'<br><small>Seen '+r.n+'× · you lost '+r.lost+' · usual moves here: '+r.ok.map(esc).join(", ")+'</small></div></div>'});html+='</div>'}
   html+='<div class="panel"><h2>Find my blunders</h2><p>Stockfish checks every move you made in these games (up to your last 12) and saves the positions where you lost 2 pawns or more. Then you can practice finding the better move.</p><button class="btn primary" id="scanBl">Find my blunders</button><div class="prog" id="blProg" hidden><i></i></div><div id="blOut"></div></div>';
   var RT=store.get("ot_ratings",null),official=RT&&RT.u&&RT.u.toLowerCase()===uname&&mainRating(RT);
-  if(official){applyRating(official.r);html=ratingsPanel(RT)+html}
-  else if(eloSeen&&uname!=="demo"){applyRating(eloSeen);html='<div class="panel"><p>Your rating from your latest game: <b>'+eloSeen+'</b>. We use it to pick your level, your goal plan and what you train next.</p>'+beginBtn()+'</div>'+html}
+  if(official){rateTake(official.r,true);html=ratingsPanel(RT)+html}
+  else if(eloSeen&&uname!=="demo"){rateTake(eloSeen,false);html='<div class="panel"><p>Your rating from your latest game: <b>'+eloSeen+'</b>. We use it to pick your level, your goal plan and what you train next.</p>'+beginBtn()+'</div>'+html}
   GR.games=grParse(txt,uname);html=grListHtml(GR.games)+html;
   out.innerHTML=html;
   window.__leaks=list;
@@ -6715,6 +6753,7 @@ function dpRule(){var h=dpHabits()[0];return DP_IF[h]||"If my opponent just move
 /* ---- yesterday's games: fetch once a day, check them in the background ---- */
 function dpSites(){var a=cnLoad();return ["lichess","chesscom"].filter(function(s){return a[s]}).map(function(s){return [s,a[s]]})}
 async function dpFetch(s,u){
+  if(CNI.f&&CNI.k===cnKey(s,u)&&Date.now()-CNI.f.at<6e5)try{return await CNI.f}catch(e){if(e.say)return ""} /* the automatic import already has them */
   if(s==="lichess"){var r=await fetch("https://lichess.org/api/games/user/"+encodeURIComponent(u)+"?since="+(Date.now()-8*DAYMS)+"&max=60&moves=true&tags=true&clocks=true&evals=false&opening=true",{headers:{Accept:"application/x-chess-pgn"}});if(!r.ok)throw new Error("status "+r.status);return r.text()}
   // Chess.com keeps one file a month; early in a month the last week reaches into the one before
   var now=new Date(),ago=new Date(Date.now()-8*DAYMS),ms=[now],txt="";if(ago.getUTCMonth()!==now.getUTCMonth())ms.push(ago);
@@ -6827,6 +6866,37 @@ var DP_NAR=window.matchMedia?matchMedia("(max-width:899px)"):{matches:false};
 homeRender=(function(o){return function(){var x=o.apply(this,arguments);try{var w=$("#weekPlan"),row=$("#dailyCard"),rm=document.querySelector("#runPanel .rg-main");if(row)row.hidden=!!w;
     if(w){var h=document.querySelector("#runPanel .climb-h");w.outerHTML=dpCardHTML();w=$("#weekPlan");if(DP_NAR.matches&&h)h.insertAdjacentElement("afterend",w);if(rm)rm.hidden=!dailyDoneToday()}
     dpMaybe()}catch(e){}return x}})(homeRender);
+
+/* ================= Prompt 21: your games and rating update by themselves =================
+   On opening, and on coming back after 5 minutes or more, a member's linked name is imported again without a tap: the same import Review
+   uses (cnImport above), so Review opens with the games listed and the daily plan reuses them. It never runs in the middle of something.
+   Test hook: nothing runs in test.html unless window.__AI_AUTO is set before the page starts. */
+var AI={t:0,last:0,GAP:3e5};
+function aiBusy(){try{if(["tab-play","tab-puzzles","tab-basics","tab-endg","tab-explorer","tab-skills","tab-goal","gReview"].some(function(id){var e=document.getElementById(id);return e&&!e.hidden}))return true;
+  var bl=$("#blProg");return $("#trainer").classList.contains("on")||!!(bl&&!bl.hidden)||(REV_EDIT&&!$("#tab-leaks").hidden)}catch(e){return false}}
+function aiDue(){return state.pro&&!!SETUP&&!!cnSite()&&!CNI.p&&document.visibilityState!=="hidden"&&Date.now()-AI.last>AI.GAP}
+async function aiRun(){clearTimeout(AI.t);if((window.__OT_TEST&&!window.__AI_AUTO)||!aiDue())return;
+  try{await Promise.race([SYNC_P,gstSleep(6000)])}catch(e){} /* progress from another device comes first */
+  if(!aiDue())return;if(aiBusy()){AI.t=setTimeout(aiRun,3000);return}
+  AI.last=Date.now();var a=cnLoad(),s=cnSite(a),r0=curRating(),g0=CNI.pgn;await cnImport({s:s,u:a[s]});
+  if(CNI.pgn!==g0&&dpGet().st==="none")dpPut({at:0}); /* "nothing new yet" may no longer be true */
+  if($("#tab-home").hidden)return;if(curRating()!==r0&&!TOUR)homeRender();else{rateSrc();dpMaybe()}}
+function aiSoon(ms){clearTimeout(AI.t);AI.t=setTimeout(aiRun,ms)}
+// the line under your rating: whose number it is and when it was last checked
+function aiAgo(t){var m=Math.round((Date.now()-t)/6e4);return m<2?"just now":m<60?m+" minutes ago":m<120?"an hour ago":m<1440?Math.floor(m/60)+" hours ago":"on "+new Date(t).toLocaleDateString("en-US",{month:"long",day:"numeric"})}
+function rateSrcText(){var s=cnSite(),u=cnLoad()[s],R=store.get("ot_ratings",null),r=curRating();if(!s||!r)return "";
+  var m=R&&cnKey(R.site,R.u)===cnKey(s,u)?mainRating(R):null;if(!m)return CNI.bad;
+  var n=cnName(s),k=TC_NAMES[m.k].toLowerCase(),t=aiAgo(R.at);if(CNI.bad)return CNI.bad+" Last checked "+t+".";
+  return Math.round(r)===m.r?"Your "+n+" "+k+" rating, checked "+t+".":n+" "+k+": "+m.r+", checked "+t+". Your puzzles count here too."}
+function rateSrc(){var h=document.querySelector("#runPanel .climb-h"),e=$("#rateSrc"),t=h&&!dpFirstLesson()?rateSrcText():"";if(!t){if(e)e.remove();return}
+  if(!e){e=document.createElement("p");e.id="rateSrc";var p=h.querySelector("p");if(p)p.insertAdjacentElement("afterend",e);else h.appendChild(e)}if(e.textContent!==t)e.textContent=t}
+homeRender=(function(o){return function(){var x=o.apply(this,arguments);try{rateSrc();aiSoon(900)}catch(e){}return x}})(homeRender);
+// ten games at most are checked in the background until someone opens Review or Your stats
+gstQueue=(function(o){return function(){var n=o.apply(this,arguments);CNI.rest=CNI.cap&&GST.q.length>10;if(CNI.rest){GST.q.length=10;n=10}return n}})(gstQueue);
+showTab=(function(o){return function(t){var x=o.apply(this,arguments);if(t==="leaks"||t==="stats"){if(CNI.rest&&!GST.user&&gstQueue(GR.games))gstStart();if(t==="leaks")aiSoon(300)}return x}})(showTab);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"){rateSrc();aiSoon(600)}});window.addEventListener("online",function(){if(CNI.bad)AI.last=0;aiSoon(600)});
+setInterval(function(){if(document.visibilityState!=="hidden"&&!$("#tab-home").hidden)rateSrc()},60000);aiSoon(900);
+if(window.__OT_TEST)window.__ai={run:aiRun,st:AI,cni:CNI,gst:GST};
 if(DP_NAR.addEventListener)DP_NAR.addEventListener("change",function(){if(!$("#tab-home").hidden)homeRender()});
 // the tour's Today's 10 stop points at the plan when it's there
 tourSteps=(function(o){return function(){var s=o.apply(this,arguments);if($("#weekPlan"))s.forEach(function(x){if(x.sel==="#dailyCard"){x.sel="#weekPlan";x.t="Today's plan";x.d="Ten positions a day: mistakes from yesterday's games, ones you keep making, and a few puzzles."}});return s}})(tourSteps);
@@ -7057,6 +7127,7 @@ a.lg{padding:12px 8px;margin:-12px -6px}
 .lnk:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 .climb2 .rg{padding-bottom:14px}.climb2 .rg.full{padding-bottom:18px}
 .climb-h .cl-dip{margin-top:12px}
+.climb-h #rateSrc{font-size:13px;margin-top:4px;text-wrap:balance}
 .wp-boost{color:var(--text);border-color:var(--line)}
 #goBtn:not(.primary){min-height:48px;font-size:15px;border-radius:12px}
 body:has(#tab-basics:not([hidden]) #bLesson:not([hidden])) #homeBtn{display:none}

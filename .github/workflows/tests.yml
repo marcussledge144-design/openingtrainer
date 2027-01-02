@@ -95,6 +95,10 @@ jobs:
         run: python tests/plan.py 8765
       - name: Signing in and passwords
         run: python tests/signin.py 8765
+      - name: One account on two devices
+        run: python tests/sync.py 8765
+      - name: Games and rating update by themselves
+        run: python tests/autoimport.py 8765
       - name: Accessibility spot-check
         run: python tests/a11y.py 8765
       - name: Node for the payment handler tests
