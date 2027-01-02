@@ -85,11 +85,13 @@ with sync_playwright() as p:
     t = pg.evaluate("[document.documentElement.dataset.theme,JSON.parse(localStorage.ot_setup).theme]"); check("the theme on screen is the one that's saved", t[0] == t[1], t)
     pg.click("#gearBtn"); pg.click('#setup [data-lv="advanced"]'); pg.click("#setupDone"); pg.wait_for_timeout(300); n = pg.evaluate("__p.curLv()")
     check("choosing Advanced moves your level up", n > lv, (lv, n))
-    pg.context.close(); pg = page(390, 844)
-    plan = lambda: pg.evaluate("()=>[localStorage.ot_mins||null,(document.querySelector('.wp-th')||{}).innerText||'']")
-    pg.click("#gearBtn"); pg.click('#setup [data-sd="1"]'); pg.click('#setup [data-sd="1"]'); s30 = txt(pg, "#setup"); pg.click("#setupDone"); pg.wait_for_timeout(300); big = plan()
-    pg.click("#gearBtn"); [pg.click('#setup [data-sd="-1"]') for _ in range(4)]; pg.click("#setupDone"); pg.wait_for_timeout(300); small = plan()
-    check("time a day can be changed in Settings and changes the plan", "30+ min" in s30 and big[0] == "30" and small[0] == "5" and big[1] and big[1] != small[1], (big, small)); pg.context.close()
+    pg.context.close()
+    for wd, day in (("Thursday", 31), ("Friday", 32)):  # the plan has a slow game on some weekdays only, so compare its minutes, not its length
+        pg = page(390, 844, at=dt.datetime(2026, 12, 1, 20, 0, tzinfo=dt.timezone.utc) + dt.timedelta(days=day - 1))
+        plan = lambda: pg.evaluate("()=>[localStorage.ot_mins||null,((document.querySelector('.wp-th')||{}).parentElement||{}).innerText||'']")
+        pg.click("#gearBtn"); pg.click('#setup [data-sd="1"]'); pg.click('#setup [data-sd="1"]'); s30 = txt(pg, "#setup"); pg.click("#setupDone"); pg.wait_for_timeout(300); big = plan()
+        pg.click("#gearBtn"); [pg.click('#setup [data-sd="-1"]') for _ in range(4)]; pg.click("#setupDone"); pg.wait_for_timeout(300); small = plan()
+        check("time a day can be changed in Settings and changes the plan (%s)" % wd, "30+ min" in s30 and big[0] == "30" and small[0] == "5" and big[1] and big[1] != small[1], (big, small)); pg.context.close()
     # signing in to another account without Pro: the last person's numbers are gone and the message explains why
     far = int(time.time() * 1000) + 10 ** 8; C = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*"}
     def fake(r):

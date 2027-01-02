@@ -56,6 +56,6 @@ Can't be checked from a cloud sandbox (the site is often blocked there). After p
 Every push and pull request: build, check the committed `index.html` matches the build, then `smoke.py --strict` (fails on any blocker, major or minor), `migrate.py`, `launch.py`, `p19.py --quick`. About 7 minutes. On failure the report and screenshots are attached to the run as `test-report`. Cloudflare deploys `main` on its own, so CI does not block a deploy: wait for a green run on the branch before pushing to `main`.
 
 ## Payment handlers
-`python tests/freeze.py` imports three games and opens one, and fails if the page can't react to a tap for 2 seconds. `node tests/book.mjs` checks that `bookPlay()`, the fast reader behind the book moves, matches chess.js on every opening line (20 seconds). Never replay all openings with `new Chess()`: it took 21 seconds and froze the page (fixed Dec 31).
+`python tests/freeze.py` imports 120 games and opens one, and fails if the page can't react to a tap for 2 seconds. `node tests/book.mjs` checks that `bookPlay()`, the fast reader behind the book moves, matches chess.js on every opening line, and that `gameRead()`, which reads imported games, gives the same tags and moves as chess.js on whole games (25 seconds). Never replay all openings with `new Chess()`: it took 21 seconds and froze the page (fixed Dec 31).
 
 `node tests/webhooks.mjs` runs `stripe-webhook` and `revenuecat-webhook` against a fake Stripe and a fake database (Node 23.2 or newer). Run it before deploying either function. CI runs it on every push.

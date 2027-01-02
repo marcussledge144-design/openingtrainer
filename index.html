@@ -3863,12 +3863,12 @@ function deepWhy(fen,san,note,book){
 /* ---------- recent games, newest first, and a move-by-move review of each one ---------- */
 var GR={games:[],cur:null,i:0,an:{},showBest:false,job:0};
 function grParse(txt,uname){
-  var out=[];splitGames(txt).forEach(function(p){var c=new Chess();if(!c.load_pgn(p))return;var h=c.header(),w=(h.White||""),b=(h.Black||""),col=w.toLowerCase()===uname?"w":b.toLowerCase()===uname?"b":null;if(!col)return;
+  var out=[];splitGames(txt).forEach(function(p){var gm=gameRead(p);if(!gm)return;var h=gm.h,w=(h.White||""),b=(h.Black||""),col=w.toLowerCase()===uname?"w":b.toLowerCase()===uname?"b":null;if(!col)return;
     var res=h.Result||"*",won=(col==="w"&&res==="1-0")||(col==="b"&&res==="0-1"),lost=(col==="w"&&res==="0-1")||(col==="b"&&res==="1-0");
     var op=h.Opening||"";if(!op&&h.ECOUrl){op=decodeURIComponent(h.ECOUrl.split("/").pop()||"").replace(/-/g," ").replace(/\s\d.*$/,"")}
     var tc=h.TimeControl||"";if(/^\d+\+\d+$/.test(tc)){var a=tc.split("+");tc=Math.round(+a[0]/60)+"+"+a[1]}else if(/^\d+$/.test(tc))tc=Math.round(+tc/60)+" min";else if(/^1\/\d+$/.test(tc))tc="Daily";
     var d=(h.UTCDate||h.Date||"").replace(/\./g,"-"),t=h.UTCTime||h.EndTime||"";
-    out.push({pgn:p,col:col,me:col==="w"?w:b,opp:col==="w"?b:w,oppElo:col==="w"?h.BlackElo:h.WhiteElo,myElo:col==="w"?h.WhiteElo:h.BlackElo,res:won?"W":lost?"L":"D",opening:op,tc:tc,date:d,when:d+" "+t,moves:c.history().length,site:h.Site||"",eco:h.ECO||""})});
+    out.push({pgn:p,col:col,me:col==="w"?w:b,opp:col==="w"?b:w,oppElo:col==="w"?h.BlackElo:h.WhiteElo,myElo:col==="w"?h.WhiteElo:h.BlackElo,res:won?"W":lost?"L":"D",opening:op,tc:tc,date:d,when:d+" "+t,moves:gm.sans.length,site:h.Site||"",eco:h.ECO||""})});
   out.sort(function(a,b){return a.when<b.when?1:a.when>b.when?-1:0});
   return out}
 function grDate(d){if(!d||!/^\d{4}-\d{2}-\d{2}/.test(d))return d||"";var x=new Date(d+"T12:00:00Z");return x.toLocaleDateString(undefined,{month:"short",day:"numeric"})}
@@ -4074,6 +4074,16 @@ function bookPlay(sans,at){
       [[56,"Q"],[63,"K"],[0,"q"],[7,"k"]].forEach(function(z){if(f===z[0]||t===z[0])ca=ca.replace(z[1],"")})}
     w=!w}
   return key()}
+/* Reads one imported game: {h: its tags, sans: its moves}, or null. Ordinary games go through bookPlay; anything else (chess
+   variants, set-up positions, notes with side lines, text it can't follow) goes through chess.js, which takes 20 times longer
+   and locked the page for seconds on a big import. tests/book.mjs checks that both give the same answer. */
+function gameRead(p){
+  var x=/^((?:\[[A-Z][A-Za-z]* ".*"\]\n)+)\n([\s\S]+)$/.exec(p),h={},c;
+  if(x){x[1].trim().split("\n").forEach(function(l){var t=/^\[([A-Za-z]+) "(.*)"\]$/.exec(l);h[t[1]]=t[2]});
+    if(!h.FEN&&!h.SetUp&&(!h.Variant||/^standard$/i.test(h.Variant))){
+      var v=x[2].replace(/\{[^}]*\}/g," ").replace(/\d+\.(\.\.)?/g," ").trim().split(/\s+/);
+      if(/^(1-0|0-1|1\/2-1\/2|\*)$/.test(v[v.length-1])){v.pop();if(v.length&&!/[!?]/.test(v.join(""))&&bookPlay(v,function(){}))return {h:h,sans:v}}}}
+  c=new Chess();return c.load_pgn(p)?{h:c.header(),sans:c.history()}:null}
 function bookLoad(){if(BOOK)return Promise.resolve(BOOK);if(BOOKP)return BOOKP;
   BOOKP=getJSON("openings-db.json").then(function(d){var pos={},nm={};
     d.forEach(function(x){var k=bookPlay(x[2].split(" "),function(k0,san){var p0=pos[k0]=pos[k0]||{};p0[san]=(p0[san]||0)+1});
@@ -4709,26 +4719,25 @@ function runLeaks(){
   if(!uname){out.innerHTML='<div class="panel"><p>Enter your username so the trainer knows which side is yours.</p></div>';return}
   var games=splitGames(txt),eloSeen=null,eloWhen="",used=0,skipped=0,leftBook=0,oppLeft=0,losses=0,leaks={},oppLeaks={};
   games.forEach(function(p){
-    var c=new Chess();if(!c.load_pgn(p)){skipped++;return}
-    var h=c.header(),w=(h.White||"").toLowerCase(),b=(h.Black||"").toLowerCase(),col=w===uname?"w":b===uname?"b":null;
+    var gm=gameRead(p);if(!gm){skipped++;return}
+    var h=gm.h,w=(h.White||"").toLowerCase(),b=(h.Black||"").toLowerCase(),col=w===uname?"w":b===uname?"b":null;
     if(!col){skipped++;return}
     used++;var myElo=+(col==="w"?h.WhiteElo:h.BlackElo),when=(h.UTCDate||h.Date||"")+" "+(h.UTCTime||h.Time||"");if(myElo>100&&(eloSeen===null||when>=eloWhen)){eloSeen=myElo;eloWhen=when}
     var res=h.Result||"",lost=(col==="w"&&res==="0-1")||(col==="b"&&res==="1-0");if(lost)losses++;
-    var hist=c.history({verbose:true}),g=new Chess();
-    for(var i=0;i<hist.length&&i<30;i++){
-      var k=fkey(g.fen()),node=TREE[k];if(!node)break;
-      var san=ms(hist[i].san);
+    var keys=[],start=gm.sans.slice(0,30);if(!h.FEN)bookPlay(start,function(k){keys.push(k)});
+    for(var i=0;i<keys.length;i++){
+      var k=keys[i],node=TREE[k];if(!node)break;
+      var san=ms(start[i]);
       if(!node[san]){
-        var mover=hist[i].color,rec={fen:g.fen(),move:san,ok:Object.keys(node),color:mover,n:0,lost:0,ply:i+1};
+        var mover=i%2?"b":"w",rec={sans:start.slice(0,i),move:san,ok:Object.keys(node),color:mover,n:0,lost:0,ply:i+1};
         var bucket=(mover===col)?leaks:oppLeaks,id=k+"|"+san;
         if(mover===col)leftBook++;else oppLeft++;
         bucket[id]=bucket[id]||rec;bucket[id].n++;if(lost)bucket[id].lost++;
         break;
       }
-      g.move(hist[i]);
     }
   });
-  if(!used){var names={};games.forEach(function(p){var c=new Chess();if(c.load_pgn(p)){var h=c.header();if(h.White)names[h.White]=1;if(h.Black)names[h.Black]=1}});var nl=Object.keys(names).slice(0,6);
+  if(!used){var names={};games.forEach(function(p){var gm=gameRead(p);if(gm){var h=gm.h;if(h.White)names[h.White]=1;if(h.Black)names[h.Black]=1}});var nl=Object.keys(names).slice(0,6);
     out.innerHTML='<div class="panel"><h2>We couldn\'t find you in these games</h2><p>None of the '+games.length+' game'+(games.length===1?'':'s')+' has a player called “'+esc($("#uname").value.trim())+'”.'+(nl.length?' Players found:':' The text may not be in PGN format.')+'</p>'+(nl.length?'<div class="btns">'+nl.map(function(n){return '<button class="btn" data-useu="'+esc(n)+'">Use '+esc(n)+'</button>'}).join("")+'</div>':'')+'</div>';return}
   var list=Object.keys(leaks).map(function(k){return leaks[k]}).sort(function(a,b){return b.n-a.n||b.lost-a.lost});
   var opp=Object.keys(oppLeaks).map(function(k){return oppLeaks[k]}).sort(function(a,b){return b.n-a.n||b.lost-a.lost});
@@ -4737,7 +4746,7 @@ function runLeaks(){
   if(skipped)html+='<p>'+pl(skipped,"game")+' skipped (your name wasn\'t in it, or the text couldn\'t be read).</p>';
   html+='<h2 style="margin-top:14px">Your most repeated mistakes</h2>';
   if(!list.length)html+='<p>No repeated opening mistakes found. Good sign, or your games leave the known openings early.</p>';
-  list.slice(0,12).forEach(function(r,idx){html+=leakRow(r,idx,true)});
+  list.slice(0,12).forEach(function(r,idx){var g=new Chess();r.sans.forEach(function(m){g.move(m)});r.fen=g.fen();html+=leakRow(r,idx,true)});
   html+='</div>';
   if(opp.length){html+='<div class="panel"><h2>Where opponents surprised you</h2><p>These are places an opponent played an unusual move. Study what they played and how you responded.</p>';opp.slice(0,8).forEach(function(r){html+='<div class="leak"><div><b>'+esc(r.move)+'</b> on move '+Math.ceil(r.ply/2)+'<br><small>Seen '+r.n+'× · you lost '+r.lost+' · usual moves here: '+r.ok.map(esc).join(", ")+'</small></div></div>'});html+='</div>'}
   html+='<div class="panel"><h2>Find my blunders</h2><p>Stockfish checks every move you made in these games (up to your last 12) and saves the positions where you lost 2 pawns or more. Then you can practice finding the better move.</p><button class="btn primary" id="scanBl">Find my blunders</button><div class="prog" id="blProg" hidden><i></i></div><div id="blOut"></div></div>';

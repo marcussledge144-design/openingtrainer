@@ -1,5 +1,5 @@
 """Importing games and opening one must never lock up the page. (Dec 31: both replayed every opening line with chess.js and
-froze it for 21 and 12 seconds.) Measures the longest time the page can't react to a tap.
+froze it for 21 and 12 seconds. Jan 1: reading 80 imported games with chess.js took 5 more; Chess.com sends three whole months.) Measures the longest time the page can't react to a tap.
 Run: python tests/freeze.py [port]
 """
 import sys
@@ -9,10 +9,11 @@ LIMIT = 2000  # ms; about 200 on a normal computer, more on a busy test server
 GAMES = [("Rival1", "tester", "0-1", "e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Bc5 d3 d6 Be3 Bxe3 fxe3 O-O Nd5 Nxd5 exd5 Ne7 Qe2 c6 dxc6 bxc6 c3 d5 Bb3 e4"),
          ("tester", "Rival2", "1-0", "e4 c6 f4 d5 exd5 cxd5 Nf3 Bg4 Be2 Nf6 O-O e6 d4 Nc6 Nc3 a6 Ne5 Bxe2 Qxe2 Nxd4 Qd3 Bc5"),
          ("Rival3", "tester", "1-0", "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 Nxd5")]
+GAMES *= 40  # 120 games, about what an active player brings in
 def pgn(i, g):
     m = " ".join(("%d. %s" % (k // 2 + 1, x) if k % 2 == 0 else x) for k, x in enumerate(g[3].split()))
     tags = [("Event", "rated game"), ("Site", "https://lichess.org/test%04d" % i), ("Date", "2026.12.31"), ("White", g[0]), ("Black", g[1]), ("Result", g[2]),
-            ("UTCDate", "2026.12.31"), ("UTCTime", "09:0%d:00" % i), ("WhiteElo", "1300"), ("BlackElo", "1300"), ("Variant", "Standard"), ("TimeControl", "600+0")]
+            ("UTCDate", "2026.12.31"), ("UTCTime", "%02d:%02d:00" % (i // 60, i % 60)), ("WhiteElo", "1300"), ("BlackElo", "1300"), ("Variant", "Standard"), ("TimeControl", "600+0")]
     return "\n".join('[%s "%s"]' % t for t in tags) + "\n\n" + m + " " + g[2] + "\n\n\n"
 fails = []
 def check(name, ok, info=""):
