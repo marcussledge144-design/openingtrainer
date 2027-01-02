@@ -14,7 +14,7 @@ def game(hours, opp, elo, tc="600", extra="", me="Me"):
     return '[Event "Rated game"]\n[Site "x"]\n[White "%s"]\n[Black "%s"]\n[Result "1-0"]\n[UTCDate "%s"]\n[UTCTime "%s"]\n[WhiteElo "%s"]\n[BlackElo "830"]\n[TimeControl "%s"]\n[EndDate "%s"]\n[EndTime "%s"]\n%s\n%s 1-0' % (me, opp, d, h, elo, tc, d, h, extra, MOVES)
 OK = {"Access-Control-Allow-Origin": "*"}
 class Lichess:
-    def __init__(s, rapid=870, games=None, n=40): s.rapid, s.games, s.n, s.asked, s.down, s.gone, s.hold, s.held = rapid, games or [game(1, "newfriend", 862), game(30, "older", 820)], n, [], False, False, False, []
+    def __init__(s, rapid=870, games=None, n=40): s.rapid, s.games, s.n, s.asked, s.down, s.gone, s.hold, s.held, s.shy = rapid, games or [game(1, "newfriend", 862), game(30, "older", 820)], n, [], False, False, False, [], False
     def __call__(s, r):
         s.asked.append("games" if "/games/" in r.request.url else "rating")
         if s.hold: s.held.append(r); return
@@ -23,7 +23,7 @@ class Lichess:
         u = r.request.url
         if s.down: return r.abort()
         if s.gone: return r.fulfill(status=404, body="{}", headers=OK)
-        if "/games/" in u: return r.fulfill(status=200, body="\n\n".join(s.games), headers=OK)
+        if "/games/" in u: return r.fulfill(status=404 if s.shy else 200, body="\n\n".join(s.games), headers=OK)
         r.fulfill(status=200, body=json.dumps({"perfs": {"rapid": {"rating": s.rapid, "games": s.n}, "blitz": {"rating": 700, "games": 90}}}), headers=OK)
     def release(s): h, s.held, s.hold = s.held, [], False; [s.answer(r) for r in h]
     def n_games(s): return s.asked.count("games")
@@ -41,12 +41,12 @@ def rated(site, r, hours=20, u="Me"): return {"ot_ratings": {"site": site, "u": 
 
 with sync_playwright() as pw:
     b = pw.chromium.launch(); errs = []
-    def page(li=None, cc=None, auto=True, dp=False, pro=True, w=390, wait=True, **kw):
+    def page(li=None, cc=None, auto=True, dp=False, tour=False, pro=True, w=390, wait=True, **kw):
         c = b.new_context(viewport={"width": w, "height": 844}, service_workers="block"); p = c.new_page(); p.set_default_timeout(9000); p.on("pageerror", lambda e: errs.append(str(e)))
         p.route("https://*.supabase.co/**", cc or (lambda r: r.abort())); p.route("https://lichess.org/**", li or (lambda r: r.abort()))
         o = {"ot_setup": {"style": "classic", "level": "intermediate", "sound": False, "theme": "light"}, "ot_trialseen": "1", "ot_tour": "1", "ot_pro": pro, "ot_hr": 820, "ot_elo": 820, "ot_goal": 1250, "ot_lv": 9, "ot_mins": 10}; o.update(kw)
         p.goto(URL); p.evaluate("o=>{localStorage.clear();for(const k in o)localStorage.setItem(k,JSON.stringify(o[k]))}", o)
-        if auto: p.add_init_script("window.__AI_AUTO=1;" + ("window.__DP_AUTO=1;" if dp else ""))
+        if auto: p.add_init_script("window.__AI_AUTO=1;" + ("window.__DP_AUTO=1;" if dp else "") + ("window.__TOUR_TEST=1;" if tour else ""))
         p.reload(); p.wait_for_function("window.__t&&window.__p")
         if wait: p.wait_for_timeout(2600)
         return p
@@ -81,7 +81,11 @@ with sync_playwright() as pw:
     li.down = False; p.evaluate("__t.showTab('home')"); p.evaluate("()=>{window.dispatchEvent(new Event('online'))}"); p.wait_for_timeout(2200); check("back online: it tries again at once", "870" in home(p) and "just now" in src(p), (home(p), src(p))); shut(p)
     li = Lichess(); li.gone = True; p = page(li, **LI, **rated("lichess", 820)); check("a name that no longer exists says so", src(p).startswith("No Lichess user named Me."), src(p)); shut(p)
 
+    li = Lichess(); li.shy = True; p = page(li, **LI, **rated("lichess", 820)); check("a rating but no games (Lichess does this to browsers it takes for robots): the name isn't called wrong", "870" in home(p) and src(p) == "Your Lichess rapid rating, checked just now.", (home(p), src(p))); shut(p)
+
     # never in the way
+    li = Lichess(); li.hold = True; p = page(li, tour=True, ot_tour=None, **LI, **rated("lichess", 820)); up = p.is_visible("#tour"); li.release(); p.wait_for_timeout(1200); a = home(p); p.click("[data-tour=skip]"); p.wait_for_timeout(900)
+    check("the welcome tour is open: Home is redrawn once it's closed", up and "820" in a and "870" in home(p), (up, a, home(p))); shut(p)
     li = Lichess(); p = page(li, wait=False, **LI, **rated("lichess", 820)); p.evaluate("__t.showTab('puzzles')"); p.wait_for_timeout(2500); a = list(li.asked); p.evaluate("__t.showTab('home')"); p.wait_for_timeout(2600)
     check("busy when it opens: waits, then updates on Home", a == [] and "870" in home(p), (a, home(p))); shut(p)
     li = Lichess(); li.hold = True; p = page(li, **LI, **rated("lichess", 820)); p.evaluate("__t.showTab('puzzles')"); li.release(); p.wait_for_timeout(1200); v = p.evaluate("document.querySelector('#pgnIn').value.length"); p.evaluate("__t.showTab('home')"); p.wait_for_timeout(2300)
