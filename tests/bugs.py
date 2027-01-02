@@ -134,6 +134,18 @@ with sync_playwright() as p:
     pg = page(390, 844); pg.evaluate("__t.showTab('puzzles')"); pg.wait_for_timeout(300); pg.evaluate("document.querySelector('#pSet [data-s=trap]').click()"); pg.wait_for_timeout(300); foc = lambda: pg.evaluate("[document.activeElement.id,!!document.activeElement.closest('#pBtns')]")
     pg.focus("#pHint"); pg.keyboard.press("Enter"); pg.wait_for_timeout(200); f1 = foc(); pg.focus("#pShow"); pg.keyboard.press("Enter"); pg.wait_for_timeout(200); f2 = foc()
     check("Hint and Show answer keep your place on the keyboard", f1 == ["pHint", True] and f2[1], (f1, f2)); pg.context.close()
+    # an iPhone zooms the page in when a text box under 16px is tapped, and the app can't be pinched back out (found by Marcus, Jan 1, 2027)
+    for native in (False, True):
+        c = b.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True, service_workers="block"); pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.route("https://*.supabase.co/**", lambda r: r.abort())
+        if native: pg.add_init_script("window.Capacitor={isNativePlatform:()=>true,Plugins:{}}")
+        pg.goto(URL); pg.evaluate("s=>{localStorage.clear();for(const k in s)localStorage.setItem(k,s[k])}", SEED); pg.reload(); pg.wait_for_function("()=>!!window.__t"); pg.wait_for_timeout(600)
+        small = pg.evaluate("""()=>{const out={},seen=new Set();const scan=w=>document.querySelectorAll('input,select,textarea').forEach(x=>{if(/checkbox|radio|range|hidden|file|button/.test(x.type))return;const f=parseFloat(getComputedStyle(x).fontSize),k=x.id||x.getAttribute('aria-label')||x.className;seen.add(k);if(f<16)out[k]=f});
+          scan();try{__t.acctOpen('x')}catch(e){}scan();
+          const d=document.createElement('div');d.innerHTML='<input class="in" id="acEmail2"><input class="in" id="tiCode2"><input class="in ob-in" id="obUser2"><select class="in" id="nRemT2"></select><div class="rp-ren"><input class="in" id="ren2"></div><div class="scroller vrow"><select id="vSel2"></select></div><textarea id="ta2"></textarea>';document.body.appendChild(d);scan();d.remove();
+          return {small:out,n:seen.size,cn:seen.has('cnUser'),vp:document.querySelector('meta[name=viewport]').content,wide:document.documentElement.scrollWidth-innerWidth}}""")
+        check("touch screens: every text box is 16px or more, so iPhones don't zoom in (%s)" % ("app" if native else "website"), not small["small"] and small["cn"] and small["n"] >= 18 and small["wide"] <= 0, small)
+        check("zoom is locked in the app only; the website can still be pinched (%s)" % ("app" if native else "website"), ("maximum-scale=1" in small["vp"]) == native, small["vp"]); c.close()
     check("no page errors", not errs, errs[:4])
     b.close()
 print("FAILS:", fails); sys.exit(1 if fails else 0)

@@ -7710,7 +7710,7 @@ function nMore(){var el=$("#moreBody");if(!NATIVE||!el||el.querySelector("#nMore
     +'<button class="mrow" type="button" id="nLic"><span class="mrow-t"><b>Open-source licences</b><small>The chess engine is Stockfish (GPLv3); see its licence and source</small></span>'+ic("chev")+'</button></div>')}
 if(NATIVE){
   document.documentElement.classList.add("native");
-  (function(){var m=document.querySelector('meta[name="viewport"]');if(m)m.setAttribute("content","width=device-width, initial-scale=1, viewport-fit=cover")})();
+  (function(){var m=document.querySelector('meta[name="viewport"]');if(m)m.setAttribute("content","width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover")})();
   var _nfetch=window.fetch;window.fetch=function(u,o){if(typeof u==="string"&&/^(\.\/)?puzzles\/r2\//.test(u))u=SITE+u.replace(/^\.\//,"");return _nfetch.call(window,u,o)};
   window.open=(function(wo){return function(u){if(u&&/^https?:/i.test(u))return openExt(u);if(u&&/\.html/.test(u))return openExt(SITE+String(u).replace(/^\.?\//,""));return wo.apply(window,arguments)}})(window.open);
   document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";
@@ -9338,6 +9338,9 @@ html[data-theme="dark"] .seg button.on{background:#3a444b}
   #trainer.ol .side>.btns .btn{padding:8px 12px;font-size:16px}#trainer.ol .side>.btns .ol-back{padding:0}
   #trainer.ol .ol-list{position:absolute;z-index:20;top:calc(66px + env(safe-area-inset-top));left:0;right:0;max-height:calc(100svh - 84px);overflow:auto;overscroll-behavior:contain;padding:4px 14px 14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 40px rgba(16,20,24,.18)}
 }
+/* iPhones zoom the whole page in when you tap a text box under 16px, and leave it that way. The app can't be pinched
+   back out, so this left members stuck (Jan 1, 2027). Every box you can type or pick in stays at 16px on touch screens. */
+@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not(#acCode),select,textarea{font-size:16px!important}}
 /* iPhone app (Capacitor) */
 html.native .top{padding-top:max(10px,env(safe-area-inset-top))}
 html.native #demoNote{display:none}
