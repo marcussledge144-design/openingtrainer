@@ -4,8 +4,8 @@ Apple rejected 1.0 (build 4) under Guideline 2.1, "Information Needed". It found
 screen recording from a real iPhone, sent as a reply in App Store Connect and also pasted into the App Review notes.
 
 **Order:** build 1.0.1 (9) is the one to resubmit. It has everything on the website as of `?v=56`: passwords, Today's plan, two-device saving and
-automatic importing. Marcus is filming a new recording on build 9 with the newest iOS (decided Jan 2). The Jan 1 recording stays as a
-backup: it shows build 7 on iOS 27.2.1, and Apple asked for the latest iOS. Then the reply. Don't record or resubmit build 6: importing games
+automatic importing. Marcus chose the Jan 1 recording (decided Jan 2, after the second take missed Apple's purchase window). It shows
+build 7 on iOS 27.2.1, and Apple asked for the latest iOS, so Apple may ask for a newer one. The reply says both plainly. Then the reply. Don't record or resubmit build 6: importing games
 in it freezes the app for 20 seconds or more (found Dec 31 while making the practice video; fixed after build 6 was made). Build 4 sent
 people to Stripe's page to manage their plan, which App Store rule 3.1.1 doesn't allow.
 
@@ -136,6 +136,8 @@ Attached to our reply in App Review. It was recorded on an iPhone and shows this
   whether to send it anyway or update the iPhone and film build 9.
 - Jan 2, later: Marcus is filming a new one. Then Claude checks the whole video, makes a copy under 10 MB, fills in the iOS version, and changes
   the recording paragraph in Apple's saved notes to the one below.
-- Still to do, each with Marcus's yes: open build 9 once on the iPhone, attach the recording, send the reply, resubmit.
+- Done Jan 2: build 9 opened and used on Marcus's iPhone (the second take). Checked again: Apple's saved notes and `reply-final.txt` fit the
+  Jan 1 recording, `recording-for-apple.mp4` (9.2 MB) plays to the end, and the version is set to release by itself once Apple approves.
+- Still to do, with Marcus's yes: attach the recording, send the reply, resubmit.
 - Then attach the recording and send the reply. Marcus says when. Buttons seen on Apple's pages (Dec 31, none pressed): "Update Review" on
   the version page; "Reply to App Review" and "Resubmit to App Review" (gray until something changes) under App Review > the submission.
