@@ -47,6 +47,8 @@ ChessSplits ships by pushing to `main`. Cloudflare (Worker `chesssplits` with st
 | 55 | Jan 2 | 3a2414e | Puzzles work again for signed-in members. Since `?v=54`, solving one while signed in threw an error: no "Nice find", no Next button, no rating change. One variable renamed, plus a test that solves a puzzle while signed in. No new keys. Don't roll back to `?v=54`: the bug returns |
 | 56 | Jan 2 | e2939f5 | One account on two devices: progress from both is combined, never overwritten. Games and rating update by themselves on opening and on coming back after 5 minutes, with a line under the rating saying where it came from and when. Updating no longer resets the Learn level. Big imports no longer freeze a slow phone (2.1 s down to 0.2 s). Privacy page: we check for new games when the app is opened. New device-only key `ot_rev`; `ot_ratings` gains an optional `t`. Rolling back is safe for saved data, but older progress could overwrite newer again. Tabs on an older page and iPhone builds up to 8 don't have the two-device protection |
 
+Ready for the website as `?v=57`, waiting for Marcus's yes: under a puzzle mistake that loses a piece, the line that said "[object Object]" after 12 seconds shows the habit tip again. Everything else in that commit is for the iPhone app.
+
 Waiting for approval (not on `main`): Prompt 18 My repertoire (branch `prompt-18-repertoire`); launch drafts: terms, paywall copy, privacy fixes (branch `launch-drafts`).
 
 ## Rollback plan

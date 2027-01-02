@@ -14,6 +14,12 @@ DAY = int(time.time() // 86400)
 BASE = {"ot_setup": {"style": "classic", "level": "beginner", "sound": False, "theme": "light"},
         "ot_pro": True, "ot_trialseen": "1", "ot_tour": "1",
         "ot_hr": 891, "ot_rhist": [[DAY-21, 700], [DAY-14, 780], [DAY-7, 840], [DAY, 891]], "ot_goal": 1200}
+# yesterday's game for the Home screen (Today's plan): White puts the queen where Black can take it. Lichess is faked, nothing leaves the machine
+def lichess(r):
+    d = time.strftime("%Y.%m.%d", time.gmtime(time.time() - 86400))
+    g = ('[Event "Rated game"]\n[Site "https://lichess.org/shot0001"]\n[White "you"]\n[Black "knightowl"]\n[Result "0-1"]\n[UTCDate "%s"]\n[UTCTime "19:00:00"]\n[WhiteElo "880"]\n[BlackElo "884"]\n[TimeControl "600"]\n\n'
+         '1. e4 e5 2. Qh5 Nc6 3. Nc3 d6 4. Qg5 Qxg5 5. Nf3 Qg6 6. d3 Nf6 7. Be2 Be7 8. O-O O-O 9. h3 Bd7 10. a3 a6 0-1') % d
+    r.fulfill(status=200, headers={"Access-Control-Allow-Origin": "*"}, body=g if "/games/" in r.request.url else json.dumps({"perfs": {"rapid": {"rating": 891, "games": 60}}}))
 def setst(pg, extra=None):
     st = dict(BASE); st.update(extra or {})
     pg.evaluate("s=>{localStorage.clear();for(const k in s)if(s[k]!=null)localStorage.setItem(k,typeof s[k]==='string'?s[k]:JSON.stringify(s[k]))}", st)
@@ -22,7 +28,8 @@ FIND = "(()=>{for(const l of __p.levels()){const i=l.ch[0].lessons.findIndex(s=>
 def shots(pg):
     out = {}
     def snap(name): pg.wait_for_timeout(500); pg.screenshot(path=os.path.join(RAW, name + ".png")); out[name] = 1
-    setst(pg); pg.evaluate("__t.showTab('home')"); snap("home")
+    setst(pg, {"ot_accts": {"lichess": "you", "last": "lichess"}, "ot_lv": 9, "ot_mins": 10, "ot_setup": dict(BASE["ot_setup"], level="intermediate")}); pg.evaluate("__t.unlockApp()"); pg.evaluate("__t.showTab('home')")
+    pg.wait_for_selector("#weekPlan .dp-top", timeout=30000); pg.wait_for_timeout(1500); pg.evaluate("window.scrollTo(0,0)"); snap("home")
     pg.evaluate("__t.showTab('basics')"); pg.wait_for_timeout(600); snap("learn")
     setst(pg, {"ot_intro": None}); node = pg.evaluate(FIND)
     if node:
@@ -50,7 +57,7 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         br = pw.chromium.launch()
         ctx = br.new_context(viewport={"width": 390, "height": 760}, device_scale_factor=3, has_touch=True, is_mobile=True)
-        ctx.add_init_script("window.__INTRO_TEST=true")
+        ctx.add_init_script("window.__INTRO_TEST=true;window.__AI_AUTO=1;window.__DP_AUTO=1"); ctx.route("https://lichess.org/**", lichess); ctx.route("https://*.supabase.co/**", lambda r: r.abort())
         pg = ctx.new_page(); pg.goto(URL); pg.wait_for_timeout(800)
         print(shots(pg))
         br.close()
@@ -61,7 +68,7 @@ SHOTS = [("fork", "See the trick.", "Then find it yourself."),
          ("daily", "Ten positions a day,", "picked for your level."),
          ("safe", "Stop giving", "pieces away."),
          ("ladder", "Checkmates,", "easiest first."),
-         ("home", "Watch your rating", "climb.")]
+         ("home", "Today's plan starts", "with yesterday's games.")]
 FRAME = """<!doctype html><html><head><style>
 @font-face{font-family:R;font-weight:500;src:url(data:font/woff2;base64,%(f5)s)}
 @font-face{font-family:R;font-weight:700;src:url(data:font/woff2;base64,%(f7)s)}

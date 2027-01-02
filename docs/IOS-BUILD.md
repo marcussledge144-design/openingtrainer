@@ -116,7 +116,8 @@ None of these can be done for you: they need your Apple ID, your card or bank de
 | 5 | 1.0.1 | 774882e (tag `ios-v1.0.1`) | The new look, simple opening lessons, 127 openings, bug fixes |
 | 6 | 1.0.1 | ee3abfe (tag `ios-v1.0.1-6`) | 175 openings, the ?v=49 sign-up screens with Apple's own price, Manage plan goes to Apple instead of Stripe. Don't resubmit: importing games freezes it for 20 seconds or more (fixed after this build), and Continue with Apple has no visible edge on the light theme |
 | 7 | 1.0.1 | 4c8060c (tag `ios-v1.0.1-7`) | Importing and opening games no longer freezes the app, Continue with Apple stands out on the light theme. Tapping the username box on the review screen zooms the app in and it stays that way (fixed after this build, 11f7895) |
-| 8 | 1.0.1 | 11f7895 (tag `ios-v1.0.1-8`) | Only the zoom fix on top of build 7. The daily plan isn't in it: the recording for Apple shows build 7's Home. The one to resubmit |
+| 8 | 1.0.1 | 11f7895 (tag `ios-v1.0.1-8`) | Only the zoom fix on top of build 7. The daily plan isn't in it |
+| 9 | 1.0.1 | tag `ios-v1.0.1-9` | Everything on the website at ?v=56: passwords, Today's plan, one account on two devices without losing progress, games and rating that update by themselves, the puzzle fix. Also saves when you leave the app and checks for news when you come back, and the "[object Object]" line under some puzzle mistakes is gone. The one to resubmit |
 
 ### 5. Before you submit for review
 - Test on your iPhone through TestFlight: buy (sandbox, free), Restore purchases, Apple sign-in, Google sign-in, the reminder.

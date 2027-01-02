@@ -3658,7 +3658,7 @@ function pawnHelp(){var d=document.getElementById("pwHelp");if(!d){d=document.cr
 document.addEventListener("click",function(e){if(e.target.closest("[data-grh]")){e.preventDefault();var d=document.getElementById("pwHelp");pawnHelp();d=document.getElementById("pwHelp");d.querySelector(".pw-box").innerHTML='<button class="closex" data-pwx aria-label="Close">✕</button><h2>Game rating</h2><p>This is how strong your moves were in this one game, written as a rating. It shows how strong your moves were in this one game. We start from your opponent\'s rating, then add points if your accuracy beat what\'s normal at that level, or take points away if it fell short.</p><p style="color:var(--mute)">It\'s a snapshot of one game, not your real rating. A great game can land hundreds of points above it. Short games (under about 16 moves each) don\'t get one. Your real rating comes from many games.</p><button class="btn primary" data-pwx style="width:100%">Got it</button>';return}if(e.target.closest("[data-pw]")){e.preventDefault();pawnHelp();return}if(e.target.closest("[data-pwx]")||eid(e)==="pwHelp"){var d=document.getElementById("pwHelp");if(d)d.hidden=true}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var d=document.getElementById("pwHelp");if(d&&!d.hidden)d.hidden=true}});
 /* explanations finish after the engine answers; keep the finished text if the message is redrawn */
-var EXF={},HABIT_SHOWN=0,HABIT='<span class="exdeep"><b>Habit to build:</b> before every move, ask two things. What does their last move attack? Is the piece I\'m moving, and everything it was guarding, still safe?</span>';
+var EXF={},HABIT_SHOWN=0,HABIT_TIP='<span class="exdeep"><b>Habit to build:</b> before every move, ask two things. What does their last move attack? Is the piece I\'m moving, and everything it was guarding, still safe?</span>';
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;var list=n.classList&&n.classList.contains("explain")?[n]:n.querySelectorAll?n.querySelectorAll(".explain"):[];list.forEach(function(x){if(EXF[x.id]&&x.innerHTML!==EXF[x.id])x.innerHTML=EXF[x.id]})})})}).observe(document.documentElement,{childList:true,subtree:true});
 function explainWrong(fen,mv,o){
   o=o||{};var g=cloneG(fen);if(!g)return "";var me=g.turn(),them=me==="w"?"b":"w",nm=PNAME[mv.piece];
@@ -3671,7 +3671,7 @@ function explainWrong(fen,mv,o){
     if(th.length&&th[0].gain>=1){
       var t0=th[0],vn=PNAME[t0.victim],before=threats(cloneG(turnFen(fen,them))||after),wasThere=before.some(function(b){return b.to===t0.to&&b.victim===t0.victim&&b.gain>=t0.gain});
       var who=t0.to===mv.to?"You just put your "+vn+" on "+t0.to+", and now ":wasThere?"Your "+vn+" on "+t0.to+" was already in danger, and this move doesn't save it. ":"Moving your "+nm+" left your "+vn+" on "+t0.to+" unguarded. Now ";
-      if(t0.free&&!HABIT_SHOWN){HABIT_SHOWN=1;setTimeout(function(){var e2=document.getElementById(id);if(e2&&!/Habit:/.test(e2.innerHTML)){e2.insertAdjacentHTML("beforeend",HABIT);EXF[id]=e2.innerHTML}},12000)}
+      if(t0.free&&!HABIT_SHOWN){HABIT_SHOWN=1;setTimeout(function(){var e2=document.getElementById(id);if(e2&&!/Habit to build:/.test(e2.innerHTML)){e2.insertAdjacentHTML("beforeend",HABIT_TIP);EXF[id]=e2.innerHTML}},12000)}
       if(t0.free)lines.push(who+(who.slice(-1)===" "&&!/ $/.test(who)?"":"")+sideWord(them)+" can take it for free with <b>"+esc(t0.cap.san)+"</b>. Nothing is guarding it, so you just lose it ("+(t0.victim==="p"?"a pawn":"a "+vn+" is worth about "+pWorth(t0.victim))+").");
       else lines.push(who+sideWord(them)+" can take it with <b>"+esc(t0.cap.san)+"</b>. You can take back, but you trade your "+vn+" (worth "+pWorth(t0.victim)+") for a "+PNAME[t0.cap.piece]+" (worth "+pWorth(t0.cap.piece)+"). That's a bad trade.");
       sev=t0.gain>=3?2:1}
@@ -5878,7 +5878,8 @@ document.addEventListener("click",async function(e){
 });
 // save whenever progress changes, and when the page is hidden
 (function(){var set0=store.set;store.set=function(k,v){set0.call(store,k,v);if(!NOSYNC[k])syncSoon()}})();
-document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&signedIn()&&COPY_READ&&ownsLocal()&&revDirty(snapLocal())){clearTimeout(SYNC_T);syncPush(true)}});
+function syncAway(){if(signedIn()&&COPY_READ&&ownsLocal()&&revDirty(snapLocal())){clearTimeout(SYNC_T);syncPush(true)}}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")syncAway()});
 // left open overnight: a new day means a new "today", so Home and a finished daily puzzle refresh themselves
 (function(){var day=dkey(new Date());
   function check(){if(document.visibilityState==="hidden")return;var d=dkey(new Date());if(d===day)return;day=d;
@@ -7923,7 +7924,10 @@ if(NATIVE){
     openExt(SB.url+"/auth/v1/authorize?provider="+provider+"&redirect_to="+encodeURIComponent("chesssplits://auth"))};
   if(NP.App&&NP.App.addListener){NP.App.addListener("appUrlOpen",function(d){var u=(d&&d.url)||"";if(u.indexOf("chesssplits://auth")!==0)return;var i=u.indexOf("#");if(i<0)return;
       try{NP.Browser&&NP.Browser.close()}catch(e){}location.hash=u.slice(i+1);location.reload()});
-    NP.App.addListener("pause",nbSave)}
+    /* iPhones keep the app in memory for days, so coming back matters more than opening. These are the app's own signals; the page's
+       visibilitychange does the same job on the website, and both may fire (each job has its own limit, so nothing runs twice) */
+    NP.App.addListener("pause",function(){nbSave();syncAway()});
+    NP.App.addListener("resume",function(){setTimeout(function(){syncBack();rateSrc();aiSoon(600)},400)})}
   document.addEventListener("visibilitychange",function(){if(document.hidden)nbSave()});setInterval(nbSave,60000);
   nbRestore();
   /* signing in as someone else wipes this device's progress; drop the native copy too, so it can't come back */

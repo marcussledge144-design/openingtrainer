@@ -211,6 +211,23 @@ with sync_playwright() as pw:
     check("App Store plan on the website: points to Apple, not Stripe", "apps.apple.com" in href and "Stripe" not in acct and "iPhone app" in acct and "keeps running" in dele, [href, acct[:300]])
     acct, href, dele, opened, after, more = plan(False, dict(P, stripe_subscription="sub_1"), False)
     check("web plan on the website: still Stripe's page", "billing.stripe.com" in href and "email you paid with" in acct and "cancels Pro" in dele, [href, acct[:300]])
+    # the app goes to the background for a while and comes back: the iPhone's own signals do the job even if the page's visibilitychange never fires
+    c = br.new_context(viewport={"width": 390, "height": 844}); c.add_init_script(STUB); c.add_init_script("window.__AI_AUTO=1"); acc = {"data": {"ot_basics": '{"p1":1}'}, "at": "2026-12-28T00:00:00+00:00", "rating": 870}
+    def table(r):
+        q = r.request
+        if q.method == "GET": return r.fulfill(status=200, content_type="application/json", body=json.dumps([{"data": acc["data"], "updated_at": acc["at"]}]))
+        d = json.loads(q.post_data); acc["data"], acc["at"] = d["data"], d["updated_at"].replace("Z", "+00:00"); r.fulfill(status=200, content_type="application/json", body=json.dumps([{"updated_at": acc["at"]}]))
+    GAME = '[Event "Rated"]\n[White "Me"]\n[Black "sam"]\n[Result "1-0"]\n[UTCDate "2026.12.20"]\n[UTCTime "12:00:00"]\n[WhiteElo "860"]\n[BlackElo "900"]\n[TimeControl "600"]\n\n1. e4 e5 2. Nf3 Nc6 1-0'
+    c.route("**/rest/v1/profiles**", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps([P]))); c.route("**/rest/v1/progress**", table)
+    c.route("https://lichess.org/**", lambda r: r.fulfill(status=200, headers={"Access-Control-Allow-Origin": "*"}, body=GAME if "/games/" in r.request.url else json.dumps({"perfs": {"rapid": {"rating": acc["rating"], "games": 50}}})))
+    p = c.new_page(); p.on("pageerror", lambda e: errs.append(str(e))); p.goto(URL); p.wait_for_timeout(400); p.evaluate(SETUP)
+    p.evaluate("()=>{const s=(k,v)=>localStorage.setItem(k,JSON.stringify(v));s('ot_sess',{access_token:'a',refresh_token:'r',exp:Date.now()+3e6,uid:'u-test',email:'t@example.com'});localStorage.ot_owner='u-test';s('ot_pro',true);s('ot_basics',{p1:1});s('ot_hr',820);s('ot_lv',9);s('ot_accts',{lichess:'Me',last:'lichess'})}")
+    p.reload(); p.wait_for_timeout(3500); home = lambda: p.inner_text("#runPanel .climb-h")
+    check("app: games and rating update by themselves on opening", "870" in home(), home())
+    p.evaluate("()=>{localStorage.ot_stars='{\"p1\":3}';__appL.pause()}"); p.wait_for_timeout(700); check("app: putting it away saves to the account", acc["data"].get("ot_stars") == '{"p1":3}', list(acc["data"]))
+    acc["data"] = dict(acc["data"], ot_basics='{"p1":1,"p2":1}'); acc["at"] = "2027-01-09T00:00:00+00:00"; acc["rating"] = 905; p.wait_for_timeout(3600)
+    p.evaluate("()=>{__ai.st.last=Date.now()-301000;__appL.resume()}"); p.wait_for_timeout(2800)
+    check("app: coming back brings in the other device's progress and the new rating", p.evaluate("localStorage.ot_basics") == '{"p1":1,"p2":1}' and "905" in home(), (p.evaluate("localStorage.ot_basics"), home())); c.close()
     check("no page errors", not errs, errs[:3])
     br.close()
 print("FAILS:", fails); sys.exit(1 if fails else 0)

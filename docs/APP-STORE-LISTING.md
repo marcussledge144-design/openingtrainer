@@ -59,7 +59,7 @@ description, so the description is written to persuade, not to rank.
 > Forks, pins, skewers, discovered attacks, back-rank mates and more, each with a short walkthrough on a real board. Watch the idea play out, then find it yourself in puzzles.
 >
 > TEN POSITIONS A DAY
-> Today's 10 picks the ideas players at your rating miss most, mixed with your own past mistakes. About ten minutes.
+> Today's plan mixes mistakes from yesterday's games with what players at your rating miss most, plus a few puzzles. About ten minutes.
 >
 > STOP GIVING PIECES AWAY
 > Blunder check trains the habit strong players have: before every move, ask "is it safe?" and "what do they threaten?"
@@ -67,7 +67,7 @@ description, so the description is written to persuade, not to rank.
 > MORE WAYS TO TRAIN
 > • Rated puzzles, and a Checkmate ladder with thousands of mates, easiest first
 > • Openings with a reason for every move, and drills for the lines you play
-> • Review your own Lichess or Chess.com games by username and drill the moves that cost you
+> • Review your own Lichess or Chess.com games and drill the moves that cost you. Add your username once and new games load when you open the app
 > • Play any position out against the engine
 > • A daily reminder, if you want one
 >
@@ -111,7 +111,7 @@ changes). Apple scales them down for smaller iPhones. The first three show in se
 | 3 | Today's 10 | Ten positions a day, / picked for your level. |
 | 4 | Blunder check | Stop giving / pieces away. |
 | 5 | Checkmate ladder | Checkmates, / easiest first. |
-| 6 | Home, rating climb to a goal | Watch your rating / climb. |
+| 6 | Home with Today's plan (remade Jan 2 for build 9) | Today's plan starts / with yesterday's games. |
 
 An App Preview video (15–30 s, silent-friendly) would help but isn't required. The fork walkthrough recorded on a phone is the
 obvious one. No AI voice.
@@ -150,7 +150,7 @@ there's no address bar). No user-generated content, chat or gambling. Expected r
 
 > ChessSplits teaches chess to beginners.
 >
-> Sign in: please use Sign in with Apple (the app has no passwords; email sign-in sends a one-time code). Start the 7-day free trial with your sandbox account to unlock everything.
+> Sign in: please use Sign in with Apple (creating an account by email needs a code we send to that address). Start the 7-day free trial with your sandbox account to unlock everything.
 >
 > Subscriptions: auto-renewing, bought with In-App Purchase (ChessSplits Pro, monthly or yearly, 7-day free trial). "Restore purchases" is on the paywall and under More > On this iPhone.
 >
@@ -158,15 +158,14 @@ there's no address bar). No user-generated content, chat or gambling. Expected r
 >
 > The chess engine (Stockfish, GPLv3) runs on the device. Game review downloads the user's own public games from Lichess or Chess.com by username; no sign-in to those sites. The daily reminder is a local notification.
 
-**The demo account needs a decision from you.** The app has no passwords: email sign-in sends a 6-digit code, which
-App Review can't receive. Options:
+The notes on Apple's page are the longer answers in `APP-REVIEW-REPLY.md`; the text above is the first version, kept in step.
+
+**Demo account (optional).** A new email account needs a 6-digit code that App Review can't receive. Options:
 - (a) **Recommended:** no demo account. Tell App Review to use Sign in with Apple with their own Apple ID and start the free
   trial with their sandbox account (sandbox purchases are free). That's how they test In-App Purchase anyway.
 - (b) You make an email account for them and watch that inbox during review to pass on codes (slow; review can take a day or two).
-- (c) Claude adds a reviewer-only password sign-in. More code and one more thing to keep secure; only if Apple insists.
-
-*Jan 1, 2027:* the website code now has passwords for everyone. Builds up to 8 don't. From the next app build on, "the app has no passwords" is
-wrong here and in `APP-REVIEW-REPLY.md`, and a demo account with a password becomes possible (Marcus makes it and types its password).
+- (c) From build 9 on, email accounts can have a password, so Marcus can make a demo account and type its email and password into Apple's
+  sign-in fields himself. Worth doing only if Apple asks for one.
 
 Claude can switch Pro on for whichever account you choose.
 

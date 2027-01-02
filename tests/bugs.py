@@ -148,6 +148,18 @@ with sync_playwright() as p:
         edge = pg.evaluate("""()=>{const r=[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules]}catch(e){return []}}),hit=[];const walk=(l,ok)=>l.forEach(x=>{if(x.media)walk([...x.cssRules],ok&&matchMedia(x.media.mediaText).matches);else if(ok&&x.selectorText&&/\\.ob-opt:hover/.test(x.selectorText))hit.push(x.style.borderColor)});walk(r,true);return hit}""")
         check("touch screens: a setup answer never looks chosen just because your last tap was there (%s)" % ("app" if native else "website"), edge and edge[-1] == "var(--line)", edge)
         check("zoom is locked in the app only; the website can still be pinched (%s)" % ("app" if native else "website"), ("maximum-scale=1" in small["vp"]) == native, small["vp"]); c.close()
+    # the habit tip under "you lost a piece" shared its name with the habit list, so "[object Object]" appeared 12 seconds later (Jan 2, 2027)
+    LOSE = """()=>{const B=__ot.bz(),s=__ot.bsol(),f=B.game.fen();for(const m of B.game.moves({verbose:true})){if(m.from===s.from||m.flags!=='n'||'kp'.includes(m.piece))continue;const a=new Chess(f);a.move(m);if(a.in_check())continue;
+      for(const t of a.moves({verbose:true}))if(t.to===m.to){const z=new Chess(a.fen());z.move(t);if(!z.moves({verbose:true}).some(q=>q.to===m.to))return [m.from,m.to]}}return null}"""
+    late = None
+    for _ in range(12):
+        pg = page(390, 844); pg.evaluate("()=>{const st=window.setTimeout;window.setTimeout=(f,ms,...a)=>st(f,ms===12000?900:ms,...a)}"); pg.click('#tbar [data-nav="puzzles"]'); pg.click("#pStartRated"); pg.wait_for_function("()=>{try{return !!__ot.bsol()}catch(e){return false}}"); pg.wait_for_timeout(1500); mv = pg.evaluate(LOSE)
+        if mv:
+            for sq in mv: pg.click('#bboard [data-sq="%s"]' % sq); pg.wait_for_timeout(120)
+            pg.wait_for_timeout(2600); t = pg.inner_text("#bMsg"); late = t if "for free" in t else None
+        pg.context.close()
+        if late: break
+    check("losing a piece in a puzzle: the habit tip is words, not [object Object]", late and "Habit to build" in late and "object" not in late, late)
     check("no page errors", not errs, errs[:4])
     b.close()
 print("FAILS:", fails); sys.exit(1 if fails else 0)
