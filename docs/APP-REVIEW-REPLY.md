@@ -4,8 +4,8 @@ Apple rejected 1.0 (build 4) under Guideline 2.1, "Information Needed". It found
 screen recording from a real iPhone, sent as a reply in App Store Connect and also pasted into the App Review notes.
 
 **Order:** build 1.0.1 (9) is the one to resubmit. It has everything on the website as of `?v=56`: passwords, Today's plan, two-device saving and
-automatic importing. A recording exists (Jan 1, build 7), but it shows the older sign-in and Home and never opens Manage plan, so a new one on
-build 9 would match better. Marcus chose the existing one on Jan 2. Then the reply. Don't record or resubmit build 6: importing games
+automatic importing. Marcus is filming a new recording on build 9 with the newest iOS (decided Jan 2). The Jan 1 recording stays as a
+backup: it shows build 7 on iOS 27.2.1, and Apple asked for the latest iOS. Then the reply. Don't record or resubmit build 6: importing games
 in it freezes the app for 20 seconds or more (found Dec 31 while making the practice video; fixed after build 6 was made). Build 4 sent
 people to Stripe's page to manage their plan, which App Store rule 3.1.1 doesn't allow.
 
@@ -15,7 +15,8 @@ people to Stripe's page to manage their plan, which App Store rule 3.1.1 doesn't
 so its sign-in (step 4) and Home look older. It was made on a computer, so never send it to Apple.
 
 **Before you start**
-1. Settings > General > Software Update: install any update. Apple asks for the latest iOS. Note the version number for the reply.
+1. Settings > General > Software Update: install the newest iOS (27.3 came out Dec 14). Apple asks for the latest one. Claude reads the
+   version number from TestFlight afterwards.
 2. Delete ChessSplits from the phone, then install the newest build, **1.0.1 (9)**, from TestFlight, so it opens like it does for a new
    person. Your progress is saved in your account.
 3. Turn on Do Not Disturb, so no messages show up in the video.
@@ -29,17 +30,19 @@ real account, and the last step deletes the account you're signed in to.
 1. Start on the home screen and open ChessSplits.
 2. On the welcome screen, tap the **second** button, "See the plans" (it may say "Start my free week"). Then: Not yet > I know
    the rules > Skip to the plans > Stop blundering > Start lesson 1.
-3. On the trial screen, leave Yearly picked and tap the big button. It says "Subscribe for $35.00 a year", because your Apple
-   Account already had its free week.
+3. On the trial screen, pick **Monthly** and tap the big button. It says "Subscribe for $4.00 a month", because your Apple Account already
+   had its free week. Why Monthly: a Yearly test plan is still active from the last test, and Apple may answer "already subscribed" if you
+   buy the same one again. If you need another take after buying, pick the other plan that time.
 4. Type the new email and a made-up password (8 characters or more, not one you use anywhere), then tap Create account. Type the code from
    the email and tap Create account again. If the window says "Sign in" at the top, tap Create account at the bottom of it first.
 5. Apple's window opens. If it doesn't, tap the big button again. Confirm it. TestFlight purchases are free.
-6. Tap Start: The rook > Start. Tap the rook, then a star. Do that twice, then tap All lessons at the top.
+6. Tap Skip tour on the welcome card. Tap Start: The rook > Start. Tap the rook, then a star. Do that twice, then tap All lessons at the top.
 7. Puzzles > Start rated puzzles. Solve one, scroll to the top and tap Puzzles.
 8. Practice > London System. Tap Next three times, then the back arrow at the top.
 9. More > scroll down > Review my games. Leave Lichess picked, type `maia1`, tap Import my games and open one game. Step through a
    few moves with the arrow under the board, then tap Home at the top. Home now shows Today's plan; stay on it for a few seconds.
-10. More > scroll down > Manage plan. It should open Apple's page, not Stripe's. Close it.
+10. More > scroll down > Manage plan. It should open Apple's page, not Stripe's. ChessSplits may not be in
+    that list, because this is a test purchase. Close it.
 11. Person icon (top right) > check that it shows the new email > Delete my account > Tap again to delete everything. Wait for "Your
     account is deleted."
 12. Stop the recording.
@@ -105,6 +108,12 @@ Hello, and thank you for reviewing ChessSplits. Our answers are below and in the
 
 In answer 1, "the account window with the plan" then becomes "managing the subscription", if the new recording opens Manage plan.
 
+Answer 1 in Apple's review notes starts like this instead, and the list of differences goes:
+
+```text
+Attached to our reply in App Review. It was recorded on an iPhone and shows this build, 1.0.1 (9). It starts with opening the app and shows first-time setup, creating an account, buying a subscription, a lesson, a puzzle, an opening lesson, game review, managing the subscription, and deleting the account.
+```
+
 ## In App Store Connect, before resubmitting
 - Done Dec 31 on Apple's version page, saved, nothing sent: version 1.0.1, build 6 attached, the six new screenshots, and these answers in
   the review notes. Both subscriptions are still in the submission.
@@ -120,6 +129,8 @@ In answer 1, "the account window with the plan" then becomes "managing the subsc
   for Claude to attach. Apple's saved notes already fit this recording.
 - Jan 2: the recording was made on iOS 27.2.1, but iOS 27.3 came out Dec 14 and Apple asked for "the latest operating system". Marcus decides
   whether to send it anyway or update the iPhone and film build 9.
+- Jan 2, later: Marcus is filming a new one. Then Claude checks the whole video, makes a copy under 10 MB, fills in the iOS version, and changes
+  the recording paragraph in Apple's saved notes to the one below.
 - Still to do, each with Marcus's yes: open build 9 once on the iPhone, attach the recording, send the reply, resubmit.
 - Then attach the recording and send the reply. Marcus says when. Buttons seen on Apple's pages (Dec 31, none pressed): "Update Review" on
   the version page; "Reply to App Review" and "Resubmit to App Review" (gray until something changes) under App Review > the submission.
