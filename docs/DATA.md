@@ -21,6 +21,8 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_mins`, `ot_daily`, `ot_streak` | minutes per day; Today's 10 state `{last, streak}`; daily puzzle streak |
 | `ot_day` | the daily plan (Jan 2027): `{d, at, st:"ok"\|"none"\|"err", from, n, w, l, dr, tot, ids, fin, adj, ft}`. `d` = the day it was made, `from` = the day the games are from, `n/w/l/dr` = games, won, lost, drawn, `ids` = the `ot_blunders` ids picked from them, `fin` 1 = check finished, `adj` = puzzle difficulty shift (-300 to 200), `ft` = `[right first try, total]` of the last set. `c` and `done` exist only while games are being checked. Missing = nothing checked yet |
 | `ot_plan` | weekly plan check-offs by day |
+| `ot_wk` | what was done each day, for the "Your week" card: `{dayNumber: {p:[solved, tried], l: lessons finished, t: Today's 10 finished, m: {theme: [missed, seen]}}}`, last 35 days, synced (the larger number wins when two devices differ) |
+| `ot_wkseen` | the Monday (day number) whose recap card was closed |
 | `ot_basics` | finished Learn lessons `{lessonId: 1}` |
 | `ot_stars` | Learn stars per lesson `{lessonId: 1–3}` |
 | `ot_lv` | current Learn level (1–20) |
@@ -33,7 +35,9 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_rl` | spaced review of lessons (intervals 1/3/7/21/60 days) |
 | `ot_seen` | puzzle ids already shown |
 | `ot_placed` | skills check done |
-| `ot_diag` | skills test history `{hist:[...]}` |
+| `ot_diag` | skills test history `{hist:[...]}`; an entry has `low:1` when someone with no rating solved under a quarter (they start at level 1) |
+| `ot_diagrun` | a skills test stopped partway `{t, base, open, est, areas, order, qn, used}`. This device only (in `NOSYNC`), kept 7 days, removed at the end |
+| `ot_goalauto` | the suggested goal Home is showing, so it stays the same between visits until it is reached |
 | `ot_prate`, `ot_pn`, `ot_pg`, `ot_phist` | puzzle rating, puzzles played, Glicko state, puzzle rating history |
 | `ot_pthm` | puzzle results by theme (finds weak themes) |
 | `ot_pchunk` | position within each rated-puzzle shard per band |

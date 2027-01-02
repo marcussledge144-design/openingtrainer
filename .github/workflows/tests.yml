@@ -99,6 +99,10 @@ jobs:
         run: python tests/sync.py 8765
       - name: Games and rating update by themselves
         run: python tests/autoimport.py 8765
+      - name: Fixes from the Jan 2 bug hunt (review, puzzles, lessons)
+        run: python tests/fixes.py 8765 --only=review,goal,more,sticky,puzzles,sprint,learn
+      - name: Fixes from the Jan 2 bug hunt (keyboard, endgames, engine, skills test)
+        run: python tests/fixes.py 8765 --only=keys,endgames,engine,skills
       - name: Accessibility spot-check
         run: python tests/a11y.py 8765
       - name: Node for the payment handler tests

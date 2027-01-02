@@ -265,7 +265,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
     <details id="howItWorks"><summary>How does this work?</summary>
       <ol style="color:var(--mute);font-size:15px;padding-left:20px;margin:10px 0">
         <li><b style="color:var(--text)">Pick an opening.</b> An opening is just the first 10 or so moves of a game.</li>
-        <li><b style="color:var(--text)">Practice it.</b> Tap a piece, then tap a green dot. A wrong move is fine: it tells you the right one. Stuck? Tap the star button to see the best move.</li>
+        <li><b style="color:var(--text)">Practice it.</b> Tap a piece, then tap a green dot. A wrong move is fine: it tells you the right one. Stuck? Tap Show move.</li>
         <li><b style="color:var(--text)">Repeat</b> until you can play it with no help. A ✓ marks finished lines.</li>
       </ol>
       <dl style="font-size:15px;color:var(--mute);margin:8px 0 0">
@@ -1062,7 +1062,7 @@ html[data-theme="dark"] .btn.oauth.apple{background:#fff;color:#000;border-color
   <h1 class="pg-title">Board vision</h1>
   <p id="vSub" style="color:var(--mute);margin:0 0 10px;font-size:15px">Tap the square the coach names, or name the square that lights up. As many as you can in 30 seconds. Knowing the squares makes every lesson, puzzle and review easier to follow.</p>
   <div class="tr-wrap" id="vWrap">
-    <div><div class="vs-top" aria-live="polite"><span class="vs-t" id="vTarget">Ready?</span><span class="vs-m"><b id="vScore">0</b> found · <b id="vTime">30.0</b>s</span></div><div class="board" id="vboard" aria-label="Chess board"></div><div class="vs-ch" id="vChoices" hidden></div></div>
+    <div><div class="vs-top"><span class="vs-t" id="vTarget" aria-live="polite">Ready?</span><span class="vs-m"><b id="vScore">0</b> found · <b id="vTime">30.0</b>s</span></div><div class="board" id="vboard" aria-label="Chess board"></div><div class="vs-ch" id="vChoices" hidden></div></div>
     <div class="side">
       <div class="vs-opt"><span>Drill</span><div class="seg" id="vMode"><button data-v="find" class="on">Find the square</button><button data-v="name">Name it</button></div></div>
       <div class="vs-opt"><span>Play as</span><div class="seg" id="vSide"><button data-v="w" class="on">White</button><button data-v="b">Black</button><button data-v="r">Both</button></div></div>
@@ -1325,8 +1325,8 @@ function trialDays(){return codeOK()?14:7}
 // someone whose Apple ID already had the free week isn't promised another one.
 function appIAP(){return window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?(IAP||{}):null}
 function noTrial(){var i=appIAP(),t=i&&i.trial&&i.trial.month;return !!(t&&!t.on)}
-function trialLine(){var i=appIAP(),p=i?(i.prices&&i.prices.month)||"":"$4";
-  return noTrial()?(p?p+" a month. ":"")+"Cancel anytime.":"No charge for "+trialDays()+" days"+(p?", then "+p+" a month":"")+". Cancel anytime."}
+function trialLine(){var i=appIAP(),p=i?(i.prices&&i.prices.month)||"":"$4",yr=i?"":" or $35 a year";
+  return noTrial()?(p?p+" a month"+yr+". ":"")+"Cancel anytime.":"No charge for "+trialDays()+" days"+(p?", then "+p+" a month"+yr:"")+". Cancel anytime."}
 // Stripe checkout needs an account, so the payment is tied to it. Returns true if it took over.
 function goCheckout(plan,retry){var link=payLink(plan);if(!link){acctOpen("Checkout isn't available right now",null,"Please try again in a few minutes.");return true}
   if(!signedIn()){acctOpen("Step 1 of 2: save your plan",function(){if(state.pro){location.reload();return}try{if(window.__otVisit)window.__otVisit("signup")}catch(e){}if(retry)retry()},"Next, add a card on Stripe. No charge for "+trialDays()+" days. Cancel anytime.","up");return true}
@@ -1414,12 +1414,14 @@ function boardHTML(g,o){
     var rr=o.flip?7-r:r,ff=o.flip?7-f:f;
     var name="abcdefgh"[ff]+(8-rr),p=b[rr][ff];
     var cls="sq "+(((rr+ff)%2===0)?"l":"d")+(o.sel===name?" sel":"")+(o.hint===name?" hint":"")+((o.last&&(o.last.from===name||o.last.to===name))?" last":"")+(legalT[name]?" tgt"+(p?" cap":""):"")+(o.err&&o.err.indexOf(name)>=0?" err":"")+(o.best&&o.best.indexOf(name)>=0?" best":"");
-    html+='<button class="'+cls+'" data-sq="'+name+'" aria-label="'+name+(p?", "+(p.color==="w"?"white ":"black ")+PNAME[p.type]:"")+(o.stars&&o.stars[name]?", star":"")+(o.sel===name?", selected":"")+'">'+
+    html+='<button class="'+cls+'" data-sq="'+name+'" aria-label="'+name+(p?", "+(p.color==="w"?"white ":"black ")+PNAME[p.type]:"")+(o.stars&&o.stars[name]?", star":"")+(o.sel===name?", selected":"")+(legalT[name]?", legal move":"")+'">'+
       (f===0?'<span class="coord r">'+(8-rr)+'</span>':'')+(r===7?'<span class="coord f">'+"abcdefgh"[ff]+'</span>':'')+
       (o.stars&&o.stars[name]?'<span class="star">★</span>':'')+(p?'<span class="pc '+(p.color==="w"?"w":"k")+' t'+p.type+'">'+PG(p)+'</span>':'')+'</button>';
   }
   return html;
 }
+/* a board that only shows something: same look, no stops for the Tab key */
+function boardPic(g,o){return boardHTML(g,o).replace(/<button /g,'<button tabindex="-1" ')}
 /* ---------- sounds (synthesized, original) ---------- */
 var AC=null,LASTK={};
 function soundOn(){return !(SETUP&&SETUP.sound===false)}
@@ -1504,10 +1506,10 @@ function pawnHelpHTML(){var row=[["p",1],["n",3],["b",3],["r",5],["q",9]].map(fu
    +'<div><b><span class="num">+5</span> or more</b><span>One side is clearly winning.</span></div></div>'
    +'<p style="color:var(--mute);font-size:15px">A plus number is good for White, a minus number good for Black. Stockfish, the chess computer, works this out for every move.</p>'}
 function cap1(x){return x.charAt(0).toUpperCase()+x.slice(1)}
-function pawnHelp(){var d=document.getElementById("pwHelp");if(!d){d=document.createElement("div");d.id="pwHelp";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","What a pawn's worth means");document.body.appendChild(d)}
-  d.innerHTML='<div class="box pw-box"><button class="closex" data-pwx aria-label="Close">✕</button><h2>What\'s a "pawn\'s worth"?</h2>'+pawnHelpHTML()+'<button class="btn primary" data-pwx style="width:100%;margin-top:6px">Got it</button></div>';d.hidden=false;var b=d.querySelector(".btn.primary");if(b)b.focus()}
-document.addEventListener("click",function(e){if(e.target.closest("[data-grh]")){e.preventDefault();var d=document.getElementById("pwHelp");pawnHelp();d=document.getElementById("pwHelp");d.querySelector(".pw-box").innerHTML='<button class="closex" data-pwx aria-label="Close">✕</button><h2>Game rating</h2><p>This is how strong your moves were in this one game, written as a rating. It shows how strong your moves were in this one game. We start from your opponent\'s rating, then add points if your accuracy beat what\'s normal at that level, or take points away if it fell short.</p><p style="color:var(--mute)">It\'s a snapshot of one game, not your real rating. A great game can land hundreds of points above it. Short games (under about 16 moves each) don\'t get one. Your real rating comes from many games.</p><button class="btn primary" data-pwx style="width:100%">Got it</button>';return}if(e.target.closest("[data-pw]")){e.preventDefault();pawnHelp();return}if(e.target.closest("[data-pwx]")||eid(e)==="pwHelp"){var d=document.getElementById("pwHelp");if(d)d.hidden=true}});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){var d=document.getElementById("pwHelp");if(d&&!d.hidden)d.hidden=true}});
+function pawnHelp(){var d=document.getElementById("pwHelp");if(!d){d=document.createElement("div");d.id="pwHelp";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.hidden=true;document.body.appendChild(d)}
+  d.innerHTML='<div class="box pw-box"><button class="closex" data-pwx aria-label="Close">✕</button><h2>What\'s a "pawn\'s worth"?</h2>'+pawnHelpHTML()+'<button class="btn primary" data-pwx style="width:100%;margin-top:6px">Got it</button></div>';modalOpen(d,"What a pawn's worth means")}
+document.addEventListener("click",function(e){if(e.target.closest("[data-grh]")){e.preventDefault();var d=document.getElementById("pwHelp");pawnHelp();d=document.getElementById("pwHelp");d.querySelector(".pw-box").innerHTML='<button class="closex" data-pwx aria-label="Close">✕</button><h2>Game rating</h2><p>This is how strong your moves were in this one game, written as a rating. It shows how strong your moves were in this one game. We start from your opponent\'s rating, then add points if your accuracy beat what\'s normal at that level, or take points away if it fell short.</p><p style="color:var(--mute)">It\'s a snapshot of one game, not your real rating. A great game can land hundreds of points above it. Short games (under about 16 moves each) don\'t get one. Your real rating comes from many games.</p><button class="btn primary" data-pwx style="width:100%">Got it</button>';d.setAttribute("aria-label","Game rating");return}if(e.target.closest("[data-pw]")){e.preventDefault();pawnHelp();return}if(e.target.closest("[data-pwx]")||eid(e)==="pwHelp"){var d=document.getElementById("pwHelp");if(d&&!d.hidden)modalClose(d)}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){var d=document.getElementById("pwHelp");if(d&&!d.hidden)modalClose(d)}});
 /* explanations finish after the engine answers; keep the finished text if the message is redrawn */
 var EXF={},HABIT_SHOWN=0,HABIT_TIP='<span class="exdeep"><b>Habit to build:</b> before every move, ask two things. What does their last move attack? Is the piece I\'m moving, and everything it was guarding, still safe?</span>';
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;var list=n.classList&&n.classList.contains("explain")?[n]:n.querySelectorAll?n.querySelectorAll(".explain"):[];list.forEach(function(x){if(EXF[x.id]&&x.innerHTML!==EXF[x.id])x.innerHTML=EXF[x.id]})})})}).observe(document.documentElement,{childList:true,subtree:true});
@@ -1821,7 +1823,7 @@ async function grAnalyse(g){
     if(GR.cur!==g||my!==GR.job)return;
     var ch=new Chess(g.fens[i]);
     if(ch.game_over()){an.ev[i]=ch.in_checkmate()?-1500:0;an.best[i]=null}
-    else{var r;try{r=await engEval(g.fens[i],10,1)}catch(e){if(GR.cur!==g||my!==GR.job)return;$("#grSum").textContent="Stockfish couldn't start on this device, so moves can't be rated.";return}
+    else{var r;try{r=await engEval(g.fens[i],10,1)}catch(e){if(GR.cur!==g||my!==GR.job)return;$("#grSum").textContent="Stockfish didn't load, so the moves can't be rated yet. Check your connection and open this game again.";return}
       if(GR.cur!==g||my!==GR.job)return;   // another game was opened while the engine was thinking
       an.raw=an.raw||[];an.raw[i]=r&&r[0]?r[0].cp:0;an.ev[i]=r&&r[0]?clampCp(r[0].cp):0;var bm=r&&r[0]?ch.moves({verbose:true}).filter(function(x){return x.from+x.to+(x.promotion||"")===r[0].move})[0]:null;an.best[i]=bm?{san:bm.san,from:bm.from,to:bm.to}:null}
     if(i>0){var m=g.hist[i-1],loss=Math.max(0,an.ev[i-1]+an.ev[i]),isBest=an.best[i-1]&&an.best[i-1].san===m.san;an.loss[i-1]=isBest?0:loss;an.cls[i-1]=i<=6&&loss<=60?(isBest?"best":"good"):grClass(loss,isBest)}
@@ -1992,8 +1994,9 @@ function plEnd(){var g=PL.g;if(!g.game_over())return false;PL.over=true;var txt,
   var er=PL.endg?endgFinish(g.in_checkmate()?(g.turn()!==PL.col?"win":"loss"):"hold"):"";
   plMsg('<b>'+txt+'</b>'+er,k);plDraw();return true}
 async function plEngine(){var g=PL.g;if(PL.over)return;PL.busy=true;plDraw();var t0=Date.now(),cfg=plCfg(),r=null;
-  try{r=await engEval(g.fen(),cfg.d,cfg.mpv)}catch(e){}
+  var dead=false;try{r=await engEval(g.fen(),cfg.d,cfg.mpv)}catch(e){dead=true}
   if(!PL||PL.g!==g||PL.over)return;
+  if(dead){PL.busy=false;plDraw();plMsg('<b>The computer didn\'t load.</b> Check your connection, then try again. <button class="btn" type="button" data-pl="retry">Try again</button>',"no");return}
   var ms=g.moves({verbose:true}),pick=null;
   if(r&&r.length){var bestcp=r[0].cp;if(PL.conv||PL.goal){var me=-clampCp(bestcp);PL.hold=me>=500?PL.hold+1:0;if(PL.endg){PL.lose=me<=-500?PL.lose+1:0;PL.okm=me>=-100?PL.okm+1:0}}
     if(cfg.bl&&Math.random()<cfg.bl)pick=ms[Math.floor(Math.random()*ms.length)];
@@ -2004,7 +2007,7 @@ async function plEngine(){var g=PL.g;if(PL.over)return;PL.busy=true;plDraw();var
   if(plEnd())return;
   if(PL.conv&&PL.hold>=10){PL.over=true;PL.out="win";convResult(true);plMsg('<b>Converted!</b> You kept a winning position for 10 moves against full strength. That\'s exactly the skill.',"ok");plDraw();return}
   if(PL.endg&&endgEvalEnd())return;
-  plDraw();plMsg(g.in_check()?'<b>Check!</b> Your move.':'Your move.')}
+  plDraw();plMsg((g.in_check()?'<b>Check!</b> ':'')+'They played <b>'+esc(pick.san)+'</b>. Your move.')}
 document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("#yboard .sq");if(!s||!PL||PL.over||PL.busy)return;var g=PL.g;if(g.turn()!==PL.col)return;
   var sq=s.dataset.sq,p=g.get(sq);
   if(PL.sel&&PL.sel!==sq&&plMove(PL.sel,sq))return;
@@ -2019,7 +2022,8 @@ document.addEventListener("click",async function(e){var b=e.target.closest&&e.ta
   else if(a==="resign"){PL.over=true;if(PL.conv)convResult(false);plMsg("<b>You resigned.</b> Want another go from the same spot?"+(PL.endg?endgFinish("loss"):""));plDraw()}
   else if(a==="endgback"){$("#yBack").click()}
   else if(a==="undo"){if(!plCanUndo())return;g.undo();if(g.turn()!==PL.col)g.undo();PL.tb++;PL.last=null;PL.best=null;PL.sel=null;plDraw();plMsg("Taken back. Your move.")}
-  else if(a==="hint"){PL.busy=true;plDraw();var r=null;try{r=await engEval(g.fen(),10,1)}catch(x){}if(!PL||PL.g!==g||PL.over)return;PL.busy=false;var m=r&&r[0]?g.moves({verbose:true}).filter(function(x){return x.from+x.to+(x.promotion||"")===r[0].move})[0]:null;if(m){PL.best=[m.from,m.to];plMsg("The engine likes <b>"+esc(m.san)+"</b> here.")}plDraw()}
+  else if(a==="retry"){if(g.turn()!==PL.col&&!PL.busy){plMsg("Thinking…");plEngine()}}
+  else if(a==="hint"){PL.busy=true;plDraw();var r=null;try{r=await engEval(g.fen(),10,1)}catch(x){}if(!PL||PL.g!==g||PL.over)return;PL.busy=false;if(!r)plMsg("The hint didn't load. Check your connection and tap Hint again.","no");var m=r&&r[0]?g.moves({verbose:true}).filter(function(x){return x.from+x.to+(x.promotion||"")===r[0].move})[0]:null;if(m){PL.best=[m.from,m.to];plMsg("The engine likes <b>"+esc(m.san)+"</b> here.")}plDraw()}
   else if(a==="again"){var o={col:PL.col,str:PL.str,pre:PL.pre,white:PL.white,black:PL.black,goal:PL.goal,conv:PL.conv,from:PL.from,endg:PL.endg&&{kind:PL.endg.kind,ctx:PL.endg.ctx,id:PL.endg.id,name:PL.endg.name,note:PL.endg.note}};playOpen(PL.fen0,o);if(PL.endg&&PL.endg.note)plMsg("<b>"+esc(PL.goal)+"</b><span class=\"why\">"+esc(PL.endg.note)+"</span>")}
   else if(a==="review"){var c=new Chess(),ok=PL.pre.length>0;PL.pre.forEach(function(s){if(ok&&!c.move(s))ok=false});
         if(ok&&c.fen().split(" ").slice(0,4).join(" ")!==PL.fen0.split(" ").slice(0,4).join(" "))ok=false;   // the moves before must really lead to the start position
@@ -2251,7 +2255,7 @@ function verdict(cp){
 function setX(t,k){if(k==="no")msgSound(k);var m=$("#xMsg");m.className="msg "+(k||"");m.innerHTML=t}
 function startX(){
   JUDGE_N++;X.gen=(X.gen||0)+1;X.game=new Chess();X.seq=[];X.sel=null;X.hint=null;X.last=null;X.busy=false;X.mist=0;X.flip=(X.side==="b");
-  setX(X.mode==="drill"?"Your move. The computer plays a random variation from this family, so you practice handling surprises. Not sure? Tap the star button for the best move.":"Explore: tap a move below (the number is how many known variations use it) or play it on the board.");
+  setX(X.mode==="drill"?"Your move. The computer plays a random variation from this family, so you practice handling surprises. Not sure? Tap Show move.":"Explore: tap a move below (the number is how many known variations use it) or play it on the board.");
   xRender();if(X.mode==="drill")xAuto();
 }
 function sortedKids(){var k=X.tree[xKey()]||{};return Object.keys(k).sort(function(a,b){return k[b]-k[a]}).map(function(s){return {san:s,n:k[s]}})}
@@ -2560,7 +2564,7 @@ function playSite(){return cnSite()==="chesscom"?["Chess.com","https://www.chess
 var HOW_REVIEW='<ol style="color:var(--mute);font-size:15px;padding-left:20px;margin:8px 0 0"><li>Play a slow game: 15 minutes plus 10 seconds a move, or longer, so you have time to think.</li><li>Come back, open <b style="color:var(--text)">Review</b> and connect your account. Your games load by themselves.</li><li>Look at the first move where you left the known opening. That\'s the one to learn.</li><li>Tap <b style="color:var(--text)">Find my blunders</b>. Stockfish saves every big mistake so you can practice the better move.</li></ol>';
 function nextStep(){
   var r=curRating(),nb=dueBlunders().length;
-  if(!r)return {band:"No rating yet",t:"Find your level",d:"Connect your Lichess or Chess.com account and we'll read your rating. No account? Take the 2-minute skill check instead.",go:"connect",btn:"Connect my account",alt:["place","Take the skill check"]};
+  if(!r)return {band:"No rating yet",t:"Find your level",d:"Connect your Lichess or Chess.com account and we'll read your rating. No account? take the 2-minute level check instead.",go:"connect",btn:"Connect my account",alt:["place","Take the level check"]};
   if(r<400){LVSEL=1;var f=bFirstOpen(),L=f?levels()[0].ch[f[0]].lessons[f[1]]:null;LVSEL=null;
     return {band:"0–400",t:L?"Next lesson: "+L.title:"Level 1 lessons done",d:"At this stage the fastest gains come from knowing how every piece moves and spotting checkmate. One short lesson at a time.",go:"lesson1",btn:L?"Start lesson":"Go to Level 2"}}
   if(r<800){if(!hasGames())return {band:"400–800",t:"Play a slow game, then review it",d:"Play with 15 minutes or more on the clock so you have time to think. Then review it: your own games show you exactly what to work on.",how:1,go:"play",btn:"Play on "+playSite()[0],alt:["review","I played one: review it"]};
@@ -2575,7 +2579,7 @@ function beginBtn(){return '<button class="btn primary" data-begin="1" style="ma
 function drawBegin(){var el=$("#beginT");if(!el)return;var n=nextStep(),r=curRating();
   el.innerHTML='<div class="panel"><h2 style="margin:0 0 2px">Next step: '+esc(n.t)+'</h2>'+(r?'<p style="margin:0 0 6px;color:var(--mute);font-size:15px">Picked for your rating, <span class="num">'+r+'</span> ('+n.band+')</p>':'')+'<p style="margin:0">'+n.d+'</p>'+(n.how?HOW_REVIEW:'')
    +'<div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" data-step="'+n.go+'">'+esc(n.btn)+'</button>'+(n.alt?'<button class="btn" data-step="'+n.alt[0]+'">'+esc(n.alt[1])+'</button>':'')+'</div></div>';
-  var src=$("#gSrc"),R=store.get("ot_ratings",null),m=mainRating(R);if(src)src.innerHTML=m?'Current rating filled in from your '+(R.site==="lichess"?"Lichess":"Chess.com")+' '+TC_NAMES[m.k]+' rating.':(r?'Current rating filled in from your skill check or games.':'')}
+  var src=$("#gSrc"),R=store.get("ot_ratings",null),m=mainRating(R);if(src)src.innerHTML=m?'Current rating filled in from your '+(R.site==="lichess"?"Lichess":"Chess.com")+' '+TC_NAMES[m.k]+' rating.':(r?'Current rating filled in from your level check or games.':'')}
 function doStep(go){
   if(go==="connect"){showTab("leaks");var u=$("#cnUser");if(u){u.scrollIntoView({block:"center"});u.focus()}return}
   if(go==="place"){showTab("basics");openPlacement();return}
@@ -2799,7 +2803,7 @@ function promoPick(g,mv,cb){
 /* ---------- Start here (basics) ---------- */
 var BZ0=Date.now();var BZ={ci:0,li:0,l:null,game:null,sel:null,stars:null,moves:0,fails:0,hint:null,last:null,done:false};
 function bProg(){return store.get("ot_basics",{})}
-function bMark(id){var p=bProg();p[id]=1;store.set("ot_basics",p)}
+function bMark(id){var p=bProg();if(!p[id])try{wkAdd("l")}catch(e){}p[id]=1;store.set("ot_basics",p)}
 function bCount(){var p=bProg(),n=0,d=0;BASICS.forEach(function(c){c.lessons.forEach(function(l){n++;if(p[l.id])d++})});return [d,n]}
 var LPC={},LPP={};
 function getJSON(path){if(LPC[path])return Promise.resolve(LPC[path]);if(!LPP[path])LPP[path]=fetch(path).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){LPC[path]=j;return j}).catch(function(e){delete LPP[path];throw e});return LPP[path]}
@@ -2824,7 +2828,7 @@ function basicsList(){
   $("#ratedBox").innerHTML='<div class="btns">'+(true?'<button class="btn" id="bRated"><span class="gl">'+ic("bolt")+'</span><span><b>Rated puzzles</b><small>'+(known?'Your rating: '+Math.round(prate()):'Start at '+Math.round(prate())+' ('+esc(lvName(cur))+')')+'</small></span></button>':'')
    +'<button class="btn" id="bMist"><span class="gl">'+ic("puzzles")+'</span><span><b>Most-missed ideas</b><small>What players near '+mistakeBand()*100+' miss most</small></span></button>'
    +'<button class="btn" id="bMyBl"><span class="gl">'+ic("alert")+'</span><span><b>Train my blunders</b><small>'+(nb?dueBlunders().length+' due of '+nb+' saved':'Import your games first')+'</small></span></button>'
-   +'<button class="btn" id="bPlace"><span class="gl">'+ic("gauge")+'</span><span><b>'+(store.get("ot_placed",null)?'Retake skill check':'Find my level')+'</b><small>8 puzzles, about 2 minutes</small></span></button></div>'+(hiddenR()?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">Your estimated strength: <b style="color:var(--text)">about '+Math.round(hiddenR()/50)*50+'</b>. It updates as you solve rated puzzles.</p>':'');
+   +'<button class="btn" id="bPlace"><span class="gl">'+ic("gauge")+'</span><span><b>'+(store.get("ot_placed",null)?'Retake level check':'Find my level')+'</b><small>8 puzzles, about 2 minutes</small></span></button></div>'+(hiddenR()?'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">Your estimated strength: <b style="color:var(--text)">about '+Math.round(hiddenR()/50)*50+'</b>. It updates as you solve rated puzzles.</p>':'');
   $("#bPacks").innerHTML=packsHTML();
   $("#bChapters").innerHTML=curCh().map(function(c,ci){var d=c.lessons.filter(function(l){return p[l.id]}).length;
     var open=nx0?nx0[0]===ci:ci===0;
@@ -2874,7 +2878,11 @@ function bCrumbSet(){var c=$("#bCrumb .crumb");if(c)c.textContent=bCrumbTxt()}
 function bHead(){var pk=BZ.daily?"daily":BZ.l&&BZ.l.id?"L:"+BZ.l.id:null,pb=pk?pbGet(pk):null;$("#bCrumb").innerHTML='<span class="crumb">'+esc(bCrumbTxt())+'</span>'+(BZ.need?'<span class="prow2">'+bDots()+'<span class="num">'+BZ.right+'/'+BZ.need+'</span>'+''+'</span>':'');
   var Le=$("#bLesson");if(Le)Le.classList.toggle("rated",!!(BZ&&BZ.rated));
   if(BZ&&BZ.l&&BZ.l.timed&&!BZ.t0&&!BZ.review&&$("#lintro").hidden)BZ.t0=Date.now()}
-function bNextBtn(){var nx=bFirstOpen();$("#bMsg").classList.add("done");$("#bBtns").innerHTML=(BZ.review||!BZ.l.id?(BZ.daily?'<button class="btn primary" id="bReviewAgain">Back to home</button>':'<button class="btn primary" id="bReviewAgain">'+(BZ.again?"Go again":"Review again")+'</button><button class="btn" id="bBackL">Back to lessons</button>'):nx?'<button class="btn primary" id="bNextL">Next lesson</button><button class="btn" id="bRetry">Practice again</button>':'<button class="btn primary" id="bAllDone">All lessons done! Pick your first opening</button><button class="btn" id="bRetry">Practice again</button>')}
+function bNextBtn(){var nx=bFirstOpen();$("#bMsg").classList.add("done");$("#bBtns").innerHTML=(BZ.review||!BZ.l.id?(BZ.daily?'<button class="btn primary" id="bReviewAgain">Back to home</button>':'<button class="btn primary" id="bReviewAgain">'+(BZ.again?"Go again":"Review again")+'</button><button class="btn" id="bBackL">Back to lessons</button>'):nx?'<button class="btn primary" id="bNextL">Next lesson</button><button class="btn" id="bRetry">Practice again</button>':lvEndBtns()+'<button class="btn" id="bRetry">Practice again</button>')}
+/* the last lesson of a level: the camp check if the camp is finished, or else the next level. Only level 20 ends the mountain. */
+function lvEndBtns(){var n=curLv(),L=levels()[n-1],nl=levels()[n],t=L&&L.tier,end=t!=null&&(!nl||nl.tier!==t)&&!campAll()[t]&&tierDoneCount(t)[0]===tierDoneCount(t)[1];
+  return end?'<button class="btn primary" type="button" data-camp="'+t+'">Take the '+esc(TIERS[t].name)+' camp check</button>':nl?'<button class="btn primary" type="button" data-nextlv="'+(n+1)+'">Start '+esc(nl.name)+'</button>':'<button class="btn primary" id="bAllDone">That\'s every lesson! Pick an opening</button>'}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-nextlv]");if(!b)return;LVSEL=+b.dataset.nextlv;store.set("ot_lv",LVSEL);var nx=bFirstOpen();if(nx)openLesson(nx[0],nx[1]);else basicsList()});
 // the Learn v1 pools (theme puzzles, stars, set positions); poolFor adds the Prompt 13 kinds on top
 function poolForBase(L){
   if(L.theme){var arr=LPC[lessonPath(L.id)]||[],s=seenSet(),fresh=[],old=[];arr.forEach(function(x){(s[x[3]]?old:fresh).push(x)});return shuffle(fresh).concat(shuffle(old)).map(function(x){return {puz:true,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3],prompt:"Find the best move."}})}
@@ -2896,6 +2904,7 @@ function openLessonBase(ci,li){
   lessonIntro(L,c,ci,li,function(){BZ0=Date.now();bNextItem()});
 }
 // Each lesson opens on its idea, big and alone, before the board appears. The clock starts on Start.
+function liBack(){if(BZ&&BZ.home)showTab("home");else basicsList();kbHome()}
 function lessonIntro(L,c,ci,li,go){
   var box=$("#lintro"),need=BZ.need>1?(L.kind==="stars"?'Clear '+BZ.need+' boards to finish.':'Get '+BZ.need+' right to finish. Anything you miss comes back.'):'';
   box.innerHTML='<div class="ob-wrap li-wrap"><div class="ob-top"><button class="ob-back" data-li="back" aria-label="Back to all lessons">'+ic("back")+'</button></div>'
@@ -2905,9 +2914,9 @@ function lessonIntro(L,c,ci,li,go){
   box.hidden=false;var m=document.querySelector("main"),h=document.querySelector("header.top");if(m)m.inert=true;if(h)h.inert=true;
   box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-labelledby","liH");
   var close=function(){box.hidden=true;box.innerHTML="";if(m)m.inert=false;if(h)h.inert=false;document.removeEventListener("keydown",kd)};
-  var kd=function(e){if(e.key==="Enter"){e.preventDefault();close();go()}else if(e.key==="Escape"){close();basicsList()}};
+  var kd=function(e){if(e.key==="Enter"){if(e.target.closest&&e.target.closest("button"))return;e.preventDefault();close();go()}else if(e.key==="Escape"){close();liBack()}};
   document.addEventListener("keydown",kd);
-  box.onclick=function(e){var b=e.target.closest("[data-li]");if(!b)return;close();if(b.dataset.li==="go")go();else basicsList()};
+  box.onclick=function(e){var b=e.target.closest("[data-li]");if(!b)return;close();if(b.dataset.li==="go")go();else liBack()};
   setTimeout(function(){var hh=$("#liH");if(hh)try{hh.focus({preventScroll:true})}catch(x){}},0);
 }
 function openReview(){$("#bBack").textContent="All lessons";BZ0=Date.now();
@@ -2940,7 +2949,7 @@ function puzUser(mv){
   var right=uci(m)===want||(g.in_checkmate()&&BZ.ply===c.moves.length-1);
   if(!right&&BZ.place){g.undo();BZ.sel=null;bDraw();placeResult(false);return}
   if(!right){g.undo();BZ.fails++;BZ.missed=true;BZ.sel=null;var exL=explainWrong(g.fen(),m,{right:want,reveal:!!BZ.rated});flashErr(m,bDraw,function(v){BZ.err=v});
-    if(BZ.rated&&!BZ.unrated){puzRate(false);bMsg("Not quite. The best move was <b>"+esc(sanOf(g,want))+"</b>."+exL,"no");puzShowRest();return}
+    if(BZ.rated&&!BZ.unrated){var r0=Math.round(g2get().r);puzRate(false);bMsg("Not quite. The best move was <b>"+esc(sanOf(g,want))+"</b>."+exL+rateSay(Math.round(g2get().r)-r0),"no");puzShowRest();return}
     var sol=BZ.fails>=2?want.slice(0,2):null;if(sol)BZ.hint=sol;bDraw();bMsg("Not quite: "+esc(m.san)+" isn't it."+exL+'<span class="why">'+(sol?"Hint: start with the piece on <b>"+sol+"</b>.":"Try again.")+'</span>',"no");return}
   BZ.last=m;BZ.ply++;BZ.sel=null;BZ.hint=null;bDraw();
   if(BZ.ply>=c.moves.length){if(BZ.place){placeResult(true);return}if(BZ.rated&&BZ.unrated){BZ.done=true;bMsg("<b>Solved!</b> That was a practice try, so your rating stayed the same."+puzWhy(),"ok");$("#bBtns").innerHTML='<button class="btn primary" id="bNextItem">Next puzzle</button>';return}if(BZ.rated){puzRate(!BZ.missed);return}bGotOne("<b>Solved!</b>"+(c.moves.length>2?" That was "+Math.floor(c.moves.length/2)+" moves deep.":""));return}
@@ -3028,14 +3037,14 @@ function pSpark(h,w,hh){if(h.length<2)return "";var rs=h.map(function(x){return 
   return '<svg class="pspark" viewBox="0 0 '+w+' '+hh+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'}
 function pDots(){var h=pHist().slice(-20);return h.length?'<span class="pdots" aria-label="Last '+h.length+' results">'+h.map(function(x){return '<i class="'+(x[2]?"w":"l")+'"></i>'}).join("")+'</span>':""}
 function pRatedHead(delta){var s=g2get(),prov=s.rd>110;
-  return 'Your puzzle rating: <b class="num">'+Math.round(s.r)+'</b>'+(prov?'<small class="prov">provisional</small>':'')
+  return 'Your puzzle rating: <b class="num">'+Math.round(s.r)+'</b>'+(prov?'<small class="prov">still settling</small>':'')
    +(delta!=null?' <span class="pdelta '+(delta>=0?"up":"dn")+'">'+(delta>=0?"+":"")+delta+'</span>':'')
    +(BZ&&BZ.streak>1?' <span class="pstreak">'+BZ.streak+' in a row</span>':'')+'<br>'+pDots()}
 function puzWhy(){try{var c=BZ.cur,g=new Chess(c.fen),u=c.moves[0];g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});var san=sanOf(g,c.moves[1]),f=moveFacts(g.fen(),san).slice(0,2);
   return f.length?'<span class="why"><b>Why '+esc(san)+' works:</b> '+esc(f.join(" "))+'</span>':''}catch(e){return ""}}
 function pRatedPanel(){var s=g2get(),h=pHist(),seen=h.length,won=h.filter(function(x){return x[2]}).length,best=0,run=0;h.forEach(function(x){run=x[2]?run+1:0;if(run>best)best=run});
   var today=dkey(new Date()),td=h.filter(function(x){return dkey(new Date(x[0]))===today}),tdD=td.length?Math.round(s.r-(td[0][1]-(td[0][3]||0))):0;
-  return '<div class="prated"><div class="pr-top"><div><small class="pr-label">Puzzle rating</small><div class="pr-num num">'+Math.round(s.r)+(s.rd>110?'<small class="prov">provisional</small>':'')+'</div>'
+  return '<div class="prated"><div class="pr-top"><div><small class="pr-label">Puzzle rating</small><div class="pr-num num">'+Math.round(s.r)+(s.rd>110?'<small class="prov">still settling</small>':'')+'</div>'
    +(td.length?'<div class="pr-today '+(tdD>=0?"up":"dn")+'">'+(tdD>=0?"+":"")+tdD+' today</div>':'<div class="pr-today">No puzzles yet today</div>')+'</div>'
    +(h.length>1?'<div class="pr-spark">'+pSpark(h.slice(-30),160,48)+'</div>':'')+'</div>'
    +'<p class="pr-sub">'+(seen?'Over 2.6 million puzzles from real games, picked to match your level. Solve one and the next gets a little harder; miss one and it eases off.':'Over 2.6 million puzzles from real games, picked for your level. Your first 10 count extra while we find your level.')+'</p>'
@@ -3045,11 +3054,12 @@ function pRatedPanel(){var s=g2get(),h=pHist(),seen=h.length,won=h.filter(functi
 document.addEventListener("click",function(e){if(e.target.closest("#pStartRated")){showTab("basics");openRated("puzzles")}
   if(eid(e)==="bRetryU"){BZ.unrated=true;BZ.done=false;BZ.missed=false;BZ.fails=0;BZ.sel=null;BZ.hint=null;BZ.last=null;LASTK.b="";puzStart()}});
 
-function puzRate(win){R_HELD=null;markSeen(BZ.cur&&BZ.cur.id);var s0=g2get(),r=s0.r,n=store.get("ot_pn",0),s1=g2upd(s0,BZ.cur.rating,win?1:0),nr=s1.r;
+function rateSay(d){return '<span class="sr-only"> Your puzzle rating is '+Math.round(g2get().r)+(d?d>0?", up "+d:", down "+(-d):"")+'.</span>'}
+function puzRate(win){R_HELD=null;try{wkAdd("p",win,BZ.cur&&BZ.cur.themes)}catch(e){}markSeen(BZ.cur&&BZ.cur.id);var s0=g2get(),r=s0.r,n=store.get("ot_pn",0),s1=g2upd(s0,BZ.cur.rating,win?1:0),nr=s1.r;
   store.set("ot_pg",s1);store.set("ot_prate",nr);store.set("ot_pn",n+1);store.set("ot_hr",Math.round(nr));
   thRecord(win);BZ.streak=win?BZ.streak+1:0;var d=Math.round(nr-r);var h=pHist();h.push([Date.now(),Math.round(nr),win?1:0,d]);if(h.length>300)h=h.slice(-300);store.set("ot_phist",h);
   $("#bCrumb").innerHTML=pRatedHead(d);
-  if(win){BZ.done=true;bMsg('<b>'+vary(["Solved!","That's it!","Nice find!","Got it!"])+'</b>'+puzWhy()+thLine(),"ok");$("#bBtns").innerHTML='<button class="btn primary" id="bNextItem">Next puzzle</button>';BZ.t=setTimeout(function(){if($("#bNextItem")&&BZ.rated)ratedNext()},2400)}
+  if(win){BZ.done=true;bMsg('<b>'+vary(["Solved!","That's it!","Nice find!","Got it!"])+'</b>'+puzWhy()+thLine()+rateSay(d),"ok");$("#bBtns").innerHTML='<button class="btn primary" id="bNextItem">Next puzzle</button>';BZ.t=setTimeout(function(){if($("#bNextItem")&&BZ.rated)ratedNext()},2400)}
 }
 
 /* ---------- skill check: adaptive placement for players with no known rating ---------- */
@@ -3057,13 +3067,13 @@ var PLACE_N=8;
 function openPlacement(){$("#bBack").textContent="All lessons";
   var start={beginner:800,intermediate:1300,advanced:1800}[lvKey()]||1100;
   var need=[];for(var k=3;k<=30;k++)need.push("puzzles/rated/"+k+".json");
-  showTab("basics");bMsgList("Loading the skill check…");
+  showTab("basics");bMsgList("Loading the level check…");
   Promise.all([start-400,start,start+400].map(function(r){return Promise.all(bandsForR(r).map(getJSON))})).then(function(){bMsgList("");
-    BZ={l:{kind:"task",title:"Skill check"},place:true,rated:false,pr:start,step:400,qn:0,wins:0,hist:[],right:0,need:0,queue:[],crumb:"Skill check",sel:null,hint:null,last:null,fails:0,done:false};
+    BZ={l:{kind:"task",title:"Level check"},place:true,rated:false,pr:start,step:400,qn:0,wins:0,hist:[],right:0,need:0,queue:[],crumb:"Level check",sel:null,hint:null,last:null,fails:0,done:false};
     $("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
     $("#bTitle").textContent="Find my level";$("#bText").innerHTML=esc("Eight puzzles that get harder or easier as you go. Do your best; skipping is fine. This sets your starting level and is never shown to anyone else.");$("#bTip").hidden=false;
     placeNext();
-  }).catch(function(){bMsgList("Could not load the skill check. Check your connection.")});
+  }).catch(function(){bMsgList("Could not load the level check. Check your connection.")});
 }
 function bandsForR(r){var b=Math.floor(r/100),o=[];for(var k=b-1;k<=b+1;k++)if(k>=3&&k<=30)o.push("puzzles/rated/"+k+".json");return o}
 function placePick(r){var all=[];bandsForR(r).forEach(function(p){(LPC[p]||[]).forEach(function(x){all.push(x)})});var near=all.filter(function(x){return Math.abs(x[2]-r)<=80});if(!near.length)near=all;var x=near[Math.floor(Math.random()*near.length)];return {puz:true,fen:x[0],moves:x[1].split(" "),rating:x[2],id:x[3]}}
@@ -3072,7 +3082,7 @@ function placeNext(){
   var r=Math.max(400,Math.min(2900,BZ.pr));
   Promise.all(bandsForR(r).map(getJSON)).then(function(){
     BZ.cur=placePick(r);BZ.fails=0;BZ.missed=false;BZ.done=false;BZ.sel=null;BZ.hint=null;BZ.last=null;LASTK.b="";
-    $("#bCrumb").textContent="Skill check · puzzle "+(BZ.qn+1)+" of "+PLACE_N;
+    $("#bCrumb").textContent="Level check · puzzle "+(BZ.qn+1)+" of "+PLACE_N;
     $("#bBtns").innerHTML='<button class="btn" id="bPlaceSkip">I don\'t know</button>';puzStart();
   });
 }
@@ -3090,20 +3100,23 @@ function placeFinish(){
   store.set("ot_hr",r);store.set("ot_prate",r);store.set("ot_placed",1);store.set("ot_pn",Math.max(store.get("ot_pn",0),8));
   LVSEL=lvFromR(r);store.set("ot_lv",LVSEL);
   var L=levels()[LVSEL-1];BZ.done=true;
-  bMsg('<b>Skill check done.</b> You solved '+BZ.wins+' of '+PLACE_N+'.<span class="why">Estimated strength: <b>about '+Math.round(r/50)*50+'</b>. We picked <b>'+esc(L.name)+'</b> for you. It keeps adjusting as you solve rated puzzles.</span>',"ok");
+  bMsg('<b>Level check done.</b> You solved '+BZ.wins+' of '+PLACE_N+'.<span class="why">Estimated strength: <b>about '+Math.round(r/50)*50+'</b>. We picked <b>'+esc(L.name)+'</b> for you. It keeps adjusting as you solve rated puzzles.</span>',"ok");
   $("#bBtns").innerHTML='<button class="btn primary" id="bPlaceGo">Start '+esc(L.name.split("·")[0].trim())+'</button>';
   if($("#gCur"))$("#gCur").value=r;
 }
 /* ---------- in-browser Stockfish (GPLv3, engine/STOCKFISH-LICENSE.txt) ---------- */
 var ENG={w:null,ready:false,cur:null,q:[]};
 function engStart(){if(ENG.w)return;try{ENG.w=new Worker("engine/stockfish-19-lite-single.js")}catch(e){ENG.err=e;return}
-  ENG.w.onmessage=function(e){var l=String(e.data),c=ENG.cur;if(!c)return;
+  var W=ENG.w;ENG.ok=false;W.onerror=function(){if(ENG.w===W)engDead()};setTimeout(function(){if(ENG.w===W&&!ENG.ok)engDead()},60000);
+  ENG.w.onmessage=function(e){ENG.ok=true;var l=String(e.data),c=ENG.cur;if(!c)return;
     var m=l.match(/^info .*?depth (\d+).*?multipv (\d+) score (cp|mate) (-?\d+).* pv (.+)$/);
     if(m){var pvl=m[5].trim().split(/\s+/);c.res[m[2]]={cp:m[3]==="cp"?+m[4]:(+m[4]>0?10000-Math.abs(+m[4])*10:-10000+Math.abs(+m[4])*10),move:pvl[0],pv:pvl}}
     if(/^bestmove/.test(l)){ENG.cur=null;var out=Object.keys(c.res).sort(function(a,b){return a-b}).map(function(k){return c.res[k]});if(!out.length){var bm=l.split(" ")[1];out=[{cp:0,move:bm}]}c.resolve(out);engNext()}};
   ENG.w.postMessage("uci");ENG.w.postMessage("setoption name Hash value 16");}
+/* the engine file never arrived: tell everyone who was waiting, and start fresh next time. (It used to wait forever, even after the connection came back.) */
+function engDead(){var all=(ENG.cur?[ENG.cur]:[]).concat(ENG.q);try{ENG.w.terminate()}catch(e){}ENG.w=null;ENG.cur=null;ENG.q=[];ENG.err=new Error("engine");all.forEach(function(c){c.reject(ENG.err)})}
 function engNext(){if(ENG.cur||!ENG.q.length)return;var c=ENG.q.shift();ENG.cur=c;ENG.w.postMessage("setoption name MultiPV value "+c.mpv);ENG.w.postMessage("position fen "+c.fen);ENG.w.postMessage("go depth "+c.depth)}
-function engEval(fen,depth,mpv){engStart();return new Promise(function(res,rej){if(!ENG.w){rej(ENG.err||new Error("no engine"));return}ENG.q.push({fen:fen,depth:depth||9,mpv:mpv||1,res:{},resolve:res});engNext()})}
+function engEval(fen,depth,mpv){engStart();return new Promise(function(res,rej){if(!ENG.w){rej(ENG.err||new Error("no engine"));return}ENG.q.push({fen:fen,depth:depth||9,mpv:mpv||1,res:{},resolve:res,reject:rej});engNext()})}
 /* ---------- blunder finder: scans the user's own games ---------- */
 function clampCp(x){return Math.max(-1500,Math.min(1500,x))}
 async function scanBlunders(txt,uname,onProg){
@@ -3170,7 +3183,8 @@ function openDaily(){
   $("#bBack").textContent="Home";BZ0=Date.now();$("#bTitle").textContent="Today's 10";$("#bText").innerHTML=esc(items.some(function(x){return x.bid})?"10 positions picked for you: blunders from your own games that are due again, plus the ideas players at your level miss most. About 10 minutes.":"10 positions picked for you: the ideas players at your level miss most. About 10 minutes.");$("#bTip").hidden=false;
   bNextItem();
 }
-function dailyFinished(){var st=dailyState(),t=today();if(st.last===t)return st.streak;var y=yday(),ys=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();st.streak=st.last===ys?st.streak+1:1;st.last=t;store.set("ot_daily",st);return st.streak}
+function dayStr(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function dailyFinished(){var st=dailyState(),d=new Date(Date.now()-BZ0<216e5?BZ0:Date.now()),t=dayStr(d);if(st.last===t){d=new Date();t=dayStr(d)}if(st.last===t)return st.streak;var y=new Date(d);y.setHours(12,0,0,0);y.setDate(y.getDate()-1);var ys=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();st.streak=st.last===ys?st.streak+1:1;st.last=t;store.set("ot_daily",st);return st.streak}
 function alertHome(m){var el=$("#dailySub");if(el)el.textContent=m}
 function dailyCard(){var el=$("#dailyCard");if(!el)return;var st=dailyState(),done=dailyDoneToday();
   var live=st.last===today()||(function(){var y=yday();return st.last===y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate()})(),pb=pbGet("daily");
@@ -3296,7 +3310,7 @@ function homeRender(){pillRender();
   if(r){var g=goalRating(r),day=Math.floor(Date.now()/864e5),base=null;for(var i=0;i<h.length;i++){if(h[i][0]>=day-30){base=h[i][1];break}}
     var dlt=base!==null&&h.length>1?Math.round(r)-base:null,start=Math.max(0,g-400),pct=Math.max(2,Math.min(100,Math.round(100*(r-start)/(g-start))));
     el.innerHTML=climbHTML(Math.round(r),g,h,dlt)}
-  else el.innerHTML='<div class="k">'+esc(lvName())+'</div><div class="rt"><span class="rt-empty">No rating yet</span></div><div class="d">Take the 2-minute skill check or import your games to start your run.</div>';
+  else el.innerHTML='<div class="k">'+esc(lvName())+'</div><div class="rt"><span class="rt-empty">No rating yet</span></div><div class="d">Take the 2-minute level check or import your games to start your run.</div>';
   /* the one main action */
   var go=$("#goBtn"),learnFirst=(lvKey()==="beginner"&&!bCount()[0])||dailyDoneToday();
   if(learnFirst){var nx=bFirstOpen();go.textContent=nx?"Continue: "+curCh()[nx[0]].lessons[nx[1]].title:"Open Learn";go.dataset.act="learn"}
@@ -3353,7 +3367,7 @@ function openSetup(first){
     +'<h3 style="margin-top:10px">Your chess level</h3><div class="opts">'+Object.keys(LEVELS).map(function(k){return '<button class="opt'+(sel.level===k?" on":"")+'" data-lv="'+k+'" aria-pressed="'+(sel.level===k)+'">'+LEVELS[k].n+'<small>'+LEVELS[k].d+'</small></button>'}).join("")+'</div>'
     +'<p style="color:var(--mute);font-size:13px;margin:6px 0 0">Ratings mean your Lichess or Chess.com rating, if you have one.</p>'
     +(first?'':'<div class="scroller"><button class="arw" data-sd="-1" aria-label="Less time">'+ic("back")+'</button><div><small>Time a day</small><b>'+OB_TIME[tIdx()][1].replace(" a day","")+'</b><span class="cnt">Sets how much your daily plan holds</span></div><button class="arw" data-sd="1" aria-label="More time">'+ic("chev")+'</button></div>')
-    +(first?'<label style="display:flex;gap:10px;align-items:center;margin-top:8px;font-size:15px;min-height:40px"><input type="checkbox" id="placeChk" style="width:20px;height:20px"'+(sel.place?" checked":"")+'> Not sure? Take a 2-minute skill check after setup</label>':'')
+    +(first?'<label style="display:flex;gap:10px;align-items:center;margin-top:8px;font-size:15px;min-height:40px"><input type="checkbox" id="placeChk" style="width:20px;height:20px"'+(sel.place?" checked":"")+'> Not sure? Take a 2-minute level check after setup</label>':'')
     +'<h3>Pieces and board</h3><div class="bigprev">'+prevHTML(sel.style,sel.board)+'</div>'
     +'<div class="scroller"><button class="arw" data-sp="-1" aria-label="Previous pieces">'+ic("back")+'</button><div><small>Pieces</small><b>'+PSTYLES[pi][1]+'</b><span class="cnt">'+(pi+1)+' / '+PSTYLES.length+'</span></div><button class="arw" data-sp="1" aria-label="Next pieces">'+ic("chev")+'</button></div>'
     +'<div class="scroller"><button class="arw" data-sb="-1" aria-label="Previous board">'+ic("back")+'</button><div><small>Board</small><b>'+BTHEMES[bi][1]+'</b><span class="cnt">'+(bi+1)+' / '+BTHEMES.length+'</span></div><button class="arw" data-sb="1" aria-label="Next board">'+ic("chev")+'</button></div>'
@@ -3421,7 +3435,7 @@ function openTrialIntro(){
     +'<button class="btn primary" id="tiStart" style="width:100%">Start '+trialDays()+'-day free trial</button>'
     +'<p class="ti-foot" style="margin:8px 0 0">By starting your trial you agree to the <a class="lg" href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a class="lg" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>'
     +'<p class="ti-cmp">Other apps charge about $80 or more a year for unlimited game review.</p>'
-    +(diagLast()?'<button class="linkbtn" id="tiFree">See your skills test results</button>':'<button class="linkbtn" id="tiFree">Not sure yet? Take the free skills test first. It takes about 8 minutes and needs no card.</button>')
+    +(diagLast()?'<button class="linkbtn" id="tiFree">See your skills test results</button>':'<button class="linkbtn" id="tiFree">'+diagBtn("Not sure yet? Take the free skills test first. It takes about 8 minutes and needs no card.")+'</button>')
     +'<button class="linkbtn" id="tiSignin">Already subscribed? Sign in</button>'
     +'<p class="ti-foot">Full refund if you ask within 7 days of any charge. Questions? <a href="mailto:marcus@chesssplits.com">marcus@chesssplits.com</a> · <a class="lg" href="terms.html" target="_blank" rel="noopener">Terms</a> · <a class="lg" href="privacy.html" target="_blank" rel="noopener">Privacy</a></p></div>';
   }
@@ -3458,7 +3472,7 @@ renderList();renderStarter();renderGoalGate();showTab("home");
 window.__ot={state:state,OPENINGS:OPENINGS,runLeaks:runLeaks,runGoal:runGoal,T:T,tryMove:tryMove,ms:ms,bz:function(){return BZ},bsol:function(){return bSolution()},sfx:sfx,moveSound:moveSound};
 /* ---------- accounts (Supabase): email-code sign-in, synced progress, Pro from Stripe ---------- */
 var SB={url:"https://yjrdzbxigktpqspdiqzm.supabase.co",key:"sb_publishable_OOX4TCVROZly0qi_sbNRBw_3Tw9RG-I"};
-var NOSYNC={ot_sess:1,ot_pro:1,ot_sub:1,ot_synced:1,ot_paidat:1,ot_owner:1,ot_visited:1,ot_rev:1};
+var NOSYNC={ot_sess:1,ot_pro:1,ot_sub:1,ot_synced:1,ot_paidat:1,ot_owner:1,ot_visited:1,ot_rev:1,ot_diagrun:1};
 // whose progress is on this device; another account signing in starts clean instead of inheriting it
 function wipeLocal(){var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("ot_")===0&&k!=="ot_sess")ks.push(k)}ks.forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}
 function sess(){return store.get("ot_sess",null)}
@@ -3507,7 +3521,7 @@ var MERGE=(function(){
   function streak(n){return function(a,b){var x=day(a.last),y=day(b.last);return y>x||(y===x&&(b[n]||0)>(a[n]||0))?b:a}}
   var keys=each(mine);
   return {ot_basics:most,ot_stars:most,ot_camp:most,ot_course:most,ot_ladder:most,ot_vision:most,ot_sprint:most,ot_models:most,ot_spot:most,ot_safe:most,ot_pn:most,
-    ot_gstats:keys,ot_habits:keys,ot_endg:keys,ot_puz:keys,ot_plan:keys,ot_pthm:keys,ot_repp:keys,ot_seen:list,ot_intro:list,ot_rhist:rows(400),ot_phist:rows(300),ot_bres:rows(300),
+    ot_wk:each(function(a,b){return most(a,b)}),ot_gstats:keys,ot_habits:keys,ot_endg:keys,ot_puz:keys,ot_plan:keys,ot_pthm:keys,ot_repp:keys,ot_seen:list,ot_intro:list,ot_rhist:rows(400),ot_phist:rows(300),ot_bres:rows(300),
     ot_pb:each(function(a,b){return typeof a==="number"&&typeof b==="number"?Math.min(a,b):a}),
     ot_prog:each(function(a,b){var n=(b.d||0)>(a.d||0)?b:a;return Object.assign({},n,{best:Math.min(a.best,b.best)})}),
     ot_blunders:function(a,b){return byId(a,b,last(BOX_DAYS)).slice(-300)},ot_rl:each(last([1,3,7,21,60])),
@@ -3772,7 +3786,7 @@ async function acctFromLink(){var h=location.hash||"";if(h.indexOf("access_token
 acctPaint();acctFromLink().then(function(used){if(!used)syncBoot()});
 /* ---------- first run: a short quiz, one question per screen, ending in the player's plan ---------- */
 var OB,ONB_AFTER;
-var OB_GOALS={win:["Win more games","Train the mistakes that cost you games"],blunders:["Stop blundering","Find and fix the big mistakes in your own games"],openings:["Learn openings","Know what to play from move one"],zero:["Learn chess from zero","Start with how the pieces move"]};
+var OB_GOALS={win:["Win more games","Train the mistakes that cost you games"],blunders:["Stop losing pieces","Find and fix the big mistakes in your own games"],openings:["Learn openings","Know what to play from move one"],zero:["Learn chess from zero","Start with how the pieces move"]};
 var OB_TIME=[[5,"5 min a day","Casual"],[10,"10 min a day","Regular"],[20,"20 min a day","Serious"],[30,"30+ min a day","Intense"]];
 var OB_STYLES=["classic","modern","wood","neon"];
 function obSteps(){var s=["hi","site"];if(OB.site&&OB.site!=="none")s.push("user");if(!OB.r)s.push("level");s.push("goal","plan");return s}
@@ -3789,7 +3803,7 @@ function obDraw(){
     +'<div class="ob-bar" role="progressbar" aria-valuemin="1" aria-valuemax="'+n+'" aria-valuenow="'+(OB.i+1)+'" aria-label="Step '+(OB.i+1)+' of '+n+'">'+steps.map(function(_,j){return '<i class="'+(j<OB.i?'done':j===OB.i?'now':'')+'"></i>'}).join("")+'</div>'+(k==="hi"?'<button class="btn top-signin" data-ob="signin">Sign in</button>':'')+'</div>';
   if(k==="hi"){
     body='<div class="ob-hero"><div class="logo">'+((document.querySelector(".logo-mark")||{}).outerHTML||"")+'<span class="lw">Chess<span>Splits</span></span></div><h1>Anyone can learn chess.</h1><p>The moves, the tricks and the plans, one short lesson at a time.</p><div class="ob-demo" id="obDemo" aria-hidden="true"></div><p class="ob-demo-cap" id="obDemoCap">A knight can attack two pieces at once.</p><p>Find out what\'s costing you games. Free, with no card and no account.</p></div>';
-    cta='<button class="btn primary ob-go" data-ob="freetest">Take the free skills test</button><button class="btn ob-alt" data-ob="next">'+(noTrial()?"See the plans":"Start my free week")+'</button><p class="ob-price">'+esc(trialLine())+'</p><p class="ob-legal">No ads, no tracking cookies. <span style="white-space:nowrap"><a href="cookies.html" target="_blank" rel="noopener">Storage</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></span></p>';
+    cta='<button class="btn primary ob-go" data-ob="freetest">'+diagBtn("Take the free skills test")+'</button><button class="btn ob-alt" data-ob="next">'+(noTrial()?"See the plans":"Start my free week")+'</button><p class="ob-price">'+esc(trialLine())+'</p><p class="ob-legal">No ads, no tracking cookies. <span style="white-space:nowrap"><a href="cookies.html" target="_blank" rel="noopener">Storage</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></span></p>';
   }else if(k==="site"){
     body='<h1>Do you play online?</h1><p>Connect your account and we\'ll read your real rating. Just your username, no password.</p>'
       +obOpt("site:lichess","Lichess","",OB.site==="lichess")+obOpt("site:chesscom","Chess.com","",OB.site==="chesscom")+obOpt("site:none","Not yet","I'll pick my level instead",OB.site==="none");
@@ -3809,7 +3823,7 @@ function obDraw(){
       +obOpt("lv:rules","I know the rules","I've played a few games",OB.lv==="rules")
       +obOpt("lv:some","I play sometimes","Around 800 to 1200",OB.lv==="some")
       +obOpt("lv:lots","I play a lot","1200 and up",OB.lv==="lots")
-      +obOpt("lv:test","Not sure","Find out with a 2-minute skill check",OB.lv==="test");
+      +obOpt("lv:test","Not sure","Find out with the free skills test, about 8 minutes",OB.lv==="test");
   }else if(k==="goal"){
     body='<h1>What do you want most?</h1><p>We\'ll put this first in your plan.</p>'+Object.keys(OB_GOALS).map(function(g){return obOpt("goal:"+g,OB_GOALS[g][0],OB_GOALS[g][1],OB.goal===g)}).join("");
   }else if(k==="time"){
@@ -3829,14 +3843,14 @@ function obDraw(){
       +'<div class="ob-row" style="--d:1"><small>Focus</small><b>'+esc(g[0])+'</b></div>'
       +'<div class="ob-row" style="--d:2"><small>Daily goal</small><b>'+(OB.mins||10)+' minutes</b></div>'
       +'<div class="ob-row first" style="--d:3"><small>First step</small><b>'+esc(step.t)+'</b></div></div>';
-    cta='<button class="btn primary ob-go" data-ob="finish">'+esc(step.btn)+'</button>';
+    cta='<button class="btn primary ob-go" data-ob="finish">'+esc(state.pro||step.go==="diag"?step.btn:noTrial()?"See the plans":"Start my free "+(trialDays()===7?"week":"trial"))+'</button>';
   }
   box.innerHTML='<div class="ob-wrap">'+bar+'<div class="ob-body" data-k="'+k+'">'+body+'</div><div class="ob-cta">'+cta+'</div></div>';
   var f=box.querySelector("#obUser")||box.querySelector(".ob-body h1");if(f){if(f.tagName==="H1")f.tabIndex=-1;try{f.focus({preventScroll:true})}catch(e){}}
 }
 // first step, from rating band plus what they said they want most
 function obFirstStep(){
-  if(OB.lv==="test")return {t:"Take the 2-minute skill check",btn:"Start the skill check",go:"place"};
+  if(OB.lv==="test")return {t:"Take the 2-minute level check",btn:"Start the level check",go:"place"};
   var r=OB.r;
   if(OB.goal==="zero"||OB.lv==="new"||(r&&r<400))return {t:"Lesson 1: how the rook moves",btn:"Start lesson 1",go:"lesson1"};
   if(OB.goal==="openings")return {t:"Drill your first opening",btn:"Pick my first opening",go:"openings"};
@@ -4022,7 +4036,7 @@ var basicsList0=basicsList;basicsList=function(){basicsList0();
 document.addEventListener("click",function(e){if(e.target.closest("#lcGoNext")){LVSEL=curLv()+1;store.set("ot_lv",LVSEL);basicsList();try{window.scrollTo(0,0)}catch(x){}}});
 
 /* think first: one honest attempt before the answer. Even a wrong guess makes the answer stick better. */
-var NUDGE='Here\'s a hint first: make a guess, even a wrong one, and the answer sticks better. Tap the star again for the full move.';
+var NUDGE='Here\'s a hint first: make a guess, even a wrong one, and the answer sticks better. Tap it again for the full move.';
 var TF={},XF={},PF={};
 function fenOf(g){try{return g&&g.fen()}catch(e){return null}}
 renderBoard=(function(f){return function(){var r=f.apply(this,arguments),k=fenOf(T.game);if(k!==TF.k){TF={k:k,m:T.mist}}return r}})(renderBoard);
@@ -4300,21 +4314,29 @@ function skEvLine(G,k){if(!G)return "";var sh=G.shift[k]||0,c=G.cnt[k],q=k==="op
   return '<p class="sk-ev">'+esc(t)+(Math.abs(sh)>=20?' <span class="sk-dv '+(sh>0?"up":"dn")+'">'+(sh>0?"+":"")+sh+' from your games</span>':'')+'</p>'}
 function diagDue(){var d=diagLast();if(!d)return false;return Date.now()-d.t>=28*864e5||store.get("ot_pn",0)-(d.pn||0)>=150}
 function diagBase(){return Math.round(curRating()||prate())}
-function diagPerf(h,base){var lo=200,hi=3000;for(var it=0;it<40;it++){var mid=(lo+hi)/2,exp=2/(1+Math.pow(10,(base-mid)/400)),got=1;
+function diagPerf(h,base,span){var lo=200,hi=3000;for(var it=0;it<40;it++){var mid=(lo+hi)/2,exp=2/(1+Math.pow(10,(base-mid)/400)),got=1;
     h.forEach(function(x){exp+=1/(1+Math.pow(10,(x[0]-mid)/400));got+=x[1]});
     if(exp>got)hi=mid;else lo=mid}
-  return Math.round(clampN((lo+hi)/2,base-400,base+400))}
+  return Math.round(span?clampN((lo+hi)/2,200,2400):clampN((lo+hi)/2,base-400,base+400))}
+/* With no rating to start from, the test looks for one: everyone starts at 800 and each answer moves the next question by a step
+   that shrinks (200, 180, 162 ...). In a simulation of 800 players per level it lands within about 75 points of the real one.
+   Before Jan 2, 2027 it started at 200 and could not score anyone above 600. */
+var DIAG_START=800,DIAG_RUN="ot_diagrun";
+function diagSaved(){var s=store.get(DIAG_RUN,null);return s&&s.qn>0&&s.order&&s.areas&&s.qn<s.order.length&&Date.now()-s.t<7*864e5?s:null}
+function diagKeep(){if(BZ.qn>=BZ.order.length){try{localStorage.removeItem(DIAG_RUN)}catch(e){}return}
+  store.set(DIAG_RUN,{t:Date.now(),base:BZ.base,open:BZ.open,est:BZ.est,areas:BZ.areas,order:BZ.order,qn:BZ.qn,used:BZ.used})}
+function diagBtn(t){var s=diagSaved();return s?"Finish your skills test ("+s.qn+" of "+s.order.length+" done)":t}
 function diagLabel(v,overall){var d=v-overall;return d>=100?"Strong":d<=-100?"Needs work":"OK"}
 function openDiag(from){
-  var base=diagBase();showTab("basics");bMsgList("Loading the skills test…");
+  var sv=diagSaved(),open=sv?!!sv.open:!curRating(),base=sv?sv.base:open?DIAG_START:diagBase();showTab("basics");bMsgList("Loading the skills test…");
   getJSON(DIAG_PATH).then(function(){bMsgList("");
     var order=[];for(var round=0;round<DIAG_N;round++)order=order.concat(shuffle(DIAG_AREAS.map(function(a){return a.k})));
     var areas={};DIAG_AREAS.forEach(function(a){areas[a.k]={r:base,h:[]}});
-    BZ={l:{kind:"task",title:"Find your strengths"},place:true,diag:true,home:from==="home",base:base,areas:areas,order:order,qn:0,used:{},right:0,need:0,queue:[],crumb:"Find your strengths",sel:null,hint:null,last:null,fails:0,done:false};
+    BZ={l:{kind:"task",title:"Find your strengths"},place:true,diag:true,home:from==="home",base:base,open:open,est:sv?sv.est:base,areas:sv?sv.areas:areas,order:sv?sv.order:order,qn:sv?sv.qn:0,used:sv?sv.used||{}:{},right:0,need:0,queue:[],crumb:"Find your strengths",sel:null,hint:null,last:null,fails:0,done:false};
     $("#bBack").textContent=from==="home"?"Home":"All lessons";
     $("#bList").hidden=true;$("#bLesson").hidden=false;try{window.scrollTo(0,0)}catch(e){}
     $("#bTitle").textContent="Find your strengths";
-    $("#bText").innerHTML=esc("24 positions across 8 skills, about 8 minutes. They get harder when you solve one and easier when you don't. No timer, and your rating doesn't change.");$("#bTip").hidden=false;
+    $("#bText").innerHTML=esc("24 positions across 8 skills, about 8 minutes. They get harder when you solve one and easier when you don't. No timer"+(open?"":", and your rating doesn't change")+"."+(sv?" You're picking up where you left off.":""));$("#bTip").hidden=false;
     diagNext();
   }).catch(function(){bMsgList("Could not load the skills test. Check your connection.")});
 }
@@ -4323,23 +4345,24 @@ function diagPick(k,r){var D=LPC[DIAG_PATH][k]||{},b=clampN(Math.floor(r/100),3,
   return null}
 function diagNext(){
   if(BZ.qn>=BZ.order.length){diagFinish();return}
-  var k=BZ.order[BZ.qn],st=BZ.areas[k],c=diagPick(k,clampN(st.r,300,2850));
+  var k=BZ.order[BZ.qn],st=BZ.areas[k],c=diagPick(k,clampN(BZ.open?BZ.est+(st.r-BZ.base)/2:st.r,300,2850));
   if(!c){BZ.qn++;diagNext();return}
   BZ.cur=c;BZ.fails=0;BZ.missed=false;BZ.done=false;BZ.sel=null;BZ.hint=null;BZ.last=null;LASTK.b="";
   $("#bCrumb").textContent="Skills test · "+(BZ.qn+1)+" of "+BZ.order.length+" · "+areaOf(k).name;
   $("#bBtns").innerHTML='<button class="btn" id="bDiagSkip" type="button">Skip</button>';puzStart();
 }
-function diagResult(win){var c=BZ.cur,st=BZ.areas[c.area];st.h.push([c.rating,win?1:0]);st.r+=win?DIAG_STEP:-DIAG_STEP;BZ.qn++;BZ.done=true;
+function diagResult(win){var c=BZ.cur,st=BZ.areas[c.area];st.h.push([c.rating,win?1:0]);st.r+=win?DIAG_STEP:-DIAG_STEP;if(BZ.open){var sp=Math.max(50,200*Math.pow(0.9,BZ.qn));BZ.est=clampN(BZ.est+(win?sp:-sp),300,2800)}BZ.qn++;BZ.done=true;diagKeep();
   bMsg(win?"<b>Solved.</b>":"Not this one. On to the next.",win?"ok":"");
   $("#bBtns").innerHTML='<button class="btn primary" id="bDiagNext" type="button">'+(BZ.qn>=BZ.order.length?"See my results":"Next")+'</button>';
   clearTimeout(BZ.t);if(BZ.qn<BZ.order.length)BZ.t=setTimeout(function(){if($("#bDiagNext"))diagNext()},win?1000:900)}
-function diagFinish(){var base=BZ.base,a={};
+function diagFinish(){var base=BZ.base,a={};if(BZ.open)base=diagPerf([].concat.apply([],DIAG_AREAS.map(function(x){return BZ.areas[x.k].h})),DIAG_START,true);
   DIAG_AREAS.forEach(function(x){var st=BZ.areas[x.k];a[x.k]=st.h.length?diagPerf(st.h,base):base});
-  var had=curRating(),vals=DIAG_AREAS.map(function(x){return a[x.k]}),mean=Math.round(vals.reduce(function(p,q){return p+q},0)/vals.length);
-  if(!had){applyRating(mean);store.set("ot_placed",1)}
+  var had=curRating(),vals=DIAG_AREAS.map(function(x){return a[x.k]}),mean=BZ.open?base:Math.round(vals.reduce(function(p,q){return p+q},0)/vals.length);
+  var got=DIAG_AREAS.reduce(function(s,x){return s+BZ.areas[x.k].h.filter(function(h){return h[1]}).length},0),low=!had&&got<BZ.order.length/4;
+  if(!had){applyRating(mean);store.set("ot_placed",1);if(low){LVSEL=1;store.set("ot_lv",1)}}
   var overall=Math.round(curRating()||mean),all=diagAll();
   var sv={};DIAG_AREAS.forEach(function(x){var hh=BZ.areas[x.k].h;sv[x.k]=[hh.filter(function(q){return q[1]}).length,hh.length]});
-  all.hist.push({t:Date.now(),pn:store.get("ot_pn",0),overall:overall,a:a,s:sv,solved:DIAG_AREAS.reduce(function(s,x){return s+BZ.areas[x.k].h.filter(function(h){return h[1]}).length},0),n:BZ.order.length,set:!had});
+  all.hist.push({t:Date.now(),pn:store.get("ot_pn",0),overall:overall,a:a,s:sv,solved:DIAG_AREAS.reduce(function(s,x){return s+BZ.areas[x.k].h.filter(function(h){return h[1]}).length},0),n:BZ.order.length,set:!had,low:low?1:0});
   if(all.hist.length>12)all.hist=all.hist.slice(-12);store.set("ot_diag",all);
   BZ.done=true;BZ.doneAll=true;openSkills(BZ.home?"home":"basics");
 }
@@ -4366,11 +4389,11 @@ function radarSVG(cur,prev,overall,typ){var W=380,H=300,cx=190,cy=150,R=100,n=DI
   DIAG_AREAS.forEach(function(x,i){var p=pt(i,f(cur[x.k]));s+='<circle class="you" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5"/>';
     var q=pt(i,1.2),anc=Math.abs(q[0]-cx)<8?"middle":q[0]>cx?"start":"end";s+='<text x="'+q[0].toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" text-anchor="'+anc+'">'+esc(x.sh)+'</text>'});
   return s+'</svg>'}
-function skillRows(d,prev){var ov=d.overall;return DIAG_AREAS.map(function(x){var sv=d.s&&d.s[x.k];return {a:x,v:d.a[x.k],d:d.a[x.k]-ov,lab:diagLabel(d.a[x.k],ov),pv:prev?prev.a[x.k]:null,sv:sv?sv[0]:null,n:sv?sv[1]:0}}).sort(function(p,q){return p.d-q.d})}
+function skillRows(d,prev){var ov=d.overall;return DIAG_AREAS.map(function(x){var sv=d.s&&d.s[x.k];return {a:x,v:d.a[x.k],d:d.a[x.k]-ov,lab:sv&&sv[1]&&!sv[0]?"Needs work":diagLabel(d.a[x.k],ov),pv:prev?prev.a[x.k]:null,sv:sv?sv[0]:null,n:sv?sv[1]:0}}).sort(function(p,q){return p.d-q.d})}
 // the skills results screen; openSkills adds the recommended Learn starting point
 function openSkillsBase(from){var d=diagLast();if(!d){openDiag(from);return}var now=skillNow(),G=now.gev||null;if(!LPC[TYP_PATH]){getJSON(TYP_PATH).then(function(){openSkills(from)},function(){LPC[TYP_PATH]={bands:{}};openSkills(from)});return}var prev=diagPrev(),rows=skillRows(now,prev),ge=gameEvidence(),el=$("#skillsBody");
   showTab("skills");$("#skBack").hidden=from==="home";$("#skBack").textContent="Learn";$("#skBack").dataset.to=from==="home"?"home":"basics";
-  var words=function(r){var d=r.d,got=r.sv;return (d>=100?"Above your level":d>-100?"Around your level":d>-250?"A bit below your level":"Well below your level")+(got!==null?". You solved "+got+" of "+r.n+".":".")};
+  var words=function(r){var d=r.d,got=r.sv;if(got===0&&r.n)return "You solved 0 of "+r.n+". A good one to work on.";return (d>=100?"Above your level":d>-100?"Around your level":d>-250?"A bit below your level":"Well below your level")+(got!==null?". You solved "+got+" of "+r.n+".":".")};
   var head='<h1>Your skill profile</h1><p class="sk-sub">'+(d.set?'Your starting rating: <b>'+d.overall+'</b>. ':'Measured against your rating of <b>'+d.overall+'</b>. ')+'You solved '+d.solved+' of '+d.n+'.'+(G?' Your shape starts from the test and moves with your last '+G.n+' analyzed games: key moves you find push a skill up, ones you miss pull it down. The dashed shape is the test alone.':prev?' The dashed shape is your last test.':' Import your games in Review and your shape will keep updating from them.')+'</p>';
   var typ=typFor(d.overall);
   var legend='<div class="sk-leg"><span><i class="lg you"></i>You</span>'+(typ?'<span><i class="lg typ"></i>Typical at '+Math.floor(d.overall/100)*100+'</span>':'')+'<span><i class="lg lvl"></i>Your level ('+d.overall+')</span>'+(G?'<span><i class="lg prev"></i>Skills test</span>':prev?'<span><i class="lg prev"></i>Last test</span>':'')+'</div>';
@@ -4442,8 +4465,9 @@ function planToday(){var M=dayMins(),mix=planMix(),dow=new Date().getDay(),out=[
   return out}
 function planDone(){var p=store.get("ot_plan",{})||{};return p[today()]||{}}
 function planCheck(k,on){var t=today(),cur=Object.assign({},planDone()),p={};if(on)cur[k]=1;else delete cur[k];p[t]=cur;store.set("ot_plan",p)}
+var PLAN_HOME=0;
 function planGo(k){var d=skillNow(),weak=d?skillRows(d,null)[0].a.k:null;
-  if(k==="lessons"){var nx=bFirstOpen();showTab("basics");if(nx)openLesson(nx[0],nx[1]);return}
+  if(k==="lessons"){var nx=bFirstOpen();showTab("basics");if(nx){PLAN_HOME=Date.now();openLesson(nx[0],nx[1])}return}
   if(k==="puzzles"){if(weak&&["free","fork","pin","mate","def"].indexOf(weak)>=0){openArea(weak,"home");return}showTab("basics");openRated("puzzles");return}
   if(k==="calc"||k==="end"){openArea(k,"home");return}
   if(k==="open"){showTab("openings");return}
@@ -4539,7 +4563,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   if(t.id==="bDiagNext"){clearTimeout(BZ.t);diagNext();return}});
 
 /* ---- onboarding: offer the test after the level question ---- */
-obSteps=(function(o){return function(){var s=o();var i=s.indexOf("level");if(i<0)i=s.indexOf("user");if(i<0)i=s.indexOf("site");s.splice(i+1,0,"diag");return s}})(obSteps);
+obSteps=(function(o){return function(){var s=o();var i=s.indexOf("level");if(i<0)i=s.indexOf("user");if(i<0)i=s.indexOf("site");if(OB.lv!=="new"&&OB.lv!=="test")s.splice(i+1,0,"diag");return s}})(obSteps);
 obDraw=(function(o){return function(){var k=obSteps()[OB.i];if(k!=="diag"){o();return}
   OB.diag=OB.diag===undefined?null:OB.diag;var box=$("#onb");o();
   var body=box.querySelector(".ob-body"),cta=box.querySelector(".ob-cta");if(!body)return;
@@ -4548,7 +4572,7 @@ obDraw=(function(o){return function(){var k=obSteps()[OB.i];if(k!=="diag"){o();r
   body.dataset.k="diag";if(cta)cta.innerHTML="";
   var h=body.querySelector("h1");if(h){h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(e){}}}})(obDraw);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('#onb [data-ob^="diag:"]');if(!b)return;e.stopImmediatePropagation();OB.diag=b.dataset.ob==="diag:yes";obNext()},true);
-obFirstStep=(function(o){return function(){if(OB.diag)return {t:"Find your strengths (about 8 minutes)",btn:"Start the skills test",go:"diag"};return o()}})(obFirstStep);
+obFirstStep=(function(o){return function(){if(OB.lv==="test"||(OB.diag&&OB.lv!=="new"))return {t:"Find your strengths (about 8 minutes)",btn:"Start the skills test",go:"diag"};return o()}})(obFirstStep);
 doStep=(function(o){return function(go){if(go==="diag"){openDiag("home");return}return o(go)}})(doStep);
 obFinish=(function(o){return function(){var m=OB.mins||10;o();store.set("ot_mins",m);var d=store.get("ot_daily",null);if(typeof d!=="object"||!d)store.set("ot_daily",{last:null,streak:0})}})(obFinish);
 
@@ -4590,7 +4614,7 @@ try{bPlaceHead();matchMedia("(max-width: 899px)").addEventListener("change",bPla
 /* puzzle rating card: rating, today's change, provisional */
 function pToday(){var t=dkey(new Date());return (store.get("ot_phist",[])||[]).filter(function(x){return dkey(new Date(x[0]))===t}).reduce(function(a,x){return a+(x[3]||0)},0)}
 pRatedHead=function(delta){var s=g2get(),prov=s.rd>110,td=pToday();
-  return '<span class="rc"><small>Puzzle rating</small><b class="num">'+Math.round(s.r)+'</b>'+(prov?'<small class="prov">provisional</small>':'')
+  return '<span class="rc"><small>Puzzle rating</small><b class="num">'+Math.round(s.r)+'</b>'+(prov?'<small class="prov">still settling</small>':'')
    +(delta!=null?'<span class="pdelta '+(delta>=0?"up":"dn")+'">'+(delta>=0?"+":"")+delta+'</span>':'')
    +'<span class="rc-today">'+(td?(td>0?'+':'')+td+' today':'No change today')+(BZ&&BZ.cur&&BZ.cur.rating?' · This puzzle: <span class="num">'+BZ.cur.rating+'</span>':'')+'</span></span>'};
 
@@ -4631,9 +4655,8 @@ prate=function(){var T=TIERS[tierOf(curLv())];return store.get("ot_prate",null)|
   if(old&&map[old]){LVSEL=map[old];store.set("ot_lv",LVSEL)}
   var lp=store.get("ot_lvpass",{})||{},camp=store.get("ot_camp",{})||{};if(lp[1]){camp[0]=1;camp[1]=1}if(lp[2])camp[2]=1;if(lp[3])camp[3]=1;if(lp[4])camp[4]=1;store.set("ot_camp",camp);
   store.set("ot_lvmap",1)})();
-if(LVSEL&&LVSEL>levels().length)LVSEL=null;
-/* the first paint picked a level from the old 5-level scale; with no saved level, pick again from the 20 */
-if(!store.get("ot_lv",null))LVSEL=null;
+/* the first paint picked a level from the old 5-level scale, where 6 to 20 don't exist and became 1: read the saved one again */
+LVSEL=null;
 
 /* ---- stars per lesson ---- */
 function starsAll(){return store.get("ot_stars",{})||{}}
@@ -4675,7 +4698,7 @@ function poolFor(L){
 function openLesson(ci,li){var L=curCh()[ci]&&curCh()[ci].lessons[li];if(!L)return;
   if(L.extra&&!LPC[lessonPath(L.extra)]){showTab("basics");bMsgList("Loading puzzles…");getJSON(lessonPath(L.extra)).then(function(){bMsgList("");openLesson(ci,li)}).catch(function(){bMsgList("");LPC[lessonPath(L.extra)]=[];openLesson(ci,li)});return}
   openLessonBase(ci,li);
-  if(BZ&&BZ.l===L||BZ&&BZ.l&&BZ.l.id===L.id){BZ.crumb=lvName()+" · lesson "+(li+1)+" of "+curCh()[ci].lessons.length;BZ.mc=0;BZ.t0=null;try{bHead()}catch(e){}}}
+  if(BZ&&BZ.l===L||BZ&&BZ.l&&BZ.l.id===L.id){BZ.crumb=lvName()+" · lesson "+(li+1)+" of "+curCh()[ci].lessons.length;BZ.mc=0;BZ.t0=null;if(Date.now()-PLAN_HOME<15000){BZ.home=true;$("#bBack").textContent="Home"}PLAN_HOME=0;try{bHead()}catch(e){}}}
 function openNode(lv,li){LVSEL=lv;store.set("ot_lv",lv);showTab("basics");openLesson(0,li)}
 
 /* ---- the mini-games ---- */
@@ -4740,7 +4763,7 @@ var bGotOnePrev=bGotOne;bGotOne=function(text){
   var wasDone=BZ&&BZ.doneAll;bGotOnePrev(text);blunderWeekNote();
   if(BZ&&BZ.doneAll&&!wasDone&&!BZ.review&&!BZ.check&&BZ.l&&BZ.l.id&&levels().some(function(Lv){return Lv.ch[0].lessons.some(function(l){return l.id===BZ.l.id})})){
     var mc=BZ.mc||0,n=mc===0?3:mc<=2?2:1;if(BZ.l.timed&&BZ.t0&&(Date.now()-BZ.t0)>BZ.l.timed*1000)n=Math.min(n,2);if(BZ.slow)n=Math.min(n,2);
-    starsSave(BZ.l.id,n);var m=$("#bMsg");if(m)m.insertAdjacentHTML("afterbegin",'<span class="ls-stars">'+starHTML(n)+'<span>'+(n===3?'Perfect: no mistakes, no hints.':n===2?'Nice. A clean run gets all three stars.':'Done. Replay it any time for more stars.')+'</span></span>')}};
+    starsSave(BZ.l.id,n);var m=$("#bMsg");if(m)m.insertAdjacentHTML("afterbegin",'<span class="ls-stars">'+starHTML(n)+'<span>'+(n===3?'Perfect: no mistakes, no hints.':n===2&&!mc&&BZ.l.timed&&!BZ.slow?'Nice. Beat '+BZ.l.timed+' seconds for the third star.':n===2?'Nice. A clean run gets all three stars.':'Done. Replay it any time for more stars.')+'</span></span>')}};
 
 /* ---- camp checks: one mixed test per tier ---- */
 function campItems(t){var per=[];tierLevels(t).forEach(function(Lv){Lv.ch[0].lessons.forEach(function(L){if(!rlOk(L)||CK[L.kind])return;var pl=shuffle(poolFor(L)).filter(function(x){return x.fen||x.puz});if(pl.length)per.push(pl.slice(0,3).map(function(x){x=Object.assign({},x);x.title=L.title;x.lid=L.id;return x}))})});
@@ -4827,7 +4850,7 @@ basicsHomeCard=function(){var el=$("#startHereSub");if(!el)return;var cur=curLv(
 function homeTierName(){var me=document.querySelector(".rg-me small");if(me&&!me.querySelector(".tier-nm"))me.insertAdjacentHTML("beforeend",'<span class="tier-nm">Lessons: '+esc(lvName())+'</span>')}
 var homeRender13=homeRender;homeRender=function(){homeRender13.apply(this,arguments);homeTierName()};
 /* skills test: recommend a starting tier */
-function openSkills(from){openSkillsBase(from);var d=diagLast(),el=$("#skillsBody");if(!d||!el||el.querySelector(".sk-start"))return;var lv=lvFromR(d.overall),Lv=levels()[lv-1];
+function openSkills(from){openSkillsBase(from);var d=diagLast(),el=$("#skillsBody");if(!d||!el||el.querySelector(".sk-start"))return;var lv=d.low?1:lvFromR(d.overall),Lv=levels()[lv-1];
   var list=el.querySelector(".sk-list");if(list)list.insertAdjacentHTML("beforebegin",'<div class="sk-start"><p>Recommended starting point in Learn: <b>'+esc(Lv.name)+'</b> ('+esc(Lv.topic)+').</p><button class="btn" type="button" data-node="'+lv+',0">Start at '+esc(Lv.name)+'</button></div>')}
 
 
@@ -4861,6 +4884,7 @@ function grFit(){if(window.innerWidth>=1024)return;var box=$("#gReview"),n=$("#g
    if it is hidden behind the bottom buttons or under the board. */
 function bFit(){var L=$("#bLesson");if(L)L.classList.toggle("deck",!!(BZ&&(BZ.review||BZ.blunder)&&!BZ.check));if(window.innerWidth>=1024)return;if(!L||L.hidden)return;
   var n=L.querySelector(".coach-row"),st=L.querySelector(".tr-wrap>div:first-child"),bt=$("#bBtns"),top=$(".top");if(!n||!st||!n.offsetHeight)return;
+  var sr=st.getBoundingClientRect();if(n.getBoundingClientRect().left>=sr.right-4){if(window.innerHeight<=500&&Math.abs(sr.top-6)>24)window.scrollBy(0,sr.top-6);return}   // side by side: nothing to uncover; a phone held sideways starts at the board
   var want=(top?top.offsetHeight:68)+st.offsetHeight+8,nt=n.getBoundingClientRect().top,
       btTop=bt&&bt.offsetHeight&&getComputedStyle(bt).position==="sticky"?bt.getBoundingClientRect().top:window.innerHeight;
   if(nt>btTop-40||nt<want-4)window.scrollBy(0,nt-want)}
@@ -5116,7 +5140,7 @@ function tourMaybe(){if((window.__OT_TEST&&!window.__TOUR_TEST)||TOUR||store.get
    squares (as shown on screen, so a flipped board works too), and focus comes back to the same
    square after a tap or Enter redraws the board. */
 (function(){var KB=null;
-  function boardOf(el){return el.closest("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#mboard,#gboard,#oboard")}
+  function boardOf(el){return el.closest("#board,#xboard,#pboard,#bboard,#rboard,#yboard,#rpboard,#vboard,#sboard,#mboard,#gboard,#oboard,#fboard")}
   document.addEventListener("keydown",function(e){var sq=e.target.closest&&e.target.closest(".sq");if(!sq)return;var bd=boardOf(sq);if(!bd)return;
     var d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];
     // Left/right already step through moves on the Learn board and in game review: leave those to them.
@@ -5304,7 +5328,7 @@ function tutScene(){if(!TUT)return;var th=INTROS[TUT.th],sc=th.scenes[TUT.i],n=t
     +'<div class="ob-cta tut-cta">'+(TUT.i>0?'<button class="btn" data-tut="back">Back</button>':'')+(sc.moves?'<button class="btn" data-tut="replay">Replay</button>':sc.answer?'<button class="btn" data-tut="answer">Show the answer</button>':'')
     +'<button class="btn primary ob-go" data-tut="next">'+(sc.last?"Start lesson":"Next")+'</button></div></div>';
   var g=new Chess(sc.fen),bd=$("#iboard"),moves=(TUT.ans&&sc.answer)||sc.moves||[],j=0;TUT.ans=false;
-  function draw(last,arr){if(!bd)return;bd.innerHTML=boardHTML(g,{last:last})+tutArrows(arr)}
+  function draw(last,arr){if(!bd)return;bd.innerHTML=boardPic(g,{last:last})+tutArrows(arr)}
   var showA=sc.arrowAt==null?moves.length:sc.arrowAt;
   draw(null,moves.length||sc.answer?null:sc.arrows);
   (function step(){if(!TUT||TUT.tok!==tok||j>=moves.length)return;TUT.tm=setTimeout(function(){if(!TUT||TUT.tok!==tok)return;var u=moves[j],m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});j++;
@@ -5321,7 +5345,7 @@ function tutMove(d){if(!TUT)return;var n=INTROS[TUT.th].scenes.length;if(d>0&&TU
     var b=e.target.closest("#tut [data-tut]");if(!b||!TUT)return;var k=b.dataset.tut;
     if(k==="skip")introEnd();else if(k==="back")tutMove(-1);else if(k==="replay")tutScene();else if(k==="answer"){TUT.ans=true;tutScene()}else tutMove(1)},true);
   document.addEventListener("keydown",function(e){if(!TUT)return;var k=e.key;
-    if(k==="Tab"){var f=[].slice.call(document.querySelectorAll("#tut button")).filter(function(b){return b.offsetParent});if(!f.length)return;var i=f.indexOf(document.activeElement);
+    if(k==="Tab"){var f=[].slice.call(document.querySelectorAll("#tut button:not([tabindex])")).filter(function(b){return b.offsetParent});if(!f.length)return;var i=f.indexOf(document.activeElement);
       if(i<0||(e.shiftKey&&i===0)||(!e.shiftKey&&i===f.length-1)){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}return}
     if(k==="Escape"){e.preventDefault();e.stopPropagation();introEnd()}
     else if(k==="ArrowRight"||k==="Enter"){if(k==="Enter"&&e.target.closest&&e.target.closest("#tut button"))return;e.preventDefault();e.stopPropagation();tutMove(1)}
@@ -5560,7 +5584,7 @@ function obDemoRun(){var el=$("#obDemo");if(!el)return;var tok=++OBD.tok,fen="r3
   var F=[{m:null,a:null,c:"A knight can attack two pieces at once."},{m:"Nc7+",a:[["c7","e8"],["c7","a8"]],c:"One jump checks the king and attacks the rook."},{m:"Ke7",a:[["c7","a8"]],c:"The king has to move."},{m:"Nxa8",a:null,c:"So the knight takes the rook. That's a fork."}];
   var red=false;try{red=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(x){}
   function draw(i){var e=$("#obDemo");if(!e||tok!==OBD.tok)return false;var g=new Chess(fen),last=null;for(var j=1;j<=i;j++)last=g.move(F[j].m);
-    e.innerHTML='<div class="board tut-board">'+boardHTML(g,{last:last})+'</div>'+tutArrows(F[i].a);var c=$("#obDemoCap");if(c)c.textContent=F[i].c;return true}
+    e.innerHTML='<div class="board tut-board">'+boardPic(g,{last:last})+'</div>'+tutArrows(F[i].a);var c=$("#obDemoCap");if(c)c.textContent=F[i].c;return true}
   if(red){draw(1);return}
   var i=0;(function step(){if(!draw(i))return;var d=i===0?1400:i===1?2600:i===2?1300:2600;i=(i+1)%F.length;setTimeout(step,d)})()}
 (function(){var prev=obDraw;obDraw=function(){var r=prev.apply(this,arguments);OBD.tok++;if($("#obDemo"))obDemoRun();return r}})();
@@ -5858,7 +5882,7 @@ function endgFinish(res){var E=PL&&PL.endg;if(!E||E.done)return "";E.done=true;E
   return '<span class="why">'+line+'</span>'}
 function endgEnd(res){PL.over=true;PL.out=res;var t=res==="win"?"<b>Converted!</b> You kept a winning edge for 10 moves against full strength.":res==="hold"?"<b>Held!</b> You kept the balance for 40 moves.":"<b>This one has slipped away.</b> The engine has a decisive edge.";
   plMsg(t+endgFinish(res),res==="loss"?"no":"ok");plDraw()}
-function endgEvalEnd(){var res=PL.hold>=10?"win":PL.lose>=6?"loss":PL.okm>=40?"hold":null;if(!res)return false;endgEnd(res);return true}
+function endgEvalEnd(){var res=PL.hold>=10?"win":PL.lose>=6?"loss":PL.okm>=40&&PL.endg.kind==="hold"?"hold":null;if(!res)return false;endgEnd(res);return true}
 async function endgGoalFor(fen,col){var r=null;try{r=await engEval(fen,8,1)}catch(e){}
   if(!r||!r.length)return "win";var cp=clampCp(r[0].cp);if(new Chess(fen).turn()!==col)cp=-cp;return Math.abs(cp)<=50?"hold":"win"}
 /* lesson: offer Play it out after a solved endgame puzzle */
@@ -6944,6 +6968,63 @@ tourSteps=(function(o){return function(){var s=o.apply(this,arguments);if($("#we
 try{if(!$("#tab-home").hidden)homeRender()}catch(e){}
 if(window.__OT_TEST)Object.assign(__eh,{dpTake:function(pgn,u){return dpTake(grParse(dpRecent(pgn),String(u).toLowerCase()))},dpRun:async function(){await gstLoop(true,DP_GAMES,6);dpSweep();for(var i=0;i<600&&!dpGet().fin;i++)await gstSleep(50);return dpGet()},dpMix:dpMix,dpState:dpGet,dpCheck:dpCheck,dpHabits:dpHabits,dpRule:dpRule,dpTarget:dpTarget,dpLeft:dpLeft}),__pv&&Object.assign(__pv,__eh);
 /* ---------- end of the daily plan ---------- */
+/* ---------- Your week (Jan 2027): on Monday to Wednesday, Home looks back at the last full week (Monday to Sunday) ----------
+   ot_wk = {dayNumber: {p:[solved, tried], l: lessons finished, t: Today's 10 finished, m: {theme: [missed, seen]}}}, last 35 days, synced.
+   ot_wkseen = the Monday (day number) of the last recap closed. Rating comes from ot_rhist, games from ot_gstats. */
+function wkAdd(k,win,themes){var w=store.get("ot_wk",{})||{},d=dayNum(),x=w[d]||(w[d]={});
+  if(k==="p"){var p=x.p||(x.p=[0,0]);p[1]++;if(win)p[0]++;(themes||[]).forEach(function(t){if(!THEME_NAMES[t])return;var m=x.m||(x.m={}),v=m[t]||(m[t]=[0,0]);v[1]++;if(!win)v[0]++})}
+  else x[k]=(x[k]||0)+1;
+  Object.keys(w).forEach(function(n){if(+n<d-35)delete w[n]});store.set("ot_wk",w)}
+dailyFinished=(function(o){return function(){var had=dailyDoneToday(),r=o.apply(this,arguments);try{if(!had&&dailyDoneToday())wkAdd("t")}catch(e){}return r}})(dailyFinished);
+function wkMon(n){return n-(n+3)%7}   // day 0 was a Thursday
+function wkSum(mon){var w=store.get("ot_wk",{})||{},S={days:[],n:0,p:[0,0],l:0,t:0,m:{}};
+  for(var i=0;i<7;i++){var x=w[mon+i];S.days.push(!!x);if(!x)continue;S.n++;if(x.p){S.p[0]+=x.p[0];S.p[1]+=x.p[1]}S.l+=x.l||0;S.t+=x.t||0;
+    Object.keys(x.m||{}).forEach(function(k){var v=S.m[k]||(S.m[k]=[0,0]);v[0]+=x.m[k][0];v[1]+=x.m[k][1]})}
+  var h=(store.get("ot_rhist",[])||[]).filter(function(r){return r&&r[0]<mon+7}),b=h.filter(function(r){return r[0]<mon}).pop()||h[0],e=h[h.length-1];
+  if(b&&e&&e[0]>=mon&&b!==e)S.r=[Math.round(b[1]),Math.round(e[1])];
+  S.worst=Object.keys(S.m).filter(function(k){return S.m[k][1]>=4&&S.m[k][0]>=2}).sort(function(a,b){return S.m[b][0]/S.m[b][1]-S.m[a][0]/S.m[a][1]||S.m[b][0]-S.m[a][0]})[0]||null;return S}
+function wkDue(){var t=dayNum(),mon=wkMon(t);if(t-mon>2||(store.get("ot_wkseen",0)||0)>=mon)return null;var S=wkSum(mon-7);return S.n>=2?S:null}
+function wkHTML(S,mon){var DN=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],prev=wkSum(mon-7),li=[],
+    day=function(n){return new Date(n*864e5).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})},on=DN.filter(function(d,i){return S.days[i]});
+  if(S.p[1])li.push([S.p[0],"puzzles solved",S.p[1]>=5?Math.round(100*S.p[0]/S.p[1])+"% right first try"+(prev.p[0]?", "+prev.p[0]+" the week before":""):"out of "+S.p[1]]);
+  if(S.t)li.push([S.t,S.t===1?"Today's 10 finished":"times you finished Today's 10",""]);
+  if(S.l)li.push([S.l,S.l===1?"new lesson finished":"new lessons finished",""]);
+  if(S.r&&S.r[0]!==S.r[1])li.push([(S.r[1]>S.r[0]?"+":"\u2212")+Math.abs(S.r[1]-S.r[0]),"rating",S.r[0]+" to "+S.r[1]]);
+  return '<section class="wp wk" id="wkCard" aria-labelledby="wkH"><div class="wp-h"><h2 id="wkH">Your week</h2><span>'+day(mon)+' to '+day(mon+6)+'</span></div>'
+    +'<div class="wk-days" role="img" aria-label="You trained on '+plural(S.n,"day")+': '+on.join(", ")+'">'+DN.map(function(d,i){return '<span class="'+(S.days[i]?"on":"")+'"><i>'+(S.days[i]?ic("check"):"")+'</i>'+d.charAt(0)+'</span>'}).join("")+'</div>'
+    +'<ul class="wk-l">'+li.map(function(x){return '<li><b class="num">'+x[0]+'</b><span>'+esc(x[1])+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</span></li>'}).join("")+'</ul>'
+    +(S.worst?'<p class="wk-n">You missed <b>'+esc(THEME_NAMES[S.worst].toLowerCase())+'</b> most: '+S.m[S.worst][0]+' of '+S.m[S.worst][1]+'. A few more of those this week will help.</p>':S.n>=5?'<p class="wk-n">'+S.n+' days out of 7. Keep that up.</p>':'<p class="wk-n">Short and often works best. Try for '+(S.n+1)+' days this week.</p>')
+    +'<div class="wk-b">'+(S.worst?'<button class="btn" type="button" data-wk="'+esc(S.worst)+'">Practice '+esc(THEME_NAMES[S.worst].toLowerCase())+'</button>':'')+'<button class="btn" type="button" data-wk="">Got it</button></div></section>'}
+homeRender=(function(o){return function(){var x=o.apply(this,arguments);try{var c=$("#wkCard"),S=state.pro&&wkDue(),p=$("#weekPlan");if(c)c.remove();if(S&&p)p.insertAdjacentHTML("afterend",wkHTML(S,wkMon(dayNum())-7))}catch(e){}return x}})(homeRender);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-wk]");if(!b)return;store.set("ot_wkseen",wkMon(dayNum()));var t=b.dataset.wk,c=$("#wkCard"),p=$("#weekPlan");if(c)c.remove();
+  if(t)openThemed([t],prate(),THEME_NAMES[t],"home");else if(p){var f=p.querySelector("button");if(f)f.focus()}});
+
+/* ---------- Overnight Jan 2: keyboard and screen readers ----------
+   Redrawing a screen throws away the button or square you were on, and the browser then starts again from the top of
+   the page. For people on a keyboard: a redrawn board keeps the square, and a pressed button that disappears hands over
+   to the next button in the same place, or to the screen's heading. Mouse and touch never get here. */
+var KF={key:false,sq:null,box:null};
+function kbLost(){var a=document.activeElement;return !a||a===document.body}
+function kbHome(){if(!KF.key||!kbLost())return;var s=[].filter.call(document.querySelectorAll("main section[id^=tab-]"),function(x){return !x.hidden&&x.offsetParent})[0];if(!s)return;
+  var h=[].filter.call(s.querySelectorAll("h1,h2"),function(x){return x.offsetParent})[0];if(h){if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
+document.addEventListener("pointerdown",function(){KF.key=false;KF.sq=null},true);
+document.addEventListener("keydown",function(e){KF.key=true;if(e.key!=="Enter"&&e.key!==" "&&e.key!=="Escape")return;
+  var b=e.target.closest&&e.target.closest("button,a,[role=button]");if(!b||b.classList.contains("sq"))return;var box=b.closest(".btns,.vs-ch");
+  [60,450].forEach(function(ms){setTimeout(function(){if(!KF.key||!kbLost()||document.querySelector(".setup:not([hidden]),.onb:not([hidden])"))return;
+    var n=box&&box.isConnected&&box.offsetParent&&box.querySelector(".btn.primary:not([disabled]),button:not([disabled])");if(n)n.focus({preventScroll:true});else kbHome()},ms)})},true);
+document.addEventListener("focusin",function(e){var s=e.target.closest&&e.target.closest(".sq"),b=s&&s.closest(".board[id]");KF.sq=KF.key&&b?[b.id,s.dataset.sq]:null});
+if(window.MutationObserver){var KFO=new MutationObserver(function(m){if(!KF.sq||!KF.key||!kbLost())return;var b=m[0].target;if(b.id!==KF.sq[0]||!b.offsetParent)return;
+    var t=b.querySelector('.sq[data-sq="'+KF.sq[1]+'"]');if(t)t.focus({preventScroll:true})});
+  document.querySelectorAll("main .board[id]").forEach(function(b){b.setAttribute("role","group");KFO.observe(b,{childList:true})})}
+/* which button of a pair is on, said out loud as well as shown */
+function segSay(){document.querySelectorAll(".seg button:not([role=tab])").forEach(function(b){b.setAttribute("aria-pressed",b.classList.contains("on"))})}
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".seg"))setTimeout(segSay,0)});segSay();
+/* every screen has its own page title and one main heading */
+var TTL={home:"",basics:"Learn",openings:"Practice",rep:"My repertoire",puzzles:"Puzzles",explorer:"Explorer",play:"Play from here",endg:"Endgame practice",stats:"Your stats",leaks:"Review",skills:"Skills test",goal:"Your goal",vision:"Board vision",sprint:"Puzzle sprint",ladder:"Checkmate ladder",games:"Guess the move",spot:"Spot the idea",safe:"Blunder check",more:"All features"},TTL0=document.title;
+function pageTitle(t){document.title=TTL[t]?TTL[t]+" · ChessSplits":TTL0}
+showTab=(function(o){return function(t){var r=o.apply(this,arguments);pageTitle(t);setTimeout(segSay,0);if(KF.key)setTimeout(kbHome,80);return r}})(showTab);
+$("#bTitle").setAttribute("role","heading");$("#bTitle").setAttribute("aria-level","1");
+if(window.MutationObserver)new MutationObserver(function(){if(!$("#bLesson").hidden&&$("#bTitle").textContent)document.title=$("#bTitle").textContent+" · ChessSplits"}).observe($("#bTitle"),{childList:true});
 })();
 </script>
 <style id="climb">
@@ -7621,6 +7702,7 @@ html[data-theme="dark"] .seg button.on{background:#3a444b}
 .opts:has([data-lv]) .opt{padding:10px 4px;font-size:15px}
 /* a finished lesson no longer repeats its introduction, and text fades out above the pinned buttons */
 #bLesson .side:has(#bMsg.done)>#bText{display:none}
+@media (max-width:760px){#bLesson .tr-wrap .side>#bBtns{flex-wrap:wrap}#bLesson #bBtns .btn{max-width:100%}}
 @media (max-width:1023px){#bLesson #bBtns{border-top-color:transparent}#bLesson #bBtns:not(:empty)::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:32px;background:linear-gradient(transparent,var(--panel));pointer-events:none}}
 /* the simple opening lesson: name and progress, board, coach, one main button */
 #trainer.ol.on{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:4px;position:relative}
@@ -7701,6 +7783,22 @@ html.native #demoNote{display:none}
 .n-row select.in{width:auto;min-height:40px;padding:6px 8px}
 .n-sw{width:44px;height:28px;accent-color:var(--accent);flex:0 0 auto}
 #tiWait{font-size:14px;line-height:1.45;color:var(--mute);text-align:center;margin:10px 0 0}
+.wk-days{display:flex;justify-content:space-between;max-width:320px;margin:14px 0 4px}
+.wk-days span{display:grid;justify-items:center;gap:4px;font:400 13px "Rubik";color:var(--mute)}
+.wk-days i{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.wk-days .on{color:var(--text)}.wk-days .on i{background:var(--ink);border-color:var(--ink);color:var(--panel)}.wk-days svg{width:16px;height:16px}
+.wk-l{list-style:none;margin:10px 0 0;padding:0}
+.wk-l li{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);font:400 15px "Rubik"}
+.wk-l b{font-weight:600;font-size:20px;text-align:right}.wk-l small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.wk-n{margin:8px 0 12px;font:400 15px/1.45 "Rubik"}.wk-b{display:flex;flex-wrap:wrap;gap:8px}
+/* a phone held sideways (website only; the iPhone app stays upright): the board gets the height, the header scrolls away */
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+.top{position:static}
+.tr-wrap{grid-template-columns:min(calc(100dvh - 48px),52vw) minmax(0,1fr)!important}
+.tr-wrap .board,#bLesson .tr-wrap .board{max-width:100%!important}
+#bLesson .tr-wrap>div:first-child,#gReview .tr-wrap>div:first-child{top:4px!important}
+}
+@media (max-width:400px){.opts:has([data-lv]){grid-template-columns:1fr!important}}
 </style>
 <script>document.addEventListener("DOMContentLoaded",function(){setTimeout(window.__bootDone,0)})</script>
 

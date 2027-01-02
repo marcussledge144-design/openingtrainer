@@ -60,7 +60,8 @@ with sync_playwright() as pw:
     for ans, tier in (("new", "Trailhead"), ("some", "Base Camp"), ("lots", "The Ridge")):
         pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(1200)
         pg.click("[data-ob=next]"); pg.click("[data-ob='site:none']"); pg.wait_for_timeout(300); pg.click("[data-ob='lv:%s']" % ans); pg.wait_for_timeout(300)
-        pg.click("[data-ob='diag:no']"); pg.wait_for_timeout(200); pg.click("[data-ob='goal:win']"); pg.wait_for_timeout(300)
+        if ans != "new": pg.click("[data-ob='diag:no']"); pg.wait_for_timeout(200)   # someone new to chess isn't offered the 24-question test
+        pg.click("[data-ob='goal:win']"); pg.wait_for_timeout(300)
         start = pg.inner_text(".ob-plan .ob-row b")
         pg.click("[data-ob=finish]"); pg.wait_for_timeout(600)
         lv = pg.evaluate("__p.levels()[__p.curLv()-1].name")
