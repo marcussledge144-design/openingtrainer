@@ -1,5 +1,8 @@
 # Reply to App Review (rejection of Dec 28, 2026)
 
+**Sent Jan 2, 2027, 3:22 AM Pacific, with Marcus's yes.** The reply went out with the January 1 recording attached, and 1.0.1 (9) plus both
+subscriptions were resubmitted right after. Status: Waiting for Review. Nothing below needs doing unless Apple asks for more.
+
 Apple rejected 1.0 (build 4) under Guideline 2.1, "Information Needed". It found no fault in the app. It wants seven answers and a
 screen recording from a real iPhone, sent as a reply in App Store Connect and also pasted into the App Review notes.
 
@@ -138,6 +141,6 @@ Attached to our reply in App Review. It was recorded on an iPhone and shows this
   the recording paragraph in Apple's saved notes to the one below.
 - Done Jan 2: build 9 opened and used on Marcus's iPhone (the second take). Checked again: Apple's saved notes and `reply-final.txt` fit the
   Jan 1 recording, `recording-for-apple.mp4` (9.2 MB) plays to the end, and the version is set to release by itself once Apple approves.
-- Still to do, with Marcus's yes: attach the recording, send the reply, resubmit.
-- Then attach the recording and send the reply. Marcus says when. Buttons seen on Apple's pages (Dec 31, none pressed): "Update Review" on
-  the version page; "Reply to App Review" and "Resubmit to App Review" (gray until something changes) under App Review > the submission.
+- Done Jan 2, 3:22 AM: recording attached, reply sent, resubmitted. All four items say Waiting for Review, checked after a reload.
+- How it works, for next time: App Review > the submission > "Reply to App Review" (4,000 characters, Attach File) > "Reply". Then the version
+  page > "Update Review", which turns on "Resubmit to App Review" on the submission page.
