@@ -1,7 +1,7 @@
 """Signing in: the Sign in button, passwords, emailed codes, a forgotten password and setting a password later.
 The backend is faked here, so no account is made and nothing leaves the machine.
   py tests/signin.py [port]"""
-import sys, json
+import re, sys, json
 from playwright.sync_api import sync_playwright
 PORT = next((a for a in sys.argv[1:] if a.isdigit()), "8765"); URL = "http://127.0.0.1:%s/test.html" % PORT; fails = []
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
@@ -154,7 +154,7 @@ with sync_playwright() as p:
         pg.click("#tiStart"); act(pg, "toin"); pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", GOOD); act(pg, "login"); pg.wait_for_function("()=>/check your plan/.test((document.querySelector('#acct')||{}).innerText||'')")
         check("%s whose plan can't be read isn't sent to checkout" % name, not paid and "Nothing was charged" in txt(pg), (paid, txt(pg))); pg.click("#acct .btn.primary"); srv.noplan = False; pg.click("#tiStart")
         if pro: pg.wait_for_function("()=>localStorage.ot_pro==='true'&&document.querySelector('#setup').hidden"); pg.wait_for_timeout(900); check("... and gets the app on the next try", not paid and pg.is_visible("#tab-home"), paid)
-        else: pg.wait_for_url("**stripe.com/**"); check("... and reaches checkout on the next try", len(paid) == 1, paid)
+        else: pg.wait_for_url(re.compile(r"^https://buy\.stripe\.com/"), wait_until="commit"); pg.wait_for_timeout(500); check("... and reaches checkout on the next try", len(paid) == 1, paid)
         pg.context.close()
 
     # a member who taps Start trial and then signs in already has Pro: they get the app, never the checkout
@@ -162,7 +162,7 @@ with sync_playwright() as p:
     pg.click("#tiStart"); act(pg, "toin"); pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", GOOD); act(pg, "login"); pg.wait_for_function("()=>localStorage.ot_pro==='true'&&document.querySelector('#setup').hidden&&document.querySelector('#acct').hidden"); pg.wait_for_timeout(1200)
     check("a member signing in on the way to checkout isn't asked to pay again", not paid and "127.0.0.1" in pg.url and pg.is_visible("#tab-home"), (paid, pg.url)); pg.context.close()
     srv = Server({"a@example.test": GOOD}); pg = page(srv); paid = []; pg.context.route("**/*stripe.com/**", lambda r: (paid.append(r.request.url), r.fulfill(status=200, body="checkout")))
-    pg.click("#tiStart"); act(pg, "toin"); pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", GOOD); act(pg, "login"); pg.wait_for_url("**stripe.com/**")
+    pg.click("#tiStart"); act(pg, "toin"); pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", GOOD); act(pg, "login"); pg.wait_for_url(re.compile(r"^https://buy\.stripe\.com/"), wait_until="commit"); pg.wait_for_timeout(500)
     check("someone without Pro still goes on to checkout", len(paid) == 1, paid); pg.context.close()
 
     # signed in with the wrong account: says so, with Sign out in reach
