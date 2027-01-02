@@ -7,14 +7,17 @@ sign-in goes out with the chesssplits://auth return; progress backup to native s
 Also: on the plain website none of this is active.
 Run: python tests/native.py [port]
 """
-import os, sys, json
+import os, re, sys, json
+from urllib.parse import unquote
 from playwright.sync_api import sync_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("PORT", "8765")
 URL = "http://127.0.0.1:%s/test.html" % PORT
 fails = []
 def check(name, ok, info=""):
     print(("PASS " if ok else "FAIL ") + name, "" if ok else info)
-    if not ok: fails.append(name)
+    if not ok:
+        fails.append(name)
+        if os.environ.get("GITHUB_ACTIONS"): print("::error title=iPhone app test::" + (name + " | " + str(info)[:500]).replace("\n", " "))
 STUB = r"""
 (()=>{const log=JSON.parse(sessionStorage.getItem('__nlog')||'[]');window.__nlog=log;const keep=()=>sessionStorage.setItem('__nlog',JSON.stringify(log));const rec=(p,m,ret)=>(...a)=>{log.push([p,m,a[0]]);keep();return Promise.resolve(typeof ret==='function'?ret(...a):ret)};
 const store=JSON.parse(sessionStorage.getItem('__prefs')||'{}');
@@ -216,17 +219,25 @@ with sync_playwright() as pw:
     def table(r):
         q = r.request
         if q.method == "GET": return r.fulfill(status=200, content_type="application/json", body=json.dumps([{"data": acc["data"], "updated_at": acc["at"]}]))
+        based = re.search(r"updated_at=eq\.([^&]+)", q.url) # like the real server: a save based on an older copy changes nothing
+        if based and unquote(based.group(1)) != acc["at"]: return r.fulfill(status=200, content_type="application/json", body="[]")
         d = json.loads(q.post_data); acc["data"], acc["at"] = d["data"], d["updated_at"].replace("Z", "+00:00"); r.fulfill(status=200, content_type="application/json", body=json.dumps([{"updated_at": acc["at"]}]))
     GAME = '[Event "Rated"]\n[White "Me"]\n[Black "sam"]\n[Result "1-0"]\n[UTCDate "2026.12.20"]\n[UTCTime "12:00:00"]\n[WhiteElo "860"]\n[BlackElo "900"]\n[TimeControl "600"]\n\n1. e4 e5 2. Nf3 Nc6 1-0'
     c.route("**/rest/v1/profiles**", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps([P]))); c.route("**/rest/v1/progress**", table)
     c.route("https://lichess.org/**", lambda r: r.fulfill(status=200, headers={"Access-Control-Allow-Origin": "*"}, body=GAME if "/games/" in r.request.url else json.dumps({"perfs": {"rapid": {"rating": acc["rating"], "games": 50}}})))
     p = c.new_page(); p.on("pageerror", lambda e: errs.append(str(e))); p.goto(URL); p.wait_for_timeout(400); p.evaluate(SETUP)
     p.evaluate("()=>{const s=(k,v)=>localStorage.setItem(k,JSON.stringify(v));s('ot_sess',{access_token:'a',refresh_token:'r',exp:Date.now()+3e6,uid:'u-test',email:'t@example.com'});localStorage.ot_owner='u-test';s('ot_pro',true);s('ot_basics',{p1:1});s('ot_hr',820);s('ot_lv',9);s('ot_accts',{lichess:'Me',last:'lichess'})}")
-    p.reload(); p.wait_for_timeout(3500); home = lambda: p.inner_text("#runPanel .climb-h")
+    p.reload(); home = lambda: p.inner_text("#runPanel .climb-h")
+    def until(f, secs=25): # wait for the result, not for a fixed time: GitHub's machines are slower
+        for _ in range(secs * 5):
+            if f(): return True
+            p.wait_for_timeout(200)
+        return False
+    until(lambda: p.query_selector("#runPanel .climb-h") and "870" in home()); until(lambda: '"ot_ratings"' in json.dumps(acc["data"]), 10)
     check("app: games and rating update by themselves on opening", "870" in home(), home())
-    p.evaluate("()=>{localStorage.ot_stars='{\"p1\":3}';__appL.pause()}"); p.wait_for_timeout(700); check("app: putting it away saves to the account", acc["data"].get("ot_stars") == '{"p1":3}', list(acc["data"]))
-    acc["data"] = dict(acc["data"], ot_basics='{"p1":1,"p2":1}'); acc["at"] = "2027-01-09T00:00:00+00:00"; acc["rating"] = 905; p.wait_for_timeout(3600)
-    p.evaluate("()=>{__ai.st.last=Date.now()-301000;__appL.resume()}"); p.wait_for_timeout(2800)
+    p.evaluate("()=>{localStorage.ot_stars='{\"p1\":3}';__appL.pause()}"); until(lambda: "ot_stars" in acc["data"], 10); check("app: putting it away saves to the account", acc["data"].get("ot_stars") == '{"p1":3}', list(acc["data"]))
+    acc["data"] = dict(acc["data"], ot_basics='{"p1":1,"p2":1}'); acc["at"] = "2027-01-09T00:00:00+00:00"; acc["rating"] = 905; p.wait_for_timeout(4200)
+    p.evaluate("()=>{__ai.st.last=Date.now()-301000;__appL.resume()}"); until(lambda: p.evaluate("localStorage.ot_basics") == '{"p1":1,"p2":1}' and "905" in home())
     check("app: coming back brings in the other device's progress and the new rating", p.evaluate("localStorage.ot_basics") == '{"p1":1,"p2":1}' and "905" in home(), (p.evaluate("localStorage.ot_basics"), home())); c.close()
     check("no page errors", not errs, errs[:3])
     br.close()
