@@ -11,8 +11,8 @@ people to Stripe's page to manage their plan, which App Store rule 3.1.1 doesn't
 
 ## The recording (about 4 minutes, Marcus)
 
-**Practice video:** `marketing/private/app-review/practice-walkthrough.mp4` (3 minutes, on Marcus's computer only) shows the same taps on build 7,
-so its sign-in (step 4) and Home look older. It was made on a computer, so never send it to Apple.
+**Practice video:** `marketing/private/app-review/practice-build-9.mp4` (4 min 39 s, on Marcus's computer only) shows every tap below on build 9,
+with the same step numbers. It was made on a computer, so never send it to Apple.
 
 **Before you start**
 1. Settings > General > Software Update: install the newest iOS (27.3 came out Dec 14). Apple asks for the latest one. Claude reads the
