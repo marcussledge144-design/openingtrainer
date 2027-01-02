@@ -3415,7 +3415,7 @@ function sbToken(){var s=sess();if(!s)return Promise.resolve(null);if(Date.now()
     .catch(function(e){if(e.status===400||e.status===401||e.status===403){acctForget()}return null})
     .finally(function(){REFRESHING=null});
   return REFRESHING}
-function acctForget(quiet){SEEN=PLAN_SEEN=false;try{localStorage.removeItem("ot_sess");localStorage.removeItem("ot_synced")}catch(e){}
+function acctForget(quiet){COPY_READ=PLAN_SEEN=false;try{localStorage.removeItem("ot_sess");localStorage.removeItem("ot_synced")}catch(e){}
   var s=store.get("ot_sub",null);if(s&&s.server){try{localStorage.removeItem("ot_sub");localStorage.removeItem("ot_pro")}catch(e){}state.pro=false;try{renderGoalGate()}catch(e){}if(!quiet&&SETUP&&$("#onb").hidden)lockApp()}
   acctPaint()}
 
@@ -3424,22 +3424,22 @@ function snapLocal(){var o={};for(var i=0;i<localStorage.length;i++){var k=local
 function applyRemote(data){var ch=false;Object.keys(data||{}).forEach(function(k){if(k.indexOf("ot_")!==0||NOSYNC[k]||typeof data[k]!=="string")return;if(localStorage.getItem(k)!==data[k]){try{localStorage.setItem(k,data[k]);ch=true}catch(e){}}});return ch}
 var SYNC_T=null,SYNCING=false;
 function syncSoon(){if(!signedIn())return;clearTimeout(SYNC_T);SYNC_T=setTimeout(function(){syncPush()},2500)}
-/* ot_owner = whose progress this device holds; set only once that account's saved progress has loaded. SEEN = this visit has looked at the
+/* ot_owner = whose progress this device holds; set only once that account's saved progress has loaded. COPY_READ = this visit has looked at the
    account's saved copy. Until both are true nothing is saved, because a failed load used to be followed by a save of older, or nearly empty,
    progress over it. Each save, and a timer, tries the load again. */
-var SEEN=false;
+var COPY_READ=false;
 function ownsLocal(){var s=sess();return !!s&&localStorage.getItem("ot_owner")===s.uid}
 // a device that already holds this account's progress: load it again only if another device saved since
 async function syncFresh(){var p=await syncPull(),last=+localStorage.getItem("ot_synced")||0,ch=false;
   if(p&&Date.parse(p.row.updated_at)>last+5000){ch=applyRemote(p.row.data);try{localStorage.setItem("ot_synced",String(Date.now()))}catch(e){}}
-  if(!ch)SEEN=true;return ch}
+  if(!ch)COPY_READ=true;return ch}
 // true only if this device's progress reached the account
 async function syncCatchUp(boot){var t=Date.now();
   try{var own=ownsLocal();if(await(own?syncFresh():syncOnSignIn())){location.reload();return true}
     if(own){if(!boot)return syncPush();syncSoon()}
     return (+localStorage.getItem("ot_synced")||0)>=t}
   catch(e){if(signedIn()){clearTimeout(SYNC_T);SYNC_T=setTimeout(function(){syncPush()},20000)}return false}}
-async function syncPush(keep){if(!signedIn()||SYNCING)return false;if(!ownsLocal()||!SEEN){if(!keep)return syncCatchUp();syncSoon();return false}SYNCING=true;var s=sess();
+async function syncPush(keep){if(!signedIn()||SYNCING)return false;if(!ownsLocal()||!COPY_READ){if(!keep)return syncCatchUp();syncSoon();return false}SYNCING=true;var s=sess();
   try{await sbFetch("/rest/v1/progress",{method:"POST",keepalive:!!keep,headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:s.uid,data:snapLocal(),updated_at:new Date().toISOString()})},true);
     try{localStorage.setItem("ot_synced",String(Date.now()))}catch(e){}return true}
   catch(e){return false}finally{SYNCING=false;acctPaint()}}
@@ -3451,7 +3451,7 @@ function syncOnSignIn(){if(!LOADING)LOADING=syncLoad().finally(function(){LOADIN
 async function syncLoad(){var uid=sess().uid,p=await syncPull(),now=sess(),own=localStorage.getItem("ot_owner"),wiped=false;
   if(!now||now.uid!==uid)throw new Error("signed out while loading");
   if(own&&own!==uid){wipeLocal();wiped=true}
-  var ch=p?applyRemote(p.row.data):false;try{localStorage.setItem("ot_owner",uid)}catch(e){}SEEN=true;await syncPush();return ch||wiped}
+  var ch=p?applyRemote(p.row.data):false;try{localStorage.setItem("ot_owner",uid)}catch(e){}COPY_READ=true;await syncPush();return ch||wiped}
 // on each visit: if another device saved more recently, load that; otherwise save this device
 async function syncBoot(){if(!signedIn())return;
   if(+localStorage.getItem("ot_synced")&&!localStorage.getItem("ot_owner"))try{localStorage.setItem("ot_owner",sess().uid)}catch(e){} /* signed in and saved before ot_owner existed */
@@ -3563,7 +3563,7 @@ async function acctSend(a){var live=acctLive(),again=ACCT.step==="code";a.disabl
   catch(er){if(live())acctFail(a,er.status===429?"Too many codes asked for. Wait a minute, then try again.":er.status?"Couldn't send the code (error "+er.status+(er.message&&er.message.indexOf("status")<0?": "+er.message:"")+"). Try again in a minute.":NO_SERVER)}}
 var NO_SERVER="Couldn't reach the sign-in server. If you opened this inside another app, open it in your browser instead.";
 // signed in by any route (password, code or a new password): load the account's progress, then carry on with what they were doing
-async function acctIn(j,note){var box=$("#acct");SEEN=PLAN_SEEN=false;keepSess(j);ACCT.n++;ACCT.step="email";ACCT.pw="";ACCT.reset=false;ACCT.hold=null;acctMsg("Loading your progress…");
+async function acctIn(j,note){var box=$("#acct");COPY_READ=PLAN_SEEN=false;keepSess(j);ACCT.n++;ACCT.step="email";ACCT.pw="";ACCT.reset=false;ACCT.hold=null;acctMsg("Loading your progress…");
   var changed=false,missed=false;try{changed=await syncOnSignIn()}catch(se){missed=true;syncSoon()}
   await proPull();acctPaint();
   var after=ACCT.after;ACCT.after=null;

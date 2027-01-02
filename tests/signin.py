@@ -55,6 +55,19 @@ with sync_playwright() as p:
     sess = lambda pg: pg.evaluate("()=>(JSON.parse(localStorage.ot_sess||'null')||{}).email||null")
     stored = lambda pg, v: pg.evaluate("v=>JSON.stringify(localStorage).includes(v)||JSON.stringify(sessionStorage).includes(v)", v)
 
+    # a signed-in member solves a puzzle: it counts, it's remembered, and it reaches the account (?v=54 broke this; no other test solves one signed in)
+    srv = Server(pro=True); pg = page(srv, dict(SEED, ot_pro="true", ot_owner="u-a", ot_synced="1", ot_seen='["old1","old2"]', ot_sess=json.dumps({"access_token": "tok:a", "refresh_token": "r", "exp": 9e15, "uid": "u-a", "email": "a"}))); n0 = len(errs)
+    pg.wait_for_timeout(1500); pg.click('#tbar [data-nav="puzzles"]'); pg.click("#pStartRated"); pg.wait_for_function("()=>{try{return !!__ot.bsol()}catch(e){return false}}"); pid = pg.evaluate("__ot.bz().cur.id")
+    for _ in range(12):
+        m = pg.evaluate("()=>{try{const s=__ot.bsol();return __ot.bz().done?null:[s.from,s.to,s.promotion]}catch(e){return null}}")
+        if not m: break
+        for sq in m[:2]: pg.click('#bboard [data-sq="%s"]' % sq); pg.wait_for_timeout(120)
+        if m[2]: pg.click('#promo [data-pp="%s"]' % m[2])
+        pg.wait_for_timeout(1300)
+    seen = json.loads(pg.evaluate("localStorage.ot_seen||'[]'"))
+    check("signed in: a solved puzzle counts", pg.evaluate("__ot.bz().done") is True and pg.evaluate("localStorage.ot_pn") == "1", (pg.inner_text("#bMsg"), errs[n0:]))
+    check("signed in: it joins the list of puzzles already done", pid in seen and "old1" in seen and "old2" in seen, (pid, seen)); pg.context.close()
+
     # the button is on screen at once, on the first screen and on the plans page, on small phones too
     for w, h in ((375, 667), (390, 844), (1280, 800)):
         for name, seed, sel in (("first screen", {}, '#onb [data-ob="signin"]'), ("plans page", SEED, "#setup [data-tisignin]")):
