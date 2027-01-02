@@ -5,7 +5,7 @@ screen recording from a real iPhone, sent as a reply in App Store Connect and al
 
 **Order:** build 1.0.1 (9) is the one to resubmit. It has everything on the website as of `?v=56`: passwords, Today's plan, two-device saving and
 automatic importing. A recording exists (Jan 1, build 7), but it shows the older sign-in and Home and never opens Manage plan, so a new one on
-build 9 is the better choice (Marcus decides). Then the reply. Don't record or resubmit build 6: importing games
+build 9 would match better. Marcus chose the existing one on Jan 2. Then the reply. Don't record or resubmit build 6: importing games
 in it freezes the app for 20 seconds or more (found Dec 31 while making the practice video; fixed after build 6 was made). Build 4 sent
 people to Stripe's page to manage their plan, which App Store rule 3.1.1 doesn't allow.
 
@@ -50,7 +50,8 @@ Every step was walked through on build 9's code on Jan 2 (pretend plugins, on a 
 
 ## The reply (paste into App Store Connect; also into the App Review notes)
 
-Change `[iOS version]` first.
+The filled-in copy is `marketing/private/app-review/reply-final.txt` (on Marcus's computer only). The iPhone model and iOS version come from
+TestFlight > All Testers.
 
 ```text
 Hello, and thank you for reviewing ChessSplits. Our answers are below and in the App Review notes. We've also uploaded a new build, 1.0.1 (9). The recording shows an earlier build, 1.0.1 (7), so some things look different in build 9:
@@ -60,7 +61,7 @@ Hello, and thank you for reviewing ChessSplits. Our answers are below and in the
 - From about 3:20 in the recording, the page stays zoomed in after the username box is tapped. That is fixed.
 
 1. SCREEN RECORDING
-Attached, recorded on an iPhone running iOS [iOS version]. It starts with opening the app and shows first-time setup, creating an account, buying a subscription, a lesson, a puzzle, an opening lesson, game review, the account window with the plan, and deleting the account. The Apple Account in the recording had already used its free trial, so the button shows the price. New subscribers see "Start 7-day free trial". Members can't see or contact each other in the app, so there is no user-generated content to report or block.
+Attached, recorded on an [iPhone model] running iOS [iOS version]. It starts with opening the app and shows first-time setup, creating an account, buying a subscription, a lesson, a puzzle, an opening lesson, game review, the account window with the plan, and deleting the account. The Apple Account in the recording had already used its free trial, so the button shows the price. New subscribers see "Start 7-day free trial". Members can't see or contact each other in the app, so there is no user-generated content to report or block.
 
 2. PURPOSE AND AUDIENCE
 ChessSplits teaches chess to beginners and improving players. Many beginners keep losing to the same few mistakes and don't know what to practice. The app gives them short lessons in order, starting with how the pieces move, then puzzles for their level, opening lessons that explain each move, and a review of their own games.
@@ -115,6 +116,8 @@ In answer 1, "the account window with the plan" then becomes "managing the subsc
 - Done Jan 2 about 2:30 AM, saved, checked after a reload, nothing sent: build 9 (5c37eb9) swapped in for build 8, the review notes match it
   (no more "no passwords" or "nothing else changed"), the description mentions Today's plan and games that load by themselves, and the sixth
   screenshot is the new Home. Screenshots sit behind the "Header and Search Results" menu > App Previews and Screenshots.
-- Still to do, each with Marcus's yes: pick the recording, add the iOS version, attach the recording, send the reply.
+- Jan 2: Marcus chose the existing recording. A 9 MB copy, just as clear, is `marketing/private/app-review/recording-for-apple.mp4`, small enough
+  for Claude to attach. Apple's saved notes already fit this recording.
+- Still to do, each with Marcus's yes: open build 9 once on the iPhone, attach the recording, send the reply, resubmit.
 - Then attach the recording and send the reply. Marcus says when. Buttons seen on Apple's pages (Dec 31, none pressed): "Update Review" on
   the version page; "Reply to App Review" and "Resubmit to App Review" (gray until something changes) under App Review > the submission.
