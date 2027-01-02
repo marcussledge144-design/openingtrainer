@@ -7896,7 +7896,7 @@ function nPaywall(){var box=$("#setup");if(!NATIVE||!box||box.hidden||!box.query
     set=function(el,h){if(el&&el.dataset.n!==h){el.dataset.n=h;el.innerHTML=h}};
   set(box.querySelector("#trialH"),paid?"Get full access":"Start your "+d+"-day free trial");
   if(!IAP.busy)set(box.querySelector("#tiStart"),paid?"Subscribe for "+amt+per:"Start "+d+"-day free trial");
-  (function(){var w=box.querySelector("#tiWait"),st=box.querySelector("#tiStart");if(!w){w=document.createElement("p");w.id="tiWait";w.className="tiny muted";w.setAttribute("role","status");st.parentNode.insertBefore(w,st.nextSibling);iapWarm(true)}
+  (function(){var w=box.querySelector("#tiWait"),st=box.querySelector("#tiStart");if(!w){w=document.createElement("p");w.id="tiWait";w.setAttribute("role","status");st.parentNode.insertBefore(w,st.nextSibling);iapWarm(true)}
     var t=pr||!RC_KEY||!NP.Purchases?"":IAP.asking||!IAP.tries?"Getting prices from the App Store…":"The App Store hasn't sent its prices yet. We'll keep trying.";if(w.textContent!==t)w.textContent=t;w.hidden=!t})();
   set(box.querySelector(".notricks > span"),paid?"<b>"+amt+" today.</b> "+(on==="year"?"Then once a year. Turn off renewal anytime.":"Then every month. Cancel anytime.")
     :"<b>No charge for "+d+" days.</b> "+(on==="month"?"Cancel anytime, before or after the trial ends.":"Then one charge a year. Turn off renewal anytime."));
@@ -9825,6 +9825,7 @@ html.native #demoNote{display:none}
 .n-row .mrow-t{flex:1}
 .n-row select.in{width:auto;min-height:40px;padding:6px 8px}
 .n-sw{width:44px;height:28px;accent-color:var(--accent);flex:0 0 auto}
+#tiWait{font-size:14px;line-height:1.45;color:var(--mute);text-align:center;margin:10px 0 0}
 </style>
 <script>document.addEventListener("DOMContentLoaded",function(){setTimeout(window.__bootDone,0)})</script>
 
