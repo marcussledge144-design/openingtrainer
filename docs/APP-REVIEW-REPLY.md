@@ -38,13 +38,15 @@ real account, and the last step deletes the account you're signed in to.
 7. Puzzles > Start rated puzzles. Solve one, scroll to the top and tap Puzzles.
 8. Practice > London System. Tap Next three times, then the back arrow at the top.
 9. More > scroll down > Review my games. Leave Lichess picked, type `maia1`, tap Import my games and open one game. Step through a
-   few moves with the arrow under the board, then tap Home at the top.
+   few moves with the arrow under the board, then tap Home at the top. Home now shows Today's plan; stay on it for a few seconds.
 10. More > scroll down > Manage plan. It should open Apple's page, not Stripe's. Close it.
 11. Person icon (top right) > check that it shows the new email > Delete my account > Tap again to delete everything. Wait for "Your
     account is deleted."
 12. Stop the recording.
 
 If anything looks wrong on the way, stop and tell Claude. Don't send that recording.
+
+Every step was walked through on build 9's code on Jan 2 (pretend plugins, on a computer), and all of them matched.
 
 ## The reply (paste into App Store Connect; also into the App Review notes)
 
@@ -110,6 +112,9 @@ In answer 1, "the account window with the plan" then becomes "managing the subsc
 - Done Jan 1 about 9:35 PM, saved, checked after a reload, nothing sent: build 8 swapped in for build 7. The review notes now say "1.0.1 (8)", that the recording shows build 7, why the page looks zoomed in from 3:20, and "the account window with the plan" instead of "managing the plan".
 - Jan 1: Marcus tried build 8 on an iPhone. The page stays the same size when you tap the username box, so the zoom fix works.
 - Jan 2: Marcus asked for the two-device saving and automatic importing to go in too, so build 9 replaces build 8. The reply above is written for it.
+- Done Jan 2 about 2:30 AM, saved, checked after a reload, nothing sent: build 9 (5c37eb9) swapped in for build 8, the review notes match it
+  (no more "no passwords" or "nothing else changed"), the description mentions Today's plan and games that load by themselves, and the sixth
+  screenshot is the new Home. Screenshots sit behind the "Header and Search Results" menu > App Previews and Screenshots.
 - Still to do, each with Marcus's yes: pick the recording, add the iOS version, attach the recording, send the reply.
 - Then attach the recording and send the reply. Marcus says when. Buttons seen on Apple's pages (Dec 31, none pressed): "Update Review" on
   the version page; "Reply to App Review" and "Resubmit to App Review" (gray until something changes) under App Review > the submission.
