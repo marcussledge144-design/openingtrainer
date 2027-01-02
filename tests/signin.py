@@ -72,6 +72,15 @@ with sync_playwright() as p:
     check("signed in: a solved puzzle counts", pg.evaluate("__ot.bz().done") is True and pg.evaluate("localStorage.ot_pn") == "1", (pg.inner_text("#bMsg"), errs[n0:]))
     check("signed in: it joins the list of puzzles already done", pid in seen and "old1" in seen and "old2" in seen, (pid, seen)); pg.context.close()
 
+    # a member signing in, plan answer slow: the account window must not call them unsubscribed or offer them a trial in the meantime
+    srv = Server({"a@example.test": GOOD}, pro=True); pg = page(srv); pg.evaluate("__t.acctOpen('')"); pg.wait_for_selector("#acEmail"); srv.slow = "/profiles"
+    pg.evaluate("window.__said=[];new MutationObserver(()=>{const d=document.querySelector('#acct');if(d&&!d.hidden)__said.push(d.innerText)}).observe(document.querySelector('#acct'),{childList:true,subtree:true})")
+    pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", GOOD); act(pg, "login"); pg.wait_for_timeout(1500); mid = txt(pg); pg.evaluate("__t.acctPaint&&__t.acctPaint()"); srv.release(); pg.wait_for_timeout(1800)
+    try: all_said = " ".join(pg.evaluate("window.__said||[]"))
+    except Exception: all_said = ""
+    check("signing in with a slow plan answer: never says No subscription or offers a trial", "No subscription" not in mid + all_said and "Start free trial" not in mid + all_said, (mid[:300], all_said[-300:]))
+    check("signing in with a slow plan answer: Pro is on once it arrives", pg.evaluate("localStorage.ot_pro") == "true"); pg.context.close()
+
     # the button is on screen at once, on the first screen and on the plans page, on small phones too
     for w, h in ((375, 667), (390, 844), (1280, 800)):
         for name, seed, sel in (("first screen", {}, '#onb [data-ob="signin"]'), ("plans page", SEED, "#setup [data-tisignin]")):

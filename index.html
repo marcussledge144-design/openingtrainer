@@ -5716,6 +5716,7 @@ async function syncBoot(){if(!signedIn())return;
 // signed out, or switched to another account, in another tab: this tab still has the last person's progress in memory
 window.addEventListener("storage",function(e){if(e.key==="ot_owner"&&e.oldValue&&e.oldValue!==e.newValue)location.reload()});
 var PLAN_SEEN=false; /* this account's plan has been read from the server since signing in */
+var PLAN_BUSY=false; /* signing in, plan not read yet: the account window says "Checking", not "No subscription" */
 function planNote(){acctNote("We couldn't check your plan","Check your connection and try again in a minute. Nothing was charged.")}
 // before paying: a member whose plan hasn't loaded looks like someone without one. True if it took over and will carry on by itself
 function planFirst(retry){if(PLAN_SEEN)return false;proPull().then(function(){if(state.pro)location.reload();else if(!PLAN_SEEN)planNote();else if(retry)retry()});return true}
@@ -5782,7 +5783,7 @@ function acctDraw(){var b=$("#acct"),s=sess(),h,pw=planWhere(),msg='<p id="acMsg
     h='<h2>'+esc(ACCT.note.why)+'</h2><p style="margin:0;color:var(--mute)">'+esc(ACCT.note.sub)+'</p><button class="btn primary" data-acct="x" style="width:100%;margin-top:14px">OK</button>';
   }else if(signedIn()){var last=+localStorage.getItem("ot_synced")||0,comp=isComp();
     h='<h2 tabindex="-1">Your account</h2><p style="margin:0 0 6px;color:var(--mute)">Signed in as <b style="color:var(--text)">'+esc(s.email||"")+'</b></p>'
-     +'<div class="scroller"><div><small>Plan</small><b>'+(comp?"Free Pro, no end date":state.pro?"Subscribed":"No subscription")+'</b></div>'+(comp?'':state.pro?(pw.url?'<a class="btn" href="'+pw.url+'" target="_blank" rel="noopener">Manage plan</a>':''):'<button class="btn" data-acct="pro">Start free trial</button>')+'</div>'
+     +'<div class="scroller"><div><small>Plan</small><b>'+(comp?"Free Pro, no end date":state.pro?"Subscribed":PLAN_BUSY?"Checking…":"No subscription")+'</b></div>'+(comp?'':state.pro?(pw.url?'<a class="btn" href="'+pw.url+'" target="_blank" rel="noopener">Manage plan</a>':''):PLAN_BUSY?'':'<button class="btn" data-acct="pro">'+(noTrial()?"See the plans":"Start free trial")+'</button>')+'</div>'
      +(state.pro&&!comp?'<p style="color:var(--mute);font-size:13px;margin:-2px 0 8px">'+(pw.note||"Cancel, change plan, update your card or get receipts on Stripe's secure page. Stripe asks for the email you paid with, which may not be the one you sign in with here.")+' <a href="refunds.html" target="_blank" rel="noopener">Refunds and cancellation</a></p>':'')
      +'<div class="scroller"><div><small>Progress</small><b>'+(last?'Saved '+agoTxt(last):'Not saved yet')+'</b></div><button class="btn" data-acct="sync">Save now</button></div>'
      +msg+'<button class="btn" data-acct="pw" style="width:100%;margin-top:12px">Set or change password</button>'
@@ -5820,9 +5821,9 @@ async function acctSend(a){var live=acctLive(),again=ACCT.step==="code";a.disabl
   catch(er){if(live())acctFail(a,er.status===429?"Too many codes asked for. Wait a minute, then try again.":er.status?"Couldn't send the code (error "+er.status+(er.message&&er.message.indexOf("status")<0?": "+er.message:"")+"). Try again in a minute.":NO_SERVER)}}
 var NO_SERVER="Couldn't reach the sign-in server. If you opened this inside another app, open it in your browser instead.";
 // signed in by any route (password, code or a new password): load the account's progress, then carry on with what they were doing
-async function acctIn(j,note){var box=$("#acct");COPY_READ=PLAN_SEEN=false;keepSess(j);ACCT.n++;ACCT.step="email";ACCT.pw="";ACCT.reset=false;ACCT.hold=null;acctMsg("Loading your progress…");
+async function acctIn(j,note){var box=$("#acct");COPY_READ=PLAN_SEEN=false;PLAN_BUSY=true;keepSess(j);ACCT.n++;ACCT.step="email";ACCT.pw="";ACCT.reset=false;ACCT.hold=null;acctMsg("Loading your progress…");
   var changed=false,missed=false;try{changed=await syncOnSignIn()}catch(se){missed=true;syncSoon()}
-  await proPull();acctPaint();
+  try{await proPull()}finally{PLAN_BUSY=false}acctPaint();
   var after=ACCT.after;ACCT.after=null;
   if(after){modalClose(box);after(changed);return}
   if(changed){location.reload();return}
