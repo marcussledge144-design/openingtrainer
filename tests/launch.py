@@ -115,6 +115,22 @@ with sync_playwright() as pw:
             check("a paying member sees which email to use, in all three places", all(w[k]["portal"] == 1 and "email you paid with" in w[k]["text"] for k in w), w)
         else:
             check("free Pro: no end date, no Stripe link anywhere", all(w[k]["portal"] == 0 for k in w) and "no end date" in w["acct"]["text"] and "complimentary" in w["plan"]["text"], w)
+    # a creator's link (?code=): the first code this device saw is kept, and rides along to checkout as
+    # "<account>__<CODE>" only when REF_CHECKOUT is on (turned on here by __REF_TEST; off on the live site until the new webhook is out)
+    ctx.unroute("**://*.supabase.co/**"); ctx.route("**://*.supabase.co/**", lambda r: r.fulfill(status=200, content_type="application/json", body="[]"))
+    def to_checkout(pg, q=""):
+        pg.goto(URL + q); pg.wait_for_timeout(1500); pg.evaluate("document.getElementById('tiStart')||__t.openTrialIntro()"); pg.wait_for_timeout(300)
+        pg.click("[data-tp=month]"); pg.wait_for_timeout(200); pg.click("#tiStart"); pg.wait_for_timeout(1200); return went[-1] if went else ""
+    lp.goto(URL); lp.evaluate(SEED); lp.goto(URL + "?code=maya10"); lp.wait_for_timeout(800); lp.goto(URL + "?ref=other2"); lp.wait_for_timeout(800)
+    check("a creator code from a link is kept, first one wins", lp.evaluate("localStorage.getItem('ot_ref')") == '"MAYA10"', lp.evaluate("localStorage.getItem('ot_ref')"))
+    u = to_checkout(lp)
+    check("with the switch off, checkout carries only the account id", u.startswith(LIVE["month"] + "?") and "client_reference_id=u1&" in u + "&" and "MAYA10" not in u, u)
+    rp = ctx.new_page(); rp.add_init_script("window.__REF_TEST=1"); rp.on("pageerror", lambda e: errs.append(str(e)))
+    u = to_checkout(rp)
+    check("with the switch on, the creator code rides along to checkout", u.startswith(LIVE["month"] + "?") and "client_reference_id=u1__MAYA10" in u and "promo" not in u, u)
+    rp.goto(URL); rp.evaluate("localStorage.removeItem('ot_ref')"); u = to_checkout(rp, "?code=bad%20code!")
+    check("a malformed code from a link is ignored", "client_reference_id=u1&" in u + "&" and rp.evaluate("localStorage.getItem('ot_ref')") is None, u)
+    rp.close()
     ctx.close()
     check("no page errors", not errs, errs)
     br.close()

@@ -17,6 +17,7 @@
 #   signin.py  the Sign in button, passwords, emailed codes, a forgotten password
 #   bugs.py    bugs fixed on Dec 28, 2026 that must not come back
 #   a11y.py    alt text, control names, field labels, AA contrast on main screens and static pages
+#   creators.mjs / creator_sql.sh  creator commission math, webhook paths, and the ledger SQL on a throwaway Postgres
 #   p19.py     opening catalog, sampled (--quick): courses open, notes on every move, plans, traps, old progress kept
 # If it fails, the report and screenshots are attached to the run as "test-report".
 # Deploys are not blocked by this check (Cloudflare deploys main on its own), so look at the result before pushing to main.
@@ -107,6 +108,10 @@ jobs:
           node-version: "24"
       - name: Payment handlers (fake Stripe, fake database)
         run: node tests/webhooks.mjs
+      - name: Creator commission math and webhook paths (fake Stripe, fake database)
+        run: node tests/creators.mjs
+      - name: Creator ledger SQL (throwaway local Postgres, never the live project)
+        run: bash tests/creator_sql.sh
       - name: Fast opening reader matches chess.js on every line
         run: node tests/book.mjs
       - name: Keep the report

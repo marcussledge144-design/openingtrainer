@@ -1,6 +1,7 @@
 // Stripe tells us about payments here. Stripe signs every call; unsigned calls are rejected.
 import Stripe from "npm:stripe@17.7.0";
 import { createClient } from "npm:@supabase/supabase-js@2.120.1";
+import { commission, DEFAULTS, holdUntil, invoiceAmounts, isSelfReferral, parseClientRef, promoIds, ratePct, refundAction } from "../_shared/creators.ts";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") ?? "", { httpClient: Stripe.createFetchHttpClient() });
 const whsec = Deno.env.get("STRIPE_WEBHOOK_SECRET") ?? "";
@@ -107,6 +108,145 @@ async function remindTrial(sub: Stripe.Subscription) {
   return "sent";
 }
 
+// ---- creator codes and the payout ledger (docs/CREATOR-LEDGER.md) ----
+// Tables: creators, creator_attributions, creator_ledger, creator_payouts, creator_settings (service role only).
+// CREATOR_LEDGER=off in the function's settings turns all of this off without a redeploy.
+const ledgerOn = () => (Deno.env.get("CREATOR_LEDGER") ?? "on") !== "off";
+const idOf = (x: any): string | null => (typeof x === "string" ? x : x?.id ?? null);
+
+async function settings() {
+  const { data, error } = await db.from("creator_settings").select("commission_basis,hold_days").maybeSingle();
+  if (error) throw error;
+  return {
+    basis: data?.commission_basis === "net" ? "net" as const : DEFAULTS.basis,
+    holdDays: Number.isInteger(data?.hold_days) ? data!.hold_days : DEFAULTS.holdDays,
+  };
+}
+
+async function creatorBy(col: "code" | "stripe_promotion_code" | "id", val: string) {
+  const { data, error } = await db.from("creators").select("id,code,status,user_id,email,paypal_email").eq(col, val).maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+// First touch, locked: the first creator recorded for an account keeps it for life (the table refuses changes).
+// Promotion code first (what the buyer actually used), then checkout metadata, then the code from the link.
+async function attribute(uid: string, customer: string | null, found: { promo: string[]; meta?: string | null; link?: string | null; promoSource?: string }, emails: (string | null | undefined)[]) {
+  const tries: [string, "code" | "stripe_promotion_code", string][] = [
+    ...found.promo.map((p) => [found.promoSource ?? "promo_code", "stripe_promotion_code", p] as [string, "stripe_promotion_code", string]),
+    ...(found.meta ? [["checkout_metadata", "code", String(found.meta).trim().toUpperCase()] as [string, "code", string]] : []),
+    ...(found.link ? [["link_code", "code", found.link] as [string, "code", string]] : []),
+  ];
+  for (const [source, col, val] of tries) {
+    const c = await creatorBy(col, val);
+    if (!c || c.status !== "active") continue; // paused or forfeited creators take no new members
+    const { data: p } = await db.from("profiles").select("email").eq("id", uid).maybeSingle();
+    const self = isSelfReferral(c, { uid, emails: [...emails, p?.email] });
+    const { error } = await db.from("creator_attributions").upsert(
+      { subscriber_id: uid, creator_id: c.id, code: c.code, source, stripe_customer: customer, self_referral: self },
+      { onConflict: "subscriber_id", ignoreDuplicates: true },
+    );
+    if (error) throw error;
+    break;
+  }
+  // an account that was already attributed (or just was) gets its Stripe customer filled in, so invoices find it
+  if (customer) {
+    const { error } = await db.from("creator_attributions").update({ stripe_customer: customer }).eq("subscriber_id", uid).is("stripe_customer", null);
+    if (error) throw error;
+  }
+}
+
+async function attributionFor(customer: string) {
+  const a = await db.from("creator_attributions").select("subscriber_id,creator_id,self_referral").eq("stripe_customer", customer).maybeSingle();
+  if (a.error) throw a.error;
+  if (a.data) return a.data;
+  const p = await db.from("profiles").select("id").eq("stripe_customer", customer).maybeSingle();
+  if (p.error) throw p.error;
+  if (!p.data) return null;
+  const b = await db.from("creator_attributions").select("subscriber_id,creator_id,self_referral").eq("subscriber_id", p.data.id).maybeSingle();
+  if (b.error) throw b.error;
+  return b.data ? { ...b.data, uid: p.data.id } : { uid: p.data.id, creator_id: null, self_referral: false };
+}
+
+// A paid invoice from a referred member becomes one commission line, waiting out the hold.
+async function onInvoicePaid(evInv: Stripe.Invoice): Promise<string> {
+  const inv: any = await stripe.invoices.retrieve(evInv.id!, { expand: ["charge.balance_transaction", "discounts"] });
+  if (!(inv.amount_paid > 0)) return "nothing paid";
+  const customer = idOf(inv.customer);
+  if (!customer) return "no customer";
+  let a: any = await attributionFor(customer);
+  if (!a?.creator_id) {
+    // paid with a creator's promotion code before we saw the checkout (Stripe doesn't promise order)
+    const promo = promoIds(inv.discounts, inv.discount);
+    if (!promo.length) return "no creator";
+    if (!a?.uid) {
+      for (const p of promo) if ((await creatorBy("stripe_promotion_code", p))?.status === "active") throw new Error("creator invoice before its checkout; retry later");
+      return "no creator";
+    }
+    await attribute(a.uid, customer, { promo, promoSource: "invoice_promo" }, [inv.customer_email]);
+    a = await attributionFor(customer);
+    if (!a?.creator_id) return "no creator";
+  }
+  if (a.self_referral) return "creator's own purchase";
+  const c = await creatorBy("id", a.creator_id);
+  if (!c || c.status === "forfeited") return "creator forfeited";
+  const s = await settings();
+  const charge = inv.charge && typeof inv.charge === "object" ? inv.charge : null;
+  const bt = charge?.balance_transaction && typeof charge.balance_transaction === "object" ? charge.balance_transaction : null;
+  const amt = invoiceAmounts(inv, bt);
+  const { data: n, error: e1 } = await db.rpc("creator_qualified_count", { p_creator: c.id });
+  if (e1) throw e1;
+  const pct = ratePct(Number(n) || 0);
+  const com = commission(amt.gross_cents, amt.fee_cents, s.basis, pct);
+  const paidAt = inv.status_transitions?.paid_at ?? Math.floor(Date.now() / 1000);
+  const { error } = await db.from("creator_ledger").upsert({
+    dedupe_key: `inv:${inv.id}`, kind: "commission", creator_id: c.id, subscriber_id: a.subscriber_id ?? a.uid ?? null,
+    stripe_customer: customer, stripe_invoice: inv.id, stripe_charge: idOf(inv.charge),
+    charged_cents: amt.charged_cents, charged_currency: amt.charged_currency, tax_cents: amt.tax_cents,
+    gross_cents: amt.gross_cents, fee_cents: amt.fee_cents, basis: s.basis, basis_cents: com?.basis_cents ?? null,
+    rate_pct: pct, commission_cents: com?.commission_cents ?? null,
+    paid_at: new Date(paidAt * 1000).toISOString(), hold_until: holdUntil(paidAt, s.holdDays),
+    note: com ? null : amt.note ?? "amount needs a look",
+  }, { onConflict: "dedupe_key", ignoreDuplicates: true });
+  if (error) throw error;
+  return com ? `recorded ${pct}%` : "recorded, needs a look";
+}
+
+// A refund or dispute: cancel the line if it isn't paid out yet, otherwise take the refunded share back.
+async function onRefund(chargeId: string, key: string, fullAmount: boolean): Promise<string> {
+  const ch: any = await stripe.charges.retrieve(chargeId);
+  const cols = "id,status,commission_cents,creator_id,subscriber_id,stripe_customer,stripe_invoice";
+  let q = await db.from("creator_ledger").select(cols).eq("kind", "commission").eq("stripe_charge", ch.id).maybeSingle();
+  if (q.error) throw q.error;
+  if (!q.data && idOf(ch.invoice)) {
+    q = await db.from("creator_ledger").select(cols).eq("kind", "commission").eq("stripe_invoice", idOf(ch.invoice)!).maybeSingle();
+    if (q.error) throw q.error;
+  }
+  const line: any = q.data;
+  if (!line) return "not a creator payment";
+  const back = await db.from("creator_ledger").select("commission_cents").eq("reverses", line.id);
+  if (back.error) throw back.error;
+  const already = -((back.data ?? []) as any[]).reduce((s, r) => s + (r.commission_cents ?? 0), 0);
+  const act = refundAction(line, ch.amount, fullAmount ? ch.amount : ch.amount_refunded, already);
+  if (act.action === "void") {
+    const { error } = await db.from("creator_ledger").update({ status: "void", void_reason: fullAmount ? "disputed" : "refunded", voided_at: new Date().toISOString() })
+      .eq("id", line.id).eq("status", "open");
+    if (error) throw error;
+    return "commission canceled";
+  }
+  if (act.action === "reverse") {
+    const now = new Date().toISOString();
+    const { error } = await db.from("creator_ledger").upsert({
+      dedupe_key: key, kind: "reversal", reverses: line.id, creator_id: line.creator_id, subscriber_id: line.subscriber_id,
+      stripe_customer: line.stripe_customer, stripe_invoice: line.stripe_invoice, stripe_charge: ch.id,
+      commission_cents: -act.cents, paid_at: now, hold_until: now, note: fullAmount ? "disputed after payout" : "refunded after payout",
+    }, { onConflict: "dedupe_key", ignoreDuplicates: true });
+    if (error) throw error;
+    return `took back ${act.cents} cents`;
+  }
+  return "nothing to change";
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("method not allowed", { status: 405 });
   if (!whsec || !Deno.env.get("STRIPE_SECRET_KEY")) return new Response("not configured", { status: 500 });
@@ -122,10 +262,35 @@ Deno.serve(async (req) => {
   try {
     if (event.type === "checkout.session.completed") {
       const s = event.data.object as Stripe.Checkout.Session;
-      const uid = s.client_reference_id;
-      if (uid && /^[0-9a-f-]{36}$/i.test(uid) && s.subscription) {
-        const sub = await stripe.subscriptions.retrieve(typeof s.subscription === "string" ? s.subscription : s.subscription.id);
-        await save("id", uid, subFields(sub));
+      const ref = parseClientRef(s.client_reference_id); // "<account id>" or "<account id>__<CREATOR CODE>"
+      if (ref && s.subscription) {
+        const sub = await stripe.subscriptions.retrieve(typeof s.subscription === "string" ? s.subscription : s.subscription.id, { expand: ["discounts"] });
+        const f = subFields(sub);
+        await save("id", ref.uid, f);
+        // Pro is saved first; a creator-ledger problem is logged and never holds up Pro or makes Stripe retry
+        if (ledgerOn()) {
+          try {
+            const sess: any = s;
+            await attribute(ref.uid, f.stripe_customer, {
+              promo: promoIds(sess.discounts, (sub as any).discounts, (sub as any).discount),
+              meta: sess.metadata?.creator_code ?? null, link: ref.code,
+            }, [sess.customer_details?.email, sess.customer_email]);
+          } catch (e) {
+            console.error("creator attribution failed", ref.uid, (e as any)?.message ?? JSON.stringify(e));
+          }
+        }
+      }
+    } else if (event.type === "invoice.paid" || event.type === "invoice.payment_succeeded") {
+      if (ledgerOn()) console.log("creator ledger", event.type, await onInvoicePaid(event.data.object as Stripe.Invoice));
+    } else if (event.type === "charge.refunded") {
+      if (ledgerOn()) {
+        const ch = event.data.object as Stripe.Charge;
+        console.log("creator ledger refund", ch.id, await onRefund(ch.id, `rev:${ch.id}:${ch.amount_refunded}`, false));
+      }
+    } else if (event.type === "charge.dispute.created") {
+      if (ledgerOn()) {
+        const d = event.data.object as Stripe.Dispute;
+        console.log("creator ledger dispute", d.id, await onRefund(idOf(d.charge)!, `dsp:${d.id}`, true));
       }
     } else if (event.type.startsWith("customer.subscription.")) {
       // Stripe doesn't promise event order, so read the subscription's current state instead of
@@ -147,7 +312,7 @@ Deno.serve(async (req) => {
       }
     }
   } catch (e) {
-    console.error("webhook handling failed", event.type, String(e));
+    console.error("webhook handling failed", event.type, (e as any)?.message ?? String(e));
     return new Response("error", { status: 500 }); // Stripe retries on 5xx
   }
   return new Response(JSON.stringify({ received: true }), { headers: { "Content-Type": "application/json" } });

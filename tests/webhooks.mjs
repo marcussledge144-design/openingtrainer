@@ -7,9 +7,11 @@ globalThis.__Stripe=class{static createFetchHttpClient(){} static createSubtleCr
   subscriptions={retrieve:async id=>{if(!subs[id])throw Object.assign(new Error("x"),{code:"resource_missing"});return subs[id]},update:async(id,x)=>{if(noRecord)throw new Error("down");Object.assign(subs[id].metadata,x.metadata)}};
   customers={retrieve:async()=>cust}};
 const realFetch=globalThis.fetch;globalThis.fetch=async(u,o)=>{if(String(u)!=="https://api.resend.com/emails")return realFetch(u,o);if(mailDown)return new Response("mail down",{status:mailDown});const b=JSON.parse(o.body);sent.push({...b,to:b.to[0],once:o.headers["Idempotency-Key"],auth:o.headers.Authorization});return new Response('{"id":"x"}')}; let sent=[],cust={email:"m@example.com",address:{country:"US",state:"WA"}},mailDown=0,noRecord=false;
-globalThis.__db=()=>({from:()=>{let up=null,f=[];const q={select:()=>q,update:x=>{up=x;return q},eq:(c,v)=>{f.push([c,v]);return q},maybeSingle:async()=>({data:rows.find(r=>f.every(([c,v])=>r[c]===v))||null}),
-  then:(ok)=>{rows.filter(r=>f.every(([c,v])=>r[c]===v)).forEach(r=>Object.assign(r,up));ok({error:null})}};return q}});
-async function load(n){let s=fs.readFileSync(path.join(root,"supabase/functions",n,"index.ts"),"utf8").replace(/^import Stripe.*$/m,"const Stripe=globalThis.__Stripe;").replace(/^import \{ createClient \}.*$/m,"const createClient=globalThis.__db;");
+// profiles live in `rows`; the creator tables are empty here (tests/creators.mjs covers them)
+globalThis.__db=()=>({rpc:async()=>({data:0,error:null}),from:t=>{const T=()=>t==="profiles"?rows:[];let up=null,f=[];const q={select:()=>q,update:x=>{up=x;return q},eq:(c,v)=>{f.push([c,v]);return q},is:(c,v)=>{f.push([c,v]);return q},upsert:async()=>({error:null}),maybeSingle:async()=>({data:T().find(r=>f.every(([c,v])=>r[c]===v))||null}),
+  then:(ok)=>{T().filter(r=>f.every(([c,v])=>r[c]===v)).forEach(r=>Object.assign(r,up));ok({error:null})}};return q}});
+fs.writeFileSync(path.join(dir,"creators.gen.mjs"),stripTypeScriptTypes(fs.readFileSync(path.join(root,"supabase/functions/_shared/creators.ts"),"utf8"),{mode:"transform"}));
+async function load(n){let s=fs.readFileSync(path.join(root,"supabase/functions",n,"index.ts"),"utf8").replace(/^import Stripe.*$/m,"const Stripe=globalThis.__Stripe;").replace(/^import \{ createClient \}.*$/m,"const createClient=globalThis.__db;").replace(/"\.\.\/_shared\/creators\.ts"/,'"./creators.gen.mjs"');
   const p=path.join(dir,n+".gen.mjs");fs.writeFileSync(p,stripTypeScriptTypes(s,{mode:"transform"}));await import(pathToFileURL(p));return handler}
 const post=(h,b)=>h(new Request("http://x",{method:"POST",headers:{authorization:"x","stripe-signature":"s"},body:JSON.stringify(b)}));
 let bad=0;const ck=(n,ok,i)=>{console.log((ok?"PASS ":"FAIL ")+n,ok?"":JSON.stringify(i));if(!ok)bad++};
@@ -21,6 +23,10 @@ subs={sub_1:sub("active","year")};await post(st,{type:"customer.subscription.upd
 subs={sub_1:sub("canceled")};await post(st,{type:"customer.subscription.deleted",data:{object:sub("canceled")}});ck("Stripe: Pro turns off when the plan ends",rows[0].pro===false,rows);
 subs={sub_1:sub("trialing")};await post(st,co);ck("Stripe: coming back turns Pro on again",rows[0].pro===true,rows);
 r=await post(st,{type:"customer.subscription.updated",data:{object:{...sub("active"),id:"sub_9",customer:"cus_other"}}});ck("Stripe: an unknown customer changes nobody",r.status===200&&rows[0].stripe_customer==="cus_1",rows);
+rows=[{id:U,pro:false,plan:null,pro_until:null,stripe_customer:null}];subs={sub_1:sub("trialing")};await post(st,{type:"checkout.session.completed",data:{object:{client_reference_id:U+"__MAYA10",subscription:"sub_1"}}});
+ck("Stripe: an account id with a creator code after it still gets Pro",rows[0].pro===true&&rows[0].stripe_customer==="cus_1",rows);
+rows=[{id:U,pro:false,plan:null,pro_until:null,stripe_customer:null}];await post(st,{type:"checkout.session.completed",data:{object:{client_reference_id:U+"junk",subscription:"sub_1"}}});
+ck("Stripe: a mangled account id changes nobody",rows[0].pro===false,rows);
 rows=[{id:U,pro:true,plan:"comp",pro_until:null,stripe_customer:null}];subs={sub_1:sub("trialing")};await post(st,co);subs={sub_1:sub("canceled")};await post(st,{type:"customer.subscription.deleted",data:{object:sub("canceled")}});
 ck("Stripe: free Pro survives paying and canceling",rows[0].pro&&rows[0].plan==="comp"&&rows[0].pro_until===null&&rows[0].stripe_subscription==="sub_1",rows);
 // trial reminder. The trial ends 3 days from now; "today" is pinned so the dates in the email can be checked word for word.

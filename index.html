@@ -3468,6 +3468,11 @@ var STRIPE_TEST=/\/test_/.test([STRIPE.monthly,STRIPE.yearly,STRIPE.creatorMonth
 // One entry per creator, e.g. "NAME10":{text:"14-day free trial + 20% off your first payment",pack:"classics",by:"Creator name"}.
 // Create the same code as a promotion code in LIVE Stripe first, or checkout will not give the discount promised here.
 var CREATOR_CODES={};
+// Creator codes from the link ride along to checkout as client_reference_id "<account id>__<CODE>", so the creator
+// is credited even if the code isn't typed (docs/CREATOR-LEDGER.md). Turn this on ONLY after the new stripe-webhook is
+// deployed: the old one doesn't recognise that form, so Pro would not turn on after paying.
+var REF_CHECKOUT=false;
+function refCode(){var c=store.get("ot_ref","")||(codeOK()?state.code:"");return (REF_CHECKOUT||window.__REF_TEST)&&/^[A-Z0-9][A-Z0-9_-]{2,31}$/.test(c)?c:""}
 function codeOK(){return !!(state.code&&CREATOR_CODES[state.code])}
 function trialDays(){return codeOK()?14:7}
 // The trial in one line. In the iPhone app the price is the App Store's own (any currency) or left out until it's known, and
@@ -3480,7 +3485,7 @@ function trialLine(){var i=appIAP(),p=i?(i.prices&&i.prices.month)||"":"$4";
 function goCheckout(plan,retry){var link=payLink(plan);if(!link){acctOpen("Checkout isn't available right now",null,"Please try again in a few minutes.");return true}
   if(!signedIn()){acctOpen("Step 1 of 2: save your plan",function(){if(state.pro){location.reload();return}try{if(window.__otVisit)window.__otVisit("signup")}catch(e){}if(retry)retry()},"Next, add a card on Stripe. No charge for "+trialDays()+" days. Cancel anytime.","up");return true}
   if(planFirst(retry))return true;
-  var qs=[],ss=sess();if(codeOK())qs.push("prefilled_promo_code="+encodeURIComponent(state.code));qs.push("client_reference_id="+encodeURIComponent(ss.uid));if(ss.email)qs.push("prefilled_email="+encodeURIComponent(ss.email));
+  var qs=[],ss=sess();if(codeOK())qs.push("prefilled_promo_code="+encodeURIComponent(state.code));qs.push("client_reference_id="+encodeURIComponent(ss.uid+(refCode()?"__"+refCode():"")));if(ss.email)qs.push("prefilled_email="+encodeURIComponent(ss.email));
   try{if(window.__otVisit)window.__otVisit("trial_start")}catch(e){}
   location.href=link+(link.indexOf("?")<0?"?":"&")+qs.join("&");return true}
 function payLink(plan){return codeOK()?(plan==="year"?STRIPE.creatorYearly:STRIPE.creatorMonthly):(plan==="year"?STRIPE.yearly:STRIPE.monthly)}
@@ -3493,6 +3498,11 @@ var store={get:function(k,d){try{var v=localStorage.getItem(k);if(!v)return d;v=
 // window.__OT_TEST is set only by tests/mktest2.py so the test page can seed Pro without signing in.
 function proDeviceOK(){return signedIn()||!!window.__OT_TEST}
 var state={pro:!!store.get("ot_pro",false)&&proDeviceOK(),code:store.get("ot_code",""),prog:store.get("ot_prog",{})};
+// ?code= or ?ref= in the link: the first creator code this device saw is kept (first touch). A code the page knows
+// is applied too, so the viewer gets the creator's offer without typing it.
+(function(){try{var q=new URLSearchParams(location.search),c=String(q.get("code")||q.get("ref")||"").trim().toUpperCase();
+  if(!/^[A-Z0-9][A-Z0-9_-]{2,31}$/.test(c))return;if(!store.get("ot_ref",""))store.set("ot_ref",c);
+  if(!state.code&&CREATOR_CODES[c]){state.code=c;store.set("ot_code",c)}}catch(e){}})();
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 /* id of the control that was tapped, even when the tap lands on the label or icon inside it (Prompt 20A) */
