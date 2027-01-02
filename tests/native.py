@@ -187,6 +187,21 @@ with sync_playwright() as pw:
     check("first run, free week already used: no screen promises another one", "See the plans" in t[0] and "$4.99 a month" in t[0] and not any(w in " ".join(t) for w in ("No charge", "free week")) and not bad(" ".join(t)), [seen, t[0][-300:], t[3][:300]])
     seen, t = first(2, False)
     check("first run before the App Store answers: no price is guessed on the welcome screen", "No charge for 7 days. Cancel anytime." in t[0] and "$" not in t[0], t[0][-300:])
+    # the App Store doesn't send the plans at first (seen on a phone minutes after each submission to Apple): keep asking by itself
+    c = br.new_context(viewport={"width": 390, "height": 844}); c.add_init_script(STUB); c.add_init_script(SETUP.replace("localStorage.clear();", ""))
+    c.add_init_script("(()=>{const P=window.Capacitor.Plugins.Purchases,ok=P.getOfferings;window.__asks=0;window.__fail=true;P.getOfferings=()=>{window.__asks++;return window.__fail?Promise.reject({code:'23',message:'None of the products'}):ok()}})()")
+    p = c.new_page(); p.on("pageerror", lambda e: errs.append(str(e))); p.goto(URL); p.wait_for_timeout(900); p.evaluate("__t.openTrialIntro()"); p.wait_for_timeout(700)
+    wait = lambda: p.evaluate("(()=>{const w=document.getElementById('tiWait');return w&&!w.hidden?w.textContent:''})()")
+    check("plans not sent yet: the plans page says so", "keep trying" in wait(), wait())
+    p.click("#tiStart"); p.wait_for_timeout(600); check("plans not sent yet: signed out, the button still starts with the account", p.is_visible("#acct") and "Create your account first" in p.inner_text("#acct")); p.keyboard.press("Escape"); p.wait_for_timeout(300)
+    n = p.evaluate("__asks"); p.evaluate("window.__fail=false;window.dispatchEvent(new Event('online'))"); p.wait_for_timeout(900)
+    check("plans arrive later: the prices show and the line goes away", "$4.99" in p.inner_text("#setup") and wait() == "" and p.evaluate("__asks") == n + 1, [wait(), n, p.evaluate("__asks")])
+    nt = p.evaluate("window.__iapNotes||[]"); check("a failed price check is reported once, and so is the recovery", sum("prices: code 23" in x for x in nt) == 1 and any("prices came after" in x for x in nt), nt)
+    c.close()
+    c = br.new_context(viewport={"width": 390, "height": 844}); c.add_init_script(STUB); c.add_init_script(SETUP.replace("localStorage.clear();", ""))
+    c.add_init_script("(()=>{const P=window.Capacitor.Plugins.Purchases,ok=P.getOfferings;let k=0;P.getOfferings=()=>++k<2?Promise.reject({code:'23',message:'None of the products'}):ok()})()")
+    p = c.new_page(); p.on("pageerror", lambda e: errs.append(str(e))); p.goto(URL); p.wait_for_timeout(900); p.evaluate("__t.openTrialIntro()"); p.wait_for_function("document.querySelector('#setup').innerText.includes('$4.99')", timeout=9000)
+    check("plans arrive on the second try without a tap", True); c.close()
     # who bills this plan? Once the server says Pro too, the app must still send App Store members to Apple, never to Stripe
     def plan(native, row, owned):
         c = br.new_context(viewport={"width": 390, "height": 844})

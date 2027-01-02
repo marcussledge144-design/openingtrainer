@@ -5670,7 +5670,15 @@ function iapPrices(){if(!NP.Purchases||!RC_KEY)return Promise.resolve(null);
   return iapInit().then(function(){return NP.Purchases.getOfferings()}).then(function(o){var c=o&&o.current;if(!c)return null;
     IAP.offer=c;var mp=c.monthly&&c.monthly.product,yp=c.annual&&c.annual.product;
     IAP.prices={month:mp&&mp.priceString,year:yp&&yp.priceString,m:mp&&+mp.price,y:yp&&+yp.price,cur:(yp&&yp.currencyCode)||(mp&&mp.currencyCode)||"USD"};nPaywall();nWelcome();
-    return iapTrial(mp,yp).then(function(){nPaywall();nWelcome();return IAP.prices})}).catch(function(e){iapNote("prices",e);return null})}
+    return iapTrial(mp,yp).then(function(){nPaywall();nWelcome();return IAP.prices})}).catch(function(e){if(!IAP.noted){IAP.noted=1;iapNote("prices",e)}return null})}
+/* The App Store sometimes doesn't send the plans on the first try (no signal at launch, or right after a submission to Apple).
+   Ask again on a slowing timer, and at once when the plans page opens, the phone is back online or the app comes forward. */
+var IAP_GAPS=[3000,8000,20000,60000,180000];
+function iapWarm(now){if(!NATIVE||!NP.Purchases||!RC_KEY||IAP.prices||IAP.asking)return;clearTimeout(IAP.rt);if(now)IAP.tries=0;
+  IAP.asking=true;nPaywall();
+  iapStep("prices",iapPrices(),IAP.wait).catch(function(){return null}).then(function(p){IAP.asking=false;
+    if(p){if(IAP.noted)iapNote("check",{message:"prices came after "+((IAP.tries||0)+1)+" tries"});return}
+    var g=IAP_GAPS[IAP.tries||0];IAP.tries=(IAP.tries||0)+1;nPaywall();if(g)IAP.rt=setTimeout(function(){iapWarm()},g)})}
 /* Apple gives the free week only when the product has a free introductory offer and this Apple ID hasn't had one in the
    subscription group; it decides by itself at the purchase sheet. The paywall promises only what Apple will do:
    IAP.trial[plan].on false means the sheet charges on confirm, so the paywall shows the price instead of a trial.
@@ -5706,13 +5714,14 @@ function iapBuy(plan,retry){
   if(!signedIn()){acctOpen("Create your account first",function(){if(state.pro){location.reload();return}if(retry)retry()},"Pro is tied to your account, so it works on every device and you can manage it anytime.","up");return true}
   if(!NP.Purchases||!RC_KEY){acctNote("Subscriptions aren't open in the app yet","Please try again after the next update.");return true}
   if(IAP.busy||planFirst(retry))return true;iapBusy(true);
+  var asked=false; /* true once Apple's own window has been asked for */
   iapStep("setup",iapInit(),IAP.wait).then(function(){return IAP.offer?{current:IAP.offer}:iapStep("offerings",NP.Purchases.getOfferings(),IAP.wait)}).then(function(o){var c=o&&o.current,pk=c&&(plan==="year"?c.annual:c.monthly);if(!pk)throw new Error("no "+plan+" package in the current offering");
-    try{if(window.__otVisit)window.__otVisit("trial_start")}catch(e){}return NP.Purchases.purchasePackage({aPackage:pk})})
+    asked=true;try{if(window.__otVisit)window.__otVisit("trial_start")}catch(e){}return NP.Purchases.purchasePackage({aPackage:pk})})
   .then(function(r){iapBusy(false);if(iapApply(r)){location.reload();return}
     iapNote("buy",{message:"bought, but entitlement "+RC_ENT+" isn't active"});
     acctNote("Almost there","The App Store took your purchase, but Pro hasn't switched on yet. Wait a minute, then tap Restore purchases.")})
   .catch(function(e){iapBusy(false);if(iapCancelled(e))return;iapNote("buy",e);
-    acctNote(e&&e.timeout?"The App Store didn't answer":"The purchase didn't go through","Nothing was charged. Please try again in a minute.")});
+    acctNote(e&&e.timeout?"The App Store didn't answer":asked?"The purchase didn't go through":"The App Store hasn't sent our plans yet","Nothing was charged. Please try again in a minute.");iapWarm(true)});
   return true}
 function iapRestore(){if(!NP.Purchases||!RC_KEY){acctNote("Nothing to restore yet","Subscriptions aren't open in the app yet.");return Promise.resolve(false)}
   return iapInit().then(function(){return NP.Purchases.restorePurchases()}).then(function(r){if(iapApply(r)){location.reload();return true}
@@ -5738,6 +5747,8 @@ function nPaywall(){var box=$("#setup");if(!NATIVE||!box||box.hidden||!box.query
     set=function(el,h){if(el&&el.dataset.n!==h){el.dataset.n=h;el.innerHTML=h}};
   set(box.querySelector("#trialH"),paid?"Get full access":"Start your "+d+"-day free trial");
   if(!IAP.busy)set(box.querySelector("#tiStart"),paid?"Subscribe for "+amt+per:"Start "+d+"-day free trial");
+  (function(){var w=box.querySelector("#tiWait"),st=box.querySelector("#tiStart");if(!w){w=document.createElement("p");w.id="tiWait";w.className="tiny muted";w.setAttribute("role","status");st.parentNode.insertBefore(w,st.nextSibling);iapWarm(true)}
+    var t=pr||!RC_KEY||!NP.Purchases?"":IAP.asking||!IAP.tries?"Getting prices from the App Store…":"The App Store hasn't sent its prices yet. We'll keep trying.";if(w.textContent!==t)w.textContent=t;w.hidden=!t})();
   set(box.querySelector(".notricks > span"),paid?"<b>"+amt+" today.</b> "+(on==="year"?"Then once a year. Turn off renewal anytime.":"Then every month. Cancel anytime.")
     :"<b>No charge for "+d+" days.</b> "+(on==="month"?"Cancel anytime, before or after the trial ends.":"Then one charge a year. Turn off renewal anytime."));
   set(box.querySelector(".billnote"),paid?"<b>"+amt+per+"</b>, charged when you confirm."+(tr.used?" This Apple ID has already had its free trial.":"")
@@ -5778,7 +5789,7 @@ if(NATIVE){
     /* iPhones keep the app in memory for days, so coming back matters more than opening. These are the app's own signals; the page's
        visibilitychange does the same job on the website, and both may fire (each job has its own limit, so nothing runs twice) */
     NP.App.addListener("pause",function(){nbSave();syncAway()});
-    NP.App.addListener("resume",function(){setTimeout(function(){syncBack();rateSrc();aiSoon(600)},400)})}
+    NP.App.addListener("resume",function(){iapWarm(true);setTimeout(function(){syncBack();rateSrc();aiSoon(600)},400)})}
   document.addEventListener("visibilitychange",function(){if(document.hidden)nbSave()});setInterval(nbSave,60000);
   nbRestore();
   /* signing in as someone else wipes this device's progress; drop the native copy too, so it can't come back */
@@ -5795,7 +5806,7 @@ if(NATIVE){
     else if(t.id==="nHap")store.set("ot_haptics",t.checked)});
   if(NP.StatusBar&&NP.StatusBar.setStyle){try{NP.StatusBar.setStyle({style:document.documentElement.getAttribute("data-theme")==="dark"?"DARK":"LIGHT"})}catch(e){}}
   if(remGet().on)remSched();
-  iapPrices();
+  iapWarm(true);addEventListener("online",function(){iapWarm(true)});
 }
 if(window.__OT_TEST)window.__nt={native:NATIVE,setKey:function(k){RC_KEY=k;IAP.ready=false;IAP.offer=null;return iapPrices()},sfx:function(k){sfx(k)},iap:IAP,nbSave:nbSave,more:function(){moreRender()},manageSub:manageSub,oauth:function(ex){var o=SB_SET;SB_SET={external:ex};var h=oauthButtons();SB_SET=o;return h}};
 /* ---------- Prompt 16: play endgames out against the engine ----------
