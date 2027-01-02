@@ -7737,6 +7737,28 @@ function obDemoRun(){var el=$("#obDemo");if(!el)return;var tok=++OBD.tok,fen="r3
   if(red){draw(1);return}
   var i=0;(function step(){if(!draw(i))return;var d=i===0?1400:i===1?2600:i===2?1300:2600;i=(i+1)%F.length;setTimeout(step,d)})()}
 (function(){var prev=obDraw;obDraw=function(){var r=prev.apply(this,arguments);OBD.tok++;if($("#obDemo"))obDemoRun();return r}})();
+/* ---------- PROPOSAL, off by default (Jan 2027): play the fork yourself on the welcome screen ----------
+   Shown only when the address has ?try=1 (kept for the tab). The same knight fork as the looping board above, but the visitor plays it:
+   tap the knight, find the square, take the rook. Two misses and the square is ringed. To switch it on for everyone: WEL_TRY=true. */
+var WEL_TRY=(function(){try{if(/[?&]try=1/.test(location.search))sessionStorage.setItem("ot_try","1");return sessionStorage.getItem("ot_try")==="1"}catch(e){return false}})();
+var TRY=null;
+function tryDraw(focus){var el=$("#obDemo");if(!el||!TRY)return;el.innerHTML='<div class="board tut-board">'+boardHTML(TRY.g,{sel:TRY.sel,last:TRY.last,hint:TRY.hint})+'</div>';if(focus){var b=el.querySelector('[data-sq="'+focus+'"]');if(b)b.focus({preventScroll:true})}}
+function trySay(h){var c=$("#obDemoCap");if(c)c.innerHTML=h}
+function tryRun(){var el=$("#obDemo"),c=$("#obDemoCap");if(!el)return;TRY={g:new Chess("r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1"),sel:null,last:null,hint:null,miss:0,step:0};
+  el.removeAttribute("aria-hidden");el.classList.add("try");el.setAttribute("role","group");el.setAttribute("aria-label","Chess board. You play White.");if(c){c.setAttribute("role","status");var tg=c.parentNode.querySelector("h1+p");if(tg)tg.remove();el.parentNode.insertBefore(c,el)}
+  tryDraw();trySay("<b>Your move.</b> The knight can attack the king and the rook with one jump. Tap the knight to see where it can go.")}
+function tryTap(q){var T=TRY,g=T.g;if(T.step===1||T.step===3)return;var p=g.get(q);
+  if(p&&p.color==="w"&&p.type==="n"){T.sel=T.sel===q?null:q;tryDraw(q);if(T.sel&&T.step===0&&!T.miss)trySay("Now tap a dot. Which square attacks the king <b>and</b> the rook?");return}
+  if(!T.sel)return;
+  if(!g.moves({square:T.sel,verbose:true}).some(function(m){return m.to===q})){if(p&&p.color==="w")trySay("Leave the king at home. This one is the knight's job.");return}
+  if(T.step===0){if(q!=="c7"){T.miss++;if(T.miss>=2)T.hint="c7";tryDraw(q);
+      trySay((q==="f6"?"That checks the king, but the rook gets away.":q==="b6"?"That hits the rook, but the rook just moves.":"From there the knight attacks neither one.")+(T.miss>=2?" Try the marked square.":" Try another dot."));return}
+    T.last=g.move({from:T.sel,to:q});T.sel=null;T.hint=null;T.step=1;tryDraw(q);sfx("move");trySay("<b>That's it.</b> The king is in check, so it has to move…");
+    setTimeout(function(){if(TRY!==T||!$("#obDemo"))return;T.last=g.move("Ke7");T.step=2;T.sel="c7";tryDraw("c7");trySay("…and now the rook is yours. Take it.")},1300);return}
+  if(q!=="a8"){trySay("The rook on a8 is free. Take that instead.");return}
+  T.last=g.move({from:"c7",to:"a8"});T.sel=null;T.step=3;tryDraw("a8");sfx("capture");trySay("<b>You won a rook.</b> That's called a fork, and you just played your first one.")}
+document.addEventListener("click",function(e){var s=TRY&&e.target.closest&&e.target.closest("#obDemo.try .sq");if(s)tryTap(s.dataset.sq)});
+obDemoRun=(function(o){return function(){if(WEL_TRY&&$("#obDemo")){tryRun();return}return o.apply(this,arguments)}})(obDemoRun);
 /* ---------- Design pass Dec 23: Home has one next step ----------
    New member: a beginner who has no lessons done gets "Start lesson 1" as the one ink button and the
    skills test as a quiet link; anyone else gets the skills test as the button and the rest as links.
@@ -9932,6 +9954,8 @@ html.native #demoNote{display:none}
 .n-row select.in{width:auto;min-height:40px;padding:6px 8px}
 .n-sw{width:44px;height:28px;accent-color:var(--accent);flex:0 0 auto}
 #tiWait{font-size:14px;line-height:1.45;color:var(--mute);text-align:center;margin:10px 0 0}
+.ob-demo.try{width:min(340px,86vw,38vh)}.ob-demo.try .sq{cursor:pointer}
+.ob-demo-cap[role="status"]{color:var(--text);min-height:4.2em;max-width:36ch;margin:0}
 .wk-days{display:flex;justify-content:space-between;max-width:320px;margin:14px 0 4px}
 .wk-days span{display:grid;justify-items:center;gap:4px;font:400 13px "Rubik";color:var(--mute)}
 .wk-days i{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}

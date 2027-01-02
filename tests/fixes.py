@@ -202,7 +202,15 @@ def week():
     p = page({}, at=dt.datetime(2027, 1, 13, 9, 0)); p.evaluate("()=>{__t.planGo;}"); p.evaluate("__t.wkAdd('p',true,['fork'])"); p.evaluate("__t.wkAdd('p',false,['fork'])"); p.evaluate("__t.wkAdd('l')"); d = list(get(p, "ot_wk").values())[0]
     check("puzzles and lessons are counted for the day", d == {"p": [1, 2], "m": {"fork": [1, 2]}, "l": 1}, d); p.context.close()
 
-PARTS = [week, review, goal, more, sticky, puzzles, sprint, learn, keys, endgames, engine, skills]
+def tryit():
+    # the playable welcome board is a proposal: off unless the address has ?try=1
+    N = {"ot_pro": None, "ot_setup": None, "ot_trialseen": None, "ot_mins": None, "ot_tour": None}
+    p = page(N); p.wait_for_selector("#obDemo .sq"); check("the welcome board is the looping one unless ?try=1", p.evaluate("!document.querySelector('#obDemo.try')&&document.querySelector('#obDemo').getAttribute('aria-hidden')==='true'"))
+    p.goto(URL + "?try=1"); p.wait_for_selector("#obDemo.try .sq"); tap = lambda q: (p.click('#obDemo [data-sq="%s"]' % q), p.wait_for_timeout(100))
+    tap("d5"); tap("f6"); a = txt(p, "#obDemoCap"); tap("b6"); h = p.evaluate("(document.querySelector('#obDemo .hint')||{dataset:{}}).dataset.sq"); tap("c7"); p.wait_for_timeout(1500); tap("a8"); z = txt(p, "#obDemoCap")
+    check("?try=1: a visitor plays the fork, with help after two misses", "the rook gets away" in a and h == "c7" and "You won a rook" in z, (a, h, z)); p.context.close()
+
+PARTS = [week, tryit, review, goal, more, sticky, puzzles, sprint, learn, keys, endgames, engine, skills]
 with sync_playwright() as pw:
     b = pw.chromium.launch()
     for f in PARTS:
