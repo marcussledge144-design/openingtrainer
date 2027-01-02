@@ -145,6 +145,8 @@ with sync_playwright() as p:
           const d=document.createElement('div');d.innerHTML='<input class="in" id="acEmail2"><input class="in" id="tiCode2"><input class="in ob-in" id="obUser2"><select class="in" id="nRemT2"></select><div class="rp-ren"><input class="in" id="ren2"></div><div class="scroller vrow"><select id="vSel2"></select></div><textarea id="ta2"></textarea>';document.body.appendChild(d);scan();d.remove();
           return {small:out,n:seen.size,cn:seen.has('cnUser'),vp:document.querySelector('meta[name=viewport]').content,wide:document.documentElement.scrollWidth-innerWidth}}""")
         check("touch screens: every text box is 16px or more, so iPhones don't zoom in (%s)" % ("app" if native else "website"), not small["small"] and small["cn"] and small["n"] >= 18 and small["wide"] <= 0, small)
+        edge = pg.evaluate("""()=>{const r=[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules]}catch(e){return []}}),hit=[];const walk=(l,ok)=>l.forEach(x=>{if(x.media)walk([...x.cssRules],ok&&matchMedia(x.media.mediaText).matches);else if(ok&&x.selectorText&&/\\.ob-opt:hover/.test(x.selectorText))hit.push(x.style.borderColor)});walk(r,true);return hit}""")
+        check("touch screens: a setup answer never looks chosen just because your last tap was there (%s)" % ("app" if native else "website"), edge and edge[-1] == "var(--line)", edge)
         check("zoom is locked in the app only; the website can still be pinched (%s)" % ("app" if native else "website"), ("maximum-scale=1" in small["vp"]) == native, small["vp"]); c.close()
     check("no page errors", not errs, errs[:4])
     b.close()

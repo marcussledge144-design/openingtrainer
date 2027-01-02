@@ -3,7 +3,7 @@
 Apple rejected 1.0 (build 4) under Guideline 2.1, "Information Needed". It found no fault in the app. It wants seven answers and a
 screen recording from a real iPhone, sent as a reply in App Store Connect and also pasted into the App Review notes.
 
-**Order:** a new build 1.0.1 (7) on TestFlight, then the recording, then the reply. Don't record or resubmit build 6: importing games
+**Order:** the recording is done (Jan 1, on build 7). Next: build 1.0.1 (8) on Apple's page, then the reply. Don't record or resubmit build 6: importing games
 in it freezes the app for 20 seconds or more (found Dec 31 while making the practice video; fixed after build 6 was made). Build 4 sent
 people to Stripe's page to manage their plan, which App Store rule 3.1.1 doesn't allow.
 
@@ -48,10 +48,10 @@ If anything looks wrong on the way, stop and tell Claude. Don't send that record
 Change `[iOS version]` first.
 
 ```text
-Hello, and thank you for reviewing ChessSplits. Our answers are below and in the App Review notes. We've also uploaded a new build, 1.0.1 (7), and the recording shows that build.
+Hello, and thank you for reviewing ChessSplits. Our answers are below and in the App Review notes. We've also uploaded a new build, 1.0.1 (8). The recording shows the build before it, 1.0.1 (7). From about 3:20 in the recording, the page stays zoomed in after the username box is tapped. We found that while recording, and build 8 fixes it. Nothing else changed between the two builds.
 
 1. SCREEN RECORDING
-Attached, recorded on an iPhone running iOS [iOS version]. It starts with opening the app and shows first-time setup, creating an account, buying a subscription, a lesson, a puzzle, an opening lesson, game review, managing the plan and deleting the account. The Apple Account in the recording had already used its free trial, so the button shows the price. New subscribers see "Start 7-day free trial". Members can't see or contact each other in the app, so there is no user-generated content to report or block.
+Attached, recorded on an iPhone running iOS [iOS version]. It starts with opening the app and shows first-time setup, creating an account, buying a subscription, a lesson, a puzzle, an opening lesson, game review, the account window with the plan, and deleting the account. The Apple Account in the recording had already used its free trial, so the button shows the price. New subscribers see "Start 7-day free trial". Members can't see or contact each other in the app, so there is no user-generated content to report or block.
 
 2. PURPOSE AND AUDIENCE
 ChessSplits teaches chess to beginners and improving players. Many beginners keep losing to the same few mistakes and don't know what to practice. The app gives them short lessons in order, starting with how the pieces move, then puzzles for their level, opening lessons that explain each move, and a review of their own games.
@@ -91,6 +91,7 @@ One auto-renewing subscription, ChessSplits Pro, monthly ($4 in the US) or yearl
 - Done Dec 31 on Apple's version page, saved, nothing sent: version 1.0.1, build 6 attached, the six new screenshots, and these answers in
   the review notes. Both subscriptions are still in the submission.
 - Done Jan 1, saved, nothing sent: build 7 swapped in for build 6, and the first line of the review notes says "1.0.1 (7)".
-- Jan 1: Marcus has filmed the recording on build 7. It shows the page stuck zoomed in after the username box on the review screen was tapped. Fixed in 11f7895, which is in no build yet. Watch the recording in full before it goes anywhere.
+- Jan 1: Marcus has filmed the recording on build 7. Watched in full: 4 min 20 s, 399 MB, in Marcus's Downloads folder. It has every step except opening Manage plan. From 3:20 the page is stuck zoomed in and its right edge is cut off; build 8 fixes that and the reply says so.
+- Still to do, each with Marcus's yes: swap build 7 for build 8, change "1.0.1 (7)" to "1.0.1 (8)" in the review notes, add the iOS version, attach the recording, send the reply.
 - Then attach the recording and send the reply. Marcus says when. Buttons seen on Apple's pages (Dec 31, none pressed): "Update Review" on
   the version page; "Reply to App Review" and "Resubmit to App Review" (gray until something changes) under App Review > the submission.
