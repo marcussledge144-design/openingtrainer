@@ -17,7 +17,7 @@ Read `PRODUCT.md` (product and audience) and `DESIGN.md` (visual system, "The cl
 - `docs/prompts/`: the full text of numbered prompts.
 
 ## Gotchas
-- Edit `src/template.html`, never `index.html` (it's generated). Rebuild with `python3 src/build.py`.
+- Edit `src/template.html`, never `index.html` (it's generated). Same for the static pages (`privacy.html`, `terms.html`, ...): edit `src/pages/`. Rebuild with `python3 src/build.py`.
 - Some functions live in nested `(function(){...})()` blocks and can't be overridden from outside (see ARCHITECTURE.md, "Scope gotcha"). Check scope before wrapping.
 - CSS is layered; the last matching rule wins. Search selectors from the bottom of the `<style>` up.
 - Any change to the shape of an `ot_*` key needs a migration so users keep their progress.

@@ -1329,7 +1329,7 @@ function trialLine(){var i=appIAP(),p=i?(i.prices&&i.prices.month)||"":"$4";
   return noTrial()?(p?p+" a month. ":"")+"Cancel anytime.":"No charge for "+trialDays()+" days"+(p?", then "+p+" a month":"")+". Cancel anytime."}
 // Stripe checkout needs an account, so the payment is tied to it. Returns true if it took over.
 function goCheckout(plan,retry){var link=payLink(plan);if(!link){acctOpen("Checkout isn't available right now",null,"Please try again in a few minutes.");return true}
-  if(!signedIn()){acctOpen("Step 1 of 2: save your plan",function(){try{if(window.__otVisit)window.__otVisit("signup")}catch(e){}if(retry)retry()},"Next, add a card on Stripe. No charge for "+trialDays()+" days. Cancel anytime.","up");return true}
+  if(!signedIn()){acctOpen("Step 1 of 2: save your plan",function(){if(state.pro){location.reload();return}try{if(window.__otVisit)window.__otVisit("signup")}catch(e){}if(retry)retry()},"Next, add a card on Stripe. No charge for "+trialDays()+" days. Cancel anytime.","up");return true}
   var qs=[],ss=sess();if(codeOK())qs.push("prefilled_promo_code="+encodeURIComponent(state.code));qs.push("client_reference_id="+encodeURIComponent(ss.uid));if(ss.email)qs.push("prefilled_email="+encodeURIComponent(ss.email));
   try{if(window.__otVisit)window.__otVisit("trial_start")}catch(e){}
   location.href=link+(link.indexOf("?")<0?"?":"&")+qs.join("&");return true}
@@ -3268,11 +3268,13 @@ function prevHTML(st,bt){var ps=[{type:"k",color:"w"},{type:"n",color:"w"},{type
   return '<div class="prev ps-'+st+' bt-'+bt+'">'+ps.map(function(p,i){var r=Math.floor(i/4),f=i%4;return '<i class="'+((r+f)%2?"d":"l")+'"><span class="pc '+(p.color==="w"?"w":"k")+' t'+p.type+'">'+PG(p,st)+'</span></i>'}).join("")+'</div>'}
 /* ---------- modal behavior: dialog role, background inert, focus in and back, Esc ---------- */
 var MODAL_PREV=null,TRIAL_SHOWN=false;
+function acctOver(){var on=!$("#acct").hidden;[$("#setup"),$("#onb")].forEach(function(x){if(x)x.inert=on})}
 function modalOpen(box,label){box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");if(label)box.setAttribute("aria-label",label);
-  if(box.hidden)MODAL_PREV=document.activeElement;box.hidden=false;var m=document.querySelector("main"),h=document.querySelector("header.top");if(m)m.inert=true;if(h)h.inert=true;
+  if(box.hidden)MODAL_PREV=document.activeElement;box.hidden=false;var m=document.querySelector("main"),h=document.querySelector("header.top");if(m)m.inert=true;if(h)h.inert=true;acctOver();
   setTimeout(function(){var f=box.querySelector(".plan.on,.opt.on")||box.querySelector("[data-pp=q],.btn.primary,button,input");if(f)try{f.focus({preventScroll:true})}catch(e){}},0)}
-function modalClose(box){box.hidden=true;if(!document.querySelector(".setup:not([hidden])")){var m=document.querySelector("main"),h=document.querySelector("header.top");if(m)m.inert=false;if(h)h.inert=false;
-  if(MODAL_PREV&&document.body.contains(MODAL_PREV))try{MODAL_PREV.focus({preventScroll:true})}catch(e){}MODAL_PREV=null}}
+function modalClose(box){box.hidden=true;acctOver();if(!document.querySelector(".setup:not([hidden])")){var m=document.querySelector("main"),h=document.querySelector("header.top");if(m)m.inert=false;if(h)h.inert=false;
+  if(MODAL_PREV&&document.body.contains(MODAL_PREV))try{MODAL_PREV.focus({preventScroll:true})}catch(e){}MODAL_PREV=null}
+  else if(box.id==="acct"&&MODAL_PREV&&document.body.contains(MODAL_PREV))try{MODAL_PREV.focus({preventScroll:true})}catch(e){}}
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
   var pr=$("#promo");if(pr&&!pr.hidden){var x=pr.querySelector("[data-pp=x]");if(x)x.click();return}
   var ac=$("#acct");if(ac&&!ac.hidden){acctClose();return}
@@ -3373,7 +3375,8 @@ function openTrialIntro(){
   };
   box.onkeydown=function(e){if(e.key==="Enter"&&e.target.id==="tiCode"){e.preventDefault();var a=$("#tiApply");if(a)a.click()}};
 }
-function noSubNote(){acctOpen("No subscription on this account",null,"Start your free trial below, or sign in with the email you subscribed with.")}
+function noSubNote(){if(!signedIn()){acctOpen("No subscription on this account",null,"Start your free trial below, or sign in with the email you subscribed with.");return}
+  acctOpen();acctMsg("This account has no subscription. If you subscribed with a different email, sign out and use that one.",true)}
 function lockApp(){var st=$("#setup");if(!st.hidden&&st.querySelector("#tiStart"))return;st.classList.add("ob-full");openTrialIntro()}
 function unlockApp(){var st=$("#setup");if(!st.hidden&&st.querySelector("#tiStart")){st.classList.remove("ob-full");modalClose(st)}}
 function applySetup(){
@@ -3420,19 +3423,28 @@ function snapLocal(){var o={};for(var i=0;i<localStorage.length;i++){var k=local
 function applyRemote(data){var ch=false;Object.keys(data||{}).forEach(function(k){if(k.indexOf("ot_")!==0||NOSYNC[k]||typeof data[k]!=="string")return;if(localStorage.getItem(k)!==data[k]){try{localStorage.setItem(k,data[k]);ch=true}catch(e){}}});return ch}
 var SYNC_T=null,SYNCING=false;
 function syncSoon(){if(!signedIn())return;clearTimeout(SYNC_T);SYNC_T=setTimeout(function(){syncPush()},2500)}
-async function syncPush(keep){if(!signedIn()||SYNCING)return false;SYNCING=true;var s=sess();
+/* ot_owner = whose progress this device holds. It is set only once that account's saved progress has loaded, and until then nothing is saved
+   over it: a failed load used to be followed by a save of this device's nearly empty progress. Each save, and a timer, tries the load again. */
+function ownsLocal(){var s=sess();return !!s&&localStorage.getItem("ot_owner")===s.uid}
+async function syncCatchUp(){try{if(await syncOnSignIn())location.reload();return true}catch(e){if(signedIn()){clearTimeout(SYNC_T);SYNC_T=setTimeout(function(){syncPush()},20000)}return false}}
+async function syncPush(keep){if(!signedIn()||SYNCING)return false;if(!ownsLocal()){if(!keep)return syncCatchUp();syncSoon();return false}SYNCING=true;var s=sess();
   try{await sbFetch("/rest/v1/progress",{method:"POST",keepalive:!!keep,headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:s.uid,data:snapLocal(),updated_at:new Date().toISOString()})},true);
     try{localStorage.setItem("ot_synced",String(Date.now()))}catch(e){}return true}
   catch(e){return false}finally{SYNCING=false;acctPaint()}}
 async function syncPull(){var s=sess();var rows=await sbFetch("/rest/v1/progress?select=data,updated_at&user_id=eq."+s.uid,{method:"GET"},true);
   var r=rows&&rows[0];return r?{row:r}:null}
 // on sign-in: the account's saved progress wins; anything only on this device is kept and added to the account
-async function syncOnSignIn(){var uid=sess().uid,own=localStorage.getItem("ot_owner"),wiped=false;
+var LOADING=null;
+function syncOnSignIn(){if(!LOADING)LOADING=syncLoad().finally(function(){LOADING=null});return LOADING}
+async function syncLoad(){var uid=sess().uid,p=await syncPull(),now=sess(),own=localStorage.getItem("ot_owner"),wiped=false;
+  if(!now||now.uid!==uid)throw new Error("signed out while loading");
   if(own&&own!==uid){wipeLocal();wiped=true}
-  var p=await syncPull(),ch=p?applyRemote(p.row.data):false;try{localStorage.setItem("ot_owner",uid)}catch(e){}await syncPush();return ch||wiped}
+  var ch=p?applyRemote(p.row.data):false;try{localStorage.setItem("ot_owner",uid)}catch(e){}await syncPush();return ch||wiped}
 // on each visit: if another device saved more recently, load that; otherwise save this device
-async function syncBoot(){if(!signedIn())return;if(!localStorage.getItem("ot_owner"))try{localStorage.setItem("ot_owner",sess().uid)}catch(e){}
-  try{var p=await syncPull(),last=+localStorage.getItem("ot_synced")||0;
+async function syncBoot(){if(!signedIn())return;var last=+localStorage.getItem("ot_synced")||0;
+  if(last&&!localStorage.getItem("ot_owner"))try{localStorage.setItem("ot_owner",sess().uid)}catch(e){} /* signed in and saved before ot_owner existed */
+  if(!ownsLocal()){await syncCatchUp();proPull();return}
+  try{var p=await syncPull();
     if(p&&Date.parse(p.row.updated_at)>last+5000){var ch=applyRemote(p.row.data);try{localStorage.setItem("ot_synced",String(Date.now()))}catch(e){}if(ch){location.reload();return}}
     else syncSoon()}catch(e){}
   proPull()}
@@ -3468,13 +3480,17 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-oaut
    A password is only ever saved after the emailed code proves the address is theirs, so nobody can set one on someone else's email.
    pw: what they typed, kept in memory until the code is checked. reset: they forgot it. hold: a checked session waiting for its new password;
    it isn't saved on the device yet, because a signed-in device starts syncing and could overwrite the account's progress. */
-var ACCT={step:"email",mode:"in",email:"",msg:"",err:false,why:"",sub:"",after:null,del:false,pw:"",reset:false,hold:null,onx:null};
-function acctPaint(){var b=$("#acctBtn");if(b){var on=signedIn();b.classList.toggle("signed",on);b.setAttribute("aria-label",on?"Account (signed in)":"Account: sign in to save progress")}
+var ACCT={step:"email",mode:"in",email:"",msg:"",err:false,why:"",sub:"",after:null,del:false,pw:"",reset:false,hold:null,onx:null,n:0};
+// true until the window moves to another step: a slow reply must not act on a window that has moved on
+function acctLive(){var n=ACCT.n;return function(){return ACCT.n===n}}
+function acctPaint(){var b=$("#acctBtn");if(b){var on=signedIn();b.classList.toggle("signed",on);b.setAttribute("aria-label",on?"Account (signed in)":"Account: sign in to save progress")}var ts=$("#setup [data-tisignin]");if(ts)ts.style.display=signedIn()?"none":"";
   var d=$("#acct");if(d&&!d.hidden&&signedIn()&&ACCT.step!=="newpw")acctDraw()} /* a redraw would wipe a password being typed */
+// a button that failed: usable again, and the keyboard focus it lost while disabled comes back to it
+function acctFail(a,t){a.disabled=false;if(!document.activeElement||document.activeElement===document.body)try{a.focus({preventScroll:true})}catch(e){}acctMsg(t,true)}
 function acctMsg(t,err){ACCT.msg=t;ACCT.err=!!err;var m=$("#acct .amsg");if(m){m.textContent=t;m.classList.toggle("err",!!err)}}
 function agoTxt(ts){var m=Math.round((Date.now()-ts)/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
 function acctOpen(why,after,sub,mode){if(!SB_SET)sbSettings().then(function(){var d=$("#acct");if(d&&!d.hidden&&!signedIn()&&ACCT.step==="email"){ /* fill only the slot for the Google and Apple buttons: redrawing the window here closed the keyboard and lost taps on slow connections. Someone who already typed an address keeps the window as it is, so nothing moves under their finger */
-    var v=($("#acEmail")||{}).value,o=$("#acOauth");if(o&&(!v||v===ACCT.email)&&!ACCT.msg&&!d.querySelector('[data-acct="send"]').disabled)o.innerHTML=oauthButtons()}});ACCT.note=null;ACCT.why=why||"";ACCT.sub=sub||"";ACCT.after=after||null;ACCT.msg="";ACCT.err=false;ACCT.del=false;ACCT.onx=null;ACCT.mode=mode||"in";if(!(ACCT.step==="code"&&ACCT.email)){ACCT.step="email";ACCT.pw="";ACCT.reset=false}acctDraw();modalOpen($("#acct"),"Account")}
+    var v=($("#acEmail")||{}).value,o=$("#acOauth");if(o&&(!v||v===ACCT.email)&&!ACCT.msg&&!d.querySelector('[data-acct="send"]').disabled)o.innerHTML=oauthButtons()}});ACCT.note=null;ACCT.why=why||"";ACCT.sub=sub||"";ACCT.after=after||null;ACCT.msg="";ACCT.err=false;ACCT.del=false;ACCT.onx=null;ACCT.hold=null;ACCT.n++;ACCT.mode=mode||"in";if(!(ACCT.step==="code"&&ACCT.email)){ACCT.step="email";ACCT.pw="";ACCT.reset=false}acctDraw();modalOpen($("#acct"),"Account")}
 /* acctOpen shows its message only to someone signed out; signed in, it opens their account panel. acctNote always shows the message. */
 function acctNote(why,sub){if(!signedIn()){acctOpen(why,null,sub);return}ACCT.note={why:why||"",sub:sub||""};ACCT.del=false;acctDraw();modalOpen($("#acct"),"Account")}
 // free Pro given by Marcus: nothing to pay or cancel, so no Stripe page to send them to
@@ -3494,7 +3510,7 @@ function acctDraw(){var b=$("#acct"),s=sess(),h,pw=planWhere(),msg='<p id="acMsg
   }else if(signedIn()&&ACCT.note){ /* a message for someone already signed in (acctNote); the panel below would hide it */
     h='<h2>'+esc(ACCT.note.why)+'</h2><p style="margin:0;color:var(--mute)">'+esc(ACCT.note.sub)+'</p><button class="btn primary" data-acct="x" style="width:100%;margin-top:14px">OK</button>';
   }else if(signedIn()){var last=+localStorage.getItem("ot_synced")||0,comp=isComp();
-    h='<h2>Your account</h2><p style="margin:0 0 6px;color:var(--mute)">Signed in as <b style="color:var(--text)">'+esc(s.email||"")+'</b></p>'
+    h='<h2 tabindex="-1">Your account</h2><p style="margin:0 0 6px;color:var(--mute)">Signed in as <b style="color:var(--text)">'+esc(s.email||"")+'</b></p>'
      +'<div class="scroller"><div><small>Plan</small><b>'+(comp?"Free Pro, no end date":state.pro?"Subscribed":"No subscription")+'</b></div>'+(comp?'':state.pro?(pw.url?'<a class="btn" href="'+pw.url+'" target="_blank" rel="noopener">Manage plan</a>':''):'<button class="btn" data-acct="pro">Start free trial</button>')+'</div>'
      +(state.pro&&!comp?'<p style="color:var(--mute);font-size:13px;margin:-2px 0 8px">'+(pw.note||"Cancel, change plan, update your card or get receipts on Stripe's secure page. Stripe asks for the email you paid with, which may not be the one you sign in with here.")+' <a href="refunds.html" target="_blank" rel="noopener">Refunds and cancellation</a></p>':'')
      +'<div class="scroller"><div><small>Progress</small><b>'+(last?'Saved '+agoTxt(last):'Not saved yet')+'</b></div><button class="btn" data-acct="sync">Save now</button></div>'
@@ -3522,24 +3538,25 @@ function acctDraw(){var b=$("#acct"),s=sess(),h,pw=planWhere(),msg='<p id="acMsg
   b.innerHTML='<div class="box sbox"><button class="closex" data-acct="x" aria-label="Close">✕</button>'+h+'</div>'}
 function acctPass(label,ac,hint){return '<label for="acPass">'+label+'</label><div class="ac-pass"><input class="in" id="acPass" type="password" autocomplete="'+ac+'" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="'+(hint?"acHint ":"")+'acMsg"><button type="button" data-acct="show" aria-label="Show password" aria-pressed="false">Show</button></div>'+(hint?'<p id="acHint" class="ac-hint">At least 8 characters</p>':'')}
 function pwBad(p){return p.length<8?"Use at least 8 characters for your password.":new TextEncoder().encode(p).length>72?"That password is too long. Use 72 characters or fewer.":""}
-function pwErr(er){return er.code==="reauthentication_needed"?"For safety, sign out and back in, then try again.":er.code==="weak_password"||er.status===422?"That password is too easy to guess. Try a longer one.":er.status===401||er.status===403?"Couldn't save your password. Sign in again, then try once more.":"Couldn't save your password. Check your connection and try again."}
+function pwErr(er){return er.code==="reauthentication_needed"?"For safety, sign out and back in, then try again.":er.code==="weak_password"||er.status===422?"That password is too easy to guess. Try a longer one.":er.status===401||er.status===403?"Couldn't save your password. Sign in again, then try once more.":er.status?"Couldn't save your password (error "+er.status+"). Try again in a minute.":"Couldn't save your password. Check your connection and try again."}
 function pwPut(tok,p){var o={method:"PUT",body:JSON.stringify({password:p})};if(tok)o.headers={Authorization:"Bearer "+tok};
   return sbFetch("/auth/v1/user",o,!tok).catch(function(er){if(er.code!=="same_password")throw er})} /* already their password: nothing to do */
-function acctStep(step,msg,err){ACCT.step=step;ACCT.msg=msg||"";ACCT.err=!!err;acctDraw();var h=$("#acct h2"),i=step==="code"?$("#acCode"):step==="newpw"?$("#acPass"):null;if(i||h)try{(i||h).focus({preventScroll:true})}catch(e){}}
+function acctStep(step,msg,err){ACCT.n++;ACCT.step=step;ACCT.msg=msg||"";ACCT.err=!!err;acctDraw();var h=$("#acct h2"),i=step==="code"?$("#acCode"):step==="newpw"?$("#acPass"):null;if(i||h)try{(i||h).focus({preventScroll:true})}catch(e){}}
 // the address in the box, or "" after saying what's wrong with it
 function acctEmail(){var ei=$("#acEmail"),em=(ei?ei.value:ACCT.email).trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){acctMsg(em?"Type a valid email address.":"Type your email first.",true);if(ei)ei.focus();return ""}ACCT.email=em;return em}
-async function acctSend(a){a.disabled=true;acctMsg("Sending your code…");
-  try{await sbFetch("/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:JSON.stringify({email:ACCT.email,create_user:true})});acctStep("code")}
-  catch(er){a.disabled=false;acctMsg(er.status===429?"Too many codes asked for. Wait a minute, then try again.":er.status?"Couldn't send the code (error "+er.status+(er.message&&er.message.indexOf("status")<0?": "+er.message:"")+"). Try again in a minute.":NO_SERVER,true)}}
+async function acctSend(a){var live=acctLive(),again=ACCT.step==="code";a.disabled=true;acctMsg("Sending your code…");
+  try{await sbFetch("/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:JSON.stringify({email:ACCT.email,create_user:true})});if(live())acctStep("code",again?"New code sent. Use the newest email.":"")}
+  catch(er){if(live())acctFail(a,er.status===429?"Too many codes asked for. Wait a minute, then try again.":er.status?"Couldn't send the code (error "+er.status+(er.message&&er.message.indexOf("status")<0?": "+er.message:"")+"). Try again in a minute.":NO_SERVER)}}
 var NO_SERVER="Couldn't reach the sign-in server. If you opened this inside another app, open it in your browser instead.";
 // signed in by any route (password, code or a new password): load the account's progress, then carry on with what they were doing
 async function acctIn(j,note){var box=$("#acct");keepSess(j);ACCT.step="email";ACCT.pw="";ACCT.reset=false;ACCT.hold=null;acctMsg("Loading your progress…");
-  var changed=false;try{changed=await syncOnSignIn()}catch(se){}
+  var changed=false,missed=false;try{changed=await syncOnSignIn()}catch(se){missed=true;syncSoon()}
   await proPull();acctPaint();
   var after=ACCT.after;ACCT.after=null;
   if(after){modalClose(box);after(changed);return}
   if(changed){location.reload();return}
-  ACCT.msg=note||"You're signed in. Your progress is saved to your account.";ACCT.err=false;acctDraw()}
+  ACCT.msg=missed?"You're signed in, but your saved progress hasn't loaded yet. It's safe, and we'll keep trying.":note||"You're signed in. Your progress is saved to your account.";ACCT.err=missed;acctDraw();
+  if(!box.hidden)try{$("#acct h2").focus({preventScroll:true})}catch(e){}}
 // closing the window while a new password is being chosen still signs them in: the code was right
 function acctClose(){var h=ACCT.hold,ox=ACCT.onx;ACCT.note=null;ACCT.onx=null;if(ACCT.step==="newpw")ACCT.step="email";modalClose($("#acct"));if(h)acctIn(h);else if(ox&&!signedIn())ox()}
 document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var d=$("#acct");if(!d||d.hidden)return;var t=e.target;if(t&&/^(acEmail|acPass|acCode)$/.test(t.id)){e.preventDefault();var b=d.querySelector(".btn.primary");if(b&&!b.disabled)b.click()}});
@@ -3547,38 +3564,41 @@ document.addEventListener("click",async function(e){
   if(e.target.closest("#acctBtn")){acctOpen();return}
   var a=e.target.closest("[data-acct]");if(!a)return;var k=a.dataset.acct,box=$("#acct");
   if(k==="x"){acctClose();return}
-  if(k==="back"){ACCT.pw="";ACCT.reset=false;ACCT.step="email";ACCT.msg="";ACCT.err=false;acctDraw();var ie=$("#acEmail");if(ie)ie.focus();return}
+  if(k==="back"){ACCT.n++;ACCT.pw="";ACCT.reset=false;ACCT.step="email";ACCT.msg="";ACCT.err=false;acctDraw();var ie=$("#acEmail");if(ie)ie.focus();return}
   if(k==="toup"||k==="toin"){var ty=$("#acEmail");ACCT.email=ty?ty.value.trim():ACCT.email;ACCT.mode=k==="toup"?"up":"in";ACCT.why="";ACCT.sub="";acctStep("email");return}
   if(k==="show"){var pi=$("#acPass"),on=pi.type==="password";pi.type=on?"text":"password";a.textContent=on?"Hide":"Show";a.setAttribute("aria-label",on?"Hide password":"Show password");a.setAttribute("aria-pressed",on);return}
   if(k==="pw"){acctStep("newpw");return}
   if(k==="skip"){if(ACCT.hold)acctIn(ACCT.hold);else acctStep("email");return}
   if(k==="login"){if(!acctEmail())return;var p1=$("#acPass").value;if(!p1){acctMsg("Type your password, or tap Email me a code.",true);$("#acPass").focus();return}
-    a.disabled=true;acctMsg("Signing in…");var jl;
+    a.disabled=true;acctMsg("Signing in…");var jl,live=acctLive();
     try{jl=await sbFetch("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:ACCT.email,password:p1})})}
-    catch(er){a.disabled=false;acctMsg(er.status===429?"Too many tries. Wait a minute, then try again.":er.status===400||er.status===401||er.status===403||er.status===422?"That email and password don't match. Never set a password? Tap Email me a code.":er.status?"Couldn't sign in (error "+er.status+"). Try again in a minute.":NO_SERVER,true);return}
+    catch(er){if(live())acctFail(a,er.status===429?"Too many tries. Wait a minute, then try again.":er.status===400||er.status===401||er.status===403||er.status===422?"That email and password don't match. Never set a password? Tap Email me a code.":er.status?"Couldn't sign in (error "+er.status+"). Try again in a minute.":NO_SERVER);return}
+    if(!live()||box.hidden)return; /* closed or moved on while waiting: not signed in */
     await acctIn(jl);return}
   if(k==="create"){if(!acctEmail())return;var p2=$("#acPass").value,bad=pwBad(p2);if(bad){acctMsg(bad,true);$("#acPass").focus();return}
     ACCT.pw=p2;ACCT.reset=false;await acctSend(a);return}
   if(k==="forgot"){if(!acctEmail())return;ACCT.pw="";ACCT.reset=true;await acctSend(a);return}
   if(k==="savepw"){var p3=$("#acPass").value,bd=pwBad(p3);if(bd){acctMsg(bd,true);$("#acPass").focus();return}
-    a.disabled=true;acctMsg("Saving…");
-    try{await pwPut(ACCT.hold&&ACCT.hold.access_token,p3)}catch(er){a.disabled=false;acctMsg(pwErr(er),true);return}
+    var lv=acctLive();a.disabled=true;acctMsg("Saving…");
+    try{await pwPut(ACCT.hold&&ACCT.hold.access_token,p3)}catch(er){if(lv())acctFail(a,pwErr(er));return}
     if(ACCT.hold)await acctIn(ACCT.hold,"Your new password is saved, and you're signed in.");else if(ACCT.step==="newpw")acctStep("email","Your password is saved.");return}
   if(k==="pro"){modalClose(box);lockApp();return}
   if(k==="send"){if(ACCT.step==="email"){if(!acctEmail())return;ACCT.pw="";ACCT.reset=false}await acctSend(a);return}
   if(k==="verify"){var code=(($("#acCode")||{}).value||"").replace(/\D/g,"");
     if(code.length<6){acctMsg("Type the code from the email.",true);return}
-    a.disabled=true;acctMsg("Checking your code…");var j;
+    a.disabled=true;acctMsg("Checking your code…");var j,lc=acctLive();
     try{j=await sbFetch("/auth/v1/verify",{method:"POST",body:JSON.stringify({type:"email",email:ACCT.email,token:code})})}
-    catch(er){a.disabled=false;acctMsg(er.status===400||er.status===403||er.status===401?"That code didn't work or has expired. Check it, or tap New code.":"Couldn't sign in. Check your connection and try again.",true);return}
-    if(ACCT.reset){ACCT.hold=j;acctStep("newpw");return}
-    if(ACCT.pw)try{await pwPut(j.access_token,ACCT.pw)}catch(er){ACCT.hold=j;ACCT.pw="";acctStep("newpw",pwErr(er),true);return}
+    catch(er){if(lc())acctFail(a,er.status===400||er.status===403||er.status===401?"That code didn't work or has expired. Check it, or tap New code.":"Couldn't sign in. Check your connection and try again.");return}
+    if(!lc())return; /* they went back to use a different email */
+    /* closed while waiting: the code was right, so carry on and sign in. A session is never left waiting in a closed window */
+    if(ACCT.reset&&!box.hidden){ACCT.hold=j;acctStep("newpw");return}
+    if(ACCT.pw)try{await pwPut(j.access_token,ACCT.pw)}catch(er){if(!box.hidden&&lc()){ACCT.hold=j;ACCT.pw="";acctStep("newpw",pwErr(er),true);return}}
     await acctIn(j);return}
   if(k==="sync"){a.disabled=true;acctMsg("Saving…");var ok=await syncPush();acctDraw();acctMsg(ok?"Saved.":"Couldn't save right now. It will try again automatically.",!ok);return}
-  if(k==="out"){a.disabled=true;acctMsg("Saving your progress…");var saved=await syncPush();
+  if(k==="out"){var mine=ownsLocal();a.disabled=true;acctMsg(mine?"Saving your progress…":"Signing out…");var saved=!mine||await syncPush();
     if(!saved){a.disabled=false;acctMsg("Couldn't save your latest progress, so you're still signed in. Check your connection and try again.",true);return}
     try{await sbFetch("/auth/v1/logout",{method:"POST"},true)}catch(x){}
-    acctForget(true);wipeLocal();location.reload();return}
+    acctForget(true);if(mine)wipeLocal();location.reload();return}
   if(k==="del"){if(!ACCT.del){ACCT.del=true;acctDraw();return}
     a.disabled=true;acctMsg("Deleting…");
     try{await sbFetch("/functions/v1/delete-account",{method:"POST",body:"{}"},true);acctForget();ACCT.del=false;ACCT.msg="Your account is deleted.";ACCT.err=false;acctDraw()}
@@ -3696,7 +3716,7 @@ document.addEventListener("click",async function(e){
   if(v==="next"){obNext();return}
   if(v==="freetest"){if(!SETUP){SETUP={style:"classic",board:boardTheme(),level:"beginner",sound:true};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}}
     obClose();applySetup();renderStarter();renderList();freeTest();return}
-  if(v==="signin"){obClose();acctOpen("Welcome back",function(){if(!SETUP){SETUP={style:"classic",board:boardTheme(),level:lvKey(),sound:true};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}}location.reload()},"Sign in and your progress, level and Pro come with you.");
+  if(v==="signin"){obClose();acctOpen("Welcome back",function(){if(!SETUP&&!localStorage.getItem("ot_setup")){/* nothing came with the account: start from defaults, never over its saved setup */SETUP={style:"classic",board:boardTheme(),level:lvKey(),sound:true};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}}location.reload()},"Sign in and your progress, level and Pro come with you.");
     ACCT.onx=openOnboard;return}
   if(v.indexOf("site:")===0){OB.site=v.slice(5);OB.R=null;OB.r=null;if(OB.site==="none")OB.user="";b.classList.add("on");setTimeout(obNext,140);return}
   if(v==="nouser"){OB.site="none";OB.user="";OB.R=null;OB.r=null;obNext();return}
@@ -5560,7 +5580,7 @@ function iapApply(r){var e=iapEnt(r);if(!e)return false;
     localStorage.setItem("ot_sub",JSON.stringify({server:true,plan:/year|annual/i.test(e.productIdentifier||"")?"year":"month",until:e.expirationDate||null,iap:true}))}catch(x){}
   unlockApp();acctPaint();return true}
 function iapBuy(plan,retry){
-  if(!signedIn()){acctOpen("Create your account first",retry,"Pro is tied to your account, so it works on every device and you can manage it anytime.","up");return true}
+  if(!signedIn()){acctOpen("Create your account first",function(){if(state.pro){location.reload();return}if(retry)retry()},"Pro is tied to your account, so it works on every device and you can manage it anytime.","up");return true}
   if(!NP.Purchases||!RC_KEY){acctNote("Subscriptions aren't open in the app yet","Please try again after the next update.");return true}
   if(IAP.busy)return true;iapBusy(true);
   iapStep("setup",iapInit(),IAP.wait).then(function(){return IAP.offer?{current:IAP.offer}:iapStep("offerings",NP.Purchases.getOfferings(),IAP.wait)}).then(function(o){var c=o&&o.current,pk=c&&(plan==="year"?c.annual:c.monthly);if(!pk)throw new Error("no "+plan+" package in the current offering");
@@ -7174,6 +7194,8 @@ body.has-tbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   .tb-wide{display:flex}
   body.has-tbar main{padding-bottom:0}
 }
+@media (min-width:760px) and (max-width:959px){.tb-i svg{display:none}.tb-i{padding:8px 9px}}
+#acct p b{overflow-wrap:anywhere}
 .more-h{font-size:15px;font-weight:600;color:var(--mute);margin:22px 2px 8px}
 .more-list{display:flex;flex-direction:column;gap:8px}
 .mrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-height:60px;color:var(--text);text-decoration:none;font:inherit}

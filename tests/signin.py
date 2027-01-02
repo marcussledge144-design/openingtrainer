@@ -17,7 +17,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
     class Server:
         """Just enough of Supabase Auth: who has which password, and the emailed code 123456."""
-        def __init__(s, pw=None, pro=False, weak=False): s.pw, s.pro, s.weak, s.calls = dict(pw or {}), pro, weak, []
+        def __init__(s, pw=None, pro=False, weak=False): s.pw, s.pro, s.weak, s.calls = dict(pw or {}), pro, weak, []; s.down = False; s.slow = ""; s.held = []; s.setup = SETUP
         def names(s): return [c[0] for c in s.calls]
         def __call__(s, r):
             q = r.request; u = q.url; body = {}
@@ -26,6 +26,7 @@ with sync_playwright() as p:
             def say(o, st=200): r.fulfill(status=st, content_type="application/json", body=json.dumps(o), headers=CORS)
             if q.method == "OPTIONS": return r.fulfill(status=200, headers=CORS)
             sess = lambda em: {"access_token": "tok:" + em, "refresh_token": "r", "expires_in": 99999, "user": {"id": "u-" + em, "email": em}}
+            if s.slow and s.slow in u: s.held.append(r); return   # answered later with release()
             if "/auth/v1/settings" in u: return say({"external": {"google": True}})
             if "grant_type=password" in u:
                 s.calls.append(("password", body)); return say(sess(body["email"])) if s.pw.get(body["email"]) == body["password"] else say({"error_code": "invalid_credentials", "msg": "Invalid login credentials"}, 400)
@@ -37,8 +38,10 @@ with sync_playwright() as p:
                 if s.pw.get(em) == body["password"]: return say({"error_code": "same_password", "msg": "same"}, 422)
                 s.pw[em] = body["password"]; return say({"id": "u-" + em, "email": em})
             if "/profiles" in u: return say([{"pro": s.pro, "plan": "year" if s.pro else None, "pro_until": None, "stripe_subscription": "sub" if s.pro else None}])
-            if "/progress" in u: s.calls.append(("progress-" + q.method, None)); return say([{"data": {"ot_setup": SETUP, "ot_hr": "600"}, "updated_at": "2026-12-28T00:00:00Z"}] if q.method == "GET" else [])
+            if "/progress" in u and s.down: s.calls.append(("progress-failed-" + q.method, None)); return say({"msg": "down"}, 500)
+            if "/progress" in u: s.calls.append(("progress-" + q.method, None)); return say([{"data": {"ot_setup": s.setup, "ot_hr": "600"}, "updated_at": "2026-12-28T00:00:00Z"}] if q.method == "GET" else [])
             say({})
+        def release(s): h, s.held, s.slow = s.held, [], ""; [s(r) for r in h]
     def page(srv, seed=SEED, w=390, h=844):
         c = b.new_context(viewport={"width": w, "height": h}, service_workers="block"); pg = c.new_page(); pg.set_default_timeout(9000); pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.route("https://*.supabase.co/**", srv); pg.goto(URL); pg.evaluate("d=>{localStorage.clear();for(const k in d)localStorage.setItem(k,d[k])}", seed); pg.reload(); pg.wait_for_function("window.__t&&window.__p"); pg.wait_for_timeout(700); return pg
@@ -65,6 +68,11 @@ with sync_playwright() as p:
     check("the right password signs in, brings the progress back and opens the app", sess(pg) == "a@example.test" and "code" not in srv.names(), srv.names())
     n = srv.names(); check("the account's progress is loaded before this device's is saved", n.index("progress-GET") < n.index("progress-POST"), n)
     check("the password is not kept on the device", not stored(pg, GOOD)); pg.context.close()
+
+    # a member signing in on a new phone keeps the setup saved in their account, here and on the server
+    srv = Server({"a@example.test": GOOD}, pro=True); srv.setup = json.dumps({"style": "modern", "level": "advanced", "sound": False, "theme": "light"}); pg = page(srv, {})
+    pg.click('#onb [data-ob="signin"]'); pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", GOOD); act(pg, "login"); pg.wait_for_function("()=>localStorage.ot_hr==='600'&&document.querySelector('#acct').hidden&&document.querySelector('#onb').hidden"); pg.wait_for_timeout(1500)
+    got = json.loads(pg.evaluate("localStorage.ot_setup")); check("signing in on a new phone keeps the account's own setup", got.get("level") == "advanced" and got.get("style") == "modern", got); pg.context.close()
 
     # closing the window from the first screen goes back to it, whatever was open in it
     for how in ("x", "Escape"):
@@ -104,5 +112,51 @@ with sync_playwright() as p:
     act(pg, "savepw"); said(pg, "Your password is saved"); check("a member without a password can set one", srv.pw == {"g@example.test": GOOD} and "Your account" in txt(pg), (srv.pw, txt(pg)))
     act(pg, "pw"); pg.fill("#acPass", GOOD); act(pg, "savepw"); said(pg, "Your password is saved"); check("typing the same password again is fine", True)
     act(pg, "pw"); act(pg, "skip"); check("Cancel goes back to the account window", "Your account" in txt(pg)); check("the plans page's Sign in button is only for people signed out", not pg.query_selector("[data-tisignin]")); pg.context.close()
+    # the account's progress won't load: nothing may be saved over it, and it arrives once the server is back
+    for name, extra in (("a new device", {}), ("someone else's device", {"ot_owner": "u-other", "ot_hr": "1500"})):
+        srv = Server({"a@example.test": GOOD}, pro=True); srv.down = True; pg = page(srv, dict(SEED, ot_hr="450", **extra) if not extra else dict(SEED, **extra))
+        pg.click("#setup [data-tisignin]"); pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", GOOD); act(pg, "login"); pg.wait_for_function("()=>document.querySelector('#acct').hidden&&localStorage.ot_sess"); pg.wait_for_timeout(300)
+        pg.evaluate("()=>window.__t.syncPush()"); pg.wait_for_timeout(300)
+        check("%s: progress that didn't load is never saved over" % name, not any(c.endswith("POST") for c in srv.names()) and sess(pg) == "a@example.test", srv.names())
+        srv.down = False; pg.evaluate("()=>{window.__t.syncPush()}"); pg.wait_for_function("()=>localStorage.ot_hr==='600'&&localStorage.ot_owner==='u-a@example.test'")
+        n = srv.names(); check("%s: it loads once the server is back, before any save" % name, "progress-POST" not in n or n.index("progress-GET") < n.index("progress-POST"), n); pg.context.close()
+    # ... and signing out before it loads leaves what was on the device alone
+    srv = Server({"a@example.test": GOOD}, pro=True); srv.down = True; pg = page(srv, dict(SEED, ot_hr="450")); pg.click("#setup [data-tisignin]"); pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", GOOD); act(pg, "login")
+    pg.wait_for_function("()=>document.querySelector('#acct').hidden&&localStorage.ot_sess"); pg.wait_for_timeout(300); pg.click("#acctBtn"); act(pg, "out"); pg.wait_for_function("()=>!localStorage.ot_sess"); pg.wait_for_timeout(500)
+    check("signing out before it loads keeps this device's own progress", pg.evaluate("localStorage.ot_hr") == "450" and not any(c.endswith("POST") for c in srv.names()), (pg.evaluate("localStorage.ot_hr"), srv.names())); pg.context.close()
+
+    # a member who taps Start trial and then signs in already has Pro: they get the app, never the checkout
+    srv = Server({"a@example.test": GOOD}, pro=True); pg = page(srv); paid = []; pg.context.route("**/*stripe.com/**", lambda r: (paid.append(r.request.url), r.fulfill(status=200, body="checkout")))
+    pg.click("#tiStart"); act(pg, "toin"); pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", GOOD); act(pg, "login"); pg.wait_for_function("()=>localStorage.ot_pro==='true'&&document.querySelector('#setup').hidden&&document.querySelector('#acct').hidden"); pg.wait_for_timeout(1200)
+    check("a member signing in on the way to checkout isn't asked to pay again", not paid and "127.0.0.1" in pg.url and pg.is_visible("#tab-home"), (paid, pg.url)); pg.context.close()
+    srv = Server({"a@example.test": GOOD}); pg = page(srv); paid = []; pg.context.route("**/*stripe.com/**", lambda r: (paid.append(r.request.url), r.fulfill(status=200, body="checkout")))
+    pg.click("#tiStart"); act(pg, "toin"); pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", GOOD); act(pg, "login"); pg.wait_for_url("**stripe.com/**")
+    check("someone without Pro still goes on to checkout", len(paid) == 1, paid); pg.context.close()
+
+    # signed in with the wrong account: says so, with Sign out in reach
+    srv = Server({"a@example.test": GOOD}); pg = page(srv, dict(SEED, ot_hr="600", ot_owner="u-a@example.test")); pg.click("#setup [data-tisignin]"); pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", GOOD); act(pg, "login"); said(pg, "no subscription")
+    check("no subscription on this account: says what to do, with Sign out there", "different email" in txt(pg) and pg.is_visible('#acct [data-acct="out"]') and not pg.is_visible("#setup [data-tisignin]"), txt(pg)); pg.context.close()
+
+    # closing or moving on while a reply is on its way
+    srv = Server({"a@example.test": GOOD}); pg = page(srv); pg.click("#setup [data-tisignin]"); pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", GOOD); srv.slow = "grant_type=password"; act(pg, "login"); pg.wait_for_timeout(200); act(pg, "x"); srv.release(); pg.wait_for_timeout(600)
+    check("closing the window while it signs in cancels it", sess(pg) is None and not pg.is_visible("#acct")); pg.context.close()
+    srv = Server({"a@example.test": GOOD}); pg = page(srv); pg.click("#setup [data-tisignin]"); pg.fill("#acEmail", "a@example.test"); act(pg, "forgot"); pg.fill("#acCode", "123456"); srv.slow = "/verify"; act(pg, "verify"); pg.wait_for_timeout(200); act(pg, "x"); srv.release()
+    pg.wait_for_function("()=>localStorage.ot_sess&&localStorage.ot_hr==='600'"); pg.wait_for_timeout(1200); check("closing a reset while its code is checked signs in at once, and leaves nothing waiting", sess(pg) == "a@example.test"); pg.context.close()
+    srv = Server({"a@example.test": GOOD}); pg = page(srv); pg.click("#setup [data-tisignin]"); pg.fill("#acEmail", "a@example.test"); act(pg, "forgot"); pg.fill("#acCode", "123456"); srv.slow = "/verify"; act(pg, "verify"); pg.wait_for_timeout(200); act(pg, "back"); srv.release(); pg.wait_for_timeout(600)
+    check("Different email while the code is checked: not signed in, still asking for an email", sess(pg) is None and pg.is_visible("#acEmail"), txt(pg)); pg.context.close()
+
+    # keyboard: a failed button keeps the focus, New code says so, and nothing behind the window can be reached
+    srv = Server({"a@example.test": GOOD}); pg = page(srv); pg.click("#setup [data-tisignin]"); pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", "wrong-one"); pg.focus('#acct [data-acct="login"]'); pg.keyboard.press("Space"); said(pg, "don't match")
+    where = "()=>{const a=document.activeElement;return a.dataset.acct||a.id||a.tagName}"; check("a wrong password leaves the focus on the button", pg.evaluate(where) == "login", pg.evaluate(where))
+    out = [pg.keyboard.press("Tab") or pg.evaluate("()=>!!document.activeElement.closest('#setup,#onb,main,header')") for _ in range(25)]; check("Tab never reaches the page behind the window", not any(out), out)
+    act(pg, "send"); pg.wait_for_selector("#acCode"); act(pg, "send"); said(pg, "New code sent"); check("New code says it was sent", True)
+    act(pg, "x"); check("closing gives the page behind back, and the focus with it", pg.evaluate("()=>!document.querySelector('#setup').inert&&!!document.activeElement.closest('#setup')")); pg.context.close()
+    pg = page(Server({"a@example.test": GOOD}, pro=True)); pg.click("#setup [data-tisignin]"); pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", GOOD); act(pg, "login"); pg.wait_for_function("()=>localStorage.ot_pro==='true'&&document.querySelector('#acct').hidden"); pg.wait_for_timeout(1200)
+    # the top menu fits on tablets and on phones held sideways, so the account button can be reached
+    wide = {}
+    for w in (760, 768, 820, 844, 900, 932, 959, 960, 1024):
+        pg.set_viewport_size({"width": w, "height": 800}); pg.wait_for_timeout(80); wide[w] = pg.evaluate("()=>{const r=document.querySelector('#acctBtn').getBoundingClientRect(),g=document.querySelector('#gearBtn').getBoundingClientRect(),n=[...document.querySelectorAll('#tbar .tb-i')].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect());return document.documentElement.scrollWidth<=innerWidth&&r.width>0&&r.right<=innerWidth&&g.right<=innerWidth&&n.length>4&&n.every(x=>x.left>=0&&x.right<=r.left+1)}")
+    check("the top menu and account button fit from 760 to 1024 wide", all(wide.values()), wide); pg.context.close()
+
     check("no page errors", not errs, errs); b.close()
 print("FAILS:", fails); sys.exit(1 if fails else 0)
