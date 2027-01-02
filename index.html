@@ -3479,6 +3479,7 @@ function trialLine(){var i=appIAP(),p=i?(i.prices&&i.prices.month)||"":"$4";
 // Stripe checkout needs an account, so the payment is tied to it. Returns true if it took over.
 function goCheckout(plan,retry){var link=payLink(plan);if(!link){acctOpen("Checkout isn't available right now",null,"Please try again in a few minutes.");return true}
   if(!signedIn()){acctOpen("Step 1 of 2: save your plan",function(){if(state.pro){location.reload();return}try{if(window.__otVisit)window.__otVisit("signup")}catch(e){}if(retry)retry()},"Next, add a card on Stripe. No charge for "+trialDays()+" days. Cancel anytime.","up");return true}
+  if(planFirst(retry))return true;
   var qs=[],ss=sess();if(codeOK())qs.push("prefilled_promo_code="+encodeURIComponent(state.code));qs.push("client_reference_id="+encodeURIComponent(ss.uid));if(ss.email)qs.push("prefilled_email="+encodeURIComponent(ss.email));
   try{if(window.__otVisit)window.__otVisit("trial_start")}catch(e){}
   location.href=link+(link.indexOf("?")<0?"?":"&")+qs.join("&");return true}
@@ -5520,7 +5521,7 @@ function openTrialIntro(){
     if(eid(e)==="tiApply"){var v=($("#tiCode").value||"").trim().toUpperCase();if(CREATOR_CODES[v]){state.code=v;store.set("ot_code",v);codeErr="";if(typeof drawPlan==="function")drawPlan()}else if(v){codeErr="We don't recognize “"+v+"”. Check the spelling, or continue without a code."}draw();if(codeErr){var i2=$("#tiCode");if(i2){i2.value=v;i2.focus()}}return}
     if(eid(e)==="tiStart"){try{localStorage.setItem("ot_trialseen","1")}catch(x){}goCheckout(plan,function(){var t=document.getElementById("tiStart");if(t)t.click()})}
     else if(eid(e)==="tiFree"){freeTest()}
-    else if(eid(e)==="tiSignin"||e.target.closest("[data-tisignin]")){acctOpen("Welcome back",async function(ch){await proPull();if(ch&&!state.pro)try{sessionStorage.setItem("ot_nosub","1")}catch(x){}if(state.pro||ch)location.reload();else noSubNote()},"Sign in with the email you subscribed with.")}
+    else if(eid(e)==="tiSignin"||e.target.closest("[data-tisignin]")){acctOpen("Welcome back",async function(ch){await proPull();if(ch&&!state.pro&&PLAN_SEEN)try{sessionStorage.setItem("ot_nosub","1")}catch(x){}if(state.pro||ch)location.reload();else if(PLAN_SEEN)noSubNote();else planNote()},"Sign in with the email you subscribed with.")}
   };
   box.onkeydown=function(e){if(e.key==="Enter"&&e.target.id==="tiCode"){e.preventDefault();var a=$("#tiApply");if(a)a.click()}};
 }
@@ -5563,7 +5564,7 @@ function sbToken(){var s=sess();if(!s)return Promise.resolve(null);if(Date.now()
     .catch(function(e){if(e.status===400||e.status===401||e.status===403){acctForget()}return null})
     .finally(function(){REFRESHING=null});
   return REFRESHING}
-function acctForget(quiet){try{localStorage.removeItem("ot_sess");localStorage.removeItem("ot_synced")}catch(e){}
+function acctForget(quiet){SEEN=PLAN_SEEN=false;try{localStorage.removeItem("ot_sess");localStorage.removeItem("ot_synced")}catch(e){}
   var s=store.get("ot_sub",null);if(s&&s.server){try{localStorage.removeItem("ot_sub");localStorage.removeItem("ot_pro")}catch(e){}state.pro=false;try{renderGoalGate()}catch(e){}if(!quiet&&SETUP&&$("#onb").hidden)lockApp()}
   acctPaint()}
 
@@ -5572,11 +5573,22 @@ function snapLocal(){var o={};for(var i=0;i<localStorage.length;i++){var k=local
 function applyRemote(data){var ch=false;Object.keys(data||{}).forEach(function(k){if(k.indexOf("ot_")!==0||NOSYNC[k]||typeof data[k]!=="string")return;if(localStorage.getItem(k)!==data[k]){try{localStorage.setItem(k,data[k]);ch=true}catch(e){}}});return ch}
 var SYNC_T=null,SYNCING=false;
 function syncSoon(){if(!signedIn())return;clearTimeout(SYNC_T);SYNC_T=setTimeout(function(){syncPush()},2500)}
-/* ot_owner = whose progress this device holds. It is set only once that account's saved progress has loaded, and until then nothing is saved
-   over it: a failed load used to be followed by a save of this device's nearly empty progress. Each save, and a timer, tries the load again. */
+/* ot_owner = whose progress this device holds; set only once that account's saved progress has loaded. SEEN = this visit has looked at the
+   account's saved copy. Until both are true nothing is saved, because a failed load used to be followed by a save of older, or nearly empty,
+   progress over it. Each save, and a timer, tries the load again. */
+var SEEN=false;
 function ownsLocal(){var s=sess();return !!s&&localStorage.getItem("ot_owner")===s.uid}
-async function syncCatchUp(){try{if(await syncOnSignIn())location.reload();return true}catch(e){if(signedIn()){clearTimeout(SYNC_T);SYNC_T=setTimeout(function(){syncPush()},20000)}return false}}
-async function syncPush(keep){if(!signedIn()||SYNCING)return false;if(!ownsLocal()){if(!keep)return syncCatchUp();syncSoon();return false}SYNCING=true;var s=sess();
+// a device that already holds this account's progress: load it again only if another device saved since
+async function syncFresh(){var p=await syncPull(),last=+localStorage.getItem("ot_synced")||0,ch=false;
+  if(p&&Date.parse(p.row.updated_at)>last+5000){ch=applyRemote(p.row.data);try{localStorage.setItem("ot_synced",String(Date.now()))}catch(e){}}
+  if(!ch)SEEN=true;return ch}
+// true only if this device's progress reached the account
+async function syncCatchUp(boot){var t=Date.now();
+  try{var own=ownsLocal();if(await(own?syncFresh():syncOnSignIn())){location.reload();return true}
+    if(own){if(!boot)return syncPush();syncSoon()}
+    return (+localStorage.getItem("ot_synced")||0)>=t}
+  catch(e){if(signedIn()){clearTimeout(SYNC_T);SYNC_T=setTimeout(function(){syncPush()},20000)}return false}}
+async function syncPush(keep){if(!signedIn()||SYNCING)return false;if(!ownsLocal()||!SEEN){if(!keep)return syncCatchUp();syncSoon();return false}SYNCING=true;var s=sess();
   try{await sbFetch("/rest/v1/progress",{method:"POST",keepalive:!!keep,headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:s.uid,data:snapLocal(),updated_at:new Date().toISOString()})},true);
     try{localStorage.setItem("ot_synced",String(Date.now()))}catch(e){}return true}
   catch(e){return false}finally{SYNCING=false;acctPaint()}}
@@ -5588,17 +5600,19 @@ function syncOnSignIn(){if(!LOADING)LOADING=syncLoad().finally(function(){LOADIN
 async function syncLoad(){var uid=sess().uid,p=await syncPull(),now=sess(),own=localStorage.getItem("ot_owner"),wiped=false;
   if(!now||now.uid!==uid)throw new Error("signed out while loading");
   if(own&&own!==uid){wipeLocal();wiped=true}
-  var ch=p?applyRemote(p.row.data):false;try{localStorage.setItem("ot_owner",uid)}catch(e){}await syncPush();return ch||wiped}
+  var ch=p?applyRemote(p.row.data):false;try{localStorage.setItem("ot_owner",uid)}catch(e){}SEEN=true;await syncPush();return ch||wiped}
 // on each visit: if another device saved more recently, load that; otherwise save this device
-async function syncBoot(){if(!signedIn())return;var last=+localStorage.getItem("ot_synced")||0;
-  if(last&&!localStorage.getItem("ot_owner"))try{localStorage.setItem("ot_owner",sess().uid)}catch(e){} /* signed in and saved before ot_owner existed */
-  if(!ownsLocal()){await syncCatchUp();proPull();return}
-  try{var p=await syncPull();
-    if(p&&Date.parse(p.row.updated_at)>last+5000){var ch=applyRemote(p.row.data);try{localStorage.setItem("ot_synced",String(Date.now()))}catch(e){}if(ch){location.reload();return}}
-    else syncSoon()}catch(e){}
-  proPull()}
+async function syncBoot(){if(!signedIn())return;
+  if(+localStorage.getItem("ot_synced")&&!localStorage.getItem("ot_owner"))try{localStorage.setItem("ot_owner",sess().uid)}catch(e){} /* signed in and saved before ot_owner existed */
+  await syncCatchUp(true);proPull()}
+// signed out, or switched to another account, in another tab: this tab still has the last person's progress in memory
+window.addEventListener("storage",function(e){if(e.key==="ot_owner"&&e.oldValue&&e.oldValue!==e.newValue)location.reload()});
+var PLAN_SEEN=false; /* this account's plan has been read from the server since signing in */
+function planNote(){acctNote("We couldn't check your plan","Check your connection and try again in a minute. Nothing was charged.")}
+// before paying: a member whose plan hasn't loaded looks like someone without one. True if it took over and will carry on by itself
+function planFirst(retry){if(PLAN_SEEN)return false;proPull().then(function(){if(state.pro)location.reload();else if(!PLAN_SEEN)planNote();else if(retry)retry()});return true}
 async function proPull(){if(!signedIn())return null;var s=sess();
-  try{var rows=await sbFetch("/rest/v1/profiles?select=pro,plan,pro_until,stripe_subscription&id=eq."+s.uid,{method:"GET"},true),p=rows&&rows[0];if(!p)return null;
+  try{var rows=await sbFetch("/rest/v1/profiles?select=pro,plan,pro_until,stripe_subscription&id=eq."+s.uid,{method:"GET"},true),p=rows&&rows[0];PLAN_SEEN=true;if(!p)return null;
     var was=state.pro,justPaid=Date.now()-(+localStorage.getItem("ot_paidat")||0)<120000;
     if(p.pro){state.pro=true;localStorage.setItem("ot_pro","true");var sb={server:true,plan:p.plan||"month",until:p.pro_until};if(p.stripe_subscription===null&&p.plan!=="comp")sb.iap=true;else sb.stripe=true; /* paid, but not through Stripe: bought in the iPhone app */
       localStorage.setItem("ot_sub",JSON.stringify(sb))}
@@ -5639,7 +5653,7 @@ function acctFail(a,t){a.disabled=false;if(!document.activeElement||document.act
 function acctMsg(t,err){ACCT.msg=t;ACCT.err=!!err;var m=$("#acct .amsg");if(m){m.textContent=t;m.classList.toggle("err",!!err)}}
 function agoTxt(ts){var m=Math.round((Date.now()-ts)/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
 function acctOpen(why,after,sub,mode){if(!SB_SET)sbSettings().then(function(){var d=$("#acct");if(d&&!d.hidden&&!signedIn()&&ACCT.step==="email"){ /* fill only the slot for the Google and Apple buttons: redrawing the window here closed the keyboard and lost taps on slow connections. Someone who already typed an address keeps the window as it is, so nothing moves under their finger */
-    var v=($("#acEmail")||{}).value,o=$("#acOauth");if(o&&(!v||v===ACCT.email)&&!ACCT.msg&&!d.querySelector('[data-acct="send"]').disabled)o.innerHTML=oauthButtons()}});ACCT.note=null;ACCT.why=why||"";ACCT.sub=sub||"";ACCT.after=after||null;ACCT.msg="";ACCT.err=false;ACCT.del=false;ACCT.onx=null;ACCT.hold=null;ACCT.n++;ACCT.mode=mode||"in";if(!(ACCT.step==="code"&&ACCT.email)){ACCT.step="email";ACCT.pw="";ACCT.reset=false}acctDraw();modalOpen($("#acct"),"Account")}
+    var v=($("#acEmail")||{}).value,o=$("#acOauth");if(o&&(!v||v===ACCT.email)&&!ACCT.msg&&!d.querySelector('[data-acct="send"]').disabled)o.innerHTML=oauthButtons()}});ACCT.note=null;ACCT.why=why||"";ACCT.sub=sub||"";ACCT.after=after||null;ACCT.msg="";ACCT.err=false;ACCT.del=false;ACCT.onx=null;ACCT.hold=null;ACCT.mode=mode||"in";if(!(ACCT.step==="code"&&ACCT.email)){ACCT.n++;ACCT.step="email";ACCT.pw="";ACCT.reset=false}acctDraw();modalOpen($("#acct"),"Account")}
 /* acctOpen shows its message only to someone signed out; signed in, it opens their account panel. acctNote always shows the message. */
 function acctNote(why,sub){if(!signedIn()){acctOpen(why,null,sub);return}ACCT.note={why:why||"",sub:sub||""};ACCT.del=false;acctDraw();modalOpen($("#acct"),"Account")}
 // free Pro given by Marcus: nothing to pay or cancel, so no Stripe page to send them to
@@ -5698,7 +5712,7 @@ async function acctSend(a){var live=acctLive(),again=ACCT.step==="code";a.disabl
   catch(er){if(live())acctFail(a,er.status===429?"Too many codes asked for. Wait a minute, then try again.":er.status?"Couldn't send the code (error "+er.status+(er.message&&er.message.indexOf("status")<0?": "+er.message:"")+"). Try again in a minute.":NO_SERVER)}}
 var NO_SERVER="Couldn't reach the sign-in server. If you opened this inside another app, open it in your browser instead.";
 // signed in by any route (password, code or a new password): load the account's progress, then carry on with what they were doing
-async function acctIn(j,note){var box=$("#acct");keepSess(j);ACCT.step="email";ACCT.pw="";ACCT.reset=false;ACCT.hold=null;acctMsg("Loading your progress…");
+async function acctIn(j,note){var box=$("#acct");SEEN=PLAN_SEEN=false;keepSess(j);ACCT.n++;ACCT.step="email";ACCT.pw="";ACCT.reset=false;ACCT.hold=null;acctMsg("Loading your progress…");
   var changed=false,missed=false;try{changed=await syncOnSignIn()}catch(se){missed=true;syncSoon()}
   await proPull();acctPaint();
   var after=ACCT.after;ACCT.after=null;
@@ -5747,7 +5761,7 @@ document.addEventListener("click",async function(e){
   if(k==="out"){var mine=ownsLocal();a.disabled=true;acctMsg(mine?"Saving your progress…":"Signing out…");var saved=!mine||await syncPush();
     if(!saved){a.disabled=false;acctMsg("Couldn't save your latest progress, so you're still signed in. Check your connection and try again.",true);return}
     try{await sbFetch("/auth/v1/logout",{method:"POST"},true)}catch(x){}
-    acctForget(true);if(mine)wipeLocal();location.reload();return}
+    mine=ownsLocal();acctForget(true);if(mine)wipeLocal();location.reload();return} /* asked again: its progress may have arrived meanwhile */
   if(k==="del"){if(!ACCT.del){ACCT.del=true;acctDraw();return}
     a.disabled=true;acctMsg("Deleting…");
     try{await sbFetch("/functions/v1/delete-account",{method:"POST",body:"{}"},true);acctForget();ACCT.del=false;ACCT.msg="Your account is deleted.";ACCT.err=false;acctDraw()}
@@ -7731,7 +7745,7 @@ function iapApply(r){var e=iapEnt(r);if(!e)return false;
 function iapBuy(plan,retry){
   if(!signedIn()){acctOpen("Create your account first",function(){if(state.pro){location.reload();return}if(retry)retry()},"Pro is tied to your account, so it works on every device and you can manage it anytime.","up");return true}
   if(!NP.Purchases||!RC_KEY){acctNote("Subscriptions aren't open in the app yet","Please try again after the next update.");return true}
-  if(IAP.busy)return true;iapBusy(true);
+  if(IAP.busy||planFirst(retry))return true;iapBusy(true);
   iapStep("setup",iapInit(),IAP.wait).then(function(){return IAP.offer?{current:IAP.offer}:iapStep("offerings",NP.Purchases.getOfferings(),IAP.wait)}).then(function(o){var c=o&&o.current,pk=c&&(plan==="year"?c.annual:c.monthly);if(!pk)throw new Error("no "+plan+" package in the current offering");
     try{if(window.__otVisit)window.__otVisit("trial_start")}catch(e){}return NP.Purchases.purchasePackage({aPackage:pk})})
   .then(function(r){iapBusy(false);if(iapApply(r)){location.reload();return}

@@ -17,7 +17,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
     class Server:
         """Just enough of Supabase Auth: who has which password, and the emailed code 123456."""
-        def __init__(s, pw=None, pro=False, weak=False): s.pw, s.pro, s.weak, s.calls = dict(pw or {}), pro, weak, []; s.down = False; s.slow = ""; s.held = []; s.setup = SETUP
+        def __init__(s, pw=None, pro=False, weak=False): s.pw, s.pro, s.weak, s.calls = dict(pw or {}), pro, weak, []; s.down = False; s.slow = ""; s.held = []; s.setup = SETUP; s.nosave = s.noplan = s.new = False; s.saved = []; s.at = "2026-12-28T00:00:00Z"
         def names(s): return [c[0] for c in s.calls]
         def __call__(s, r):
             q = r.request; u = q.url; body = {}
@@ -37,9 +37,13 @@ with sync_playwright() as p:
                 if s.weak: s.weak = False; return say({"error_code": "weak_password", "msg": "weak"}, 422)
                 if s.pw.get(em) == body["password"]: return say({"error_code": "same_password", "msg": "same"}, 422)
                 s.pw[em] = body["password"]; return say({"id": "u-" + em, "email": em})
+            if "/profiles" in u and s.noplan: return say({"msg": "down"}, 500)
             if "/profiles" in u: return say([{"pro": s.pro, "plan": "year" if s.pro else None, "pro_until": None, "stripe_subscription": "sub" if s.pro else None}])
             if "/progress" in u and s.down: s.calls.append(("progress-failed-" + q.method, None)); return say({"msg": "down"}, 500)
-            if "/progress" in u: s.calls.append(("progress-" + q.method, None)); return say([{"data": {"ot_setup": s.setup, "ot_hr": "600"}, "updated_at": "2026-12-28T00:00:00Z"}] if q.method == "GET" else [])
+            if "/progress" in u and q.method == "POST" and s.nosave: return say({"msg": "down"}, 500)
+            if "/progress" in u and q.method == "POST": s.saved.append((body.get("data") or {}).get("ot_hr"))
+            if "/progress" in u and q.method == "GET" and s.new: s.calls.append(("progress-GET", None)); return say([])
+            if "/progress" in u: s.calls.append(("progress-" + q.method, None)); return say([{"data": {"ot_setup": s.setup, "ot_hr": "600"}, "updated_at": s.at}] if q.method == "GET" else [])
             say({})
         def release(s): h, s.held, s.slow = s.held, [], ""; [s(r) for r in h]
     def page(srv, seed=SEED, w=390, h=844):
@@ -125,6 +129,34 @@ with sync_playwright() as p:
     pg.wait_for_function("()=>document.querySelector('#acct').hidden&&localStorage.ot_sess"); pg.wait_for_timeout(300); pg.click("#acctBtn"); act(pg, "out"); pg.wait_for_function("()=>!localStorage.ot_sess"); pg.wait_for_timeout(500)
     check("signing out before it loads keeps this device's own progress", pg.evaluate("localStorage.ot_hr") == "450" and not any(c.endswith("POST") for c in srv.names()), (pg.evaluate("localStorage.ot_hr"), srv.names())); pg.context.close()
 
+    # someone already signed in: each visit looks at the account's saved copy before saving over it
+    IN = {"ot_sess": json.dumps({"access_token": "tok:a@example.test", "refresh_token": "r", "exp": 9e15, "uid": "u-a@example.test", "email": "a@example.test"}), "ot_pro": "true", "ot_hr": "450"}
+    MINE = dict(SEED, ot_owner="u-a@example.test", ot_synced="1000", **IN); NOW = "2030-01-01T00:00:00Z"; OLD = "1970-01-01T00:00:00Z"
+    srv = Server(pro=True); srv.at = NOW; srv.down = True; pg = page(srv, MINE); srv.saved.clear(); ok = pg.evaluate("()=>window.__t.syncPush()")
+    check("already signed in, saved progress can't be read: nothing is saved over it", ok is False and not srv.saved and "progress-failed-POST" not in srv.names(), (ok, srv.saved, srv.names()))
+    srv.down = False; pg.evaluate("()=>{window.__t.syncPush()}"); pg.wait_for_function("()=>localStorage.ot_hr==='600'"); pg.wait_for_timeout(900); check("... then another device's newer progress loads, and the older one never went up", "450" not in srv.saved, srv.saved); pg.context.close()
+    for name, seed in (("already signed in", MINE), ("signed in long ago, before ot_owner", {k: v for k, v in MINE.items() if k != "ot_owner"})):
+        srv = Server(pro=True); srv.at = OLD; pg = page(srv, seed); ok = pg.evaluate("()=>window.__t.syncPush()")
+        check("%s, this device is newer: it is kept and saved" % name, ok is True and srv.saved[-1:] == ["450"] and pg.evaluate("localStorage.ot_hr") == "450", (ok, srv.saved, pg.evaluate("localStorage.ot_hr")))
+        srv.nosave = True; pg.click("#acctBtn"); act(pg, "sync"); said(pg, "Couldn't save right now"); check("%s, Save now that fails says so" % name, True); pg.context.close()
+    srv = Server(); srv.new = True; pg = page(srv, dict(SEED, ot_hr="450")); pg.click("#setup [data-tisignin]"); pg.fill("#acEmail", "a@example.test"); act(pg, "send"); pg.fill("#acCode", "123456"); act(pg, "verify"); said(pg, "no subscription")
+    check("a brand-new account gets what was done on this device", srv.saved[:1] == ["450"] and pg.evaluate("localStorage.ot_hr") == "450", srv.saved); pg.context.close()
+    # signing out while the account's progress is still on its way leaves none of it behind
+    srv = Server(pro=True); srv.slow = "/progress"; pg = page(srv, dict(SEED, **IN)); pg.click("#acctBtn"); act(pg, "out"); srv.release(); pg.wait_for_function("()=>!localStorage.ot_sess"); pg.wait_for_timeout(700)
+    check("signing out mid-load leaves none of the account's progress on the device", pg.evaluate("localStorage.ot_hr||''") != "600", pg.evaluate("localStorage.ot_hr")); pg.context.close()
+    # a second tab: signing out in one clears the other
+    srv = Server(pro=True); srv.at = OLD; pg = page(srv, MINE); two = pg.context.new_page(); two.route("https://*.supabase.co/**", srv); two.goto(URL); two.wait_for_function("window.__t&&window.__p"); two.wait_for_timeout(700); two.evaluate("window.same=1")
+    pg.click("#acctBtn"); act(pg, "out"); two.wait_for_function("()=>!window.same&&window.__t&&!localStorage.ot_sess"); check("signing out in one tab refreshes the other", True); pg.context.close()
+
+    # the plan can't be read: nobody is sent to pay, or told they have no subscription, until it can
+    for name, pro in (("a member", True), ("someone without Pro", False)):
+        srv = Server({"a@example.test": GOOD}, pro=pro); srv.noplan = True; pg = page(srv); paid = []; pg.context.route("**/*stripe.com/**", lambda r: (paid.append(r.request.url), r.fulfill(status=200, body="checkout")))
+        pg.click("#tiStart"); act(pg, "toin"); pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", GOOD); act(pg, "login"); pg.wait_for_function("()=>/check your plan/.test((document.querySelector('#acct')||{}).innerText||'')")
+        check("%s whose plan can't be read isn't sent to checkout" % name, not paid and "Nothing was charged" in txt(pg), (paid, txt(pg))); pg.click("#acct .btn.primary"); srv.noplan = False; pg.click("#tiStart")
+        if pro: pg.wait_for_function("()=>localStorage.ot_pro==='true'&&document.querySelector('#setup').hidden"); pg.wait_for_timeout(900); check("... and gets the app on the next try", not paid and pg.is_visible("#tab-home"), paid)
+        else: pg.wait_for_url("**stripe.com/**"); check("... and reaches checkout on the next try", len(paid) == 1, paid)
+        pg.context.close()
+
     # a member who taps Start trial and then signs in already has Pro: they get the app, never the checkout
     srv = Server({"a@example.test": GOOD}, pro=True); pg = page(srv); paid = []; pg.context.route("**/*stripe.com/**", lambda r: (paid.append(r.request.url), r.fulfill(status=200, body="checkout")))
     pg.click("#tiStart"); act(pg, "toin"); pg.fill("#acEmail", "a@example.test"); pg.fill("#acPass", GOOD); act(pg, "login"); pg.wait_for_function("()=>localStorage.ot_pro==='true'&&document.querySelector('#setup').hidden&&document.querySelector('#acct').hidden"); pg.wait_for_timeout(1200)
@@ -142,6 +174,8 @@ with sync_playwright() as p:
     check("closing the window while it signs in cancels it", sess(pg) is None and not pg.is_visible("#acct")); pg.context.close()
     srv = Server({"a@example.test": GOOD}); pg = page(srv); pg.click("#setup [data-tisignin]"); pg.fill("#acEmail", "a@example.test"); act(pg, "forgot"); pg.fill("#acCode", "123456"); srv.slow = "/verify"; act(pg, "verify"); pg.wait_for_timeout(200); act(pg, "x"); srv.release()
     pg.wait_for_function("()=>localStorage.ot_sess&&localStorage.ot_hr==='600'"); pg.wait_for_timeout(1200); check("closing a reset while its code is checked signs in at once, and leaves nothing waiting", sess(pg) == "a@example.test"); pg.context.close()
+    srv = Server(pro=True); pg = page(srv); pg.click("#setup [data-tisignin]"); pg.fill("#acEmail", "a@example.test"); act(pg, "send"); pg.fill("#acCode", "123456"); srv.slow = "/verify"; act(pg, "verify"); pg.wait_for_timeout(200); act(pg, "x"); pg.click("#setup [data-tisignin]"); srv.release()
+    pg.wait_for_function("()=>localStorage.ot_sess&&localStorage.ot_hr==='600'"); pg.wait_for_timeout(1200); check("closing and reopening while the code is checked still signs in", sess(pg) == "a@example.test"); pg.context.close()
     srv = Server({"a@example.test": GOOD}); pg = page(srv); pg.click("#setup [data-tisignin]"); pg.fill("#acEmail", "a@example.test"); act(pg, "forgot"); pg.fill("#acCode", "123456"); srv.slow = "/verify"; act(pg, "verify"); pg.wait_for_timeout(200); act(pg, "back"); srv.release(); pg.wait_for_timeout(600)
     check("Different email while the code is checked: not signed in, still asking for an email", sess(pg) is None and pg.is_visible("#acEmail"), txt(pg)); pg.context.close()
 

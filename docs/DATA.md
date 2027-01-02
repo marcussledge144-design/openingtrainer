@@ -13,7 +13,7 @@ Changing the shape of any of these needs a migration so existing users keep thei
 | `ot_iapdiag` | iPhone app only: the last free-week check it reported (so each result is sent to `client_errors` once per device). |
 | `ot_code` | creator code entered; ignored unless it is in `CREATOR_CODES` |
 | `ot_trialseen`, `ot_paidat` | trial intro shown; time of last return from Stripe checkout (grace period before `proPull` can revoke Pro) |
-| `ot_sess`, `ot_synced`, `ot_owner` | Supabase session, last sync, account whose progress this device holds. `ot_owner` is set only once that account's saved progress has loaded; `syncPush` saves nothing until it matches the signed-in account |
+| `ot_sess`, `ot_synced`, `ot_owner` | Supabase session, last sync, account whose progress this device holds. `ot_owner` is set only once that account's saved progress has loaded; `syncPush` saves nothing until it matches the signed-in account and this visit has read the account's saved copy |
 | `ot_accts`, `ot_ratings` | linked Lichess/Chess.com usernames; imported ratings |
 | `ot_elo`, `ot_hr`, `ot_rhist` | current rating, home rating, rating history (one point per day, last 400) |
 | `ot_goal`, `ot_goalpick` | rating goal; what the player wants (win more, etc.) |
