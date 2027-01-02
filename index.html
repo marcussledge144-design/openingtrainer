@@ -6,7 +6,7 @@
 <link rel="preload" href="fonts/rubik-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rubik-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rubik-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<title>ChessSplits: chess lessons, puzzles and game review for beginners</title>
+<title>Learn chess for beginners: lessons, puzzles | ChessSplits</title>
 <meta name="description" content="Learn chess step by step: 140 lessons, 2.6 million rated puzzles, 100+ opening courses and a coach that reviews your own games. 7-day free trial, then $4 a month.">
 <link rel="canonical" href="https://chesssplits.com/">
 <meta name="twitter:title" content="ChessSplits: anyone can learn chess">
@@ -27,6 +27,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://chesssplits.com/og-image.png?v=42">
 <meta name="claude:search" content="ChessSplits is a chess trainer for adult beginners: a 20-level Learn path of 140 lessons, 2.6 million rated puzzles, a daily set of 10, 100+ opening courses with drills and a repertoire builder, an opening explorer, play any position against the engine, and guided review of your own Lichess or Chess.com games. 7-day free trial, then $4 a month or $35 a year.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://chesssplits.com/#org","name":"ChessSplits","url":"https://chesssplits.com/","logo":"https://chesssplits.com/icon-512.png"},
+{"@type":"SoftwareApplication","name":"ChessSplits","url":"https://chesssplits.com/","applicationCategory":"EducationalApplication","operatingSystem":"Web","publisher":{"@id":"https://chesssplits.com/#org"},
+"description":"Chess lessons, puzzles and game review for beginners. Subscriptions start with a 7-day free trial; cancel anytime.",
+"offers":[{"@type":"Offer","name":"Monthly, with a 7-day free trial","price":"4.00","priceCurrency":"USD","priceSpecification":{"@type":"UnitPriceSpecification","price":"4.00","priceCurrency":"USD","billingDuration":"P1M"}},
+{"@type":"Offer","name":"Yearly, with a 7-day free trial","price":"35.00","priceCurrency":"USD","priceSpecification":{"@type":"UnitPriceSpecification","price":"35.00","priceCurrency":"USD","billingDuration":"P1Y"}}]}]}</script>
 <style id="bootcss">
 /* Plain page with the pawn until every style and the first screen are ready: the newest styles are at the end of the file, so without this a slow phone shows an older look and then jumps. */
 html.boot{background:#eef1ee}html.boot.bootdark{background:#121619}
@@ -158,6 +164,19 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 <div class="setup promo" id="promo" hidden></div>
 
 <main>
+<!-- For crawlers and visitors without JavaScript. With scripts on, the app is the page and this adds nothing to the layout. -->
+<noscript>
+<style>main>section{display:none}</style>
+<div style="max-width:560px;margin:0 auto;padding:24px 20px">
+<h1>Learn chess from zero</h1>
+<p>Step-by-step lessons that start with how the pieces move.<br>
+Puzzles picked for your level, with a daily plan.<br>
+A coach that walks you through the mistakes in your own games.</p>
+<p><b>$4 a month or $35 a year, 7-day free trial, cancel anytime.</b></p>
+<p>Turn on JavaScript to use the app. You can read about the <a href="chess-skills-test.html">free chess skills test</a> first.</p>
+<p><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds</a> · <a href="contact.html">Contact</a></p>
+</div>
+</noscript>
 
 <!-- HOME -->
 <style>
@@ -5574,7 +5593,9 @@ function applySetup(){
 }
 $("#gearBtn").addEventListener("click",function(){openSetup(false)});
 applySetup();
-if(!location.search.match(/paid=1/)){if(!SETUP)setTimeout(openOnboard,0);else if(!state.pro)setTimeout(function(){lockApp();
+// chesssplits.com/?start=test (the button on chess-skills-test.html) goes straight into the free skills test
+var START_TEST=/[?&]start=test(&|$)/.test(location.search)&&!state.pro;
+if(!START_TEST&&!location.search.match(/paid=1/)){if(!SETUP)setTimeout(openOnboard,0);else if(!state.pro)setTimeout(function(){lockApp();
   // another account just signed in here: the page was reloaded so nothing of the last person's stays on screen
   try{if(sessionStorage.getItem("ot_nosub")){sessionStorage.removeItem("ot_nosub");if(signedIn())noSubNote()}}catch(x){}},0)}
 
@@ -6974,6 +6995,8 @@ diagFinish=(function(o){return function(){if(FREE_TEST){FREE_TEST="done";try{if(
 openSkills=(function(o){return function(from){o(from);freeCTA()}})(openSkills);
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-ftgo]")){FREE_TEST=false;lockApp()}});
 if(window.__OT_TEST)window.__ft=function(){return FREE_TEST};
+if(START_TEST)setTimeout(function(){if(!SETUP){SETUP={style:"classic",board:boardTheme(),level:"beginner",sound:true};try{localStorage.setItem("ot_setup",JSON.stringify(SETUP))}catch(x){}}
+  applySetup();renderStarter();renderList();freeTest()},0);
 
 /* Prompt 20B: on phones and tablets, each step in a review scrolls so the coach note sits right under the pinned board
    (the board is sticky under the top bar, see the max-width:1023px rules at the end of the style). */

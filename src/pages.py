@@ -19,6 +19,7 @@ PAGES = {
     "refunds": ("refunds.html", "Refunds and Cancellation", "How to cancel your ChessSplits subscription and get a full refund within 7 days of any charge.", True),
     "contact": ("contact.html", "Contact", "How to reach ChessSplits for support, billing, privacy requests and business enquiries.", True),
     "accessibility": ("accessibility.html", "Accessibility", "How ChessSplits works toward WCAG 2.2 AA, what already works, known limits, and how to report a problem.", True),
+    "chess-skills-test": ("chess-skills-test.html", "Free chess skills test", "Find your chess strengths and weak spots: 24 positions across 8 skills, about 8 minutes, no account and no card.", True),
     "404": ("404.html", "Page not found", "This page does not exist. Go back to ChessSplits.", False),
 }
 FOOT = [("./", "Home"), ("privacy.html", "Privacy"), ("terms.html", "Terms"), ("cookies.html", "Cookies"),
